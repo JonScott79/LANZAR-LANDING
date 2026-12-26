@@ -31,6 +31,7 @@ import { AccessibleWorldDirectory } from '../components/world/AccessibleWorldDir
 import { InWorldReader } from '../components/world/InWorldReader';
 import { HqReaderModal } from '../components/world/HqReaderModal';
 import { WebStudioReaderModal } from '../components/world/WebStudioReaderModal';
+import { LanzarIdReaderModal } from '../components/world/LanzarIdReaderModal';
 import { InteriorScene } from '../components/interiors/InteriorScene';
 import { InteriorInformationPanel } from '../components/interiors/InteriorInformationPanel';
 import { InteriorNavigation } from '../components/interiors/InteriorNavigation';
@@ -179,7 +180,12 @@ export function HomePage() {
       : getBuildingById(hoveredId ?? inspectedId);
 
   const activeSeo = useMemo(() => {
-    if (routeMatch.retiredProduct || routeMatch.hqReader || routeMatch.webStudioReader) {
+    if (
+      routeMatch.retiredProduct ||
+      routeMatch.hqReader ||
+      routeMatch.webStudioReader ||
+      routeMatch.lanzarIdReader
+    ) {
       return routeMatch.seo;
     }
     if (level === 'world') return WORLD_HOME_SEO;
@@ -265,7 +271,12 @@ export function HomePage() {
 
   const handleSelectInteriorObject = useCallback((id: string) => {
     setActiveObjectId(id);
-    if (id === 'pythos-character' || id === 'mina-podium' || id === 'penny-podium') {
+    if (
+      id === 'pythos-character' ||
+      id === 'mina-podium' ||
+      id === 'penny-podium' ||
+      id === 'stella-podium'
+    ) {
       setDialogueIndex((prev) => prev + 1);
     }
   }, []);
@@ -306,6 +317,24 @@ export function HomePage() {
         case 'open-web-consultation':
           navigate('/web/consultation');
           break;
+        case 'open-id-auth-server':
+          navigate('/id/auth-server');
+          break;
+        case 'open-id-developers':
+          navigate('/id/developers');
+          break;
+        case 'open-id-pricing':
+          navigate('/id/pricing');
+          break;
+        case 'open-id-docs':
+          navigate('/id/documentation');
+          break;
+        case 'open-id-my-account':
+          navigate('/id/my-account');
+          break;
+        case 'open-id-security':
+          navigate('/id/security');
+          break;
         case 'exit-interior':
           handleExitInterior();
           break;
@@ -331,6 +360,7 @@ export function HomePage() {
 
   const handleCloseHqReader = useCallback(() => navigate('/hq'), [navigate]);
   const handleCloseWebStudioReader = useCallback(() => navigate('/web'), [navigate]);
+  const handleCloseLanzarIdReader = useCallback(() => navigate('/id'), [navigate]);
   const handleReaderNavigate = useCallback((path: string) => navigate(path), [navigate]);
   const handleCloseDirectory = useCallback(() => setDirectoryOpen(false), []);
   const handleCloseBrief = useCallback(() => setBriefBuildingId(null), []);
@@ -347,7 +377,8 @@ export function HomePage() {
         directoryOpen ||
         briefBuildingId ||
         routeMatch.hqReader ||
-        routeMatch.webStudioReader
+        routeMatch.webStudioReader ||
+        routeMatch.lanzarIdReader
       ) {
         return;
       }
@@ -364,6 +395,7 @@ export function HomePage() {
     directoryOpen,
     routeMatch.hqReader,
     routeMatch.webStudioReader,
+    routeMatch.lanzarIdReader,
     level,
     handleExitInterior,
     handleReturnToWorld
@@ -388,6 +420,7 @@ export function HomePage() {
   const hasReaderH1 = Boolean(
     routeMatch.hqReader ||
       routeMatch.webStudioReader ||
+      routeMatch.lanzarIdReader ||
       briefBuilding ||
       retiredNoticeProduct
   );
@@ -527,6 +560,13 @@ export function HomePage() {
       <WebStudioReaderModal
         reader={routeMatch.webStudioReader}
         onClose={handleCloseWebStudioReader}
+        onNavigate={handleReaderNavigate}
+      />
+
+      {/* LANZAR ID Complex In-World Console Reader (Auth Server, Developers, Pricing, OIDC Docs, My LANZAR, Security) */}
+      <LanzarIdReaderModal
+        reader={routeMatch.lanzarIdReader}
+        onClose={handleCloseLanzarIdReader}
         onNavigate={handleReaderNavigate}
       />
 

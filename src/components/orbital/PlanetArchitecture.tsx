@@ -437,19 +437,29 @@ function RadarStationModel({
 // 4. Launch Complex (LANZAR ID)
 // =====================================
 
-function LaunchFacilityModel({ active }: { active: boolean }) {
+function LaunchFacilityModel({
+  active,
+  isFocused,
+  reducedMotion,
+  onEnterInterior
+}: {
+  active: boolean;
+  isFocused: boolean;
+  reducedMotion: boolean;
+  onEnterInterior?: () => void;
+}) {
   return (
     <group>
       <mesh position={[0, 0.03, 0]}>
         <cylinderGeometry args={[0.32, 0.36, 0.07, 20]} />
-        <meshStandardMaterial color="#1e344d" roughness={0.7} />
+        <meshStandardMaterial color="#102542" roughness={0.55} metalness={0.28} />
       </mesh>
       <mesh position={[0, 0.066, 0]} rotation={[Math.PI / 2, 0, 0]}>
         <torusGeometry args={[0.21, 0.014, 8, 28]} />
         <meshStandardMaterial
-          color="#f5c444"
-          emissive="#f5c444"
-          emissiveIntensity={active ? 2.4 : 1.1}
+          color="#38bdf8"
+          emissive={active ? '#38bdf8' : '#1d4ed8'}
+          emissiveIntensity={active ? 2.4 : 1.15}
         />
       </mesh>
 
@@ -462,14 +472,14 @@ function LaunchFacilityModel({ active }: { active: boolean }) {
         ].map(([x, z], i) => (
           <mesh key={i} position={[x, 0.25, z]}>
             <boxGeometry args={[0.016, 0.5, 0.016]} />
-            <meshStandardMaterial color="#f46b45" roughness={0.45} metalness={0.25} />
+            <meshStandardMaterial color="#ef4444" roughness={0.45} metalness={0.25} />
           </mesh>
         ))}
         {[0.14, 0.28, 0.42].map((y) => (
           <group key={y}>
             <mesh position={[0, y, 0]}>
               <boxGeometry args={[0.095, 0.016, 0.095]} />
-              <meshStandardMaterial color="#f46b45" roughness={0.45} />
+              <meshStandardMaterial color="#ef4444" roughness={0.45} />
             </mesh>
             <mesh position={[0.085, y, 0]}>
               <boxGeometry args={[0.12, 0.012, 0.024]} />
@@ -494,7 +504,7 @@ function LaunchFacilityModel({ active }: { active: boolean }) {
         </mesh>
         <mesh position={[0, 0.22, 0]}>
           <coneGeometry args={[0.022, 0.08, 12]} />
-          <meshStandardMaterial color="#f46b45" roughness={0.35} />
+          <meshStandardMaterial color="#1d4ed8" roughness={0.35} />
         </mesh>
         {[0, 1, 2].map((f) => (
           <mesh
@@ -507,7 +517,7 @@ function LaunchFacilityModel({ active }: { active: boolean }) {
             rotation={[0, -(f * Math.PI * 2) / 3, 0]}
           >
             <boxGeometry args={[0.032, 0.06, 0.008]} />
-            <meshStandardMaterial color="#f46b45" roughness={0.4} />
+            <meshStandardMaterial color="#ef4444" roughness={0.4} />
           </mesh>
         ))}
       </group>
@@ -518,8 +528,17 @@ function LaunchFacilityModel({ active }: { active: boolean }) {
       </mesh>
       <mesh position={[0.06, 0.11, -0.22]}>
         <sphereGeometry args={[0.056, 14, 14]} />
-        <meshStandardMaterial color="#14b8a6" roughness={0.42} metalness={0.2} />
+        <meshStandardMaterial color="#1d4ed8" roughness={0.38} metalness={0.28} />
       </mesh>
+
+      <BuildingEntrance
+        accentColor="#38bdf8"
+        active={active}
+        interactive={isFocused}
+        reducedMotion={reducedMotion}
+        position={[0.06, 0.095, 0.26]}
+        onEnter={() => onEnterInterior?.()}
+      />
     </group>
   );
 }
@@ -1282,7 +1301,12 @@ export function PlanetArchitecture({
       case 'launchFacility':
         return (
           <>
-            <LaunchFacilityModel active={active} />
+            <LaunchFacilityModel
+              active={active}
+              isFocused={isFocused}
+              reducedMotion={reducedMotion}
+              onEnterInterior={() => onEnterInterior(config.id)}
+            />
             {enabled && (
               <BuildingSignage
                 text={config.signageText}

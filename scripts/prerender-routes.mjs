@@ -27,6 +27,7 @@ const STORY_PATH = path.join(ROOT_DIR, 'src', 'data', 'hqStoryChapters.json');
 const NOTES_PATH = path.join(ROOT_DIR, 'src', 'data', 'hqFieldNotes.json');
 const POLICIES_PATH = path.join(ROOT_DIR, 'src', 'data', 'hqPolicies.json');
 const WEB_STUDIO_PATH = path.join(ROOT_DIR, 'src', 'data', 'webStudioData.json');
+const LANZAR_ID_PATH = path.join(ROOT_DIR, 'src', 'data', 'lanzarIdData.json');
 const BUILDINGS_DIR = path.join(ROOT_DIR, 'src', 'config', 'buildings');
 const CHARACTERS_PATH = path.join(ROOT_DIR, 'src', 'config', 'characters.ts');
 
@@ -388,6 +389,7 @@ const storyChapters = JSON.parse(fs.readFileSync(STORY_PATH, 'utf8'));
 const fieldNotes = JSON.parse(fs.readFileSync(NOTES_PATH, 'utf8'));
 const policies = JSON.parse(fs.readFileSync(POLICIES_PATH, 'utf8'));
 const webStudio = JSON.parse(fs.readFileSync(WEB_STUDIO_PATH, 'utf8'));
+const lanzarId = JSON.parse(fs.readFileSync(LANZAR_ID_PATH, 'utf8'));
 
 const validBuildings = readValidBuildingIds();
 const validCharacters = readValidCharacterIds();
@@ -849,11 +851,227 @@ ${consult.paragraphs.map((p) => `<p>${escapeHtml(p)}</p>`).join('\n')}
   );
 }
 
+// 3H. Phase 1F — LANZAR ID Complex Routes (/id enriched + 6 sub-routes -> 42 total)
+const lanzarIdNavHtml = [
+  '<a href="/id">Identity Atrium</a>',
+  '<a href="/id/auth-server">Auth Server</a>',
+  '<a href="/id/developers">Developers</a>',
+  '<a href="/id/pricing">Pricing</a>',
+  '<a href="/id/documentation">OIDC Docs</a>',
+  '<a href="/id/my-account">My LANZAR</a>',
+  '<a href="/id/security">Security</a>'
+].join(' · ');
+
+// Replace generic /id/index.html with rich semantic atrium overview
+{
+  const idSeo = {
+    title: 'LANZAR ID | Multi-Tenant OIDC Authentication Server — LANZAR',
+    description:
+      'Developer-facing multi-tenant OIDC authentication infrastructure with PKCE S256, RS256 JWKS, TOTP MFA, and planned commercial tiers starting at $0/mo.',
+    canonicalUrl: 'https://lanzar.me/id',
+    indexable: true,
+    jsonLdType: 'SoftwareApplication',
+    productName: 'LANZAR ID'
+  };
+  const idBody = `<main class="prerendered-shell" data-prerendered="true">
+<h1>LANZAR ID — ${escapeHtml(lanzarId.tagline)}</h1>
+<p>${escapeHtml(lanzarId.intro)}</p>
+<p><strong>${escapeHtml(lanzarId.pricing.billingBanner)}</strong></p>
+<nav aria-label="LANZAR Ecosystem">${navHtml}</nav>
+<nav aria-label="LANZAR ID Complex Sections">${lanzarIdNavHtml}</nav>
+<ul>
+${lanzarId.authServer.layerDistinction.map((l) => `<li><strong>${escapeHtml(l.layer)}</strong> (${escapeHtml(l.destination)}) — ${escapeHtml(l.role)}</li>`).join('\n')}
+</ul>
+<p><a href="${escapeHtml(lanzarId.authServer.primaryAppUrl)}">Open LANZAR ID</a> · <a href="${escapeHtml(lanzarId.documentation.discoveryUrl)}">OIDC Discovery Metadata</a></p>
+</main>`;
+  writeOutHtml(path.join('id', 'index.html'), renderRouteHtml(template, idSeo, idBody));
+}
+
+// /id/auth-server
+{
+  const d = lanzarId.authServer;
+  const seo = {
+    title: d.seoTitle,
+    description: d.seoDescription,
+    canonicalUrl: d.canonicalUrl,
+    indexable: true,
+    jsonLdType: 'SoftwareApplication',
+    productName: 'LANZAR Auth Server'
+  };
+  const body = `<main class="prerendered-shell" data-prerendered="true">
+<h1>${escapeHtml(d.heading)}</h1>
+<p>${escapeHtml(d.lead)}</p>
+<nav aria-label="LANZAR Ecosystem">${navHtml}</nav>
+<nav aria-label="LANZAR ID Complex Sections">${lanzarIdNavHtml}</nav>
+${d.pillars.map((p) => `<article><h2>${escapeHtml(p.title)}</h2><p>${escapeHtml(p.detail)}</p></article>`).join('\n')}
+<h2>Auth Server vs. My LANZAR vs. Developer Console</h2>
+<ul>
+${d.layerDistinction.map((l) => `<li><strong>${escapeHtml(l.layer)}</strong> (${escapeHtml(l.destination)}) — ${escapeHtml(l.role)}</li>`).join('\n')}
+</ul>
+<p><a href="${escapeHtml(d.primaryAppUrl)}">Open auth.lanzar.me</a></p>
+</main>`;
+  emittedFiles.push(
+    writeOutHtml(path.join('id', 'auth-server', 'index.html'), renderRouteHtml(template, seo, body))
+  );
+}
+
+// /id/developers
+{
+  const d = lanzarId.developers;
+  const seo = {
+    title: d.seoTitle,
+    description: d.seoDescription,
+    canonicalUrl: d.canonicalUrl,
+    indexable: true,
+    jsonLdType: 'WebPage',
+    productName: 'LANZAR ID Developer Gateway'
+  };
+  const body = `<main class="prerendered-shell" data-prerendered="true">
+<h1>${escapeHtml(d.heading)}</h1>
+<p>${escapeHtml(d.lead)}</p>
+<p><strong>Onboarding Status:</strong> ${escapeHtml(d.statusNote)}</p>
+<nav aria-label="LANZAR Ecosystem">${navHtml}</nav>
+<nav aria-label="LANZAR ID Complex Sections">${lanzarIdNavHtml}</nav>
+<h2>Standard OIDC Integration Flow</h2>
+<ol>
+${d.steps.map((s) => `<li><strong>${escapeHtml(s.title)}:</strong> ${escapeHtml(s.detail)}</li>`).join('\n')}
+</ol>
+<h2>Verified Endpoints &amp; Resources</h2>
+<ul>
+${d.resources.map((r) => `<li><a href="${escapeHtml(r.href)}">${escapeHtml(r.label)}</a> — ${escapeHtml(r.description)}</li>`).join('\n')}
+</ul>
+</main>`;
+  emittedFiles.push(
+    writeOutHtml(path.join('id', 'developers', 'index.html'), renderRouteHtml(template, seo, body))
+  );
+}
+
+// /id/pricing
+{
+  const d = lanzarId.pricing;
+  const seo = {
+    title: d.seoTitle,
+    description: d.seoDescription,
+    canonicalUrl: d.canonicalUrl,
+    indexable: true,
+    jsonLdType: 'SoftwareApplication',
+    productName: 'LANZAR ID Planned Pricing'
+  };
+  const body = `<main class="prerendered-shell" data-prerendered="true">
+<h1>${escapeHtml(d.heading)}</h1>
+<p>${escapeHtml(d.intro)}</p>
+<p><strong>${escapeHtml(d.billingBanner)}</strong> — ${escapeHtml(d.billingNote)}</p>
+<nav aria-label="LANZAR Ecosystem">${navHtml}</nav>
+<nav aria-label="LANZAR ID Complex Sections">${lanzarIdNavHtml}</nav>
+${d.tiers
+  .map(
+    (t) =>
+      `<article><h2>${escapeHtml(t.name)} — ${escapeHtml(t.price)}${escapeHtml(t.cadence)}</h2><ul><li>${escapeHtml(t.apps)}</li><li>${escapeHtml(t.mau)}</li><li>${escapeHtml(t.smsMfa)}</li><li>${escapeHtml(t.customDomain)}</li></ul></article>`
+  )
+  .join('\n')}
+</main>`;
+  emittedFiles.push(
+    writeOutHtml(path.join('id', 'pricing', 'index.html'), renderRouteHtml(template, seo, body))
+  );
+}
+
+// /id/documentation
+{
+  const d = lanzarId.documentation;
+  const seo = {
+    title: d.seoTitle,
+    description: d.seoDescription,
+    canonicalUrl: d.canonicalUrl,
+    indexable: true,
+    jsonLdType: 'WebPage',
+    productName: 'LANZAR ID OIDC Documentation'
+  };
+  const body = `<main class="prerendered-shell" data-prerendered="true">
+<h1>${escapeHtml(d.heading)}</h1>
+<p>${escapeHtml(d.lead)}</p>
+<nav aria-label="LANZAR Ecosystem">${navHtml}</nav>
+<nav aria-label="LANZAR ID Complex Sections">${lanzarIdNavHtml}</nav>
+<h2>Discovery Metadata</h2>
+<table>
+<thead><tr><th>Field</th><th>Published Value</th></tr></thead>
+<tbody>
+${d.metadata.map((m) => `<tr><th>${escapeHtml(m.key)}</th><td><code>${escapeHtml(m.value)}</code></td></tr>`).join('\n')}
+</tbody>
+</table>
+<h2>Supported Claims</h2>
+<ul>${d.claims.map((c) => `<li><code>${escapeHtml(c)}</code></li>`).join('')}</ul>
+<h2>Authorization Code + PKCE S256 Flow</h2>
+<ol>${d.flowSteps.map((s) => `<li>${escapeHtml(s)}</li>`).join('\n')}</ol>
+<p><a href="${escapeHtml(d.discoveryUrl)}">Discovery JSON</a> · <a href="${escapeHtml(d.jwksUrl)}">JWKS Public Keys</a></p>
+</main>`;
+  emittedFiles.push(
+    writeOutHtml(
+      path.join('id', 'documentation', 'index.html'),
+      renderRouteHtml(template, seo, body)
+    )
+  );
+}
+
+// /id/my-account
+{
+  const d = lanzarId.myAccount;
+  const seo = {
+    title: d.seoTitle,
+    description: d.seoDescription,
+    canonicalUrl: d.canonicalUrl,
+    indexable: true,
+    jsonLdType: 'WebPage',
+    productName: 'My LANZAR Account Hub'
+  };
+  const body = `<main class="prerendered-shell" data-prerendered="true">
+<h1>${escapeHtml(d.heading)}</h1>
+<p>${escapeHtml(d.lead)}</p>
+<nav aria-label="LANZAR Ecosystem">${navHtml}</nav>
+<nav aria-label="LANZAR ID Complex Sections">${lanzarIdNavHtml}</nav>
+${d.features.map((f) => `<article><h2>${escapeHtml(f.title)}</h2><p>${escapeHtml(f.detail)}</p></article>`).join('\n')}
+<p><a href="${escapeHtml(d.accountUrl)}">Open My LANZAR Account</a> · <a href="${escapeHtml(d.hubUrl)}">Visit LANZAR ID Hub</a></p>
+</main>`;
+  emittedFiles.push(
+    writeOutHtml(path.join('id', 'my-account', 'index.html'), renderRouteHtml(template, seo, body))
+  );
+}
+
+// /id/security
+{
+  const d = lanzarId.security;
+  const seo = {
+    title: d.seoTitle,
+    description: d.seoDescription,
+    canonicalUrl: d.canonicalUrl,
+    indexable: true,
+    jsonLdType: 'WebPage',
+    productName: 'LANZAR ID Security & Trust'
+  };
+  const body = `<main class="prerendered-shell" data-prerendered="true">
+<h1>${escapeHtml(d.heading)}</h1>
+<p>${escapeHtml(d.lead)}</p>
+<p><strong>${escapeHtml(d.disclaimer)}</strong></p>
+<nav aria-label="LANZAR Ecosystem">${navHtml}</nav>
+<nav aria-label="LANZAR ID Complex Sections">${lanzarIdNavHtml}</nav>
+${d.controls.map((c) => `<article><h2>${escapeHtml(c.title)}</h2><p>${escapeHtml(c.detail)}</p></article>`).join('\n')}
+</main>`;
+  emittedFiles.push(
+    writeOutHtml(path.join('id', 'security', 'index.html'), renderRouteHtml(template, seo, body))
+  );
+}
+
 // =====================================
 // 4. Post-Emit Zero-Leak Audit
 // =====================================
 
-const FORBIDDEN_TERMS = ['LANZAR ATOM', 'LANZAR Reach', 'LANZAR Resume', 'LANZAR Disk Cleanup'];
+const FORBIDDEN_TERMS = [
+  'LANZAR ATOM',
+  'LANZAR Reach',
+  'LANZAR Resume',
+  'LANZAR Disk Cleanup',
+  'signInWithCustomToken',
+  'lanzar-95ae3'
+];
 const leaks = [];
 for (const file of emittedFiles) {
   const html = fs.readFileSync(file, 'utf8');
@@ -873,5 +1091,5 @@ if (leaks.length > 0) {
 }
 
 console.log(
-  `[Prerender] Emitted ${emittedFiles.length} static SEO routes (incl. 10 story chapters, 7 Field Notes essays, Contact, Draft Privacy/Terms, and 6 Web Studio sub-routes) & passed zero-leak audit.`
+  `[Prerender] Emitted ${emittedFiles.length} static SEO routes (incl. 10 story chapters, 7 Field Notes essays, Contact, Draft Privacy/Terms, 6 Web Studio sub-routes, and 6 LANZAR ID sub-routes) & passed zero-leak audit.`
 );

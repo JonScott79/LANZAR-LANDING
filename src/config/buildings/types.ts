@@ -37,7 +37,13 @@ export type InteriorActionKey =
   | 'open-web-pricing'
   | 'open-web-brief'
   | 'open-web-meet-jon'
-  | 'open-web-consultation';
+  | 'open-web-consultation'
+  | 'open-id-auth-server'
+  | 'open-id-developers'
+  | 'open-id-pricing'
+  | 'open-id-docs'
+  | 'open-id-my-account'
+  | 'open-id-security';
 
 export type InteriorObjectCTA =
   | {
@@ -69,6 +75,8 @@ export interface InteriorObjectConfig {
     | 'brief'
     | 'founder'
     | 'consult'
+    | 'identity'
+    | 'security'
     | 'exit';
   position: [number, number, number];
   cameraOffset: [number, number, number];

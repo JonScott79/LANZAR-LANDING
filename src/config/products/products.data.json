@@ -389,6 +389,21 @@
     },
     "links": [
       {
+        "label": "Planned Identity Pricing",
+        "href": "/id/pricing",
+        "external": false
+      },
+      {
+        "label": "OIDC Documentation",
+        "href": "/id/documentation",
+        "external": false
+      },
+      {
+        "label": "Developer Gateway",
+        "href": "/id/developers",
+        "external": false
+      },
+      {
         "label": "Open LANZAR ID",
         "href": "https://auth.lanzar.me",
         "external": true

@@ -1,0 +1,289 @@
+{
+  "eyebrow": "LANZAR ID COMPLEX // IDENTITY & AUTHENTICATION CORE",
+  "headline": "LANZAR ID",
+  "tagline": "Multi-Tenant Authentication Infrastructure.",
+  "intro": "Standards-compliant OpenID Connect (OIDC) and OAuth 2.0 + PKCE authentication powering the LANZAR ecosystem and external developer applications.",
+  "authServer": {
+    "route": "/id/auth-server",
+    "canonicalUrl": "https://lanzar.me/id/auth-server",
+    "seoTitle": "Auth Server Central | LANZAR ID Complex",
+    "seoDescription": "Centralized multi-tenant OpenID Connect (OIDC) authentication infrastructure at auth.lanzar.me and auth-api.lanzar.me with RS256 JWKS and PKCE S256.",
+    "heading": "Auth Server Central",
+    "lead": "Centralized, multi-tenant authentication infrastructure designed for LANZAR applications and external developer integrations.",
+    "pillars": [
+      {
+        "title": "Centralized Identity Authority",
+        "detail": "One standards-based identity provider issuing RS256-signed tokens with public key verification via JWKS and strict redirect URI allowlisting."
+      },
+      {
+        "title": "Multi-Tenant Isolation",
+        "detail": "All identities, sessions, and application boundaries are scoped with tenant_id so separate applications and organizations remain cleanly partitioned."
+      },
+      {
+        "title": "Standards-Based Integration",
+        "detail": "Public OpenID Connect discovery metadata, enforced PKCE S256 on authorization code flows, and refresh-token grant support with no proprietary SDK lock-in."
+      },
+      {
+        "title": "Built-In Multi-Factor Security",
+        "detail": "Supports universal RFC 6238 TOTP authenticator apps alongside single-use recovery codes and server-enforced session revocation."
+      }
+    ],
+    "layerDistinction": [
+      {
+        "layer": "LANZAR Auth Server",
+        "destination": "auth.lanzar.me / auth-api.lanzar.me",
+        "role": "The operational authentication and OIDC protocol infrastructure that verifies users, issues tokens, and enforces security policies."
+      },
+      {
+        "layer": "My LANZAR",
+        "destination": "auth.lanzar.me/account",
+        "role": "The user-facing unified account hub for managing personal profile, TOTP MFA, active device sessions, and optional Dispatch updates."
+      },
+      {
+        "layer": "Developer Console",
+        "destination": "auth.lanzar.me/developers",
+        "role": "Application registration, redirect URI allowlisting, and OAuth client integration for teams connecting apps to LANZAR ID."
+      }
+    ],
+    "primaryAppUrl": "https://auth.lanzar.me",
+    "discoveryUrl": "https://auth-api.lanzar.me/.well-known/openid-configuration"
+  },
+  "developers": {
+    "route": "/id/developers",
+    "canonicalUrl": "https://lanzar.me/id/developers",
+    "seoTitle": "Developer Gateway | LANZAR ID Complex",
+    "seoDescription": "Integrate standard OIDC Authorization Code + PKCE S256 authentication into your applications using LANZAR ID's live discovery and JWKS endpoints.",
+    "heading": "Developer Gateway",
+    "lead": "Integrate standard OpenID Connect authentication using any OIDC-compatible client library — no proprietary lock-in required.",
+    "statusNote": "Commercial self-service subscription billing is pending activation. The live OIDC discovery and JWKS endpoints are online for inspection; contact Jon directly for early OAuth client registration.",
+    "steps": [
+      {
+        "step": "01",
+        "title": "Inspect Live OIDC Discovery & JWKS",
+        "detail": "Fetch issuer metadata, authorization/token/userinfo endpoints, supported scopes, and RS256 public signing keys from auth-api.lanzar.me."
+      },
+      {
+        "step": "02",
+        "title": "Register Your Application & Redirect URIs",
+        "detail": "Provision a client_id and strictly allowlist exact HTTPS callback redirect URIs so authorization codes can only return to approved destinations."
+      },
+      {
+        "step": "03",
+        "title": "Implement Authorization Code + PKCE S256",
+        "detail": "Generate a per-request state value and SHA-256 code_challenge, direct users to /oauth/authorize, verify state on return, and exchange the code at /oauth/token."
+      },
+      {
+        "step": "04",
+        "title": "Validate RS256 Tokens & Claims",
+        "detail": "Verify token signatures against the JWKS URI and inspect standard claims (sub, iss, aud, exp, email_verified, tenant_id, session_id)."
+      }
+    ],
+    "resources": [
+      {
+        "label": "Open LANZAR ID",
+        "href": "https://auth.lanzar.me",
+        "description": "Central operational authentication hub."
+      },
+      {
+        "label": "OIDC Discovery Metadata",
+        "href": "https://auth-api.lanzar.me/.well-known/openid-configuration",
+        "description": "Live JSON metadata listing issuer, endpoints, algorithms, and claims."
+      },
+      {
+        "label": "JWKS Public Keys",
+        "href": "https://auth-api.lanzar.me/.well-known/jwks.json",
+        "description": "Active RS256 public keys for verifying signed tokens."
+      },
+      {
+        "label": "Request Early Client Onboarding",
+        "href": "mailto:jon@lanzar.me",
+        "description": "Contact Jon directly to discuss registering an external application."
+      }
+    ]
+  },
+  "pricing": {
+    "route": "/id/pricing",
+    "canonicalUrl": "https://lanzar.me/id/pricing",
+    "seoTitle": "Identity Plans & Planned Pricing | LANZAR ID Complex",
+    "seoDescription": "Planned commercial subscription tiers for LANZAR ID: Developer ($0), Launch ($29.99), Growth ($99.99), Scale ($299.99), and Enterprise (Custom). Live billing pending activation.",
+    "heading": "Identity Plans",
+    "intro": "Planned multi-tenant subscription tiers structured for independent developers, growing products, and large-scale organizations.",
+    "billingBanner": "PLANNED COMMERCIAL PRICING — LIVE BILLING PENDING ACTIVATION",
+    "billingNote": "These planned commercial prices are published for evaluation only. Paid checkout and live subscription billing are not currently active.",
+    "tiers": [
+      {
+        "id": "developer",
+        "name": "Developer",
+        "price": "$0",
+        "cadence": "/month",
+        "accent": "#38bdf8",
+        "apps": "3 applications",
+        "mau": "1,000 MAU",
+        "smsMfa": "SMS MFA unavailable",
+        "customDomain": "Custom domain unavailable"
+      },
+      {
+        "id": "launch",
+        "name": "Launch",
+        "price": "$29.99",
+        "cadence": "/month",
+        "accent": "#14b8a6",
+        "apps": "10 applications",
+        "mau": "10,000 MAU",
+        "smsMfa": "SMS MFA available, per-message charges",
+        "customDomain": "Custom domain unavailable"
+      },
+      {
+        "id": "growth",
+        "name": "Growth",
+        "price": "$99.99",
+        "cadence": "/month",
+        "accent": "#f5c444",
+        "apps": "25 applications",
+        "mau": "50,000 MAU",
+        "smsMfa": "SMS MFA available",
+        "customDomain": "Custom domain available"
+      },
+      {
+        "id": "scale",
+        "name": "Scale",
+        "price": "$299.99",
+        "cadence": "/month",
+        "accent": "#f46b45",
+        "apps": "100 applications",
+        "mau": "250,000 MAU",
+        "smsMfa": "SMS MFA available",
+        "customDomain": "Custom domain available"
+      },
+      {
+        "id": "enterprise",
+        "name": "Enterprise",
+        "price": "Custom",
+        "cadence": "",
+        "accent": "#ef4444",
+        "apps": "Up to 1,000 applications",
+        "mau": "Up to 10,000,000 MAU",
+        "smsMfa": "SMS MFA available",
+        "customDomain": "Custom domain available"
+      }
+    ]
+  },
+  "documentation": {
+    "route": "/id/documentation",
+    "canonicalUrl": "https://lanzar.me/id/documentation",
+    "seoTitle": "OIDC Documentation | LANZAR ID Complex",
+    "seoDescription": "Live OpenID Connect discovery endpoints, supported grants, PKCE S256 flow, claims, and redirect security for LANZAR ID.",
+    "heading": "OIDC Documentation",
+    "lead": "Values below match the live discovery document published at https://auth-api.lanzar.me/.well-known/openid-configuration.",
+    "discoveryUrl": "https://auth-api.lanzar.me/.well-known/openid-configuration",
+    "jwksUrl": "https://auth-api.lanzar.me/.well-known/jwks.json",
+    "metadata": [
+      { "key": "Issuer", "value": "https://auth.lanzar.me" },
+      { "key": "Authorization Endpoint", "value": "https://auth-api.lanzar.me/oauth/authorize" },
+      { "key": "Token Endpoint", "value": "https://auth-api.lanzar.me/oauth/token" },
+      { "key": "UserInfo Endpoint", "value": "https://auth-api.lanzar.me/oauth/userinfo" },
+      { "key": "JWKS URI", "value": "https://auth-api.lanzar.me/.well-known/jwks.json" },
+      { "key": "Response Types", "value": "code" },
+      { "key": "Grant Types", "value": "authorization_code, refresh_token" },
+      { "key": "ID Token Signing Alg", "value": "RS256" },
+      { "key": "PKCE Challenge Method", "value": "S256" },
+      { "key": "Token Auth Methods", "value": "none, client_secret_post" },
+      { "key": "Supported Scopes", "value": "openid, profile, email" }
+    ],
+    "claims": [
+      "sub",
+      "iss",
+      "aud",
+      "azp",
+      "exp",
+      "iat",
+      "auth_time",
+      "nonce",
+      "email",
+      "email_verified",
+      "name",
+      "tenant_id",
+      "session_id",
+      "family_id",
+      "scope"
+    ],
+    "flowSteps": [
+      "Client generates a cryptographically random state value, a PKCE code_verifier, and its SHA-256 code_challenge (S256).",
+      "Client redirects the user to https://auth-api.lanzar.me/oauth/authorize with client_id, exact allowlisted redirect_uri, state, scope, and code_challenge.",
+      "After user authentication (and MFA verification when required), LANZAR ID returns a short-lived, single-use authorization code bound to the client, redirect URI, and PKCE challenge.",
+      "Client verifies that the returned state matches its stored state, then submits code and code_verifier to https://auth-api.lanzar.me/oauth/token.",
+      "Upon verification, LANZAR ID returns signed RS256 tokens validated via the public JWKS URI, and standard user claims are readable from /oauth/userinfo."
+    ]
+  },
+  "myAccount": {
+    "route": "/id/my-account",
+    "canonicalUrl": "https://lanzar.me/id/my-account",
+    "seoTitle": "My LANZAR Account Hub | LANZAR ID Complex",
+    "seoDescription": "Unified user account experience at auth.lanzar.me/account for profile, universal TOTP MFA, device sessions, connected apps, and Dispatch preferences.",
+    "heading": "My LANZAR",
+    "lead": "The unified user account hub where people manage their identity, security settings, and connected LANZAR apps in one place.",
+    "accountUrl": "https://auth.lanzar.me/account",
+    "hubUrl": "https://auth.lanzar.me",
+    "features": [
+      {
+        "title": "Personal Identity Profile",
+        "detail": "Manage your display name, avatar URL, and bio bound to your account identifier."
+      },
+      {
+        "title": "Universal TOTP MFA & Recovery Codes",
+        "detail": "Enroll RFC 6238 authenticator apps (Google Authenticator, Microsoft Authenticator, 1Password, Bitwarden) and store 8 single-use recovery codes."
+      },
+      {
+        "title": "Device Sessions & Global Sign-Out",
+        "detail": "Review active device sessions, revoke an individual device, or trigger Sign Out Everywhere across all active sessions."
+      },
+      {
+        "title": "Phone Verification",
+        "detail": "Optional phone number verification workflow integrated directly in the account security panel."
+      },
+      {
+        "title": "The LANZAR Dispatch Preference",
+        "detail": "Opt in or out of official company and engineering update emails at any time."
+      },
+      {
+        "title": "Connected App Shortcuts & Erasure",
+        "detail": "Launch Client Portal, Support Tickets, and Threadline directly, or initiate self-service account deletion."
+      }
+    ]
+  },
+  "security": {
+    "route": "/id/security",
+    "canonicalUrl": "https://lanzar.me/id/security",
+    "seoTitle": "Security & Trust | LANZAR ID Complex",
+    "seoDescription": "Verified authentication security controls powering LANZAR ID: PKCE S256, RS256 JWKS, AES-256-GCM TOTP storage, replay defense, and server-enforced session revocation.",
+    "heading": "Security & Trust",
+    "lead": "Every authentication boundary, token check, and session revocation is enforced server-side — never trusted purely from the browser.",
+    "disclaimer": "Transparency Notice: LANZAR does not claim third-party compliance certifications (such as SOC 2, ISO 27001, or HIPAA), external penetration-test attestations, or formal uptime SLA guarantees.",
+    "controls": [
+      {
+        "title": "PKCE S256 & Strict Redirect Allowlisting",
+        "detail": "Authorization requests require code_challenge_method=S256 and validate every redirect_uri strictly against the client application registry."
+      },
+      {
+        "title": "Single-Use 60-Second Authorization Codes",
+        "detail": "Opaque, cryptographically random authorization codes expire within 60 seconds and are marked used immediately upon exchange to prevent replay."
+      },
+      {
+        "title": "RS256 Asymmetric Signing & JWKS",
+        "detail": "Tokens are signed with RS256 asymmetric keys published for independent verification via /.well-known/jwks.json."
+      },
+      {
+        "title": "Encrypted TOTP Secrets & Recovery Hashes",
+        "detail": "Enrolled RFC 6238 TOTP secrets are encrypted at rest with AES-256-GCM; recovery codes are stored solely as SHA-256 hashes."
+      },
+      {
+        "title": "Replay Defense & MFA Rate Limiting",
+        "detail": "Consumed TOTP tokens are rejected within their 30-second window. Five failed MFA attempts within 10 minutes trigger a temporary 15-minute lockout."
+      },
+      {
+        "title": "Three-Tier Server Session Revocation",
+        "detail": "Supports per-device session revocation, global refresh-token revocation ('Sign Out Everywhere'), and immediate account suspension checks on protected requests."
+      }
+    ]
+  }
+}

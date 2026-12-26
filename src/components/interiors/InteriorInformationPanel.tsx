@@ -154,6 +154,26 @@ export function InteriorInformationPanel({
             View Official Pricing →
           </button>
         )}
+        {action === 'open-id-auth-server' && (
+          <a
+            className="telemetry-cta is-secondary"
+            href="https://auth.lanzar.me"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Open auth.lanzar.me ↗
+          </a>
+        )}
+        {action === 'open-id-developers' && (
+          <a
+            className="telemetry-cta is-secondary"
+            href="https://auth-api.lanzar.me/.well-known/openid-configuration"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            OIDC Discovery Metadata ↗
+          </a>
+        )}
       </>
     );
   };

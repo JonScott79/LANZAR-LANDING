@@ -136,6 +136,8 @@ export function AccessibleWorldDirectory({
       <nav className="world-directory-footer" aria-label="Company Archive Links">
         <a href="/services">Web Services</a>
         <a href="/web/pricing">Web Pricing</a>
+        <a href="/id/pricing">ID Pricing (Planned)</a>
+        <a href="/id/documentation">OIDC Docs</a>
         <a href="/about/">Our Story (10 Chapters)</a>
         <a href="/blog">Field Notes (001–007)</a>
         <a href="/contact">Contact</a>

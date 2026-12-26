@@ -23,6 +23,7 @@ import {
 const PythosLabInterior = lazy(() => import('./PythosLabInterior'));
 const HqTowerInterior = lazy(() => import('./HqTowerInterior'));
 const WebStudioInterior = lazy(() => import('./WebStudioInterior'));
+const LanzarIdInterior = lazy(() => import('./LanzarIdInterior'));
 
 // =====================================
 // Props
@@ -59,13 +60,17 @@ export function InteriorScene({
       ? 'ENTERING HEADQUARTERS'
       : buildingId === 'web-studio'
         ? 'ENTERING WEB STUDIO'
-        : 'ENTERING OBSERVATORY';
+        : buildingId === 'lanzar-id'
+          ? 'ENTERING LANZAR ID COMPLEX'
+          : 'ENTERING OBSERVATORY';
   const loadingSub =
     buildingId === 'hq'
       ? 'ASCENDING TO GOOGIE TOWER OBSERVATION DECK...'
       : buildingId === 'web-studio'
         ? 'ILLUMINATING BUTTERFLY-ROOF DESIGN FLOOR...'
-        : 'CALIBRATING LABORATORY INSTRUMENTS...';
+        : buildingId === 'lanzar-id'
+          ? 'INITIALIZING IDENTITY & AUTHENTICATION ATRIUM...'
+          : 'CALIBRATING LABORATORY INSTRUMENTS...';
 
   if (!webglReady || contextLost) {
     return (
@@ -76,7 +81,7 @@ export function InteriorScene({
   const initialCameraPos: [number, number, number] =
     buildingId === 'hq'
       ? [0.2, 2.05, 3.65]
-      : buildingId === 'web-studio'
+      : buildingId === 'web-studio' || buildingId === 'lanzar-id'
         ? [0.15, 2.05, 3.6]
         : [0.4, 2.55, 5.15];
 
@@ -132,6 +137,16 @@ export function InteriorScene({
             )}
             {buildingId === 'web-studio' && (
               <WebStudioInterior
+                activeObjectId={activeObjectId}
+                hoveredObjectId={hoveredObjectId}
+                reducedMotion={reducedMotion}
+                onSelectObject={onSelectObject}
+                onHoverObject={onHoverObject}
+                onExitInterior={onExitInterior}
+              />
+            )}
+            {buildingId === 'lanzar-id' && (
+              <LanzarIdInterior
                 activeObjectId={activeObjectId}
                 hoveredObjectId={hoveredObjectId}
                 reducedMotion={reducedMotion}

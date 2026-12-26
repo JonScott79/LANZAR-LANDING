@@ -12,6 +12,9 @@
     - Route all Phase 1E Web Studio destinations (/web, /services, /web/portfolio,
       /web/pricing, /web/brief, /web/meet-jon, /web/consultation) directly into the
       Butterfly-Roof Design Studio interior
+    - Route all Phase 1F LANZAR ID Complex destinations (/id, /id/auth-server,
+      /id/developers, /id/pricing, /id/documentation, /id/my-account, /id/security)
+      directly into the Identity Atrium interior
 */
 
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
@@ -46,6 +49,12 @@ export function App() {
         <Route path="/web/meet-jon" element={<HomePage />} />
         <Route path="/web/consultation" element={<HomePage />} />
         <Route path="/id" element={<HomePage />} />
+        <Route path="/id/auth-server" element={<HomePage />} />
+        <Route path="/id/developers" element={<HomePage />} />
+        <Route path="/id/pricing" element={<HomePage />} />
+        <Route path="/id/documentation" element={<HomePage />} />
+        <Route path="/id/my-account" element={<HomePage />} />
+        <Route path="/id/security" element={<HomePage />} />
         <Route path="/threadline" element={<HomePage />} />
         <Route path="/clients" element={<HomePage />} />
         <Route path="/labs" element={<HomePage />} />

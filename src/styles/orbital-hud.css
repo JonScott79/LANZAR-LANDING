@@ -648,6 +648,21 @@
   .world-nav {
     padding: 14px 16px;
   }
+
+  .explorer-dock-shell {
+    padding-inline: 16px;
+  }
+
+  .explorer-dock-shell .hud-bottombar {
+    gap: 8px;
+  }
+
+  .explorer-dock-shell .hud-cue,
+  .explorer-dock-shell .hud-footer-right {
+    font-size: 0.58rem;
+    letter-spacing: 0.08em;
+    gap: 8px;
+  }
 }
 
 @media (max-width: 899px) {
@@ -1624,7 +1639,146 @@
   text-transform: uppercase;
 }
 
+/* =====================================
+   Phase 1F — LANZAR ID Reader Styles
+===================================== */
+
+.id-billing-banner {
+  padding: 12px 16px;
+  border-radius: 9px;
+  border: 1px solid rgba(245, 196, 68, 0.52);
+  border-left: 4px solid var(--atomic-gold);
+  background: rgba(245, 196, 68, 0.11);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.id-billing-banner.is-security {
+  border-color: rgba(239, 68, 68, 0.52);
+  border-left-color: #ef4444;
+  background: rgba(239, 68, 68, 0.11);
+}
+
+.id-billing-banner strong {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.1em;
+  color: var(--atomic-gold);
+}
+
+.id-billing-banner.is-security strong {
+  color: #fca5a5;
+}
+
+.id-billing-banner p {
+  font-size: 0.8rem;
+  line-height: 1.48;
+  color: var(--warm-cream);
+}
+
+.id-price-cadence {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--text-secondary);
+  margin-left: 4px;
+}
+
+.id-plan-specs {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding-top: 6px;
+  border-top: 1px solid rgba(251, 247, 238, 0.1);
+  font-size: 0.78rem;
+  line-height: 1.4;
+  color: var(--warm-cream);
+}
+
+.id-plan-specs li::before {
+  content: '• ';
+  color: var(--ws-accent);
+  font-weight: 700;
+}
+
+.id-table-scroll {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  border-radius: 8px;
+  border: 1px solid rgba(56, 189, 248, 0.24);
+  background: rgba(11, 24, 41, 0.82);
+}
+
+.id-spec-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.78rem;
+  text-align: left;
+}
+
+.id-spec-table th,
+.id-spec-table td {
+  padding: 9px 12px;
+  border-bottom: 1px solid rgba(251, 247, 238, 0.08);
+  vertical-align: top;
+}
+
+.id-spec-table thead th {
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--reader-accent);
+  background: rgba(56, 189, 248, 0.08);
+}
+
+.id-spec-table tbody th {
+  font-weight: 600;
+  color: var(--warm-cream);
+  white-space: nowrap;
+}
+
+.id-spec-table code,
+.id-claims-list code {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: #bae6fd;
+  word-break: break-all;
+}
+
+.id-claims-list {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: 8px;
+}
+
+.id-claims-list li {
+  padding: 4px 9px;
+  border-radius: var(--radius-pill);
+  border: 1px solid rgba(56, 189, 248, 0.34);
+  background: rgba(11, 24, 41, 0.82);
+}
+
+.id-flow-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 8px;
+  padding-left: 20px;
+  font-size: 0.8rem;
+  line-height: 1.5;
+  color: var(--text-secondary);
+}
+
 @media (max-width: 899px) {
+  .id-spec-table tbody th {
+    white-space: normal;
+  }
+
   .webgl-fallback {
     height: 46dvh;
     bottom: auto;

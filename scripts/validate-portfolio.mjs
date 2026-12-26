@@ -43,7 +43,9 @@ const FORBIDDEN_LEAK_TERMS = [
   'LANZAR Reach',
   'LANZAR Resume',
   'LANZAR Disk Cleanup',
-  '/atom'
+  '/atom',
+  'signInWithCustomToken',
+  'lanzar-95ae3'
 ];
 
 // =====================================
@@ -339,9 +341,91 @@ for (const chk of webStudioChecks) {
   }
 }
 
+// Verify Phase 1F LANZAR ID Complex prerendered routes, exact pricing banner/tiers/limits, live OIDC URLs, and no unverified claims
+const lanzarIdChecks = [
+  {
+    file: 'id/auth-server/index.html',
+    canonical: 'https://lanzar.me/id/auth-server',
+    mustInclude: ['https://auth.lanzar.me', 'My LANZAR', 'Developer Console']
+  },
+  {
+    file: 'id/developers/index.html',
+    canonical: 'https://lanzar.me/id/developers',
+    mustInclude: [
+      'https://auth-api.lanzar.me/.well-known/openid-configuration',
+      'https://auth-api.lanzar.me/.well-known/jwks.json',
+      'PKCE S256'
+    ]
+  },
+  {
+    file: 'id/pricing/index.html',
+    canonical: 'https://lanzar.me/id/pricing',
+    mustInclude: [
+      'PLANNED COMMERCIAL PRICING — LIVE BILLING PENDING ACTIVATION',
+      '$0',
+      '$29.99',
+      '$99.99',
+      '$299.99',
+      'Custom',
+      '1,000 MAU',
+      '10,000 MAU',
+      '50,000 MAU',
+      '250,000 MAU',
+      '10,000,000 MAU'
+    ]
+  },
+  {
+    file: 'id/documentation/index.html',
+    canonical: 'https://lanzar.me/id/documentation',
+    mustInclude: [
+      'https://auth-api.lanzar.me/.well-known/openid-configuration',
+      'https://auth-api.lanzar.me/oauth/authorize',
+      'https://auth-api.lanzar.me/oauth/token',
+      'https://auth-api.lanzar.me/oauth/userinfo',
+      'https://auth-api.lanzar.me/.well-known/jwks.json',
+      'RS256',
+      'S256'
+    ]
+  },
+  {
+    file: 'id/my-account/index.html',
+    canonical: 'https://lanzar.me/id/my-account',
+    mustInclude: ['https://auth.lanzar.me/account', 'RFC 6238']
+  },
+  {
+    file: 'id/security/index.html',
+    canonical: 'https://lanzar.me/id/security',
+    mustInclude: ['Transparency Notice', 'AES-256-GCM', 'RS256']
+  }
+];
+
+for (const chk of lanzarIdChecks) {
+  const f = path.join(DIST_DIR, chk.file);
+  if (!fs.existsSync(f)) {
+    errors.push(`[id-route-html] Missing prerendered LANZAR ID page: dist/${chk.file}`);
+    continue;
+  }
+  const html = fs.readFileSync(f, 'utf8');
+  if (!html.includes(`rel="canonical" href="${chk.canonical}"`)) {
+    errors.push(`[id-canonical] dist/${chk.file} missing canonical ${chk.canonical}`);
+  }
+  if (!html.includes('<h1>')) {
+    errors.push(`[id-h1] dist/${chk.file} missing semantic <h1>`);
+  }
+  for (const token of chk.mustInclude) {
+    if (!html.includes(token)) {
+      errors.push(`[id-content] dist/${chk.file} missing expected content "${token}"`);
+    }
+  }
+}
+
 const sitemapPath = path.join(ROOT_DIR, 'public', 'sitemap.xml');
 if (fs.existsSync(sitemapPath)) {
   const sm = fs.readFileSync(sitemapPath, 'utf8');
+  const locCount = (sm.match(/<loc>/g) ?? []).length;
+  if (locCount !== 42) {
+    errors.push(`[sitemap-count] Expected 42 canonical URLs in public/sitemap.xml, found ${locCount}`);
+  }
   for (const term of FORBIDDEN_LEAK_TERMS) {
     if (sm.toLowerCase().includes(term.toLowerCase())) {
       errors.push(`[sitemap-leak] public/sitemap.xml contains forbidden term "${term}"`);
