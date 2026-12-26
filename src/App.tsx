@@ -7,22 +7,15 @@
 
     - Route '/' and every registered public building/product deep-link into the 3D world
     - Route all Phase 1D HQ destinations (/hq, /about/, /about/:slug, /blog, /blog/:slug,
-      /contact, /privacy, /terms) with clean canonical redirects for legacy .html URLs
+      /contact, /privacy, /terms) while keeping a single mounted HomePage instance so
+      station/camera state survives essay <-> /hq navigation
     - Route all Phase 1E Web Studio destinations (/web, /services, /web/portfolio,
       /web/pricing, /web/brief, /web/meet-jon, /web/consultation) directly into the
       Butterfly-Roof Design Studio interior
 */
 
-import { BrowserRouter, Navigate, Route, Routes, useParams } from 'react-router-dom';
+import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
 import { HomePage } from './pages/HomePage';
-
-function BlogLegacySlugRedirect() {
-  const { essaySlug } = useParams();
-  if (essaySlug && essaySlug.endsWith('.html')) {
-    return <Navigate to={`/blog/${essaySlug.replace(/\.html$/i, '')}`} replace />;
-  }
-  return <HomePage />;
-}
 
 // =====================================
 // Application Root
@@ -40,7 +33,7 @@ export function App() {
         <Route path="/about/:chapterSlug" element={<HomePage />} />
         <Route path="/blog.html" element={<Navigate to="/blog" replace />} />
         <Route path="/blog" element={<HomePage />} />
-        <Route path="/blog/:essaySlug" element={<BlogLegacySlugRedirect />} />
+        <Route path="/blog/:essaySlug" element={<HomePage />} />
         <Route path="/contact" element={<HomePage />} />
         <Route path="/privacy" element={<HomePage />} />
         <Route path="/terms" element={<HomePage />} />

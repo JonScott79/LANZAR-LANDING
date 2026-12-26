@@ -107,6 +107,13 @@ export function HomePage() {
     [location.pathname, location.search]
   );
 
+  // Normalize legacy /blog/*.html URLs without unmounting HomePage or 3D canvas
+  useEffect(() => {
+    if (location.pathname.startsWith('/blog/') && /\.html$/i.test(location.pathname)) {
+      navigate(location.pathname.replace(/\.html$/i, ''), { replace: true });
+    }
+  }, [location.pathname, navigate]);
+
   // Handle retired redirect entries gracefully
   useEffect(() => {
     if (routeMatch.retiredProduct?.routing.retiredRedirectTo) {
@@ -322,6 +329,16 @@ export function HomePage() {
     [handleEnterInterior]
   );
 
+  const handleCloseHqReader = useCallback(() => navigate('/hq'), [navigate]);
+  const handleCloseWebStudioReader = useCallback(() => navigate('/web'), [navigate]);
+  const handleReaderNavigate = useCallback((path: string) => navigate(path), [navigate]);
+  const handleCloseDirectory = useCallback(() => setDirectoryOpen(false), []);
+  const handleCloseBrief = useCallback(() => setBriefBuildingId(null), []);
+  const handleCloseRetired = useCallback(() => {
+    setRetiredDismissed(true);
+    navigate('/');
+  }, [navigate]);
+
   // Escape steps cleanly backward through the 3 exploration levels (unless a modal is open)
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
@@ -368,9 +385,24 @@ export function HomePage() {
       ? routeMatch.retiredProduct
       : null;
 
+  const hasReaderH1 = Boolean(
+    routeMatch.hqReader ||
+      routeMatch.webStudioReader ||
+      briefBuilding ||
+      retiredNoticeProduct
+  );
+
+  const pageHeadingText =
+    level === 'interior' && selectedBuilding?.interior
+      ? `${selectedBuilding.buildingName} — ${selectedBuilding.interior.roomTitle}`
+      : level === 'exterior' && selectedBuilding
+        ? `${selectedBuilding.name} — ${selectedBuilding.buildingName}`
+        : 'LANZAR — Launch Bigger.';
+
   return (
     <main className="orbital-stage" aria-label="LANZAR Interactive Atomic Age World">
       <RouteMetadata seo={activeSeo} />
+      {!hasReaderH1 && <h1 className="sr-only">{pageHeadingText}</h1>}
 
       <WorldNavigation
         level={level}
@@ -480,22 +512,22 @@ export function HomePage() {
       {/* Registry-driven accessible HTML directory (crawlable even when closed) */}
       <AccessibleWorldDirectory
         isOpen={directoryOpen}
-        onClose={() => setDirectoryOpen(false)}
+        onClose={handleCloseDirectory}
         onSelectBuilding={handleSelectBuilding}
       />
 
       {/* HQ In-World Console Reader (Story Archive, Field Notes, Contact, Policies) */}
       <HqReaderModal
         reader={routeMatch.hqReader}
-        onClose={() => navigate('/hq')}
-        onNavigate={(path) => navigate(path)}
+        onClose={handleCloseHqReader}
+        onNavigate={handleReaderNavigate}
       />
 
       {/* Web Studio In-World Console Reader (Capabilities, Portfolio, Pricing, Brief, Meet Jon, Consult) */}
       <WebStudioReaderModal
         reader={routeMatch.webStudioReader}
-        onClose={() => navigate('/web')}
-        onNavigate={(path) => navigate(path)}
+        onClose={handleCloseWebStudioReader}
+        onNavigate={handleReaderNavigate}
       />
 
       {/* In-World Facility Brief reader driven directly by Product Registry */}
@@ -503,8 +535,10 @@ export function HomePage() {
         isOpen={Boolean(briefBuilding)}
         eyebrow={`${briefBuilding?.buildingName.toUpperCase() ?? ''} // FACILITY BRIEF`}
         title={briefBuilding?.name ?? ''}
+        titleAs="h1"
+        dialogLabel={`${briefBuilding?.name ?? ''} Facility Brief`}
         accentColor={briefBuilding?.accentColor ?? '#14b8a6'}
-        onClose={() => setBriefBuildingId(null)}
+        onClose={handleCloseBrief}
       >
         {briefBuilding && (
           <div className="facility-brief">
@@ -519,7 +553,7 @@ export function HomePage() {
             {briefProducts.map((product) => (
               <section key={product.id} className="facility-brief-section">
                 <div className="facility-brief-head">
-                  <h3>{product.name}</h3>
+                  <h2>{product.name}</h2>
                   <span className="telemetry-status">{product.branding.statusLabel}</span>
                 </div>
                 <p className="facility-brief-tagline">{product.tagline}</p>
@@ -592,11 +626,10 @@ export function HomePage() {
         isOpen={Boolean(retiredNoticeProduct)}
         eyebrow="ARCHIVE NOTICE // RETIRED DESTINATION"
         title={retiredNoticeProduct?.name ?? ''}
+        titleAs="h1"
+        dialogLabel={`${retiredNoticeProduct?.name ?? ''} Archive Notice`}
         accentColor={retiredNoticeProduct?.branding.accentColor ?? '#f5c444'}
-        onClose={() => {
-          setRetiredDismissed(true);
-          navigate('/');
-        }}
+        onClose={handleCloseRetired}
       >
         <p className="in-world-reader-copy">
           {retiredNoticeProduct?.routing.retiredNotice}

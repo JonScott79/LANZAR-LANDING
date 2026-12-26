@@ -7,7 +7,9 @@
     - Transmission / Contact Desk (email, phone, Calendly, Dispatch, quiet IT link)
     - Compliance Terminal (Draft Privacy Policy & Draft Terms of Service)
 
-    Built directly on top of InWorldReader (focus trap + Escape + accessible dialog).
+    Uses a single InWorldReader mount across HQ reader views so focus restoration
+    always returns to the originating control on close, with one semantic <h1>
+    per view and clean h1 -> h2 hierarchy.
 */
 
 import { InWorldReader } from './InWorldReader';
@@ -142,9 +144,12 @@ function renderFieldNoteBlock(block: FieldNoteBlock, idx: number) {
 export function HqReaderModal({ reader, onClose, onNavigate }: HqReaderModalProps) {
   if (!reader) return null;
 
-  // =====================================
-  // 1. Story Archive (10 Chapters)
-  // =====================================
+  let eyebrow = '';
+  let headerTitle = '';
+  let dialogLabel = '';
+  let accentColor = '#f5c444';
+  let body: React.ReactNode = null;
+
   if (reader.mode === 'story') {
     const activeIndex = Math.max(
       0,
@@ -157,137 +162,123 @@ export function HqReaderModal({ reader, onClose, onNavigate }: HqReaderModalProp
         ? HQ_STORY_CHAPTERS[activeIndex + 1]
         : null;
 
-    return (
-      <InWorldReader
-        isOpen
-        eyebrow={`STORY ARCHIVE // CHAPTER ${chapter.numberLabel} OF 10`}
-        title="The Future They Imagined"
-        accentColor="#f5c444"
-        onClose={onClose}
-      >
-        <div className="hq-reader-stack">
-          <nav className="hq-pill-strip" aria-label="Story Chapters">
-            {HQ_STORY_CHAPTERS.map((ch) => (
-              <button
-                key={ch.slug}
-                type="button"
-                className={`hq-pill ${ch.slug === chapter.slug ? 'is-active' : ''}`}
-                aria-current={ch.slug === chapter.slug ? 'page' : undefined}
-                onClick={() => onNavigate(ch.route)}
-              >
-                {ch.numberLabel}
-              </button>
-            ))}
-          </nav>
+    eyebrow = `STORY ARCHIVE // CHAPTER ${chapter.numberLabel} OF 10`;
+    headerTitle = 'The Future They Imagined';
+    dialogLabel = `${chapter.title} — Story Archive`;
+    accentColor = '#f5c444';
 
-          <figure className="hq-story-figure">
-            <img
-              src={chapter.artworkUrl}
-              alt={chapter.artworkAlt}
-              className="hq-story-artwork"
-            />
-          </figure>
+    body = (
+      <div className="hq-reader-stack">
+        <nav className="hq-pill-strip" aria-label="Story Chapters">
+          {HQ_STORY_CHAPTERS.map((ch) => (
+            <button
+              key={ch.slug}
+              type="button"
+              className={`hq-pill ${ch.slug === chapter.slug ? 'is-active' : ''}`}
+              aria-current={ch.slug === chapter.slug ? 'page' : undefined}
+              onClick={() => onNavigate(ch.route)}
+            >
+              {ch.numberLabel}
+            </button>
+          ))}
+        </nav>
 
-          <article className="hq-reader-article">
-            <h1 className="hq-reader-h1">{chapter.title}</h1>
-            {chapter.blocks.map(renderStoryBlock)}
-          </article>
+        <figure className="hq-story-figure">
+          <img
+            src={chapter.artworkUrl}
+            alt={chapter.artworkAlt}
+            className="hq-story-artwork"
+          />
+        </figure>
 
-          {chapter.slug === 'more' && (
-            <div className="hq-reader-cta-row">
-              <button
-                type="button"
-                className="telemetry-cta is-primary"
-                style={{ width: 'auto', paddingInline: '18px' }}
-                onClick={() => onNavigate('/contact')}
-              >
-                Open Contact Desk →
-              </button>
-              <a
-                className="telemetry-cta is-secondary"
-                style={{ width: 'auto', paddingInline: '18px' }}
-                href="mailto:jon@lanzar.me"
-              >
-                Email jon@lanzar.me ↗
-              </a>
-            </div>
-          )}
+        <article className="hq-reader-article">
+          <h1 className="hq-reader-h1">{chapter.title}</h1>
+          {chapter.blocks.map(renderStoryBlock)}
+        </article>
 
-          <div className="hq-reader-pager">
+        {chapter.slug === 'more' && (
+          <div className="hq-reader-cta-row">
             <button
               type="button"
-              className="nav-pill-btn"
-              disabled={!prevChapter}
-              onClick={() => prevChapter && onNavigate(prevChapter.route)}
+              className="telemetry-cta is-primary"
+              style={{ width: 'auto', paddingInline: '18px' }}
+              onClick={() => onNavigate('/contact')}
             >
-              ◀ {prevChapter ? `${prevChapter.numberLabel} · Prev` : 'Start'}
+              Open Contact Desk →
             </button>
-            <button
-              type="button"
-              className="nav-pill-btn is-accent"
-              disabled={!nextChapter}
-              onClick={() => nextChapter && onNavigate(nextChapter.route)}
+            <a
+              className="telemetry-cta is-secondary"
+              style={{ width: 'auto', paddingInline: '18px' }}
+              href="mailto:jon@lanzar.me"
             >
-              {nextChapter ? `Next · ${nextChapter.numberLabel}` : 'End'} ▶
-            </button>
+              Email jon@lanzar.me ↗
+            </a>
           </div>
-        </div>
-      </InWorldReader>
-    );
-  }
+        )}
 
-  // =====================================
-  // 2. Mission Log / Field Notes (7 Essays)
-  // =====================================
-  if (reader.mode === 'blog') {
+        <div className="hq-reader-pager">
+          <button
+            type="button"
+            className="nav-pill-btn"
+            disabled={!prevChapter}
+            onClick={() => prevChapter && onNavigate(prevChapter.route)}
+          >
+            ◀ {prevChapter ? `${prevChapter.numberLabel} · Prev` : 'Start'}
+          </button>
+          <button
+            type="button"
+            className="nav-pill-btn is-accent"
+            disabled={!nextChapter}
+            onClick={() => nextChapter && onNavigate(nextChapter.route)}
+          >
+            {nextChapter ? `Next · ${nextChapter.numberLabel}` : 'End'} ▶
+          </button>
+        </div>
+      </div>
+    );
+  } else if (reader.mode === 'blog') {
     const activeEssay: FieldNoteEssay | null = reader.slug
       ? HQ_FIELD_NOTES.find((n) => n.slug === reader.slug) ?? null
       : null;
 
+    accentColor = '#38bdf8';
+
     if (!activeEssay) {
-      return (
-        <InWorldReader
-          isOpen
-          eyebrow="MISSION LOG // FIELD NOTES INDEX"
-          title="Field Notes (Transmissions 001–007)"
-          accentColor="#38bdf8"
-          onClose={onClose}
-        >
-          <div className="hq-reader-stack">
-            <p className="in-world-reader-copy">
-              Thoughts, stories, and engineering transmissions from a veteran-owned technology company in Massachusetts. Each essay lives at its own independently crawlable URL.
-            </p>
-            <div className="hq-essay-grid">
-              {HQ_FIELD_NOTES.map((note) => (
-                <button
-                  key={note.slug}
-                  type="button"
-                  className="hq-essay-card"
-                  onClick={() => onNavigate(note.route)}
-                >
-                  <span className="hq-essay-kicker">{note.transmissionLabel}</span>
-                  <strong className="hq-essay-title">{note.title}</strong>
-                  <span className="hq-essay-desc">{note.description}</span>
-                </button>
-              ))}
-            </div>
+      eyebrow = 'MISSION LOG // FIELD NOTES INDEX';
+      headerTitle = 'LANZAR Headquarters';
+      dialogLabel = 'Field Notes (Transmissions 001–007) — LANZAR Headquarters';
+      body = (
+        <div className="hq-reader-stack">
+          <h1 className="hq-reader-h1">Field Notes (Transmissions 001–007)</h1>
+          <p className="in-world-reader-copy">
+            Thoughts, stories, and engineering transmissions from a veteran-owned technology
+            company in Massachusetts. Each essay lives at its own independently crawlable URL.
+          </p>
+          <div className="hq-essay-grid">
+            {HQ_FIELD_NOTES.map((note) => (
+              <button
+                key={note.slug}
+                type="button"
+                className="hq-essay-card"
+                onClick={() => onNavigate(note.route)}
+              >
+                <span className="hq-essay-kicker">{note.transmissionLabel}</span>
+                <strong className="hq-essay-title">{note.title}</strong>
+                <span className="hq-essay-desc">{note.description}</span>
+              </button>
+            ))}
           </div>
-        </InWorldReader>
+        </div>
       );
-    }
+    } else {
+      const idx = HQ_FIELD_NOTES.findIndex((n) => n.slug === activeEssay.slug);
+      const prev = idx > 0 ? HQ_FIELD_NOTES[idx - 1] : null;
+      const next = idx < HQ_FIELD_NOTES.length - 1 ? HQ_FIELD_NOTES[idx + 1] : null;
 
-    const idx = HQ_FIELD_NOTES.findIndex((n) => n.slug === activeEssay.slug);
-    const prev = idx > 0 ? HQ_FIELD_NOTES[idx - 1] : null;
-    const next = idx < HQ_FIELD_NOTES.length - 1 ? HQ_FIELD_NOTES[idx + 1] : null;
-
-    return (
-      <InWorldReader
-        isOpen
-        eyebrow={`MISSION LOG // ${activeEssay.transmissionLabel}`}
-        title="Field Notes"
-        accentColor="#38bdf8"
-        onClose={onClose}
-      >
+      eyebrow = `MISSION LOG // ${activeEssay.transmissionLabel}`;
+      headerTitle = 'Field Notes';
+      dialogLabel = `${activeEssay.title} — Field Notes`;
+      body = (
         <div className="hq-reader-stack">
           <div className="hq-essay-nav-top">
             <button
@@ -324,93 +315,85 @@ export function HqReaderModal({ reader, onClose, onNavigate }: HqReaderModalProp
             </button>
           </div>
         </div>
-      </InWorldReader>
-    );
-  }
+      );
+    }
+  } else if (reader.mode === 'contact') {
+    eyebrow = 'TRANSMISSION DESK // DIRECT CONTACT';
+    headerTitle = 'Transmission Desk';
+    dialogLabel = 'Contact LANZAR — Transmission Desk';
+    accentColor = '#f46b45';
+    body = (
+      <div className="hq-reader-stack">
+        <h1 className="hq-reader-h1">Contact LANZAR</h1>
+        <p className="in-world-reader-copy">
+          There’s always a real person on the other side of the screen. Reach out directly for
+          websites, custom software, collaborations, or questions about the LANZAR ecosystem.
+        </p>
 
-  // =====================================
-  // 3. Transmission / Contact Desk
-  // =====================================
-  if (reader.mode === 'contact') {
-    return (
-      <InWorldReader
-        isOpen
-        eyebrow="TRANSMISSION DESK // DIRECT CONTACT"
-        title="Transmission Desk"
-        accentColor="#f46b45"
-        onClose={onClose}
-      >
-        <div className="hq-reader-stack">
-          <h1 className="hq-reader-h1">Contact LANZAR</h1>
-          <p className="in-world-reader-copy">
-            There’s always a real person on the other side of the screen. Reach out directly for websites, custom software, collaborations, or questions about the LANZAR ecosystem.
-          </p>
+        <div className="hq-contact-grid">
+          <a className="hq-contact-card" href="mailto:jon@lanzar.me">
+            <span className="hq-essay-kicker">DIRECT EMAIL</span>
+            <strong className="hq-essay-title">jon@lanzar.me</strong>
+            <span className="hq-essay-desc">
+              Best for project specs, inquiries, and privacy/data requests.
+            </span>
+          </a>
 
-          <div className="hq-contact-grid">
-            <a className="hq-contact-card" href="mailto:jon@lanzar.me">
-              <span className="hq-essay-kicker">DIRECT EMAIL</span>
-              <strong className="hq-essay-title">jon@lanzar.me</strong>
-              <span className="hq-essay-desc">Best for project specs, inquiries, and privacy/data requests.</span>
-            </a>
+          <a className="hq-contact-card" href="tel:+15085718819">
+            <span className="hq-essay-kicker">DIRECT PHONE</span>
+            <strong className="hq-essay-title">(508) 571-8819</strong>
+            <span className="hq-essay-desc">
+              Call Jon directly — veteran-owned, based in Massachusetts.
+            </span>
+          </a>
 
-            <a className="hq-contact-card" href="tel:+15085718819">
-              <span className="hq-essay-kicker">DIRECT PHONE</span>
-              <strong className="hq-essay-title">(508) 571-8819</strong>
-              <span className="hq-essay-desc">Call Jon directly — veteran-owned, based in Massachusetts.</span>
-            </a>
+          <a
+            className="hq-contact-card"
+            href="https://calendly.com/jonny-scott79/web-design-consultation"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <span className="hq-essay-kicker">SCHEDULE BRIEFING</span>
+            <strong className="hq-essay-title">Book Consultation ↗</strong>
+            <span className="hq-essay-desc">
+              Free discovery call for web design and custom builds.
+            </span>
+          </a>
 
-            <a
-              className="hq-contact-card"
-              href="https://calendly.com/jonny-scott79/web-design-consultation"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <span className="hq-essay-kicker">SCHEDULE BRIEFING</span>
-              <strong className="hq-essay-title">Book Consultation ↗</strong>
-              <span className="hq-essay-desc">Free discovery call for web design and custom builds.</span>
-            </a>
-
-            <a
-              className="hq-contact-card"
-              href="https://auth.lanzar.me"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <span className="hq-essay-kicker">OPT-IN UPDATES</span>
-              <strong className="hq-essay-title">The LANZAR Dispatch ↗</strong>
-              <span className="hq-essay-desc">Manage your optional newsletter preference inside LANZAR ID.</span>
-            </a>
-          </div>
-
-          <div className="hq-quiet-footer">
-            <span>Looking for local Managed IT support plans?</span>{' '}
-            <a
-              href="https://it.lanzar.me"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="hq-reader-inline-link"
-            >
-              Visit it.lanzar.me ↗
-            </a>
-          </div>
+          <a
+            className="hq-contact-card"
+            href="https://auth.lanzar.me"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <span className="hq-essay-kicker">OPT-IN UPDATES</span>
+            <strong className="hq-essay-title">The LANZAR Dispatch ↗</strong>
+            <span className="hq-essay-desc">
+              Manage your optional newsletter preference inside LANZAR ID.
+            </span>
+          </a>
         </div>
-      </InWorldReader>
+
+        <div className="hq-quiet-footer">
+          <span>Looking for local Managed IT support plans?</span>{' '}
+          <a
+            href="https://it.lanzar.me"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="hq-reader-inline-link"
+          >
+            Visit it.lanzar.me ↗
+          </a>
+        </div>
+      </div>
     );
-  }
-
-  // =====================================
-  // 4. Compliance Terminal (Draft Privacy / Terms)
-  // =====================================
-  const policy = HQ_POLICIES[reader.mode];
-
-  return (
-    <InWorldReader
-      isOpen
-      eyebrow="COMPLIANCE TERMINAL // DRAFT REVIEW"
-      title="Policies & Terms"
-      accentColor="#14b8a6"
-      onClose={onClose}
-    >
+  } else {
+    const policy = HQ_POLICIES[reader.mode];
+    eyebrow = 'COMPLIANCE TERMINAL // DRAFT REVIEW';
+    headerTitle = 'Policies & Terms';
+    dialogLabel = `${policy.title} — Compliance Terminal`;
+    accentColor = '#14b8a6';
+    body = (
       <div className="hq-reader-stack">
         <div className="hq-pill-strip" role="tablist" aria-label="Policy Documents">
           <button
@@ -461,9 +444,12 @@ export function HqReaderModal({ reader, onClose, onNavigate }: HqReaderModalProp
           ))}
         </article>
 
-        <section className="facility-brief-section" aria-label="Items Flagged for Founder Review">
+        <section
+          className="facility-brief-section"
+          aria-label="Items Flagged for Founder Review"
+        >
           <div className="facility-brief-head">
-            <h3>Flagged for Founder &amp; Legal Review</h3>
+            <h2>Flagged for Founder &amp; Legal Review</h2>
             <span className="telemetry-status">ACTION REQUIRED</span>
           </div>
           <ul className="facility-brief-highlights" style={{ marginTop: '10px' }}>
@@ -473,6 +459,20 @@ export function HqReaderModal({ reader, onClose, onNavigate }: HqReaderModalProp
           </ul>
         </section>
       </div>
+    );
+  }
+
+  return (
+    <InWorldReader
+      isOpen
+      eyebrow={eyebrow}
+      title={headerTitle}
+      titleAs="p"
+      dialogLabel={dialogLabel}
+      accentColor={accentColor}
+      onClose={onClose}
+    >
+      {body}
     </InWorldReader>
   );
 }

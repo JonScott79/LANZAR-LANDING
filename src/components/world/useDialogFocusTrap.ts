@@ -5,7 +5,8 @@
 
     Responsibilities
 
-    - Move focus into the dialog when opened and restore prior focus on close
+    - Move focus into the dialog when opened and restore originating focus on close
+    - Keep onClose inside a ref so re-renders/tab switches never reset previouslyFocused
     - Trap Tab / Shift+Tab cycling strictly inside the active dialog
     - Handle Escape key dismissal cleanly without leaking to background world
 */
@@ -19,6 +20,12 @@ import { useEffect, useRef } from 'react';
 const FOCUSABLE_SELECTOR =
   'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
 
+const FALLBACK_RESTORE_SELECTORS = [
+  '.interior-station-dock .dock-chip.is-active',
+  '.interior-info-panel .telemetry-cta.is-primary',
+  '.world-nav-actions button'
+];
+
 // =====================================
 // Hook
 // =====================================
@@ -28,6 +35,11 @@ export function useDialogFocusTrap(
   onClose: () => void
 ): React.RefObject<HTMLDivElement> {
   const containerRef = useRef<HTMLDivElement>(null);
+  const onCloseRef = useRef(onClose);
+
+  useEffect(() => {
+    onCloseRef.current = onClose;
+  }, [onClose]);
 
   useEffect(() => {
     if (!isOpen) return;
@@ -54,8 +66,10 @@ export function useDialogFocusTrap(
 
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
+        e.preventDefault();
         e.stopPropagation();
-        onClose();
+        e.stopImmediatePropagation();
+        onCloseRef.current();
         return;
       }
 
@@ -85,9 +99,26 @@ export function useDialogFocusTrap(
     return () => {
       window.cancelAnimationFrame(focusTimer);
       window.removeEventListener('keydown', onKeyDown, true);
-      previouslyFocused?.focus?.();
+      window.requestAnimationFrame(() => {
+        if (
+          previouslyFocused &&
+          previouslyFocused.isConnected &&
+          previouslyFocused !== document.body &&
+          !container?.contains(previouslyFocused)
+        ) {
+          previouslyFocused.focus();
+          return;
+        }
+        for (const selector of FALLBACK_RESTORE_SELECTORS) {
+          const fallback = document.querySelector<HTMLElement>(selector);
+          if (fallback) {
+            fallback.focus();
+            break;
+          }
+        }
+      });
     };
-  }, [isOpen, onClose]);
+  }, [isOpen]);
 
   return containerRef;
 }

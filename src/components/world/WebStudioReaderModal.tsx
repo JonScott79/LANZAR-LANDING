@@ -9,7 +9,9 @@
     - Meet Jon (/web/meet-jon)
     - Consultation Terminal (/web/consultation)
 
-    Built directly on top of InWorldReader (focus trap + Escape + accessible dialog).
+    Uses a single InWorldReader mount across tab switches so focus restoration
+    always returns to the originating studio control on close, with a single <h1>
+    per active destination and clean h1 -> h2 heading hierarchy.
 */
 
 import { InWorldReader } from './InWorldReader';
@@ -81,19 +83,48 @@ export function WebStudioReaderModal({
 }: WebStudioReaderModalProps) {
   if (!reader) return null;
 
-  // =====================================
-  // 1. Capabilities Wall (/services)
-  // =====================================
-  if (reader.mode === 'capabilities') {
-    const cap = WEB_STUDIO_DATA.capabilities;
-    return (
-      <InWorldReader
-        isOpen
-        eyebrow="WEB STUDIO // CAPABILITIES WALL"
-        title="LANZAR Web Studio"
-        accentColor="#f46b45"
-        onClose={onClose}
-      >
+  const metaByMode: Record<
+    WebStudioReaderMode,
+    { eyebrow: string; accentColor: string; dialogLabel: string }
+  > = {
+    capabilities: {
+      eyebrow: 'WEB STUDIO // CAPABILITIES WALL',
+      accentColor: '#f46b45',
+      dialogLabel: `${WEB_STUDIO_DATA.capabilities.heading} — LANZAR Web Studio`
+    },
+    portfolio: {
+      eyebrow: 'WEB STUDIO // ACTIVE MISSIONS GALLERY',
+      accentColor: '#38bdf8',
+      dialogLabel: `${WEB_STUDIO_DATA.portfolio.heading} — LANZAR Web Studio`
+    },
+    pricing: {
+      eyebrow: 'WEB STUDIO // PRICING CONSOLE',
+      accentColor: '#f5c444',
+      dialogLabel: `${WEB_STUDIO_DATA.pricing.heading} — LANZAR Web Studio`
+    },
+    brief: {
+      eyebrow: WEB_STUDIO_DATA.serviceBrief.eyebrow,
+      accentColor: '#14b8a6',
+      dialogLabel: `${WEB_STUDIO_DATA.serviceBrief.heading} — LANZAR Web Studio`
+    },
+    'meet-jon': {
+      eyebrow: 'WEB STUDIO // FOUNDER INTRODUCTION',
+      accentColor: '#f5c444',
+      dialogLabel: `${WEB_STUDIO_DATA.meetJon.heading} — LANZAR Web Studio`
+    },
+    consultation: {
+      eyebrow: 'WEB STUDIO // CONSULTATION TERMINAL',
+      accentColor: '#f46b45',
+      dialogLabel: `${WEB_STUDIO_DATA.consultation.heading} — LANZAR Web Studio`
+    }
+  };
+
+  const meta = metaByMode[reader.mode];
+
+  const renderContent = () => {
+    if (reader.mode === 'capabilities') {
+      const cap = WEB_STUDIO_DATA.capabilities;
+      return (
         <div className="hq-reader-stack">
           <StudioNavStrip activeMode="capabilities" onNavigate={onNavigate} />
           <h1 className="hq-reader-h1">{cap.heading}</h1>
@@ -154,23 +185,12 @@ export function WebStudioReaderModal({
             </button>
           </div>
         </div>
-      </InWorldReader>
-    );
-  }
+      );
+    }
 
-  // =====================================
-  // 2. Active Missions / Portfolio Gallery (/web/portfolio)
-  // =====================================
-  if (reader.mode === 'portfolio') {
-    const port = WEB_STUDIO_DATA.portfolio;
-    return (
-      <InWorldReader
-        isOpen
-        eyebrow="WEB STUDIO // ACTIVE MISSIONS GALLERY"
-        title="LANZAR Web Studio"
-        accentColor="#38bdf8"
-        onClose={onClose}
-      >
+    if (reader.mode === 'portfolio') {
+      const port = WEB_STUDIO_DATA.portfolio;
+      return (
         <div className="hq-reader-stack">
           <StudioNavStrip activeMode="portfolio" onNavigate={onNavigate} />
           <h1 className="hq-reader-h1">{port.heading}</h1>
@@ -236,23 +256,12 @@ export function WebStudioReaderModal({
             </button>
           </div>
         </div>
-      </InWorldReader>
-    );
-  }
+      );
+    }
 
-  // =====================================
-  // 3. Pricing Console (/web/pricing)
-  // =====================================
-  if (reader.mode === 'pricing') {
-    const pricing = WEB_STUDIO_DATA.pricing;
-    return (
-      <InWorldReader
-        isOpen
-        eyebrow="WEB STUDIO // PRICING CONSOLE"
-        title="LANZAR Web Studio"
-        accentColor="#f5c444"
-        onClose={onClose}
-      >
+    if (reader.mode === 'pricing') {
+      const pricing = WEB_STUDIO_DATA.pricing;
+      return (
         <div className="hq-reader-stack">
           <StudioNavStrip activeMode="pricing" onNavigate={onNavigate} />
           <h1 className="hq-reader-h1">{pricing.heading}</h1>
@@ -265,7 +274,9 @@ export function WebStudioReaderModal({
                 className="ws-card ws-pricing-card"
                 style={{ '--ws-accent': tier.accent } as React.CSSProperties}
               >
-                <span className="ws-status-pill">{tier.id === 'brand-identity' ? 'CUSTOM QUOTE' : 'STARTING PRICE'}</span>
+                <span className="ws-status-pill">
+                  {tier.id === 'brand-identity' ? 'CUSTOM QUOTE' : 'STARTING PRICE'}
+                </span>
                 <h2 className="ws-card-title">{tier.name}</h2>
                 <div className="ws-price-hero">{tier.price}</div>
                 <p className="ws-card-copy">{tier.summary}</p>
@@ -282,7 +293,7 @@ export function WebStudioReaderModal({
 
           <section className="facility-brief-section" aria-label={pricing.includedHeading}>
             <div className="facility-brief-head">
-              <h3>{pricing.includedHeading}</h3>
+              <h2>{pricing.includedHeading}</h2>
               <span className="telemetry-status">FLAT-RATE</span>
             </div>
             <ul className="ws-included-grid">
@@ -311,23 +322,12 @@ export function WebStudioReaderModal({
             </button>
           </div>
         </div>
-      </InWorldReader>
-    );
-  }
+      );
+    }
 
-  // =====================================
-  // 4. Service Brief — Escape the SaaS Trap (/web/brief)
-  // =====================================
-  if (reader.mode === 'brief') {
-    const brief = WEB_STUDIO_DATA.serviceBrief;
-    return (
-      <InWorldReader
-        isOpen
-        eyebrow={brief.eyebrow}
-        title="LANZAR Web Studio"
-        accentColor="#14b8a6"
-        onClose={onClose}
-      >
+    if (reader.mode === 'brief') {
+      const brief = WEB_STUDIO_DATA.serviceBrief;
+      return (
         <div className="hq-reader-stack">
           <StudioNavStrip activeMode="brief" onNavigate={onNavigate} />
           <article className="hq-reader-article">
@@ -373,23 +373,12 @@ export function WebStudioReaderModal({
             </button>
           </div>
         </div>
-      </InWorldReader>
-    );
-  }
+      );
+    }
 
-  // =====================================
-  // 5. Meet Jon (/web/meet-jon)
-  // =====================================
-  if (reader.mode === 'meet-jon') {
-    const jon = WEB_STUDIO_DATA.meetJon;
-    return (
-      <InWorldReader
-        isOpen
-        eyebrow="WEB STUDIO // FOUNDER INTRODUCTION"
-        title="LANZAR Web Studio"
-        accentColor="#f5c444"
-        onClose={onClose}
-      >
+    if (reader.mode === 'meet-jon') {
+      const jon = WEB_STUDIO_DATA.meetJon;
+      return (
         <div className="hq-reader-stack">
           <StudioNavStrip activeMode="meet-jon" onNavigate={onNavigate} />
           <article className="hq-reader-article">
@@ -425,22 +414,11 @@ export function WebStudioReaderModal({
             </a>
           </div>
         </div>
-      </InWorldReader>
-    );
-  }
+      );
+    }
 
-  // =====================================
-  // 6. Consultation Terminal (/web/consultation)
-  // =====================================
-  const consult = WEB_STUDIO_DATA.consultation;
-  return (
-    <InWorldReader
-      isOpen
-      eyebrow="WEB STUDIO // CONSULTATION TERMINAL"
-      title="LANZAR Web Studio"
-      accentColor="#f46b45"
-      onClose={onClose}
-    >
+    const consult = WEB_STUDIO_DATA.consultation;
+    return (
       <div className="hq-reader-stack">
         <StudioNavStrip activeMode="consultation" onNavigate={onNavigate} />
         <h1 className="hq-reader-h1">{consult.heading}</h1>
@@ -468,12 +446,16 @@ export function WebStudioReaderModal({
           <a className="hq-contact-card" href={`mailto:${consult.email}`}>
             <span className="hq-essay-kicker">SEND AN EMAIL</span>
             <strong className="hq-essay-title">{consult.email}</strong>
-            <span className="hq-essay-desc">Share your goals, timeline, and links directly with Jon.</span>
+            <span className="hq-essay-desc">
+              Share your goals, timeline, and links directly with Jon.
+            </span>
           </a>
           <a className="hq-contact-card" href={consult.phoneHref}>
             <span className="hq-essay-kicker">CALL DIRECT</span>
             <strong className="hq-essay-title">{consult.phoneDisplay}</strong>
-            <span className="hq-essay-desc">Talk directly with a veteran-owned Massachusetts studio.</span>
+            <span className="hq-essay-desc">
+              Talk directly with a veteran-owned Massachusetts studio.
+            </span>
           </a>
         </div>
 
@@ -483,6 +465,20 @@ export function WebStudioReaderModal({
           ))}
         </ul>
       </div>
+    );
+  };
+
+  return (
+    <InWorldReader
+      isOpen
+      eyebrow={meta.eyebrow}
+      title="LANZAR Web Studio"
+      titleAs="p"
+      dialogLabel={meta.dialogLabel}
+      accentColor={meta.accentColor}
+      onClose={onClose}
+    >
+      {renderContent()}
     </InWorldReader>
   );
 }

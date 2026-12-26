@@ -48,7 +48,7 @@ export function AccessibleWorldDirectory({
       <div className="world-directory-header">
         <div>
           <span className="in-world-reader-eyebrow">LANZAR WORLD ATLAS // ACCESSIBLE DIRECTORY</span>
-          <h1 className="world-directory-title">LANZAR — Launch Bigger.</h1>
+          <h2 className="world-directory-title">LANZAR — Launch Bigger.</h2>
           <p className="world-directory-lead">
             Veteran-owned technology company building bespoke websites, engineered software, AI tools, and digital infrastructure. Explore every visible facility below without requiring 3D interaction.
           </p>
@@ -78,7 +78,7 @@ export function AccessibleWorldDirectory({
                 <span className="telemetry-kicker">{building.buildingName}</span>
                 <span className="telemetry-status">{building.status}</span>
               </div>
-              <h2 className="world-directory-card-title">{building.name}</h2>
+              <h3 className="world-directory-card-title">{building.name}</h3>
               <p className="world-directory-card-copy">{building.description}</p>
 
               {products.length > 0 && (

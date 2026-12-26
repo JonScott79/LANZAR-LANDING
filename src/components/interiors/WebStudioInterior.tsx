@@ -209,36 +209,47 @@ export default function WebStudioInterior({
     return arr;
   }, []);
 
-  // Smooth camera glide when switching stations
+  // Smooth camera glide when switching stations (rAF guard ensures controls are ready on deep links)
   useEffect(() => {
-    const controls = controlsRef.current;
     const obj = objects.find((o) => o.id === activeObjectId);
-    if (!controls || !obj) return;
+    if (!obj) return;
 
-    const target = new THREE.Vector3(obj.position[0], obj.position[1] + 0.88, obj.position[2]);
-    const endPos = new THREE.Vector3(
-      obj.position[0] + obj.cameraOffset[0],
-      obj.position[1] + obj.cameraOffset[1],
-      obj.position[2] + obj.cameraOffset[2]
-    );
-
-    tweenRef.current?.kill();
-    const startPos = camera.position.clone();
-    const startTarget = controls.target.clone();
-    const proxy = { t: 0 };
-
-    tweenRef.current = gsap.to(proxy, {
-      t: 1,
-      duration: reducedMotion ? 0.01 : 0.85,
-      ease: 'power3.inOut',
-      onUpdate: () => {
-        camera.position.lerpVectors(startPos, endPos, proxy.t);
-        controls.target.lerpVectors(startTarget, target, proxy.t);
-        controls.update();
+    let rafId = 0;
+    const startGlide = () => {
+      const controls = controlsRef.current;
+      if (!controls) {
+        rafId = window.requestAnimationFrame(startGlide);
+        return;
       }
-    });
+
+      const target = new THREE.Vector3(obj.position[0], obj.position[1] + 0.88, obj.position[2]);
+      const endPos = new THREE.Vector3(
+        obj.position[0] + obj.cameraOffset[0],
+        obj.position[1] + obj.cameraOffset[1],
+        obj.position[2] + obj.cameraOffset[2]
+      );
+
+      tweenRef.current?.kill();
+      const startPos = camera.position.clone();
+      const startTarget = controls.target.clone();
+      const proxy = { t: 0 };
+
+      tweenRef.current = gsap.to(proxy, {
+        t: 1,
+        duration: reducedMotion ? 0.01 : 0.85,
+        ease: 'power3.inOut',
+        onUpdate: () => {
+          camera.position.lerpVectors(startPos, endPos, proxy.t);
+          controls.target.lerpVectors(startTarget, target, proxy.t);
+          controls.update();
+        }
+      });
+    };
+
+    startGlide();
 
     return () => {
+      window.cancelAnimationFrame(rafId);
       tweenRef.current?.kill();
     };
   }, [activeObjectId, camera, objects, reducedMotion]);

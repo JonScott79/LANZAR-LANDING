@@ -5,9 +5,9 @@
 
     Responsibilities
 
-    - Present long-form content (future HQ chapters, Field Notes, docs) in-world
+    - Present long-form content (HQ chapters, Field Notes, Web Studio stations, docs) in-world
     - Render graceful archival notices for retired products without hard 404s
-    - Support Escape key dismissal and accessible dialog semantics
+    - Support Escape key dismissal, accessible dialog labeling, and flexible heading level
 */
 
 import { useDialogFocusTrap } from './useDialogFocusTrap';
@@ -20,6 +20,10 @@ interface InWorldReaderProps {
   isOpen: boolean;
   eyebrow: string;
   title: string;
+  /** Heading element used for the modal header title (use 'p' when content provides its own <h1>) */
+  titleAs?: 'h1' | 'h2' | 'p';
+  /** Accessible dialog label announced by screen readers */
+  dialogLabel?: string;
   accentColor?: string;
   onClose: () => void;
   children: React.ReactNode;
@@ -33,6 +37,8 @@ export function InWorldReader({
   isOpen,
   eyebrow,
   title,
+  titleAs = 'h2',
+  dialogLabel,
   accentColor = '#14b8a6',
   onClose,
   children
@@ -40,6 +46,8 @@ export function InWorldReader({
   const dialogRef = useDialogFocusTrap(isOpen, onClose);
 
   if (!isOpen) return null;
+
+  const TitleTag = titleAs;
 
   return (
     <div
@@ -54,14 +62,14 @@ export function InWorldReader({
         className="in-world-reader"
         role="dialog"
         aria-modal="true"
-        aria-label={title}
+        aria-label={dialogLabel ?? title}
         tabIndex={-1}
         style={{ '--reader-accent': accentColor } as React.CSSProperties}
       >
         <header className="in-world-reader-header">
           <div>
             <span className="in-world-reader-eyebrow">{eyebrow}</span>
-            <h2 className="in-world-reader-title">{title}</h2>
+            <TitleTag className="in-world-reader-title">{title}</TitleTag>
           </div>
           <button
             type="button"
