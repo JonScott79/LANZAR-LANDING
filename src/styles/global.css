@@ -1,0 +1,349 @@
+/*
+    global.css
+
+    Base reset, full-viewport orbital canvas styling, and Phase 1A HUD chrome.
+
+    Responsibilities
+
+    - Accessible reset and box-sizing defaults
+    - Orbital viewport layout and touch handling
+    - Atomic Age HUD typography and button styles
+    - Reduced-motion safeguards
+*/
+
+/* =====================================
+   Reset & Base
+===================================== */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body,
+#root {
+  width: 100%;
+  height: 100%;
+  background-color: var(--space-navy);
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 50% 48%, rgba(20, 184, 166, 0.14) 0%, rgba(11, 21, 34, 0.65) 45%, #08101c 82%),
+    var(--space-navy);
+}
+
+a {
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid var(--atomic-gold);
+  outline-offset: 3px;
+}
+
+/* =====================================
+   Orbital Prototype Stage
+===================================== */
+
+.orbital-stage {
+  position: relative;
+  width: 100%;
+  height: 100dvh;
+  overflow: hidden;
+  user-select: none;
+  background: var(--space-navy);
+}
+
+.orbital-canvas-shell {
+  position: absolute;
+  inset: 0;
+  z-index: var(--z-scene);
+  cursor: grab;
+  touch-action: none;
+}
+
+.orbital-canvas-shell:active {
+  cursor: grabbing;
+}
+
+/* Subtle vignette to frame the miniature planet cleanly */
+.orbital-vignette {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background: radial-gradient(
+    ellipse 78% 78% at 50% 50%,
+    transparent 42%,
+    rgba(8, 16, 28, 0.58) 100%
+  );
+}
+
+/* =====================================
+   Minimal Atomic Age HUD Chrome
+===================================== */
+
+.hud-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: var(--z-hud);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 20px 26px;
+  pointer-events: none;
+}
+
+.hud-topbar,
+.hud-bottombar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.hud-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+  pointer-events: auto;
+}
+
+.hud-brand-logo {
+  height: 36px;
+  width: auto;
+  display: block;
+  filter: drop-shadow(0 2px 10px rgba(0, 0, 0, 0.55));
+}
+
+.hud-brand-meta {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.05;
+  padding-left: 12px;
+  border-left: 1px solid rgba(245, 196, 68, 0.35);
+}
+
+.hud-brand-tag {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  letter-spacing: 0.1em;
+  color: var(--warm-cream);
+}
+
+.hud-brand-sub {
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.14em;
+  color: var(--atomic-cyan);
+  text-transform: uppercase;
+}
+
+.hud-top-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  pointer-events: auto;
+}
+
+.hud-status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 12px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--console-border);
+  background: rgba(16, 33, 51, 0.72);
+  backdrop-filter: blur(10px);
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.12em;
+  color: var(--warm-cream);
+  text-transform: uppercase;
+}
+
+.hud-status-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--retro-teal);
+  box-shadow: 0 0 8px var(--retro-teal);
+  animation: hudPulse 2.2s ease-in-out infinite;
+}
+
+.hud-replay-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 14px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--console-border-warm);
+  background: rgba(16, 33, 51, 0.8);
+  backdrop-filter: blur(10px);
+  color: var(--atomic-gold);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background 0.2s var(--ease-atomic), color 0.2s var(--ease-atomic), transform 0.2s var(--ease-atomic);
+}
+
+.hud-replay-btn:hover {
+  background: var(--atomic-gold);
+  color: var(--space-navy);
+  transform: translateY(-1px);
+}
+
+.hud-replay-btn:active {
+  transform: translateY(0);
+}
+
+.hud-cue {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.14em;
+  color: rgba(251, 247, 238, 0.68);
+  text-transform: uppercase;
+}
+
+.hud-cue-sep {
+  color: var(--rocket-coral);
+}
+
+.hud-footer-right {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  font-family: var(--font-mono);
+  font-size: 0.67rem;
+  letter-spacing: 0.11em;
+  color: rgba(203, 213, 225, 0.62);
+  text-transform: uppercase;
+}
+
+.hud-quiet-link {
+  pointer-events: auto;
+  color: rgba(203, 213, 225, 0.72);
+  text-decoration: none;
+  border-bottom: 1px solid rgba(56, 189, 248, 0.3);
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.hud-quiet-link:hover {
+  color: var(--atomic-cyan);
+  border-color: var(--atomic-cyan);
+}
+
+@keyframes hudPulse {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.45;
+    transform: scale(0.82);
+  }
+}
+
+/* =====================================
+   WebGL Fallback View
+===================================== */
+
+.webgl-fallback {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  padding: 28px;
+  text-align: center;
+  background:
+    radial-gradient(circle at 50% 44%, rgba(20, 184, 166, 0.22) 0%, rgba(8, 16, 28, 0.94) 55%),
+    var(--space-navy);
+}
+
+.webgl-fallback-svg {
+  width: min(380px, 78vw);
+  height: auto;
+}
+
+.webgl-fallback-title {
+  font-family: var(--font-display);
+  font-size: 2rem;
+  letter-spacing: 0.08em;
+  color: var(--warm-cream);
+}
+
+.webgl-fallback-copy {
+  max-width: 460px;
+  font-size: 0.92rem;
+  line-height: 1.5;
+  color: var(--text-secondary);
+}
+
+/* =====================================
+   Responsive Adjustments
+===================================== */
+
+@media (max-width: 768px) {
+  .hud-overlay {
+    padding: 16px;
+  }
+
+  .hud-brand-logo {
+    height: 28px;
+  }
+
+  .hud-brand-meta {
+    display: none;
+  }
+
+  .hud-status-pill {
+    display: none;
+  }
+
+  .hud-bottombar {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+
+  .hud-cue,
+  .hud-footer-right {
+    font-size: 0.62rem;
+    letter-spacing: 0.1em;
+  }
+}
+
+/* =====================================
+   Reduced Motion
+===================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .hud-status-dot {
+    animation: none;
+  }
+
+  .hud-replay-btn {
+    transition: none;
+  }
+}

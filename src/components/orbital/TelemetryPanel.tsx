@@ -1,0 +1,186 @@
+/*
+    TelemetryPanel.tsx
+
+    Upper-right floating Atomic Age information panel for World & Exterior views.
+
+    Responsibilities
+
+    - Display building name, status, character portrait/greeting, highlights, and CTAs
+    - Support SPA links (/web), static legacy links (/about/), and external subdomains
+    - Provide Approach Building (Level 1 -> 2), Enter Interior (Level 2 -> 3), and Return controls
+*/
+
+import { Link } from 'react-router-dom';
+import {
+  isLegacyStaticHref,
+  type BuildingConfig,
+  type ExplorationLevel
+} from '../../config/buildings';
+
+// =====================================
+// Props
+// =====================================
+
+interface TelemetryPanelProps {
+  building: BuildingConfig | null;
+  level: ExplorationLevel;
+  onApproach: (buildingId: string) => void;
+  onEnterInterior: (buildingId: string) => void;
+  onReturnToWorld: () => void;
+  panelRef?: React.RefObject<HTMLElement>;
+}
+
+// =====================================
+// Component
+// =====================================
+
+export function TelemetryPanel({
+  building,
+  level,
+  onApproach,
+  onEnterInterior,
+  onReturnToWorld,
+  panelRef
+}: TelemetryPanelProps) {
+  if (!building) {
+    return (
+      <aside
+        ref={panelRef}
+        className="telemetry-panel telemetry-panel-idle"
+        aria-live="polite"
+      >
+        <div className="telemetry-strip">
+          <span className="telemetry-kicker">ORBITAL TELEMETRY // READY</span>
+        </div>
+        <h2 className="telemetry-title">EXPLORE LANZAR</h2>
+        <p className="telemetry-desc">
+          Drag to orbit the planet. Hover any Atomic Age landmark to illuminate it, or click a building to approach.
+        </p>
+      </aside>
+    );
+  }
+
+  const isExterior = level === 'exterior';
+  const accentStyle = { '--panel-accent': building.accentColor } as React.CSSProperties;
+
+  const renderPrimaryLink = () => {
+    const { label, href, external } = building.primaryAction;
+    if (external) {
+      return (
+        <a
+          className={`telemetry-cta ${isExterior && building.hasInterior ? 'is-secondary' : 'is-primary'}`}
+          href={href}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          {label} ↗
+        </a>
+      );
+    }
+    if (isLegacyStaticHref(href)) {
+      return (
+        <a
+          className={`telemetry-cta ${isExterior && building.hasInterior ? 'is-secondary' : 'is-primary'}`}
+          href={href}
+        >
+          {label} →
+        </a>
+      );
+    }
+    return (
+      <Link
+        className={`telemetry-cta ${isExterior && building.hasInterior ? 'is-secondary' : 'is-primary'}`}
+        to={href}
+      >
+        {label} →
+      </Link>
+    );
+  };
+
+  return (
+    <aside
+      ref={panelRef}
+      className="telemetry-panel"
+      style={accentStyle}
+      aria-live="polite"
+      aria-label={`${building.buildingName} Information`}
+    >
+      <div className="telemetry-strip">
+        <span className="telemetry-kicker">{building.buildingName.toUpperCase()}</span>
+        <span className="telemetry-status">{building.status}</span>
+      </div>
+
+      <h2 className="telemetry-title">{building.name}</h2>
+      <p className="telemetry-tagline">{building.tagline}</p>
+
+      {building.character && (
+        <div className="telemetry-character-card">
+          <img
+            className="telemetry-character-avatar"
+            src={building.character.portraitUrl}
+            alt={building.character.name}
+          />
+          <div>
+            <div className="telemetry-character-name">
+              {building.character.name} • <span>{building.character.role}</span>
+            </div>
+            <p className="telemetry-character-quote">
+              “{building.character.exteriorGreeting}”
+            </p>
+          </div>
+        </div>
+      )}
+
+      <p className="telemetry-desc">{building.description}</p>
+
+      <ul className="telemetry-highlights">
+        {building.highlights.map((item) => (
+          <li key={item}>{item}</li>
+        ))}
+      </ul>
+
+      <div className="telemetry-actions">
+        {!isExterior && (
+          <button
+            type="button"
+            className="telemetry-cta is-primary"
+            onClick={() => onApproach(building.id)}
+          >
+            Approach Building →
+          </button>
+        )}
+
+        {isExterior && building.hasInterior && (
+          <button
+            type="button"
+            className="telemetry-cta is-primary"
+            onClick={() => onEnterInterior(building.id)}
+          >
+            Enter Observatory →
+          </button>
+        )}
+
+        {renderPrimaryLink()}
+
+        {isExterior && (
+          <button
+            type="button"
+            className="telemetry-back-link"
+            onClick={onReturnToWorld}
+          >
+            ← Return to World
+          </button>
+        )}
+      </div>
+
+      <div className="telemetry-footer">
+        <span>SIGNAGE: {building.signageText}</span>
+        <span>
+          {building.primaryAction.external
+            ? building.primaryAction.href.replace(/^https?:\/\//, '')
+            : building.primaryAction.href}
+        </span>
+      </div>
+    </aside>
+  );
+}

@@ -1,0 +1,57 @@
+/*
+    tokens.css
+
+    Shared Atomic Age design system tokens for LANZAR Mothership.
+
+    Responsibilities
+
+    - Color palette variables (deep space, consoles, accents)
+    - Typography scale and font family definitions
+    - Motion, z-index, and border radius tokens
+*/
+
+:root {
+  /* =====================================
+     Palette — Deep Space & Consoles
+  ===================================== */
+  --space-navy: #08101c;
+  --space-navy-2: #0b1522;
+  --console-panel: #102133;
+  --console-panel-2: #162c44;
+  --console-border: rgba(56, 189, 248, 0.24);
+  --console-border-warm: rgba(245, 196, 68, 0.34);
+
+  /* =====================================
+     Palette — Atomic Age Accents
+  ===================================== */
+  --rocket-coral: #f46b45;
+  --atomic-gold: #f5c444;
+  --retro-teal: #14b8a6;
+  --atomic-cyan: #38bdf8;
+  --warm-cream: #fbf7ee;
+  --text-primary: #f8fafc;
+  --text-secondary: #cbd5e1;
+  --text-muted: #94a3b8;
+
+  /* =====================================
+     Typography
+  ===================================== */
+  --font-display: 'Bebas Neue', Impact, 'Arial Narrow', sans-serif;
+  --font-body: 'Space Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'Share Tech Mono', 'JetBrains Mono', monospace;
+
+  /* =====================================
+     Surfaces & Motion
+  ===================================== */
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-pill: 999px;
+  --ease-atomic: cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* =====================================
+     Layering
+  ===================================== */
+  --z-scene: 1;
+  --z-hud: 20;
+  --z-controls: 30;
+}
