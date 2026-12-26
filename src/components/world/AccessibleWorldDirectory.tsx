@@ -1,0 +1,177 @@
+/*
+    AccessibleWorldDirectory.tsx
+
+    Registry-driven semantic HTML directory & accessible World Atlas overlay.
+
+    Responsibilities
+
+    - Keep every visible facility and public product crawlable inside real HTML links
+    - Render silently (.sr-only) when closed and open as an interactive Atlas when toggled
+    - Respect visibility, lifecycle status, and feature-flag gating via Product Registry
+*/
+
+import { useEffect } from 'react';
+import { Link } from 'react-router-dom';
+import { getVisibleBuildings } from '../../config/buildings';
+import { getDirectoryProducts } from '../../config/products';
+
+// =====================================
+// Props
+// =====================================
+
+interface AccessibleWorldDirectoryProps {
+  isOpen: boolean;
+  onClose: () => void;
+  onSelectBuilding: (buildingId: string) => void;
+}
+
+// =====================================
+// Component
+// =====================================
+
+export function AccessibleWorldDirectory({
+  isOpen,
+  onClose,
+  onSelectBuilding
+}: AccessibleWorldDirectoryProps) {
+  const buildings = getVisibleBuildings();
+  const directoryProducts = getDirectoryProducts();
+
+  useEffect(() => {
+    if (!isOpen) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        e.stopPropagation();
+        onClose();
+      }
+    };
+    window.addEventListener('keydown', onKeyDown, true);
+    return () => window.removeEventListener('keydown', onKeyDown, true);
+  }, [isOpen, onClose]);
+
+  const content = (
+    <section
+      className={isOpen ? 'world-directory-sheet' : 'sr-only'}
+      aria-label="LANZAR World Directory"
+      role={isOpen ? 'dialog' : undefined}
+      aria-modal={isOpen ? true : undefined}
+    >
+      <div className="world-directory-header">
+        <div>
+          <span className="in-world-reader-eyebrow">LANZAR WORLD ATLAS // ACCESSIBLE DIRECTORY</span>
+          <h1 className="world-directory-title">LANZAR — Launch Bigger.</h1>
+          <p className="world-directory-lead">
+            Veteran-owned technology company building bespoke websites, engineered software, AI tools, and digital infrastructure. Explore every visible facility below without requiring 3D interaction.
+          </p>
+        </div>
+        {isOpen && (
+          <button
+            type="button"
+            className="nav-pill-btn"
+            onClick={onClose}
+            aria-label="Close directory"
+          >
+            ✕ Close
+          </button>
+        )}
+      </div>
+
+      <div className="world-directory-grid">
+        {buildings.map((building) => {
+          const products = directoryProducts.filter((p) => p.buildingId === building.id);
+          return (
+            <article
+              key={building.id}
+              className="world-directory-card"
+              style={{ '--card-accent': building.accentColor } as React.CSSProperties}
+            >
+              <div className="world-directory-card-head">
+                <span className="telemetry-kicker">{building.buildingName}</span>
+                <span className="telemetry-status">{building.status}</span>
+              </div>
+              <h2 className="world-directory-card-title">{building.name}</h2>
+              <p className="world-directory-card-copy">{building.description}</p>
+
+              {products.length > 0 && (
+                <ul className="world-directory-products">
+                  {products.map((product) => (
+                    <li key={product.id} className="world-directory-product-item">
+                      <div>
+                        <strong>{product.name}</strong>{' '}
+                        <span className="world-directory-badge">{product.branding.statusLabel}</span>
+                        <p>{product.tagline}</p>
+                      </div>
+                      <div className="world-directory-links">
+                        {product.routing.internalRoute && (
+                          <Link
+                            to={product.routing.internalRoute}
+                            onClick={onClose}
+                            className="world-directory-link"
+                          >
+                            Visit {product.routing.internalRoute} →
+                          </Link>
+                        )}
+                        {product.routing.externalAppUrl && (
+                          <a
+                            href={product.routing.externalAppUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="world-directory-link is-ext"
+                          >
+                            Launch App ↗
+                          </a>
+                        )}
+                      </div>
+                    </li>
+                  ))}
+                </ul>
+              )}
+
+              {isOpen && (
+                <button
+                  type="button"
+                  className="telemetry-cta is-secondary world-directory-approach"
+                  onClick={() => {
+                    onClose();
+                    onSelectBuilding(building.id);
+                  }}
+                >
+                  Approach {building.shortLabel} in 3D →
+                </button>
+              )}
+            </article>
+          );
+        })}
+      </div>
+
+      <nav className="world-directory-footer" aria-label="Company Archive Links">
+        <a href="/about/">Our Story (About LANZAR)</a>
+        <a href="/blog.html">Field Notes (Blog)</a>
+        <a href="https://it.lanzar.me" target="_blank" rel="noopener noreferrer">
+          Managed IT ↗
+        </a>
+        <a
+          href="https://calendly.com/jonny-scott79/web-design-consultation"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Schedule Consultation ↗
+        </a>
+      </nav>
+    </section>
+  );
+
+  if (!isOpen) return content;
+
+  return (
+    <div
+      className="in-world-reader-backdrop"
+      role="presentation"
+      onClick={(e) => {
+        if (e.target === e.currentTarget) onClose();
+      }}
+    >
+      {content}
+    </div>
+  );
+}

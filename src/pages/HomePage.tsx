@@ -6,17 +6,28 @@
 
     Responsibilities
 
-    - Coordinate exploration state machine and Escape key navigation
+    - Synchronize browser URL (/pythos, /id, /labs, /clients, /threadline, /hq, /) with 3D world state
+    - Mount dynamic RouteMetadata (title, canonical, robots, JSON-LD) per route
+    - Keep the registry-driven AccessibleWorldDirectory available with zero WebGL
+    - Render graceful archival notices via InWorldReader for retired products
     - Manage smooth doorway transition veil between Exterior and lazy Interior
-    - Keep navigation accessible across mouse, keyboard, touch, and WebGL fallback
 */
 
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useLocation, useNavigate } from 'react-router-dom';
 import { getBuildingById } from '../config/buildings';
 import type { ExplorationLevel } from '../config/buildings';
+import {
+  getPathForWorldState,
+  resolveWorldRoute,
+  WORLD_HOME_SEO
+} from '../config/routes';
+import { RouteMetadata } from '../seo/RouteMetadata';
 import { OrbitalScene } from '../components/orbital/OrbitalScene';
 import { OrbitalOverlay } from '../components/orbital/OrbitalOverlay';
 import { WorldNavigation } from '../components/world/WorldNavigation';
+import { AccessibleWorldDirectory } from '../components/world/AccessibleWorldDirectory';
+import { InWorldReader } from '../components/world/InWorldReader';
 import { InteriorScene } from '../components/interiors/InteriorScene';
 import { InteriorInformationPanel } from '../components/interiors/InteriorInformationPanel';
 import { InteriorNavigation } from '../components/interiors/InteriorNavigation';
@@ -49,14 +60,26 @@ function usePrefersReducedMotion(): boolean {
 
 export function HomePage() {
   const reducedMotion = usePrefersReducedMotion();
+  const location = useLocation();
+  const navigate = useNavigate();
+
+  const initialMatch = useMemo(
+    () => resolveWorldRoute(location.pathname, location.search),
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    []
+  );
 
   const [replayKey, setReplayKey] = useState(0);
-  const [level, setLevel] = useState<ExplorationLevel>('world');
-  const [selectedId, setSelectedId] = useState<string | null>(null);
+  const [level, setLevel] = useState<ExplorationLevel>(initialMatch.level);
+  const [selectedId, setSelectedId] = useState<string | null>(initialMatch.buildingId);
   const [hoveredId, setHoveredId] = useState<string | null>(null);
-  const [inspectedId, setInspectedId] = useState<string | null>('pythos');
+  const [inspectedId, setInspectedId] = useState<string | null>(
+    initialMatch.buildingId ?? 'pythos'
+  );
   const [enteringInterior, setEnteringInterior] = useState(false);
   const [veilActive, setVeilActive] = useState(false);
+  const [directoryOpen, setDirectoryOpen] = useState(false);
+  const [retiredDismissed, setRetiredDismissed] = useState(false);
 
   // Level 3 Interior state
   const [activeObjectId, setActiveObjectId] = useState<string>('pythos-character');
@@ -65,6 +88,7 @@ export function HomePage() {
 
   const projectedRef = useRef<ProjectedLandmarkMap>({});
   const transitionTimerRef = useRef<number | null>(null);
+  const isTransitioningRef = useRef(false);
 
   useEffect(() => {
     return () => {
@@ -72,11 +96,76 @@ export function HomePage() {
     };
   }, []);
 
+  const routeMatch = useMemo(
+    () => resolveWorldRoute(location.pathname, location.search),
+    [location.pathname, location.search]
+  );
+
+  // Handle retired redirect entries gracefully
+  useEffect(() => {
+    if (routeMatch.retiredProduct?.routing.retiredRedirectTo) {
+      navigate(routeMatch.retiredProduct.routing.retiredRedirectTo, { replace: true });
+    }
+  }, [routeMatch.retiredProduct, navigate]);
+
+  // Sync browser Back/Forward & direct link clicks into 3D world state
+  useEffect(() => {
+    if (isTransitioningRef.current) return;
+    setRetiredDismissed(false);
+
+    if (routeMatch.level === 'interior' && routeMatch.buildingId) {
+      const building = getBuildingById(routeMatch.buildingId);
+      if (building?.hasInterior && building.interior) {
+        setSelectedId(routeMatch.buildingId);
+        setInspectedId(routeMatch.buildingId);
+        setHoveredId(null);
+        setActiveObjectId(building.interior.objects[0]?.id ?? 'pythos-character');
+        setHoveredObjectId(null);
+        setDialogueIndex(0);
+        setLevel('interior');
+        return;
+      }
+    }
+
+    if (routeMatch.level === 'exterior' && routeMatch.buildingId) {
+      const building = getBuildingById(routeMatch.buildingId);
+      if (building) {
+        setSelectedId(building.id);
+        setInspectedId(building.id);
+        setHoveredId(null);
+        setLevel('exterior');
+        return;
+      }
+    }
+
+    setLevel('world');
+    setSelectedId(null);
+    setHoveredId(null);
+  }, [routeMatch.level, routeMatch.buildingId]);
+
+  const currentUrl = location.pathname + location.search;
+
+  const pushUrlForState = useCallback(
+    (nextLevel: ExplorationLevel, nextBuildingId: string | null) => {
+      const target = getPathForWorldState(nextLevel, nextBuildingId);
+      if (target !== currentUrl) {
+        navigate(target);
+      }
+    },
+    [currentUrl, navigate]
+  );
+
   const selectedBuilding = getBuildingById(selectedId);
   const activeBuilding =
     level === 'exterior'
       ? selectedBuilding
       : getBuildingById(hoveredId ?? inspectedId);
+
+  const activeSeo = useMemo(() => {
+    if (routeMatch.retiredProduct) return routeMatch.seo;
+    if (level === 'world') return WORLD_HOME_SEO;
+    return routeMatch.seo;
+  }, [level, routeMatch]);
 
   const handleHoverBuilding = useCallback((id: string | null) => {
     setHoveredId(id);
@@ -85,28 +174,37 @@ export function HomePage() {
     }
   }, []);
 
-  const handleSelectBuilding = useCallback((id: string) => {
-    setSelectedId(id);
-    setInspectedId(id);
-    setHoveredId(null);
-    setLevel('exterior');
-  }, []);
+  const handleSelectBuilding = useCallback(
+    (id: string) => {
+      if (transitionTimerRef.current) window.clearTimeout(transitionTimerRef.current);
+      isTransitioningRef.current = false;
+      setSelectedId(id);
+      setInspectedId(id);
+      setHoveredId(null);
+      setLevel('exterior');
+      pushUrlForState('exterior', id);
+    },
+    [pushUrlForState]
+  );
 
   const handleReturnToWorld = useCallback(() => {
     if (transitionTimerRef.current) window.clearTimeout(transitionTimerRef.current);
+    isTransitioningRef.current = false;
     setEnteringInterior(false);
     setVeilActive(false);
     setLevel('world');
     setSelectedId(null);
     setHoveredId(null);
     document.body.style.cursor = '';
-  }, []);
+    pushUrlForState('world', null);
+  }, [pushUrlForState]);
 
   const handleEnterInterior = useCallback(
     (buildingId: string) => {
       const building = getBuildingById(buildingId);
       if (!building?.hasInterior || !building.interior) return;
 
+      isTransitioningRef.current = true;
       setSelectedId(buildingId);
       setInspectedId(buildingId);
       setEnteringInterior(true);
@@ -120,26 +218,31 @@ export function HomePage() {
         setDialogueIndex(0);
         setLevel('interior');
         setEnteringInterior(false);
+        pushUrlForState('interior', buildingId);
         transitionTimerRef.current = window.setTimeout(() => {
           setVeilActive(false);
+          isTransitioningRef.current = false;
         }, 120);
       }, reducedMotion ? 20 : 460);
     },
-    [reducedMotion]
+    [pushUrlForState, reducedMotion]
   );
 
   const handleExitInterior = useCallback(() => {
+    isTransitioningRef.current = true;
     setVeilActive(true);
     document.body.style.cursor = '';
     if (transitionTimerRef.current) window.clearTimeout(transitionTimerRef.current);
     transitionTimerRef.current = window.setTimeout(() => {
       setLevel('exterior');
       setHoveredObjectId(null);
+      pushUrlForState('exterior', selectedId);
       transitionTimerRef.current = window.setTimeout(() => {
         setVeilActive(false);
+        isTransitioningRef.current = false;
       }, 120);
     }, reducedMotion ? 20 : 280);
-  }, [reducedMotion]);
+  }, [pushUrlForState, reducedMotion, selectedId]);
 
   const handleSelectInteriorObject = useCallback((id: string) => {
     setActiveObjectId(id);
@@ -148,19 +251,22 @@ export function HomePage() {
     }
   }, []);
 
-  const handleClickCharacter = useCallback((buildingId: string) => {
-    const building = getBuildingById(buildingId);
-    if (!building) return;
-    setInspectedId(buildingId);
-    if (building.hasInterior) {
-      handleEnterInterior(buildingId);
-    }
-  }, [handleEnterInterior]);
+  const handleClickCharacter = useCallback(
+    (buildingId: string) => {
+      const building = getBuildingById(buildingId);
+      if (!building) return;
+      setInspectedId(buildingId);
+      if (building.hasInterior) {
+        handleEnterInterior(buildingId);
+      }
+    },
+    [handleEnterInterior]
+  );
 
   // Escape steps cleanly backward through the 3 exploration levels
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key !== 'Escape') return;
+      if (e.key !== 'Escape' || directoryOpen) return;
       if (level === 'interior') {
         handleExitInterior();
       } else if (level === 'exterior') {
@@ -169,7 +275,7 @@ export function HomePage() {
     };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, [level, handleExitInterior, handleReturnToWorld]);
+  }, [directoryOpen, level, handleExitInterior, handleReturnToWorld]);
 
   const interiorObjects = selectedBuilding?.interior?.objects ?? [];
   const activeInteriorObject =
@@ -177,11 +283,22 @@ export function HomePage() {
     interiorObjects[0] ??
     null;
 
+  const retiredNoticeProduct =
+    routeMatch.retiredProduct &&
+    !routeMatch.retiredProduct.routing.retiredRedirectTo &&
+    !retiredDismissed
+      ? routeMatch.retiredProduct
+      : null;
+
   return (
     <main className="orbital-stage" aria-label="LANZAR Interactive Atomic Age World">
+      <RouteMetadata seo={activeSeo} />
+
       <WorldNavigation
         level={level}
         selectedBuilding={selectedBuilding}
+        directoryOpen={directoryOpen}
+        onToggleDirectory={() => setDirectoryOpen((v) => !v)}
         onReturnToWorld={handleReturnToWorld}
         onExitInterior={handleExitInterior}
         onEnterInterior={handleEnterInterior}
@@ -278,6 +395,42 @@ export function HomePage() {
           </>
         )
       )}
+
+      {/* Registry-driven accessible HTML directory (crawlable even when closed) */}
+      <AccessibleWorldDirectory
+        isOpen={directoryOpen}
+        onClose={() => setDirectoryOpen(false)}
+        onSelectBuilding={handleSelectBuilding}
+      />
+
+      {/* Graceful archival notice for retired products (zero hard 404s) */}
+      <InWorldReader
+        isOpen={Boolean(retiredNoticeProduct)}
+        eyebrow="ARCHIVE NOTICE // RETIRED DESTINATION"
+        title={retiredNoticeProduct?.name ?? ''}
+        accentColor={retiredNoticeProduct?.branding.accentColor ?? '#f5c444'}
+        onClose={() => {
+          setRetiredDismissed(true);
+          navigate('/');
+        }}
+      >
+        <p className="in-world-reader-copy">
+          {retiredNoticeProduct?.routing.retiredNotice}
+        </p>
+        <div className="in-world-reader-actions">
+          <button
+            type="button"
+            className="telemetry-cta is-primary"
+            style={{ width: 'auto', paddingInline: '20px' }}
+            onClick={() => {
+              setRetiredDismissed(true);
+              navigate('/');
+            }}
+          >
+            Return to LANZAR World →
+          </button>
+        </div>
+      </InWorldReader>
 
       {/* Smooth cinematic doorway crossfade veil */}
       <div

@@ -20,7 +20,8 @@ export type LandmarkKey =
   | 'marketingComplex'
   | 'launchFacility'
   | 'designStudio'
-  | 'operationsCenter';
+  | 'operationsCenter'
+  | 'labsFacility';
 
 export interface ProjectedLandmark {
   id: string;

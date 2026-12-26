@@ -16,6 +16,7 @@ import {
   type BuildingConfig,
   type ExplorationLevel
 } from '../../config/buildings';
+import { getProductsByBuilding } from '../../config/products';
 
 // =====================================
 // Props
@@ -62,6 +63,7 @@ export function TelemetryPanel({
 
   const isExterior = level === 'exterior';
   const accentStyle = { '--panel-accent': building.accentColor } as React.CSSProperties;
+  const facilityProducts = getProductsByBuilding(building.id);
 
   const renderPrimaryLink = () => {
     const { label, href, external } = building.primaryAction;
@@ -138,6 +140,41 @@ export function TelemetryPanel({
           <li key={item}>{item}</li>
         ))}
       </ul>
+
+      {facilityProducts.length > 1 && (
+        <div className="telemetry-facility-products" aria-label="Products inside this facility">
+          <span className="telemetry-section-label">INSIDE THIS FACILITY</span>
+          <div className="telemetry-product-list">
+            {facilityProducts.map((product) => {
+              const targetHref = product.routing.externalAppUrl ?? product.routing.internalRoute ?? '#';
+              const isExternal = Boolean(product.routing.externalAppUrl);
+              return isExternal ? (
+                <a
+                  key={product.id}
+                  className="telemetry-product-chip"
+                  style={{ '--chip-accent': product.branding.accentColor } as React.CSSProperties}
+                  href={targetHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <span>{product.name}</span>
+                  <span className="telemetry-product-status">{product.branding.statusLabel}</span>
+                </a>
+              ) : (
+                <Link
+                  key={product.id}
+                  className="telemetry-product-chip"
+                  style={{ '--chip-accent': product.branding.accentColor } as React.CSSProperties}
+                  to={targetHref}
+                >
+                  <span>{product.name}</span>
+                  <span className="telemetry-product-status">{product.branding.statusLabel}</span>
+                </Link>
+              );
+            })}
+          </div>
+        </div>
+      )}
 
       <div className="telemetry-actions">
         {!isExterior && (

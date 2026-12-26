@@ -11,7 +11,7 @@
     - Keep navigation 100% usable even when WebGL is disabled
 */
 
-import { useEffect, useMemo, useRef } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import {
   getVisibleBuildings,
   type BuildingConfig,
@@ -52,6 +52,7 @@ export function OrbitalOverlay({
   projectedRef
 }: OrbitalOverlayProps) {
   const visibleBuildings = useMemo(() => getVisibleBuildings(), []);
+  const [showAllPins, setShowAllPins] = useState(false);
   const pinRefs = useRef<Record<string, HTMLButtonElement | null>>({});
   const lineRef = useRef<SVGPolylineElement | null>(null);
   const dotRef = useRef<SVGCircleElement | null>(null);
@@ -71,7 +72,9 @@ export function OrbitalOverlay({
         const el = pinRefs.current[b.id];
         if (!el) return;
         const proj = map[b.id];
-        if (!proj || !showPins || proj.visibility <= 0.02) {
+        // Discovery-first: only reveal pins on hover unless the visitor toggles Labels on
+        const shouldReveal = showPins && (showAllPins || hoveredId === b.id);
+        if (!proj || !shouldReveal || proj.visibility <= 0.02) {
           el.style.opacity = '0';
           el.style.pointerEvents = 'none';
           return;
@@ -85,7 +88,8 @@ export function OrbitalOverlay({
       const line = lineRef.current;
       const dot = dotRef.current;
       const panelEl = panelRef.current;
-      if (line && dot && panelEl && activeId && map[activeId] && level === 'world') {
+      const showBeam = Boolean(hoveredId || showAllPins);
+      if (line && dot && panelEl && activeId && map[activeId] && level === 'world' && showBeam) {
         const proj = map[activeId];
         if (proj.frontFacing && proj.visibility > 0.25 && window.innerWidth >= 900) {
           const rect = panelEl.getBoundingClientRect();
@@ -114,7 +118,7 @@ export function OrbitalOverlay({
 
     rafId = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(rafId);
-  }, [activeId, level, projectedRef, visibleBuildings]);
+  }, [activeId, hoveredId, level, projectedRef, showAllPins, visibleBuildings]);
 
   const activeAccent = activeBuilding?.accentColor ?? '#14b8a6';
 
@@ -218,10 +222,18 @@ export function OrbitalOverlay({
           <div className="hud-cue">
             <span>Drag to Orbit</span>
             <span className="hud-cue-sep" aria-hidden="true">•</span>
-            <span>Click Any Building</span>
+            <span>Hover or Click Any Building</span>
           </div>
 
           <div className="hud-footer-right">
+            <button
+              type="button"
+              className={`hud-labels-toggle ${showAllPins ? 'is-active' : ''}`}
+              aria-pressed={showAllPins}
+              onClick={() => setShowAllPins((v) => !v)}
+            >
+              {showAllPins ? 'Labels: On' : 'Labels: Off'}
+            </button>
             <a
               className="hud-quiet-link"
               href="https://it.lanzar.me"

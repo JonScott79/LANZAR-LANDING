@@ -30,13 +30,13 @@ export const CLIENTS_BUILDING: BuildingConfig = {
   },
   accentColor: '#38bdf8',
   status: 'MISSION CONTROL',
-  tagline: 'Active Builds & Client Dashboard.',
+  tagline: 'Client Portal, Assets & Guided Support.',
   description:
-    'Dedicated client workspace for active builds, deployments, updates, and project communications across LANZAR engagements.',
+    'Dedicated operations hub uniting the Customer Portal (locations, equipment registries, authorized users, Stripe billing) and Stella-guided Support Tickets across Managed IT, Web, and Threadline.',
   highlights: [
-    'Active project dashboards',
-    'Centralized LANZAR ID login',
-    'Direct support channels'
+    'Locations, equipment & authorized users registry',
+    'Stella-guided 5-stage diagnostic ticket intake',
+    'Secured by LANZAR ID with TOTP MFA'
   ],
   hasInterior: false,
   primaryAction: {

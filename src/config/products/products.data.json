@@ -1,0 +1,680 @@
+[
+  {
+    "id": "pythos",
+    "name": "PYTHOS",
+    "tagline": "Mathematics & Physics Intelligence",
+    "description": "Explore the mathematics and physics intelligence platform built by LANZAR — step inside the observatory lab to inspect equations, simulations, and launch the live software.",
+    "category": "software",
+    "status": "available",
+    "visibility": "public",
+    "buildingId": "pythos",
+    "characterId": "pythos",
+    "interiorType": "bespoke",
+    "branding": {
+      "accentColor": "#14b8a6",
+      "signageText": "PYTHOS",
+      "badgeLabel": "FEATURED LAB",
+      "statusLabel": "LIVE"
+    },
+    "routing": {
+      "internalRoute": "/pythos",
+      "externalAppUrl": "https://pythos.lanzar.me",
+      "canonicalUrl": "https://lanzar.me/pythos",
+      "docsUrl": "https://pythos.lanzar.me"
+    },
+    "links": [
+      {
+        "label": "Launch PYTHOS",
+        "href": "https://pythos.lanzar.me",
+        "external": true
+      }
+    ],
+    "highlights": [
+      "Step-by-step mathematical & physics solver",
+      "Interactive geodesic laboratory interior",
+      "12 indexed STEM guides & live calculators"
+    ],
+    "seo": {
+      "title": "PYTHOS Observatory | Mathematics & Physics Engine — LANZAR",
+      "description": "Enter the PYTHOS Observatory inside LANZAR's Atomic Age world to explore mathematics and physics intelligence and launch pythos.lanzar.me.",
+      "indexable": true,
+      "jsonLdType": "SoftwareApplication"
+    },
+    "launchControls": {
+      "featureFlag": null,
+      "allowPublicNav": true,
+      "allowDirectory": true,
+      "allowSitemap": true
+    }
+  },
+  {
+    "id": "web-studio",
+    "name": "Web Studio",
+    "tagline": "Websites Worth Remembering.",
+    "description": "Custom-engineered websites, interactive web applications, and brand identities crafted without bloated templates or recurring SaaS lock-in.",
+    "category": "service",
+    "status": "available",
+    "visibility": "public",
+    "buildingId": "web-studio",
+    "characterId": "penny",
+    "interiorType": "bespoke",
+    "branding": {
+      "accentColor": "#f46b45",
+      "signageText": "WEB STUDIO",
+      "badgeLabel": "STUDIO",
+      "statusLabel": "ACCEPTING BUILDS"
+    },
+    "routing": {
+      "internalRoute": "/web",
+      "externalAppUrl": null,
+      "canonicalUrl": "https://lanzar.me/web",
+      "docsUrl": null
+    },
+    "pricing": {
+      "billingOperational": true,
+      "tiers": [
+        {
+          "name": "Landing Page",
+          "price": "$500",
+          "summary": "Custom responsive single-page launch site starting at $500."
+        },
+        {
+          "name": "Business Website",
+          "price": "$1,200",
+          "summary": "Multi-page custom-engineered website starting at $1,200."
+        },
+        {
+          "name": "Custom Solutions & Applications",
+          "price": "$5,000",
+          "summary": "Tailored web applications and digital systems starting at $5,000."
+        }
+      ]
+    },
+    "links": [
+      {
+        "label": "Schedule Free Briefing",
+        "href": "https://calendly.com/jonny-scott79/web-design-consultation",
+        "external": true
+      }
+    ],
+    "highlights": [
+      "Custom website design & web applications",
+      "Transparent flat-rate pricing ($500 / $1,200 / $5,000)",
+      "Built-in technical SEO & performance"
+    ],
+    "seo": {
+      "title": "LANZAR Web Studio | Websites Worth Remembering.",
+      "description": "Custom-engineered websites, web applications, and brand identities by LANZAR with transparent flat-rate pricing starting at $500.",
+      "indexable": true,
+      "jsonLdType": "ProfessionalService"
+    },
+    "launchControls": {
+      "featureFlag": null,
+      "allowPublicNav": true,
+      "allowDirectory": true,
+      "allowSitemap": true
+    }
+  },
+  {
+    "id": "lanzar-hq",
+    "name": "LANZAR Headquarters",
+    "tagline": "Story, Field Notes & Mission.",
+    "description": "Discover the veteran-owned Massachusetts technology company behind the planet — ten chapters of story, Field Notes essays, contact channels, and company policies.",
+    "category": "company",
+    "status": "available",
+    "visibility": "public",
+    "buildingId": "hq",
+    "characterId": "mina",
+    "interiorType": "bespoke",
+    "branding": {
+      "accentColor": "#f5c444",
+      "signageText": "LANZAR HQ",
+      "badgeLabel": "HQ",
+      "statusLabel": "OPEN"
+    },
+    "routing": {
+      "internalRoute": "/hq",
+      "externalAppUrl": null,
+      "canonicalUrl": "https://lanzar.me/hq",
+      "docsUrl": null
+    },
+    "links": [
+      {
+        "label": "Read Our Story",
+        "href": "/about/",
+        "external": false
+      },
+      {
+        "label": "Read Field Notes",
+        "href": "/blog.html",
+        "external": false
+      }
+    ],
+    "highlights": [
+      "The Future They Imagined (10 chapters)",
+      "7 Field Notes engineering essays",
+      "Direct founder contact & compliance archive"
+    ],
+    "seo": {
+      "title": "LANZAR Headquarters | Story, Field Notes & Mission",
+      "description": "Visit LANZAR Headquarters to explore our story, mission, Field Notes essays, and direct contact information.",
+      "indexable": true,
+      "jsonLdType": "Organization"
+    },
+    "launchControls": {
+      "featureFlag": null,
+      "allowPublicNav": true,
+      "allowDirectory": true,
+      "allowSitemap": true
+    }
+  },
+  {
+    "id": "lanzar-id",
+    "name": "LANZAR ID",
+    "tagline": "Multi-Tenant OIDC Authentication Server.",
+    "description": "Developer-facing multi-tenant OpenID Connect (OIDC) authentication infrastructure featuring automated RS256 JWKS key rotation, enforced PKCE S256, refresh-token rotation, and TOTP MFA.",
+    "category": "infrastructure",
+    "status": "available",
+    "visibility": "public",
+    "buildingId": "lanzar-id",
+    "characterId": "stella",
+    "interiorType": "bespoke",
+    "branding": {
+      "accentColor": "#38bdf8",
+      "signageText": "LANZAR ID",
+      "badgeLabel": "AUTH SERVER",
+      "statusLabel": "OIDC READY"
+    },
+    "routing": {
+      "internalRoute": "/id",
+      "externalAppUrl": "https://auth.lanzar.me",
+      "canonicalUrl": "https://lanzar.me/id",
+      "docsUrl": "https://auth.lanzar.me"
+    },
+    "pricing": {
+      "billingOperational": false,
+      "billingNotice": "Planned commercial pricing shown for evaluation. Live paid Stripe subscription checkout is pending final billing activation.",
+      "tiers": [
+        {
+          "name": "Developer",
+          "price": "$0/mo",
+          "summary": "3 apps · 1,000 MAU · SMS MFA off · Custom Domain off"
+        },
+        {
+          "name": "Launch",
+          "price": "$29.99/mo",
+          "summary": "10 apps · 10,000 MAU · SMS MFA on (per-message) · Custom Domain off"
+        },
+        {
+          "name": "Growth",
+          "price": "$99.99/mo",
+          "summary": "25 apps · 50,000 MAU · SMS MFA on · Custom Domain on"
+        },
+        {
+          "name": "Scale",
+          "price": "$299.99/mo",
+          "summary": "100 apps · 250,000 MAU · SMS MFA on · Custom Domain on"
+        },
+        {
+          "name": "Enterprise",
+          "price": "Custom",
+          "summary": "Up to 1,000 apps · 10,000,000 MAU · SMS MFA on · Custom Domain on"
+        }
+      ]
+    },
+    "links": [
+      {
+        "label": "Open LANZAR ID",
+        "href": "https://auth.lanzar.me",
+        "external": true
+      }
+    ],
+    "highlights": [
+      "Standard OIDC discovery & RS256 JWKS",
+      "Enforced S256 PKCE & replay-safe refresh rotation",
+      "Built-in RFC 6238 TOTP MFA"
+    ],
+    "seo": {
+      "title": "LANZAR ID | Multi-Tenant OIDC Authentication Server — LANZAR",
+      "description": "Developer-facing multi-tenant OIDC authentication infrastructure with PKCE S256, RS256 JWKS, TOTP MFA, and planned commercial tiers starting at $0/mo.",
+      "indexable": true,
+      "jsonLdType": "SoftwareApplication"
+    },
+    "launchControls": {
+      "featureFlag": null,
+      "allowPublicNav": true,
+      "allowDirectory": true,
+      "allowSitemap": true
+    }
+  },
+  {
+    "id": "threadline",
+    "name": "Threadline",
+    "tagline": "Offline Forensic Chat Timeline Engine.",
+    "description": "AI-assisted communication intelligence platform transforming SMS, WhatsApp, and HTML message archives into searchable, chronological evidence timelines.",
+    "category": "software",
+    "status": "beta",
+    "visibility": "public",
+    "buildingId": "threadline",
+    "characterId": "pete",
+    "interiorType": "reusable-facility",
+    "branding": {
+      "accentColor": "#38bdf8",
+      "signageText": "THREADLINE",
+      "badgeLabel": "ACTIVE DEV",
+      "statusLabel": "BETA"
+    },
+    "routing": {
+      "internalRoute": "/threadline",
+      "externalAppUrl": "https://threadline.lanzar.me",
+      "canonicalUrl": "https://lanzar.me/threadline",
+      "docsUrl": null
+    },
+    "links": [
+      {
+        "label": "Launch Threadline",
+        "href": "https://threadline.lanzar.me",
+        "external": true
+      }
+    ],
+    "highlights": [
+      "Offline-first SQLite WAL & FTS5 search",
+      "SMS, WhatsApp & HTML conversation imports",
+      "Chronological timeline intelligence"
+    ],
+    "seo": {
+      "title": "Threadline | Forensic Chat Timeline Engine — LANZAR",
+      "description": "Turn scattered SMS, WhatsApp, and HTML archives into searchable chronological timelines with Threadline by LANZAR.",
+      "indexable": true,
+      "jsonLdType": "SoftwareApplication"
+    },
+    "launchControls": {
+      "featureFlag": null,
+      "allowPublicNav": true,
+      "allowDirectory": true,
+      "allowSitemap": true
+    }
+  },
+  {
+    "id": "client-portal",
+    "name": "Client Portal",
+    "tagline": "Organization, Assets & Billing Hub.",
+    "description": "Unified client dashboard for managing organization details, multi-location directories, equipment registries (model, serial number, status), authorized users, and billing plans.",
+    "category": "platform",
+    "status": "available",
+    "visibility": "public",
+    "buildingId": "clients",
+    "characterId": null,
+    "interiorType": "reusable-facility",
+    "branding": {
+      "accentColor": "#38bdf8",
+      "signageText": "PORTAL",
+      "badgeLabel": "CLIENT HUB",
+      "statusLabel": "LIVE"
+    },
+    "routing": {
+      "internalRoute": "/clients",
+      "externalAppUrl": "https://portal.lanzar.me",
+      "canonicalUrl": "https://lanzar.me/clients",
+      "docsUrl": null
+    },
+    "pricing": {
+      "billingOperational": true,
+      "tiers": [
+        {
+          "name": "Homeowner Support Plan",
+          "price": "$49/mo",
+          "summary": "1 hour direct monthly support, PC & Mac, Wi-Fi, printers, priority remote help."
+        },
+        {
+          "name": "Small Business Support Plan",
+          "price": "$250/mo",
+          "summary": "2 hours direct monthly support, office network, Microsoft 365 / Google Workspace."
+        },
+        {
+          "name": "Full Admin Support Plan",
+          "price": "$500/mo",
+          "summary": "5 hours direct monthly support, firewall/server admin, backup monitoring."
+        }
+      ]
+    },
+    "links": [
+      {
+        "label": "Open Client Portal",
+        "href": "https://portal.lanzar.me",
+        "external": true
+      }
+    ],
+    "highlights": [
+      "Locations, equipment & authorized users registry",
+      "Stripe billing & customer portal",
+      "Secured by LANZAR ID with TOTP MFA"
+    ],
+    "seo": {
+      "title": "Operations Center | Client Portal & Support — LANZAR",
+      "description": "Access the LANZAR Client Portal for organization equipment, locations, billing plans, and Stella-guided Support Tickets.",
+      "indexable": true,
+      "jsonLdType": "WebPage"
+    },
+    "launchControls": {
+      "featureFlag": null,
+      "allowPublicNav": true,
+      "allowDirectory": true,
+      "allowSitemap": true
+    }
+  },
+  {
+    "id": "support-tickets",
+    "name": "Support Tickets",
+    "tagline": "Stella-Guided Diagnostic Helpdesk.",
+    "description": "Customer-aware 5-stage ticket intake powered by dynamic diagnostic trees for Managed IT Support, Web Services, and Threadline App Support.",
+    "category": "platform",
+    "status": "available",
+    "visibility": "public",
+    "buildingId": "clients",
+    "characterId": "stella",
+    "interiorType": "terminal-exhibit",
+    "branding": {
+      "accentColor": "#14b8a6",
+      "signageText": "TICKETS",
+      "badgeLabel": "HELPDESK",
+      "statusLabel": "LIVE"
+    },
+    "routing": {
+      "internalRoute": null,
+      "externalAppUrl": "https://tickets.lanzar.me",
+      "canonicalUrl": null,
+      "docsUrl": null
+    },
+    "links": [
+      {
+        "label": "Open Support Tickets",
+        "href": "https://tickets.lanzar.me",
+        "external": true
+      }
+    ],
+    "highlights": [
+      "Managed IT, Web Services & Threadline scopes",
+      "Asset- and location-filtered diagnostic trees",
+      "PKCE SSO authenticated by LANZAR ID"
+    ],
+    "seo": {
+      "title": "LANZAR Support Tickets",
+      "description": "Guided customer ticket intake for Managed IT, Web Services, and Threadline.",
+      "indexable": false,
+      "jsonLdType": "SoftwareApplication"
+    },
+    "launchControls": {
+      "featureFlag": null,
+      "allowPublicNav": false,
+      "allowDirectory": true,
+      "allowSitemap": false
+    }
+  },
+  {
+    "id": "lanzar-ai",
+    "name": "LANZAR AI",
+    "tagline": "Dual-Persona Engineering Intelligence.",
+    "description": "Character-driven AI workbench pairing Penny (Act -> Observe -> Adapt) and Pete (Understand -> Discuss -> Plan -> Act) with 3-tier memory and 8 canonical engineering instruments.",
+    "category": "software",
+    "status": "beta",
+    "visibility": "public",
+    "buildingId": "labs",
+    "characterId": "rusty",
+    "interiorType": "reusable-facility",
+    "branding": {
+      "accentColor": "#f5c444",
+      "signageText": "LABS",
+      "badgeLabel": "AI WORKBENCH",
+      "statusLabel": "BETA"
+    },
+    "routing": {
+      "internalRoute": "/labs",
+      "externalAppUrl": "https://ai.lanzar.me",
+      "canonicalUrl": "https://lanzar.me/labs",
+      "docsUrl": null
+    },
+    "links": [
+      {
+        "label": "Launch LANZAR AI",
+        "href": "https://ai.lanzar.me",
+        "external": true
+      }
+    ],
+    "highlights": [
+      "Dual-persona framework: Penny & Pete",
+      "Short-term, long-term & project-scoped memory",
+      "8 engineering tools incl. Equation Solver & Diagram Studio"
+    ],
+    "seo": {
+      "title": "LANZAR Labs | AI Workbench, Research & Prototypes — LANZAR",
+      "description": "Explore LANZAR Labs: LANZAR AI dual-persona workbench, ThermoPredict (WPI collaboration), and Stir My Coffee.",
+      "indexable": true,
+      "jsonLdType": "SoftwareApplication"
+    },
+    "launchControls": {
+      "featureFlag": null,
+      "allowPublicNav": true,
+      "allowDirectory": true,
+      "allowSitemap": true
+    }
+  },
+  {
+    "id": "thermopredict",
+    "name": "ThermoPredict",
+    "tagline": "AI Chemical Prediction Platform.",
+    "description": "AI-powered chemical prediction platform developed in collaboration with Worcester Polytechnic Institute (WPI).",
+    "category": "research",
+    "status": "beta",
+    "visibility": "public",
+    "buildingId": "labs",
+    "characterId": null,
+    "interiorType": "terminal-exhibit",
+    "branding": {
+      "accentColor": "#38bdf8",
+      "signageText": "WPI",
+      "badgeLabel": "BUILDING · WPI",
+      "statusLabel": "BUILDING"
+    },
+    "routing": {
+      "internalRoute": null,
+      "externalAppUrl": "https://predict.wpi.edu",
+      "canonicalUrl": null,
+      "docsUrl": null
+    },
+    "links": [
+      {
+        "label": "Visit ThermoPredict",
+        "href": "https://predict.wpi.edu",
+        "external": true
+      }
+    ],
+    "highlights": [
+      "Collaboration with Worcester Polytechnic Institute",
+      "AI-powered chemical prediction research"
+    ],
+    "seo": {
+      "title": "ThermoPredict — LANZAR Labs",
+      "description": "AI-powered chemical prediction platform developed in collaboration with WPI.",
+      "indexable": false,
+      "jsonLdType": "SoftwareApplication"
+    },
+    "launchControls": {
+      "featureFlag": null,
+      "allowPublicNav": false,
+      "allowDirectory": true,
+      "allowSitemap": false
+    }
+  },
+  {
+    "id": "stir-my-coffee",
+    "name": "Stir My Coffee™",
+    "tagline": "Don't enable bad coffee. Rate it.",
+    "description": "Community-powered coffee accountability platform built in Massachusetts tracking 19,000+ coffee shop locations nationwide with Patrol Map, Coffeenomics, and Patrol Rankings.",
+    "category": "software",
+    "status": "available",
+    "visibility": "public",
+    "buildingId": "labs",
+    "characterId": null,
+    "interiorType": "terminal-exhibit",
+    "branding": {
+      "accentColor": "#f46b45",
+      "signageText": "COFFEE",
+      "badgeLabel": "COMMUNITY APP",
+      "statusLabel": "LIVE"
+    },
+    "routing": {
+      "internalRoute": null,
+      "externalAppUrl": "https://stirmycoffee.com",
+      "canonicalUrl": null,
+      "docsUrl": null
+    },
+    "links": [
+      {
+        "label": "Explore Stir My Coffee",
+        "href": "https://stirmycoffee.com",
+        "external": true
+      }
+    ],
+    "highlights": [
+      "19,000+ coffee shop locations nationwide",
+      "Patrol Map, Coffeenomics & Android/Capacitor app",
+      "QCC Student of the Month feature (April 2026)"
+    ],
+    "seo": {
+      "title": "Stir My Coffee™ — LANZAR Labs",
+      "description": "Community-powered coffee accountability platform tracking 19,000+ coffee shops nationwide.",
+      "indexable": false,
+      "jsonLdType": "SoftwareApplication"
+    },
+    "launchControls": {
+      "featureFlag": null,
+      "allowPublicNav": false,
+      "allowDirectory": true,
+      "allowSitemap": false
+    }
+  },
+  {
+    "id": "managed-it",
+    "name": "Managed IT (Legacy)",
+    "tagline": "Home & Small Business IT Support.",
+    "description": "Standalone Managed IT and HomeNetHudson support service maintained independently from the main LANZAR mothership.",
+    "category": "service",
+    "status": "available",
+    "visibility": "public",
+    "buildingId": "hq",
+    "characterId": null,
+    "interiorType": "terminal-exhibit",
+    "branding": {
+      "accentColor": "#94a3b8",
+      "signageText": "IT",
+      "badgeLabel": "LEGACY SERVICE",
+      "statusLabel": "LIVE"
+    },
+    "routing": {
+      "internalRoute": null,
+      "externalAppUrl": "https://it.lanzar.me",
+      "canonicalUrl": null,
+      "docsUrl": null
+    },
+    "links": [
+      {
+        "label": "Visit Managed IT",
+        "href": "https://it.lanzar.me",
+        "external": true
+      }
+    ],
+    "highlights": [
+      "Standalone operation at it.lanzar.me",
+      "Workstation, Wi-Fi & small business support"
+    ],
+    "seo": {
+      "title": "LANZAR Managed IT",
+      "description": "Standalone Managed IT services at it.lanzar.me.",
+      "indexable": false,
+      "jsonLdType": "ProfessionalService"
+    },
+    "launchControls": {
+      "featureFlag": null,
+      "allowPublicNav": false,
+      "allowDirectory": true,
+      "allowSitemap": false
+    }
+  },
+  {
+    "id": "atom",
+    "name": "LANZAR ATOM",
+    "tagline": "Internal Growth Engine (Gated).",
+    "description": "Unreleased growth and marketing automation system kept strictly hidden behind feature flag gating until explicit launch approval.",
+    "category": "platform",
+    "status": "development",
+    "visibility": "hidden",
+    "buildingId": "atom",
+    "characterId": null,
+    "interiorType": "reusable-facility",
+    "branding": {
+      "accentColor": "#f46b45",
+      "signageText": "",
+      "badgeLabel": "INTERNAL",
+      "statusLabel": "DEVELOPMENT"
+    },
+    "routing": {
+      "internalRoute": null,
+      "externalAppUrl": null,
+      "canonicalUrl": null,
+      "docsUrl": null
+    },
+    "links": [],
+    "highlights": [],
+    "seo": {
+      "title": "",
+      "description": "",
+      "indexable": false,
+      "jsonLdType": "SoftwareApplication"
+    },
+    "launchControls": {
+      "featureFlag": "ATOM_ENABLED",
+      "allowPublicNav": false,
+      "allowDirectory": false,
+      "allowSitemap": false
+    }
+  },
+  {
+    "id": "lanzar-resume",
+    "name": "LANZAR Resume",
+    "tagline": "Unlisted Concept Project.",
+    "description": "Planned concept kept unlisted and excluded from public navigation, directory, and search indexing.",
+    "category": "software",
+    "status": "planned",
+    "visibility": "hidden",
+    "buildingId": "labs",
+    "characterId": null,
+    "interiorType": "terminal-exhibit",
+    "branding": {
+      "accentColor": "#94a3b8",
+      "signageText": "",
+      "badgeLabel": "PLANNED",
+      "statusLabel": "PLANNED"
+    },
+    "routing": {
+      "internalRoute": null,
+      "externalAppUrl": null,
+      "canonicalUrl": null,
+      "docsUrl": null
+    },
+    "links": [],
+    "highlights": [],
+    "seo": {
+      "title": "",
+      "description": "",
+      "indexable": false,
+      "jsonLdType": "SoftwareApplication"
+    },
+    "launchControls": {
+      "featureFlag": null,
+      "allowPublicNav": false,
+      "allowDirectory": false,
+      "allowSitemap": false
+    }
+  }
+]

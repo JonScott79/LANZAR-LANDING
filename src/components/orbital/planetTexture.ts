@@ -77,6 +77,7 @@ export const LANDMARK_SITES = {
   launchFacility: { lat: -8, lon: 56 },
   designStudio: { lat: 4, lon: -24 },
   operationsCenter: { lat: -22, lon: 12 },
+  labsFacility: { lat: -8, lon: -40 },
   marketingComplex: { lat: 14, lon: 142 },
   backObservatory: { lat: -8, lon: -132 },
   monorailStart: { lat: 16, lon: -4 },

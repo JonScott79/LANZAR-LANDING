@@ -6,14 +6,19 @@
 */
 
 import { Link } from 'react-router-dom';
+import { resolveWorldRoute } from '../config/routes';
+import { RouteMetadata } from '../seo/RouteMetadata';
 
 // =====================================
 // Component
 // =====================================
 
 export function WebStudioPage() {
+  const route = resolveWorldRoute('/web');
+
   return (
     <main className="studio-page" aria-label="LANZAR Web Studio">
+      <RouteMetadata seo={route.seo} />
       <header className="world-nav" role="banner">
         <div className="world-nav-left">
           <Link className="hud-brand" to="/" aria-label="Return to LANZAR World">

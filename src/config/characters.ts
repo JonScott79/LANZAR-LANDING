@@ -142,7 +142,7 @@ export const LANZAR_CHARACTERS: Record<CharacterId, CharacterProfile> = {
     name: 'Rusty',
     displayName: 'Rusty',
     role: 'Labs & Roaming Field Engineer',
-    assignedBuildingId: null,
+    assignedBuildingId: 'labs',
     behavior: 'roaming',
     portraitUrl: '/assets/characters/Rusty/rusty-headshot.png',
     referenceArtUrl: 'C:/Projects/lanzar/_images/characters/Rusty/rusty-001.png',
@@ -156,6 +156,7 @@ export const LANZAR_CHARACTERS: Record<CharacterId, CharacterProfile> = {
     exteriorGreeting:
       'Hey! Just tuning the monorail relays and testing a new prototype — come check out what’s running in Labs!',
     roamingWaypoints: [
+      { label: 'LANZAR Labs', lat: -8, lon: -40 },
       { label: 'Monorail Bay', lat: 12, lon: 18 },
       { label: 'Launch Complex', lat: -6, lon: 50 },
       { label: 'Observatory Terrace', lat: 38, lon: -28 },

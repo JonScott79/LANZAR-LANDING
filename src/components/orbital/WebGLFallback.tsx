@@ -11,12 +11,15 @@
 */
 
 import React from 'react';
+import { getDirectoryProducts } from '../../config/products';
 
 // =====================================
 // Static Fallback Presentation
 // =====================================
 
 export function WebGLFallback({ message }: { message?: string }) {
+  const products = getDirectoryProducts().filter((p) => p.routing.internalRoute);
+
   return (
     <div className="webgl-fallback" role="region" aria-label="LANZAR Orbital Emblem">
       <svg
@@ -69,6 +72,15 @@ export function WebGLFallback({ message }: { message?: string }) {
         {message ??
           'Interactive 3D view requires WebGL. You can still explore LANZAR destinations directly.'}
       </p>
+      <nav className="webgl-fallback-links" aria-label="LANZAR Destinations">
+        {products.map((p) => (
+          <a key={p.id} href={p.routing.internalRoute!}>
+            {p.name}
+          </a>
+        ))}
+        <a href="/about/">About LANZAR</a>
+        <a href="/blog.html">Field Notes</a>
+      </nav>
     </div>
   );
 }

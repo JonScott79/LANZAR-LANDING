@@ -17,6 +17,7 @@ import * as THREE from 'three';
 import {
   PLANET_RADIUS,
   getSurfaceTransform,
+  latLonToVector3,
   sampleGreatCircleArc
 } from './orbitMath';
 import { LANDMARK_SITES } from './planetTexture';
@@ -638,6 +639,296 @@ function MarketingComplexModel({ active }: { active: boolean }) {
 }
 
 // =====================================
+// 8. LANZAR Labs — Atomic Age R&D Workshop
+// =====================================
+
+function LabsFacilityModel({
+  reducedMotion,
+  active
+}: {
+  reducedMotion: boolean;
+  active: boolean;
+}) {
+  const coreRef = useRef<THREE.MeshStandardMaterial>(null);
+  const coilRef = useRef<THREE.Group>(null);
+
+  useFrame((state) => {
+    if (coreRef.current) {
+      const pulse = reducedMotion
+        ? 1
+        : 0.8 + 0.35 * (0.5 + 0.5 * Math.sin(state.clock.elapsedTime * 2.6));
+      coreRef.current.emissiveIntensity = pulse * (active ? 2.8 : 1.45);
+    }
+    if (!reducedMotion && coilRef.current) {
+      coilRef.current.rotation.y += 0.012;
+    }
+  });
+
+  return (
+    <group>
+      {/* Stepped terrace plinth */}
+      <mesh position={[0, 0.03, 0]}>
+        <cylinderGeometry args={[0.31, 0.36, 0.07, 20]} />
+        <meshStandardMaterial color="#e6dcc8" roughness={0.72} />
+      </mesh>
+      {/* Split-level rounded cream laboratory bay */}
+      <mesh position={[-0.08, 0.115, -0.02]}>
+        <boxGeometry args={[0.34, 0.12, 0.24]} />
+        <meshStandardMaterial color="#fbf7ee" roughness={0.5} />
+      </mesh>
+      {/* Curved skylight roof */}
+      <mesh position={[-0.08, 0.175, -0.02]} rotation={[0, 0, Math.PI / 2]}>
+        <cylinderGeometry args={[0.095, 0.095, 0.34, 14, 1, false, 0, Math.PI]} />
+        <meshStandardMaterial color="#162c44" roughness={0.35} metalness={0.35} />
+      </mesh>
+      <mesh position={[-0.08, 0.22, -0.02]}>
+        <boxGeometry args={[0.28, 0.02, 0.06]} />
+        <meshStandardMaterial
+          color="#fde68a"
+          emissive="#f5c444"
+          emissiveIntensity={active ? 2.6 : 1.3}
+        />
+      </mesh>
+      {/* Front workshop window strip */}
+      <mesh position={[-0.08, 0.11, 0.102]}>
+        <boxGeometry args={[0.26, 0.048, 0.012]} />
+        <meshStandardMaterial
+          color="#7dd3fc"
+          emissive="#38bdf8"
+          emissiveIntensity={active ? 2.4 : 1.1}
+        />
+      </mesh>
+
+      {/* Glowing amber/teal containment cylinder with rotating brass coils */}
+      <group position={[0.16, 0.065, 0.02]}>
+        <mesh position={[0, 0.025, 0]}>
+          <cylinderGeometry args={[0.115, 0.125, 0.05, 16]} />
+          <meshStandardMaterial color="#162c44" roughness={0.4} metalness={0.4} />
+        </mesh>
+        <mesh position={[0, 0.16, 0]}>
+          <cylinderGeometry args={[0.072, 0.072, 0.24, 16]} />
+          <meshStandardMaterial
+            ref={coreRef}
+            color="#5eead4"
+            emissive="#14b8a6"
+            emissiveIntensity={1.45}
+            roughness={0.18}
+          />
+        </mesh>
+        <group ref={coilRef} position={[0, 0.16, 0]}>
+          {[-0.065, 0, 0.065].map((y) => (
+            <mesh key={y} position={[0, y, 0]} rotation={[Math.PI / 2, 0, 0]}>
+              <torusGeometry args={[0.095, 0.01, 8, 22]} />
+              <meshStandardMaterial color="#f5c444" metalness={0.65} roughness={0.25} />
+            </mesh>
+          ))}
+        </group>
+        <mesh position={[0, 0.295, 0]}>
+          <cylinderGeometry args={[0.095, 0.11, 0.04, 16]} />
+          <meshStandardMaterial color="#f46b45" roughness={0.38} />
+        </mesh>
+        {/* Rooftop telemetry antenna */}
+        <mesh position={[0, 0.4, 0]}>
+          <cylinderGeometry args={[0.006, 0.011, 0.18, 8]} />
+          <meshStandardMaterial color="#e2e8f0" metalness={0.55} />
+        </mesh>
+        <mesh position={[0, 0.5, 0]}>
+          <sphereGeometry args={[0.022, 10, 10]} />
+          <meshStandardMaterial
+            color="#fef08a"
+            emissive="#f5c444"
+            emissiveIntensity={active ? 3.0 : 1.7}
+          />
+        </mesh>
+      </group>
+    </group>
+  );
+}
+
+// =====================================
+// Living World Ambience — Coastal Bay Lighthouse & Ferry
+// =====================================
+
+function HarborLife({ reducedMotion }: { reducedMotion: boolean }) {
+  const beaconRef = useRef<THREE.Group>(null);
+  const ferryRef = useRef<THREE.Group>(null);
+  const phaseRef = useRef(0.35);
+
+  useFrame((_, delta) => {
+    if (beaconRef.current && !reducedMotion) {
+      beaconRef.current.rotation.y += Math.min(delta, 0.05) * 1.4;
+    }
+    if (!ferryRef.current) return;
+    if (!reducedMotion) {
+      phaseRef.current += Math.min(delta, 0.05) * 0.26;
+    }
+    const t = phaseRef.current;
+    // Gentle elliptical loop inside the bright teal bay under the elevated monorail
+    const lat = 4 + Math.sin(t) * 6.5;
+    const lon = 22 + Math.cos(t) * 9.5;
+    const nextLat = 4 + Math.sin(t + 0.05) * 6.5;
+    const nextLon = 22 + Math.cos(t + 0.05) * 9.5;
+
+    const pos = latLonToVector3(lat, lon, PLANET_RADIUS + 0.02);
+    const nextPos = latLonToVector3(nextLat, nextLon, PLANET_RADIUS + 0.02);
+    const normal = pos.clone().normalize();
+    const forward = nextPos.clone().sub(pos).normalize();
+    const right = new THREE.Vector3().crossVectors(normal, forward).normalize();
+    const trueUp = new THREE.Vector3().crossVectors(forward, right).normalize();
+    const basis = new THREE.Matrix4().makeBasis(right, trueUp, forward);
+
+    ferryRef.current.position.copy(pos);
+    ferryRef.current.quaternion.setFromRotationMatrix(basis);
+  });
+
+  return (
+    <group>
+      {/* Mid-century cream-and-coral headland lighthouse */}
+      <SurfaceMount lat={2} lon={36} embed={0.02} scale={0.92}>
+        <mesh position={[0, 0.03, 0]}>
+          <cylinderGeometry args={[0.085, 0.105, 0.06, 14]} />
+          <meshStandardMaterial color="#e6dcc8" roughness={0.78} />
+        </mesh>
+        <mesh position={[0, 0.12, 0]}>
+          <cylinderGeometry args={[0.038, 0.056, 0.15, 14]} />
+          <meshStandardMaterial color="#fbf7ee" roughness={0.45} />
+        </mesh>
+        <mesh position={[0, 0.14, 0]}>
+          <cylinderGeometry args={[0.044, 0.051, 0.042, 14]} />
+          <meshStandardMaterial color="#f46b45" roughness={0.42} />
+        </mesh>
+        <mesh position={[0, 0.215, 0]}>
+          <cylinderGeometry args={[0.036, 0.036, 0.042, 12]} />
+          <meshStandardMaterial
+            color="#fef08a"
+            emissive="#f5c444"
+            emissiveIntensity={2.3}
+          />
+        </mesh>
+        <mesh position={[0, 0.25, 0]}>
+          <coneGeometry args={[0.046, 0.04, 12]} />
+          <meshStandardMaterial color="#f46b45" roughness={0.4} />
+        </mesh>
+        <group ref={beaconRef} position={[0, 0.215, 0]}>
+          <mesh position={[0.11, 0, 0]} rotation={[0, 0, -Math.PI / 2]}>
+            <coneGeometry args={[0.032, 0.2, 10, 1, true]} />
+            <meshBasicMaterial
+              color="#fef08a"
+              transparent
+              opacity={0.22}
+              side={THREE.DoubleSide}
+              depthWrite={false}
+            />
+          </mesh>
+        </group>
+      </SurfaceMount>
+
+      {/* Automated cream-and-teal harbor ferry cruising the bay */}
+      <group ref={ferryRef}>
+        <mesh position={[0, 0.015, 0]} rotation={[Math.PI / 2, 0, 0]}>
+          <capsuleGeometry args={[0.024, 0.075, 6, 10]} />
+          <meshStandardMaterial color="#fbf7ee" roughness={0.35} />
+        </mesh>
+        <mesh position={[0, 0.02, 0]}>
+          <boxGeometry args={[0.052, 0.012, 0.088]} />
+          <meshStandardMaterial color="#14b8a6" roughness={0.4} />
+        </mesh>
+        <mesh position={[0, 0.038, -0.005]}>
+          <boxGeometry args={[0.034, 0.024, 0.052]} />
+          <meshStandardMaterial color="#fbf7ee" roughness={0.38} />
+        </mesh>
+        <mesh position={[0, 0.042, 0.022]}>
+          <boxGeometry args={[0.028, 0.01, 0.006]} />
+          <meshStandardMaterial
+            color="#fef08a"
+            emissive="#f5c444"
+            emissiveIntensity={2.0}
+          />
+        </mesh>
+      </group>
+    </group>
+  );
+}
+
+// =====================================
+// Living World Ambience — Low-Altitude Equatorial Aero-Speeder
+// =====================================
+
+function AeroSpeeder({ reducedMotion }: { reducedMotion: boolean }) {
+  const craftRef = useRef<THREE.Group>(null);
+  const angleRef = useRef(0.9);
+  const altitude = PLANET_RADIUS + 0.34;
+  const tiltQuat = useMemo(
+    () => new THREE.Quaternion().setFromEuler(new THREE.Euler(0.24, 0, 0.28)),
+    []
+  );
+
+  useFrame((_, delta) => {
+    if (!craftRef.current) return;
+    if (!reducedMotion) {
+      angleRef.current += Math.min(delta, 0.05) * 0.28;
+    }
+    const a = angleRef.current;
+    const pos = new THREE.Vector3(
+      Math.cos(a) * altitude,
+      Math.sin(a * 2) * 0.06,
+      Math.sin(a) * altitude
+    ).applyQuaternion(tiltQuat);
+    const tangent = new THREE.Vector3(
+      -Math.sin(a) * altitude,
+      Math.cos(a * 2) * 0.12,
+      Math.cos(a) * altitude
+    )
+      .applyQuaternion(tiltQuat)
+      .normalize();
+    const normal = pos.clone().normalize();
+    const right = new THREE.Vector3().crossVectors(normal, tangent).normalize();
+    const trueUp = new THREE.Vector3().crossVectors(tangent, right).normalize();
+    const basis = new THREE.Matrix4().makeBasis(right, trueUp, tangent);
+
+    craftRef.current.position.copy(pos);
+    craftRef.current.quaternion.setFromRotationMatrix(basis);
+  });
+
+  return (
+    <group ref={craftRef}>
+      <mesh rotation={[Math.PI / 2, 0, 0]}>
+        <capsuleGeometry args={[0.022, 0.11, 6, 10]} />
+        <meshStandardMaterial color="#e2e8f0" metalness={0.55} roughness={0.22} />
+      </mesh>
+      <mesh position={[0, 0, -0.015]}>
+        <boxGeometry args={[0.105, 0.008, 0.036]} />
+        <meshStandardMaterial color="#14b8a6" metalness={0.3} roughness={0.35} />
+      </mesh>
+      <mesh position={[0, 0.018, 0.01]}>
+        <boxGeometry args={[0.026, 0.016, 0.048]} />
+        <meshStandardMaterial
+          color="#7dd3fc"
+          emissive="#38bdf8"
+          emissiveIntensity={1.6}
+        />
+      </mesh>
+      <mesh position={[0, 0, 0.072]}>
+        <sphereGeometry args={[0.013, 8, 8]} />
+        <meshStandardMaterial
+          color="#fef08a"
+          emissive="#f5c444"
+          emissiveIntensity={2.6}
+        />
+      </mesh>
+      <mesh position={[0, 0, -0.082]}>
+        <sphereGeometry args={[0.016, 8, 8]} />
+        <meshStandardMaterial
+          color="#7dd3fc"
+          emissive="#38bdf8"
+          emissiveIntensity={2.4}
+        />
+      </mesh>
+    </group>
+  );
+}
+
+// =====================================
 // Ambient Elevated Monorail Arc + Shuttle
 // =====================================
 
@@ -1014,6 +1305,22 @@ export function PlanetArchitecture({
             )}
           </>
         );
+      case 'labsFacility':
+        return (
+          <>
+            <LabsFacilityModel reducedMotion={reducedMotion} active={active} />
+            {enabled && (
+              <BuildingSignage
+                text={config.signageText}
+                accentColor={config.accentColor}
+                active={active}
+                position={[-0.04, 0.33, 0.28]}
+                width={0.38}
+                height={0.115}
+              />
+            )}
+          </>
+        );
     }
   };
 
@@ -1053,6 +1360,8 @@ export function PlanetArchitecture({
       </SurfaceMount>
 
       <MonorailSystem reducedMotion={reducedMotion} />
+      <HarborLife reducedMotion={reducedMotion} />
+      <AeroSpeeder reducedMotion={reducedMotion} />
 
       {MINI_WORLD_PROPS.map((spec, idx) => (
         <MiniProp key={idx} spec={spec} />

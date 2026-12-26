@@ -113,18 +113,21 @@ function SceneRig({
     introTlRef.current?.kill();
     flyTweenRef.current?.kill();
     userInteractedRef.current = false;
-    hadFocusRef.current = false;
+    hadFocusRef.current = Boolean(focusedId);
 
-    if (reducedMotion) {
+    // Skip intro animation when reduced-motion is active or when booting directly onto a deep-linked building
+    if (reducedMotion || focusedId) {
       introState.current.planetScale = 1;
       introState.current.planetIntroSpin = 0;
       orbitState.current.theta = 0.85;
       orbitState.current.introReveal = 1;
       orbitState.current.rocketScale = 1;
-      camera.position.set(0, restY, restZ);
-      if (controlsRef.current) {
-        controlsRef.current.target.set(0, 0, 0);
-        controlsRef.current.update();
+      if (!focusedId) {
+        camera.position.set(0, restY, restZ);
+        if (controlsRef.current) {
+          controlsRef.current.target.set(0, 0, 0);
+          controlsRef.current.update();
+        }
       }
       introDoneRef.current = true;
       return;
@@ -215,10 +218,14 @@ function SceneRig({
   // Spherical Camera Fly-To Transition
   // =====================================
   useEffect(() => {
-    const controls = controlsRef.current;
-    if (!controls) return;
+    let rafId = 0;
 
-    const startFly = (endPos: THREE.Vector3, endTarget: THREE.Vector3, duration: number) => {
+    const startFly = (
+      controls: OrbitControlsImpl,
+      endPos: THREE.Vector3,
+      endTarget: THREE.Vector3,
+      duration: number
+    ) => {
       flyTweenRef.current?.kill();
       introTlRef.current?.kill();
       introDoneRef.current = true;
@@ -270,42 +277,62 @@ function SceneRig({
     if (focusedId) {
       hadFocusRef.current = true;
       userInteractedRef.current = true;
-      const landmarkGroup = landmarkGroupRefs.current[focusedId];
-      if (!landmarkGroup) return;
 
-      if (worldParallaxRef.current) {
-        worldParallaxRef.current.rotation.set(0, 0, 0);
-        worldParallaxRef.current.updateMatrixWorld(true);
-      }
-      const pWorld = new THREE.Vector3();
-      landmarkGroup.getWorldPosition(pWorld);
-      const nWorld = pWorld.clone().normalize();
+      let attempts = 0;
+      const tryFly = () => {
+        const controls = controlsRef.current;
+        const landmarkGroup = landmarkGroupRefs.current[focusedId];
+        if (!controls || !landmarkGroup) {
+          if (attempts < 12) {
+            attempts += 1;
+            rafId = requestAnimationFrame(tryFly);
+          }
+          return;
+        }
 
-      // Use the landmark's local +Z axis (front doorway/signage side) so the camera frames
-      // the building entrance, physical signage, and character at an inviting hero 3/4 angle
-      const lmQuat = new THREE.Quaternion();
-      landmarkGroup.getWorldQuaternion(lmQuat);
-      const frontDir = new THREE.Vector3(0, 0, 1).applyQuaternion(lmQuat).normalize();
-      const rightDir = new THREE.Vector3(1, 0, 0).applyQuaternion(lmQuat).normalize();
+        if (worldParallaxRef.current) {
+          worldParallaxRef.current.rotation.set(0, 0, 0);
+          worldParallaxRef.current.updateMatrixWorld(true);
+        }
+        const pWorld = new THREE.Vector3();
+        landmarkGroup.getWorldPosition(pWorld);
+        const nWorld = pWorld.clone().normalize();
 
-      const camDir = frontDir
-        .clone()
-        .multiplyScalar(0.72)
-        .addScaledVector(nWorld, 0.56)
-        .addScaledVector(rightDir, isCompact ? 0.14 : 0.34)
-        .normalize();
+        // Use the landmark's local +Z axis (front doorway/signage side) so the camera frames
+        // the building entrance, physical signage, and character at an inviting hero 3/4 angle
+        const lmQuat = new THREE.Quaternion();
+        landmarkGroup.getWorldQuaternion(lmQuat);
+        const frontDir = new THREE.Vector3(0, 0, 1).applyQuaternion(lmQuat).normalize();
+        const rightDir = new THREE.Vector3(1, 0, 0).applyQuaternion(lmQuat).normalize();
 
-      const focusDist = isCompact ? 5.15 : 4.25;
-      const endPos = pWorld.clone().addScaledVector(camDir, focusDist - 2.02);
-      const endTarget = pWorld.clone().addScaledVector(nWorld, 0.22);
+        const camDir = frontDir
+          .clone()
+          .multiplyScalar(0.72)
+          .addScaledVector(nWorld, 0.56)
+          .addScaledVector(rightDir, isCompact ? 0.14 : 0.34)
+          .normalize();
 
-      startFly(endPos, endTarget, 1.05);
+        const focusDist = isCompact ? 5.15 : 4.25;
+        const endPos = pWorld.clone().addScaledVector(camDir, focusDist - 2.02);
+        const endTarget = pWorld.clone().addScaledVector(nWorld, 0.22);
+
+        startFly(controls, endPos, endTarget, 1.05);
+      };
+
+      tryFly();
     } else if (hadFocusRef.current) {
       hadFocusRef.current = false;
-      const endPos = new THREE.Vector3(0, restY, restZ);
-      const endTarget = new THREE.Vector3(0, 0, 0);
-      startFly(endPos, endTarget, 0.95);
+      const controls = controlsRef.current;
+      if (controls) {
+        const endPos = new THREE.Vector3(0, restY, restZ);
+        const endTarget = new THREE.Vector3(0, 0, 0);
+        startFly(controls, endPos, endTarget, 0.95);
+      }
     }
+
+    return () => {
+      if (rafId) cancelAnimationFrame(rafId);
+    };
   }, [focusedId, camera, isCompact, reducedMotion, restY, restZ]);
 
   // =====================================

@@ -18,6 +18,8 @@ import type { BuildingConfig, ExplorationLevel } from '../../config/buildings';
 interface WorldNavigationProps {
   level: ExplorationLevel;
   selectedBuilding: BuildingConfig | null;
+  directoryOpen: boolean;
+  onToggleDirectory: () => void;
   onReturnToWorld: () => void;
   onExitInterior: () => void;
   onEnterInterior: (buildingId: string) => void;
@@ -31,6 +33,8 @@ interface WorldNavigationProps {
 export function WorldNavigation({
   level,
   selectedBuilding,
+  directoryOpen,
+  onToggleDirectory,
   onReturnToWorld,
   onExitInterior,
   onEnterInterior,
@@ -88,6 +92,15 @@ export function WorldNavigation({
       </div>
 
       <div className="world-nav-actions">
+        <button
+          type="button"
+          className={`nav-pill-btn ${directoryOpen ? 'is-accent' : ''}`}
+          aria-pressed={directoryOpen}
+          onClick={onToggleDirectory}
+        >
+          Directory
+        </button>
+
         {level === 'world' && (
           <>
             <a className="nav-pill-link" href="/blog.html">

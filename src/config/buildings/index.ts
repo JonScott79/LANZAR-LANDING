@@ -18,7 +18,10 @@ import { PYTHOS_BUILDING } from './pythos';
 import { THREADLINE_BUILDING } from './threadline';
 import { LANZAR_ID_BUILDING } from './lanzar-id';
 import { CLIENTS_BUILDING } from './clients';
+import { LABS_BUILDING } from './labs';
 import { ATOM_BUILDING } from './atom';
+import { getAllCharacters } from '../characters';
+import { PRODUCT_REGISTRY, validateProductRegistry } from '../products';
 
 // =====================================
 // Registry
@@ -31,8 +34,22 @@ export const ALL_BUILDINGS: BuildingConfig[] = [
   THREADLINE_BUILDING,
   LANZAR_ID_BUILDING,
   CLIENTS_BUILDING,
+  LABS_BUILDING,
   ATOM_BUILDING
 ];
+
+// Validate Product Registry references & zero-leak invariants during development
+if (import.meta.env.DEV) {
+  const issues = validateProductRegistry(
+    PRODUCT_REGISTRY,
+    ALL_BUILDINGS.map((b) => b.id),
+    getAllCharacters().map((c) => c.id)
+  );
+  for (const issue of issues) {
+    const logger = issue.severity === 'error' ? console.error : console.warn;
+    logger(`[ProductRegistry:${issue.rule}] (${issue.productId}) ${issue.message}`);
+  }
+}
 
 export { LANZAR_CHARACTERS, getAllCharacters, getCharacterById } from '../characters';
 export type { BuildingConfig, InteriorObjectConfig, ExplorationLevel } from './types';
