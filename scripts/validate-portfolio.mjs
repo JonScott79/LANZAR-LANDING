@@ -45,7 +45,9 @@ const FORBIDDEN_LEAK_TERMS = [
   'LANZAR Disk Cleanup',
   '/atom',
   'signInWithCustomToken',
-  'lanzar-95ae3'
+  'lanzar-95ae3',
+  'MF-LOGP',
+  'threadline.railway.internal'
 ];
 
 // =====================================
@@ -419,12 +421,81 @@ for (const chk of lanzarIdChecks) {
   }
 }
 
+// Verify Phase 1G prerendered routes (Threadline, Operations Center, LANZAR Labs)
+const phase1gChecks = [
+  {
+    file: 'threadline/engine/index.html',
+    canonical: 'https://lanzar.me/threadline/engine',
+    mustInclude: ['SQLite', 'FTS5', 'WhatsApp', 'https://threadline.lanzar.me']
+  },
+  {
+    file: 'threadline/cases/index.html',
+    canonical: 'https://lanzar.me/threadline/cases',
+    mustInclude: ['.tl', 'SHA-256', 'PDF', 'JSON']
+  },
+  {
+    file: 'threadline/launch/index.html',
+    canonical: 'https://lanzar.me/threadline/launch',
+    mustInclude: ['v0.3.0', 'https://threadline.lanzar.me']
+  },
+  {
+    file: 'clients/portal/index.html',
+    canonical: 'https://lanzar.me/clients/portal',
+    mustInclude: ['https://portal.lanzar.me', 'Equipment', 'LANZAR ID']
+  },
+  {
+    file: 'support/index.html',
+    canonical: 'https://lanzar.me/support',
+    mustInclude: ['https://tickets.lanzar.me', 'Managed IT Support', 'Web Services', 'Threadline App Support']
+  },
+  {
+    file: 'clients/it-plans/index.html',
+    canonical: 'https://lanzar.me/clients/it-plans',
+    mustInclude: ['$49/mo', '$250/mo', '$500/mo', '$150/hr', 'https://it.lanzar.me']
+  },
+  {
+    file: 'labs/ai/index.html',
+    canonical: 'https://lanzar.me/labs/ai',
+    mustInclude: ['https://ai.lanzar.me', 'Penelope', 'Peter', 'Equation Solver', 'Diagram Studio']
+  },
+  {
+    file: 'labs/thermopredict/index.html',
+    canonical: 'https://lanzar.me/labs/thermopredict',
+    mustInclude: ['Worcester Polytechnic Institute', 'BUILDING', 'https://predict.wpi.edu']
+  },
+  {
+    file: 'labs/stir-my-coffee/index.html',
+    canonical: 'https://lanzar.me/labs/stir-my-coffee',
+    mustInclude: ['19,000+', 'https://stirmycoffee.com', 'Patrol Map', 'April 2026']
+  }
+];
+
+for (const chk of phase1gChecks) {
+  const f = path.join(DIST_DIR, chk.file);
+  if (!fs.existsSync(f)) {
+    errors.push(`[p1g-route-html] Missing prerendered Phase 1G page: dist/${chk.file}`);
+    continue;
+  }
+  const html = fs.readFileSync(f, 'utf8');
+  if (!html.includes(`rel="canonical" href="${chk.canonical}"`)) {
+    errors.push(`[p1g-canonical] dist/${chk.file} missing canonical ${chk.canonical}`);
+  }
+  if (!html.includes('<h1>')) {
+    errors.push(`[p1g-h1] dist/${chk.file} missing semantic <h1>`);
+  }
+  for (const token of chk.mustInclude) {
+    if (!html.includes(token)) {
+      errors.push(`[p1g-content] dist/${chk.file} missing expected content "${token}"`);
+    }
+  }
+}
+
 const sitemapPath = path.join(ROOT_DIR, 'public', 'sitemap.xml');
 if (fs.existsSync(sitemapPath)) {
   const sm = fs.readFileSync(sitemapPath, 'utf8');
   const locCount = (sm.match(/<loc>/g) ?? []).length;
-  if (locCount !== 42) {
-    errors.push(`[sitemap-count] Expected 42 canonical URLs in public/sitemap.xml, found ${locCount}`);
+  if (locCount !== 51) {
+    errors.push(`[sitemap-count] Expected 51 canonical URLs in public/sitemap.xml, found ${locCount}`);
   }
   for (const term of FORBIDDEN_LEAK_TERMS) {
     if (sm.toLowerCase().includes(term.toLowerCase())) {

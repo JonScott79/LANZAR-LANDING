@@ -1,0 +1,337 @@
+{
+  "threadline": {
+    "eyebrow": "THREADLINE // COMMUNICATIONS & TIMELINE FACILITY",
+    "headline": "Threadline",
+    "tagline": "Every Conversation Has a Timeline.",
+    "status": "BETA · v0.3.0",
+    "intro": "Offline-first communication intelligence and forensic chat timeline engine powered by local SQLite WAL and FTS5 search.",
+    "primaryAppUrl": "https://threadline.lanzar.me",
+    "engine": {
+      "route": "/threadline/engine",
+      "canonicalUrl": "https://lanzar.me/threadline/engine",
+      "seoTitle": "Timeline Engine & Parsers | Threadline — LANZAR",
+      "seoDescription": "Local-first Node.js/React and SQLite WAL + FTS5 communication timeline engine supporting SMS/MMS XML, WhatsApp, HTML, RFC 5322 Email/MBOX, and ZIP archives.",
+      "heading": "Timeline Engine & Parsers",
+      "lead": "Every exported communication source is normalized into a single chronological SQLite database running locally with WAL persistence and FTS5 full-text search.",
+      "architecture": [
+        {
+          "title": "Local-First SQLite Storage",
+          "detail": "Powered by SQLite (better-sqlite3) in Write-Ahead Logging (WAL) mode with FTS5 full-text indexing so message histories remain fast, private, and searchable offline."
+        },
+        {
+          "title": "Canonical Conversation Continuity",
+          "detail": "Resolves two-way and multi-party exchanges by canonical counterparty pairing rather than fracturing threads by sender, preserving intact dialogue timelines."
+        },
+        {
+          "title": "Deterministic Ingestion Safety",
+          "detail": "Enforces a 500MB file upload limit, Zip-Slip path traversal prevention, size limits inside nested archives, and deterministic temporary file cleanup."
+        },
+        {
+          "title": "Normalized Audit Schema",
+          "detail": "Structured relational tables track threadlines, conversations, participants, normalized messages, timeline_events, and import provenance records."
+        }
+      ],
+      "parsers": [
+        {
+          "format": "SMS Backup & Restore (.xml)",
+          "detail": "Correctly maps sent vs. received SMS direction and parses MMS text parts, media attachments, and recipient groups."
+        },
+        {
+          "format": "WhatsApp Exports (.txt)",
+          "detail": "Supports Android and iOS text exports with 12h/24h timestamps, multiline continuations, media annotations, and system-event filtering."
+        },
+        {
+          "format": "HTML Conversation Exports (.html)",
+          "detail": "Parses exported HTML chat logs and tables into uniform message and conversation records."
+        },
+        {
+          "format": "RFC 5322 Email & MBOX (.eml / .mbox)",
+          "detail": "Performs RFC 2047 MIME header decoding, multipart text/plain and text/html body extraction, and MBOX archive traversal."
+        },
+        {
+          "format": "ZIP Container Archives (.zip)",
+          "detail": "Automatically extracts and routes nested supported exports with strict Zip-Slip path traversal defense and size safeguards."
+        }
+      ]
+    },
+    "cases": {
+      "route": "/threadline/cases",
+      "canonicalUrl": "https://lanzar.me/threadline/cases",
+      "seoTitle": "Portable .tl Case Files & Evidence Export | Threadline — LANZAR",
+      "seoDescription": "Self-contained portable .tl SQLite case files with SHA-256 checksum manifests, timeline range drag-selection, and tamper-evident PDF or JSON evidence exports.",
+      "heading": "Portable .tl Case Files & Exports",
+      "lead": "Package an entire investigation into a single portable .tl SQLite file verified by SHA-256 checksums, inspect cross-conversation intervals, and export tamper-evident evidence reports.",
+      "capabilities": [
+        {
+          "title": "Portable .tl Case Packages",
+          "detail": "Self-contained SQLite case packages bundling conversations, messages, participants, and timeline events alongside a cryptographic case_manifest."
+        },
+        {
+          "title": "SHA-256 Tamper Verification",
+          "detail": "Every .tl manifest carries SHA-256 checksums verified when importing or reopening a case so modifications are surfaced immediately."
+        },
+        {
+          "title": "SELECT RANGE Timeline Selection",
+          "detail": "Interactive drag-to-select and Shift+drag range controls across zoom tiers let reviewers isolate critical chronological intervals."
+        },
+        {
+          "title": "Temporal Window Investigation",
+          "detail": "A dedicated cross-conversation chronological evidence lane shows all communications across multiple threads during any selected time window."
+        },
+        {
+          "title": "Tamper-Evident PDF & JSON Exports",
+          "detail": "Generate one-click PDF or JSON forensic exports directly from the temporal window complete with cryptographic hash manifests."
+        }
+      ]
+    },
+    "launch": {
+      "route": "/threadline/launch",
+      "canonicalUrl": "https://lanzar.me/threadline/launch",
+      "seoTitle": "Launch Threadline (Beta v0.3.0) | LANZAR",
+      "seoDescription": "Launch Threadline v0.3.0 — local-first communication analysis built for investigators, attorneys, journalists, and power consumers.",
+      "heading": "Launch Threadline",
+      "lead": "Privacy-centric communication analysis built for investigators, attorneys, journalists, and power consumers who need verifiable chronological clarity.",
+      "principles": [
+        {
+          "title": "Local-First Privacy",
+          "detail": "Sensitive conversation archives are normalized and indexed inside a local SQLite workspace designed around chain-of-custody and privacy."
+        },
+        {
+          "title": "Ethical Software Positioning",
+          "detail": "Built to avoid opaque SaaS lock-in and mystery pricing, keeping your structured evidence portable inside open .tl case files."
+        },
+        {
+          "title": "Verified v0.3.0 Engineering",
+          "detail": "Zero ESLint errors and 11 unified test suites passing across ingestion, continuity, range selection, and .tl case portability."
+        }
+      ],
+      "note": "Threadline is currently in active Beta (v0.3.0). No public subscription pricing sheet is published yet."
+    }
+  },
+  "clients": {
+    "eyebrow": "OPERATIONS CENTER // PORTAL, SUPPORT & MANAGED IT",
+    "headline": "Clients & Portal",
+    "tagline": "Client Portal, Support & Managed IT.",
+    "status": "MISSION CONTROL",
+    "intro": "Unified client operations hub connecting the Customer Portal, guided 5-stage Support Tickets, and standalone Managed IT support plans.",
+    "portalUrl": "https://portal.lanzar.me",
+    "ticketsUrl": "https://tickets.lanzar.me",
+    "itUrl": "https://it.lanzar.me",
+    "itPricingUrl": "https://it.lanzar.me/tech-pricing.html",
+    "itCalendlyUrl": "https://calendly.com/jonny-scott79/it-support-consultation",
+    "portal": {
+      "route": "/clients/portal",
+      "canonicalUrl": "https://lanzar.me/clients/portal",
+      "seoTitle": "Client Portal | Operations Center — LANZAR",
+      "seoDescription": "Manage organization details, multi-location directories, equipment registries (Model, S/N, status), authorized users, billing, and connected apps in the LANZAR Client Portal.",
+      "heading": "Client Portal",
+      "lead": "Your LANZAR Account — manage your organization relationship, locations, registered equipment, authorized users, billing status, and connected apps from one hub.",
+      "modules": [
+        {
+          "title": "Account & Organization Details",
+          "detail": "View organization name, account identifier, live count of active services, user display name, email address, and password reset controls."
+        },
+        {
+          "title": "Multi-Location Directory",
+          "detail": "Track every office, facility, or home site associated with your account along with active status flags."
+        },
+        {
+          "title": "Equipment & Asset Registry",
+          "detail": "Maintain an inventory of registered hardware with Name, ACTIVE/INACTIVE status badge, Asset ID, Type, Assigned Location, optional Model, and optional Serial Number (S/N)."
+        },
+        {
+          "title": "Authorized Users Roster",
+          "detail": "Review the roster of authorized users permitted to access organization resources and submit support requests."
+        },
+        {
+          "title": "Stripe Billing & Customer Portal",
+          "detail": "Check current billing status, initiate plan Checkout sessions, or open the Stripe Customer Billing Portal for subscription management."
+        },
+        {
+          "title": "Authorized Applications Launcher",
+          "detail": "Launch connected LANZAR products directly from the dashboard: PYTHOS, Threadline, Support Tickets, and LANZAR AI."
+        }
+      ],
+      "securityNote": "Secured by LANZAR ID: configure universal TOTP MFA, manage active device sessions, and review your security log directly at https://auth.lanzar.me."
+    },
+    "support": {
+      "route": "/support",
+      "canonicalUrl": "https://lanzar.me/support",
+      "seoTitle": "Support Tickets | Operations Center — LANZAR",
+      "seoDescription": "Guided 5-stage diagnostic ticket intake for Managed IT Support, Web Services, and Threadline App Support with location- and asset-filtered question trees.",
+      "heading": "Guided Support Tickets",
+      "lead": "Customer-aware 5-stage ticket intake powered by dynamic diagnostic trees so the right context reaches Jon on the first submission.",
+      "scopes": [
+        {
+          "title": "Managed IT Support",
+          "detail": "Technical support for workstations, printers, peripherals, Wi-Fi, internet connectivity, and office systems."
+        },
+        {
+          "title": "Web Services",
+          "detail": "Assistance with custom websites, hosting, DNS records, and live web platforms."
+        },
+        {
+          "title": "Threadline App Support",
+          "detail": "Product support and troubleshooting for the Threadline communication timeline application."
+        }
+      ],
+      "stages": [
+        {
+          "step": "01",
+          "title": "Sign In via LANZAR ID",
+          "detail": "Authenticates securely using PKCE S256 against the LANZAR ID identity authority."
+        },
+        {
+          "step": "02",
+          "title": "Select Service Scope",
+          "detail": "Choose Managed IT Support, Web Services, or Threadline App Support from the active catalog."
+        },
+        {
+          "step": "03",
+          "title": "Location & Asset Diagnostic Tree",
+          "detail": "Filters registered equipment by selected site and category, then walks through targeted follow-up questions (e.g., power, login, slow performance, printer jam/offline, or network drops)."
+        },
+        {
+          "step": "04",
+          "title": "Review Summary",
+          "detail": "Double-check affected equipment, diagnostic answers, and contact details before submitting."
+        },
+        {
+          "step": "05",
+          "title": "Confirmation & Admin Triage",
+          "detail": "Issues a ticket number and triggers notification into the LANZAR triage workflow."
+        }
+      ]
+    },
+    "itPlans": {
+      "route": "/clients/it-plans",
+      "canonicalUrl": "https://lanzar.me/clients/it-plans",
+      "seoTitle": "Managed IT Support Plans | Operations Center — LANZAR",
+      "seoDescription": "Standalone Managed IT support plans for Boston to Worcester area homes and small businesses: $49/mo Homeowner, $250/mo Small Business, $500/mo Full Admin, and $150/hr one-time.",
+      "heading": "Managed IT Support Plans",
+      "lead": "Standalone home and small business IT support for the Boston to Worcester area, operated independently at it.lanzar.me.",
+      "plans": [
+        {
+          "name": "Homeowner Support Plan",
+          "price": "$49/mo",
+          "accent": "#38bdf8",
+          "summary": "1 hour direct monthly support, PC & Mac troubleshooting, home Wi-Fi & printer fixes, and priority remote help."
+        },
+        {
+          "name": "Small Business Support Plan",
+          "price": "$250/mo",
+          "accent": "#14b8a6",
+          "summary": "2 hours direct monthly support, workstation & office network troubleshooting, Microsoft 365 / Google Workspace, and priority scheduling."
+        },
+        {
+          "name": "Full Admin Support Plan",
+          "price": "$500/mo",
+          "accent": "#f5c444",
+          "summary": "5 hours direct monthly support, router/firewall & Windows Server administration, backup status monitoring, and monthly health review."
+        },
+        {
+          "name": "One-Time Support",
+          "price": "$150/hr",
+          "accent": "#94a3b8",
+          "summary": "As-needed troubleshooting and setup with upfront cost explanation."
+        }
+      ]
+    }
+  },
+  "labs": {
+    "eyebrow": "LANZAR LABS // AI, RESEARCH & PROTOTYPES",
+    "headline": "LANZAR Labs",
+    "tagline": "AI Workbench, Research & Prototypes.",
+    "status": "R&D & AI LABS",
+    "intro": "Experimental workshop uniting the dual-persona LANZAR AI workbench, the ThermoPredict WPI chemical prediction collaboration, and Stir My Coffee™.",
+    "ai": {
+      "route": "/labs/ai",
+      "canonicalUrl": "https://lanzar.me/labs/ai",
+      "seoTitle": "LANZAR AI Workbench | LANZAR Labs",
+      "seoDescription": "Dual-persona engineering AI workbench pairing Penny and Pete with 3-tier memory, adaptive technical depth, and 8 canonical engineering instruments.",
+      "heading": "LANZAR AI",
+      "tagline": "Intelligence from the Future. Built for Today.",
+      "axiom": "The user should not have to learn how to talk to LANZAR. LANZAR should learn how humans actually talk.",
+      "lead": "A character-driven engineering workbench powered by a pluggable model-provider layer, live dual-persona switching, 3-tier memory, and eight specialized instruments.",
+      "appUrl": "https://ai.lanzar.me",
+      "personas": [
+        {
+          "name": "Penelope (\"Penny\")",
+          "accent": "#f46b45",
+          "style": "Whimsical, spunky, adventurous, experimental",
+          "loop": "Act -> Observe -> Adapt"
+        },
+        {
+          "name": "Peter (\"Pete\")",
+          "accent": "#38bdf8",
+          "style": "Analytical, thoughtful, methodical, structured",
+          "loop": "Understand -> Discuss -> Plan -> Act"
+        }
+      ],
+      "memoryTiers": [
+        {
+          "title": "Short-Term Buffer",
+          "detail": "Active conversation buffer maintaining immediate context across live persona switches and dual-mind collaboration."
+        },
+        {
+          "title": "Long-Term Memory",
+          "detail": "Durable user facts and learnings carried across sessions."
+        },
+        {
+          "title": "Project-Scoped Memory",
+          "detail": "Focused context isolated per active project alongside adaptive technical depth (Standard, Advanced, Deep Theoretical) and conversational pace."
+        }
+      ],
+      "instruments": [
+        "Brainstorm Pad",
+        "Research Terminal",
+        "Equation Solver",
+        "Data Analyzer",
+        "System Modeler",
+        "Code Workbench",
+        "Diagram Studio",
+        "Report Writer"
+      ]
+    },
+    "thermopredict": {
+      "route": "/labs/thermopredict",
+      "canonicalUrl": "https://lanzar.me/labs/thermopredict",
+      "seoTitle": "ThermoPredict (WPI Collaboration) | LANZAR Labs",
+      "seoDescription": "ThermoPredict is an AI-powered chemical prediction platform currently building in collaboration with Worcester Polytechnic Institute (WPI).",
+      "heading": "ThermoPredict",
+      "status": "BUILDING",
+      "appUrl": "https://predict.wpi.edu",
+      "lead": "AI-powered chemical prediction platform developed in collaboration with Worcester Polytechnic Institute (WPI).",
+      "attributionNotice": "Academic Collaboration Attribution: Underlying chemical-engineering research models are developed by researchers at Worcester Polytechnic Institute (WPI), not authored by LANZAR. Additional technical specifications and model metrics are withheld until an approved public source is supplied."
+    },
+    "stirMyCoffee": {
+      "route": "/labs/stir-my-coffee",
+      "canonicalUrl": "https://lanzar.me/labs/stir-my-coffee",
+      "seoTitle": "Stir My Coffee™ | LANZAR Labs",
+      "seoDescription": "Community-powered coffee accountability platform built in Massachusetts tracking 19,000+ coffee shop locations nationwide.",
+      "heading": "Stir My Coffee™",
+      "tagline": "Don't enable bad coffee. Rate it.",
+      "appUrl": "https://stirmycoffee.com",
+      "recognitionUrl": "https://www.qcc.edu/news/2026/04/06/student-month-jonathan-scott",
+      "lead": "Community-powered platform that helps people find coffee shops that consistently get it right. Built in Massachusetts, it rewards quality, consistency, and accountability — one cup at a time.",
+      "highlights": [
+        {
+          "title": "19,000+ Nationwide Locations",
+          "detail": "Independently developed Massachusetts coffee shop index spanning more than 19,000 locations across the United States."
+        },
+        {
+          "title": "Patrol Map & Coffeenomics",
+          "detail": "Includes Patrol Map, Patrol Records / Coffeenomics, Patrol Rankings, and personal My Record tracking."
+        },
+        {
+          "title": "Web & Android/Capacitor App",
+          "detail": "Built for quick ratings in the browser and packaged for Android via Capacitor."
+        },
+        {
+          "title": "QCC Student of the Month (April 2026)",
+          "detail": "Featured by Quinsigamond Community College in April 2026."
+        }
+      ]
+    }
+  }
+}

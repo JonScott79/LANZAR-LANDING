@@ -43,7 +43,16 @@ export type InteriorActionKey =
   | 'open-id-pricing'
   | 'open-id-docs'
   | 'open-id-my-account'
-  | 'open-id-security';
+  | 'open-id-security'
+  | 'open-threadline-engine'
+  | 'open-threadline-cases'
+  | 'open-threadline-launch'
+  | 'open-clients-portal'
+  | 'open-clients-support'
+  | 'open-clients-it-plans'
+  | 'open-labs-ai'
+  | 'open-labs-thermopredict'
+  | 'open-labs-stir-my-coffee';
 
 export type InteriorObjectCTA =
   | {
@@ -77,6 +86,7 @@ export interface InteriorObjectConfig {
     | 'consult'
     | 'identity'
     | 'security'
+    | 'research'
     | 'exit';
   position: [number, number, number];
   cameraOffset: [number, number, number];

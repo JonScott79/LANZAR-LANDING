@@ -138,6 +138,8 @@ export function AccessibleWorldDirectory({
         <a href="/web/pricing">Web Pricing</a>
         <a href="/id/pricing">ID Pricing (Planned)</a>
         <a href="/id/documentation">OIDC Docs</a>
+        <a href="/support">Support Tickets</a>
+        <a href="/labs/ai">LANZAR AI</a>
         <a href="/about/">Our Story (10 Chapters)</a>
         <a href="/blog">Field Notes (001–007)</a>
         <a href="/contact">Contact</a>

@@ -28,6 +28,7 @@ const NOTES_PATH = path.join(ROOT_DIR, 'src', 'data', 'hqFieldNotes.json');
 const POLICIES_PATH = path.join(ROOT_DIR, 'src', 'data', 'hqPolicies.json');
 const WEB_STUDIO_PATH = path.join(ROOT_DIR, 'src', 'data', 'webStudioData.json');
 const LANZAR_ID_PATH = path.join(ROOT_DIR, 'src', 'data', 'lanzarIdData.json');
+const PHASE1G_PATH = path.join(ROOT_DIR, 'src', 'data', 'phase1gFacilitiesData.json');
 const BUILDINGS_DIR = path.join(ROOT_DIR, 'src', 'config', 'buildings');
 const CHARACTERS_PATH = path.join(ROOT_DIR, 'src', 'config', 'characters.ts');
 
@@ -390,6 +391,7 @@ const fieldNotes = JSON.parse(fs.readFileSync(NOTES_PATH, 'utf8'));
 const policies = JSON.parse(fs.readFileSync(POLICIES_PATH, 'utf8'));
 const webStudio = JSON.parse(fs.readFileSync(WEB_STUDIO_PATH, 'utf8'));
 const lanzarId = JSON.parse(fs.readFileSync(LANZAR_ID_PATH, 'utf8'));
+const phase1g = JSON.parse(fs.readFileSync(PHASE1G_PATH, 'utf8'));
 
 const validBuildings = readValidBuildingIds();
 const validCharacters = readValidCharacterIds();
@@ -1060,6 +1062,355 @@ ${d.controls.map((c) => `<article><h2>${escapeHtml(c.title)}</h2><p>${escapeHtml
   );
 }
 
+// 3I. Phase 1G — Threadline, Operations Center & LANZAR Labs (3 enriched + 9 sub-routes -> 51 total)
+
+// ---- THREADLINE ----
+{
+  const tl = phase1g.threadline;
+  const tlNav = [
+    '<a href="/threadline">Signal Deck</a>',
+    '<a href="/threadline/engine">Engine &amp; Parsers</a>',
+    '<a href="/threadline/cases">.tl Case Files</a>',
+    '<a href="/threadline/launch">Launch</a>'
+  ].join(' · ');
+
+  // Enrich /threadline/index.html
+  writeOutHtml(
+    path.join('threadline', 'index.html'),
+    renderRouteHtml(
+      template,
+      {
+        title: 'Threadline | Forensic Chat Timeline Engine — LANZAR',
+        description:
+          'Local-first communication intelligence platform (v0.3.0) with SQLite WAL, FTS5 search, and portable .tl case files.',
+        canonicalUrl: 'https://lanzar.me/threadline',
+        indexable: true,
+        jsonLdType: 'SoftwareApplication',
+        productName: 'Threadline'
+      },
+      `<main class="prerendered-shell" data-prerendered="true">
+<h1>Threadline — ${escapeHtml(tl.tagline)}</h1>
+<p>${escapeHtml(tl.intro)}</p>
+<nav aria-label="LANZAR Ecosystem">${navHtml}</nav>
+<nav aria-label="Threadline Sections">${tlNav}</nav>
+<ul>
+${tl.engine.parsers.map((p) => `<li><strong>${escapeHtml(p.format)}</strong> — ${escapeHtml(p.detail)}</li>`).join('\n')}
+</ul>
+<p><a href="${escapeHtml(tl.primaryAppUrl)}">Launch Threadline</a></p>
+</main>`
+    )
+  );
+
+  // /threadline/engine
+  {
+    const d = tl.engine;
+    const seo = {
+      title: d.seoTitle,
+      description: d.seoDescription,
+      canonicalUrl: d.canonicalUrl,
+      indexable: true,
+      jsonLdType: 'SoftwareApplication',
+      productName: 'Threadline Timeline Engine'
+    };
+    const body = `<main class="prerendered-shell" data-prerendered="true">
+<h1>${escapeHtml(d.heading)}</h1>
+<p>${escapeHtml(d.lead)}</p>
+<nav aria-label="LANZAR Ecosystem">${navHtml}</nav>
+<nav aria-label="Threadline Sections">${tlNav}</nav>
+${d.architecture.map((a) => `<article><h2>${escapeHtml(a.title)}</h2><p>${escapeHtml(a.detail)}</p></article>`).join('\n')}
+<h2>Verified Ingestion Formats (v0.3.0)</h2>
+${d.parsers.map((p) => `<article><h3>${escapeHtml(p.format)}</h3><p>${escapeHtml(p.detail)}</p></article>`).join('\n')}
+<p><a href="${escapeHtml(tl.primaryAppUrl)}">Launch Threadline</a></p>
+</main>`;
+    emittedFiles.push(
+      writeOutHtml(path.join('threadline', 'engine', 'index.html'), renderRouteHtml(template, seo, body))
+    );
+  }
+
+  // /threadline/cases
+  {
+    const d = tl.cases;
+    const seo = {
+      title: d.seoTitle,
+      description: d.seoDescription,
+      canonicalUrl: d.canonicalUrl,
+      indexable: true,
+      jsonLdType: 'WebPage',
+      productName: 'Threadline Portable .tl Case Files'
+    };
+    const body = `<main class="prerendered-shell" data-prerendered="true">
+<h1>${escapeHtml(d.heading)}</h1>
+<p>${escapeHtml(d.lead)}</p>
+<nav aria-label="LANZAR Ecosystem">${navHtml}</nav>
+<nav aria-label="Threadline Sections">${tlNav}</nav>
+${d.capabilities.map((c) => `<article><h2>${escapeHtml(c.title)}</h2><p>${escapeHtml(c.detail)}</p></article>`).join('\n')}
+<p><a href="${escapeHtml(tl.primaryAppUrl)}">Launch Threadline</a></p>
+</main>`;
+    emittedFiles.push(
+      writeOutHtml(path.join('threadline', 'cases', 'index.html'), renderRouteHtml(template, seo, body))
+    );
+  }
+
+  // /threadline/launch
+  {
+    const d = tl.launch;
+    const seo = {
+      title: d.seoTitle,
+      description: d.seoDescription,
+      canonicalUrl: d.canonicalUrl,
+      indexable: true,
+      jsonLdType: 'SoftwareApplication',
+      productName: 'Launch Threadline'
+    };
+    const body = `<main class="prerendered-shell" data-prerendered="true">
+<h1>${escapeHtml(d.heading)}</h1>
+<p>${escapeHtml(d.lead)}</p>
+<p><strong>${escapeHtml(tl.status)}:</strong> ${escapeHtml(d.note)}</p>
+<nav aria-label="LANZAR Ecosystem">${navHtml}</nav>
+<nav aria-label="Threadline Sections">${tlNav}</nav>
+${d.principles.map((p) => `<article><h2>${escapeHtml(p.title)}</h2><p>${escapeHtml(p.detail)}</p></article>`).join('\n')}
+<p><a href="${escapeHtml(tl.primaryAppUrl)}">Launch Threadline</a></p>
+</main>`;
+    emittedFiles.push(
+      writeOutHtml(path.join('threadline', 'launch', 'index.html'), renderRouteHtml(template, seo, body))
+    );
+  }
+}
+
+// ---- OPERATIONS CENTER (CLIENTS) ----
+{
+  const ops = phase1g.clients;
+  const opsNav = [
+    '<a href="/clients">Mission Control</a>',
+    '<a href="/clients/portal">Client Portal</a>',
+    '<a href="/support">Support Tickets</a>',
+    '<a href="/clients/it-plans">Managed IT Plans</a>'
+  ].join(' · ');
+
+  // Enrich /clients/index.html
+  writeOutHtml(
+    path.join('clients', 'index.html'),
+    renderRouteHtml(
+      template,
+      {
+        title: 'Operations Center | Client Portal & Support — LANZAR',
+        description:
+          'Access the LANZAR Client Portal, guided 5-stage Support Tickets, and standalone Managed IT plans.',
+        canonicalUrl: 'https://lanzar.me/clients',
+        indexable: true,
+        jsonLdType: 'WebPage',
+        productName: 'Operations Center'
+      },
+      `<main class="prerendered-shell" data-prerendered="true">
+<h1>Operations Center — ${escapeHtml(ops.tagline)}</h1>
+<p>${escapeHtml(ops.intro)}</p>
+<nav aria-label="LANZAR Ecosystem">${navHtml}</nav>
+<nav aria-label="Operations Center Sections">${opsNav}</nav>
+<ul>
+${ops.itPlans.plans.map((p) => `<li><strong>${escapeHtml(p.name)}</strong>: ${escapeHtml(p.price)} — ${escapeHtml(p.summary)}</li>`).join('\n')}
+</ul>
+<p><a href="${escapeHtml(ops.portalUrl)}">Open Client Portal</a> · <a href="${escapeHtml(ops.ticketsUrl)}">Open Support Tickets</a> · <a href="${escapeHtml(ops.itUrl)}">Managed IT</a></p>
+</main>`
+    )
+  );
+
+  // /clients/portal
+  {
+    const d = ops.portal;
+    const seo = {
+      title: d.seoTitle,
+      description: d.seoDescription,
+      canonicalUrl: d.canonicalUrl,
+      indexable: true,
+      jsonLdType: 'WebPage',
+      productName: 'LANZAR Client Portal'
+    };
+    const body = `<main class="prerendered-shell" data-prerendered="true">
+<h1>${escapeHtml(d.heading)}</h1>
+<p>${escapeHtml(d.lead)}</p>
+<nav aria-label="LANZAR Ecosystem">${navHtml}</nav>
+<nav aria-label="Operations Center Sections">${opsNav}</nav>
+${d.modules.map((m) => `<article><h2>${escapeHtml(m.title)}</h2><p>${escapeHtml(m.detail)}</p></article>`).join('\n')}
+<p>${escapeHtml(d.securityNote)}</p>
+<p><a href="${escapeHtml(ops.portalUrl)}">Open Client Portal</a></p>
+</main>`;
+    emittedFiles.push(
+      writeOutHtml(path.join('clients', 'portal', 'index.html'), renderRouteHtml(template, seo, body))
+    );
+  }
+
+  // /support
+  {
+    const d = ops.support;
+    const seo = {
+      title: d.seoTitle,
+      description: d.seoDescription,
+      canonicalUrl: d.canonicalUrl,
+      indexable: true,
+      jsonLdType: 'WebPage',
+      productName: 'LANZAR Support Tickets'
+    };
+    const body = `<main class="prerendered-shell" data-prerendered="true">
+<h1>${escapeHtml(d.heading)}</h1>
+<p>${escapeHtml(d.lead)}</p>
+<nav aria-label="LANZAR Ecosystem">${navHtml}</nav>
+<nav aria-label="Operations Center Sections">${opsNav}</nav>
+<h2>Supported Service Scopes</h2>
+<ul>${d.scopes.map((s) => `<li><strong>${escapeHtml(s.title)}:</strong> ${escapeHtml(s.detail)}</li>`).join('\n')}</ul>
+<h2>5-Stage Diagnostic Workflow</h2>
+<ol>${d.stages.map((st) => `<li><strong>${escapeHtml(st.title)}:</strong> ${escapeHtml(st.detail)}</li>`).join('\n')}</ol>
+<p><a href="${escapeHtml(ops.ticketsUrl)}">Open Support Tickets</a></p>
+</main>`;
+    emittedFiles.push(
+      writeOutHtml(path.join('support', 'index.html'), renderRouteHtml(template, seo, body))
+    );
+  }
+
+  // /clients/it-plans
+  {
+    const d = ops.itPlans;
+    const seo = {
+      title: d.seoTitle,
+      description: d.seoDescription,
+      canonicalUrl: d.canonicalUrl,
+      indexable: true,
+      jsonLdType: 'ProfessionalService',
+      productName: 'LANZAR Managed IT Support Plans'
+    };
+    const body = `<main class="prerendered-shell" data-prerendered="true">
+<h1>${escapeHtml(d.heading)}</h1>
+<p>${escapeHtml(d.lead)}</p>
+<nav aria-label="LANZAR Ecosystem">${navHtml}</nav>
+<nav aria-label="Operations Center Sections">${opsNav}</nav>
+${d.plans.map((p) => `<article><h2>${escapeHtml(p.name)} — ${escapeHtml(p.price)}</h2><p>${escapeHtml(p.summary)}</p></article>`).join('\n')}
+<p><a href="${escapeHtml(ops.itPricingUrl)}">View Full IT Pricing</a> · <a href="${escapeHtml(ops.itCalendlyUrl)}">Book IT Consultation</a></p>
+</main>`;
+    emittedFiles.push(
+      writeOutHtml(path.join('clients', 'it-plans', 'index.html'), renderRouteHtml(template, seo, body))
+    );
+  }
+}
+
+// ---- LANZAR LABS ----
+{
+  const labs = phase1g.labs;
+  const labsNav = [
+    '<a href="/labs">R&amp;D Workshop</a>',
+    '<a href="/labs/ai">LANZAR AI</a>',
+    '<a href="/labs/thermopredict">ThermoPredict</a>',
+    '<a href="/labs/stir-my-coffee">Stir My Coffee™</a>'
+  ].join(' · ');
+
+  // Enrich /labs/index.html
+  writeOutHtml(
+    path.join('labs', 'index.html'),
+    renderRouteHtml(
+      template,
+      {
+        title: 'LANZAR Labs | AI Workbench, Research & Prototypes — LANZAR',
+        description:
+          'Explore LANZAR Labs: LANZAR AI dual-persona workbench, ThermoPredict (WPI collaboration), and Stir My Coffee.',
+        canonicalUrl: 'https://lanzar.me/labs',
+        indexable: true,
+        jsonLdType: 'SoftwareApplication',
+        productName: 'LANZAR Labs'
+      },
+      `<main class="prerendered-shell" data-prerendered="true">
+<h1>LANZAR Labs — ${escapeHtml(labs.tagline)}</h1>
+<p>${escapeHtml(labs.intro)}</p>
+<nav aria-label="LANZAR Ecosystem">${navHtml}</nav>
+<nav aria-label="LANZAR Labs Sections">${labsNav}</nav>
+<p><a href="${escapeHtml(labs.ai.appUrl)}">Launch LANZAR AI</a> · <a href="${escapeHtml(labs.thermopredict.appUrl)}">Visit ThermoPredict</a> · <a href="${escapeHtml(labs.stirMyCoffee.appUrl)}">Explore Stir My Coffee™</a></p>
+</main>`
+    )
+  );
+
+  // /labs/ai
+  {
+    const d = labs.ai;
+    const seo = {
+      title: d.seoTitle,
+      description: d.seoDescription,
+      canonicalUrl: d.canonicalUrl,
+      indexable: true,
+      jsonLdType: 'SoftwareApplication',
+      productName: 'LANZAR AI'
+    };
+    const body = `<main class="prerendered-shell" data-prerendered="true">
+<h1>${escapeHtml(d.heading)}</h1>
+<p><strong>${escapeHtml(d.tagline)}</strong> — ${escapeHtml(d.lead)}</p>
+<p><em>“${escapeHtml(d.axiom)}”</em></p>
+<nav aria-label="LANZAR Ecosystem">${navHtml}</nav>
+<nav aria-label="LANZAR Labs Sections">${labsNav}</nav>
+<h2>Dual-Persona Cognitive Architecture</h2>
+${d.personas.map((p) => `<article><h3>${escapeHtml(p.name)}</h3><p>${escapeHtml(p.style)} (${escapeHtml(p.loop)})</p></article>`).join('\n')}
+<h2>3-Tier Memory &amp; Adaptation</h2>
+<ul>${d.memoryTiers.map((m) => `<li><strong>${escapeHtml(m.title)}:</strong> ${escapeHtml(m.detail)}</li>`).join('\n')}</ul>
+<h2>8 Canonical Engineering Instruments</h2>
+<ul>${d.instruments.map((i) => `<li>${escapeHtml(i)}</li>`).join('')}</ul>
+<p><a href="${escapeHtml(d.appUrl)}">Launch LANZAR AI</a></p>
+</main>`;
+    emittedFiles.push(
+      writeOutHtml(path.join('labs', 'ai', 'index.html'), renderRouteHtml(template, seo, body))
+    );
+  }
+
+  // /labs/thermopredict
+  {
+    const d = labs.thermopredict;
+    const seo = {
+      title: d.seoTitle,
+      description: d.seoDescription,
+      canonicalUrl: d.canonicalUrl,
+      indexable: true,
+      jsonLdType: 'WebPage',
+      productName: 'ThermoPredict'
+    };
+    const body = `<main class="prerendered-shell" data-prerendered="true">
+<h1>${escapeHtml(d.heading)}</h1>
+<p><strong>Status: ${escapeHtml(d.status)}</strong></p>
+<p>${escapeHtml(d.lead)}</p>
+<p>${escapeHtml(d.attributionNotice)}</p>
+<nav aria-label="LANZAR Ecosystem">${navHtml}</nav>
+<nav aria-label="LANZAR Labs Sections">${labsNav}</nav>
+<p><a href="${escapeHtml(d.appUrl)}">Visit ThermoPredict (WPI)</a></p>
+</main>`;
+    emittedFiles.push(
+      writeOutHtml(
+        path.join('labs', 'thermopredict', 'index.html'),
+        renderRouteHtml(template, seo, body)
+      )
+    );
+  }
+
+  // /labs/stir-my-coffee
+  {
+    const d = labs.stirMyCoffee;
+    const seo = {
+      title: d.seoTitle,
+      description: d.seoDescription,
+      canonicalUrl: d.canonicalUrl,
+      indexable: true,
+      jsonLdType: 'SoftwareApplication',
+      productName: 'Stir My Coffee™'
+    };
+    const body = `<main class="prerendered-shell" data-prerendered="true">
+<h1>${escapeHtml(d.heading)}</h1>
+<p><strong>${escapeHtml(d.tagline)}</strong> — ${escapeHtml(d.lead)}</p>
+<nav aria-label="LANZAR Ecosystem">${navHtml}</nav>
+<nav aria-label="LANZAR Labs Sections">${labsNav}</nav>
+${d.highlights.map((h) => `<article><h2>${escapeHtml(h.title)}</h2><p>${escapeHtml(h.detail)}</p></article>`).join('\n')}
+<p><a href="${escapeHtml(d.appUrl)}">Explore Stir My Coffee™</a> · <a href="${escapeHtml(d.recognitionUrl)}">QCC Feature Article</a></p>
+</main>`;
+    emittedFiles.push(
+      writeOutHtml(
+        path.join('labs', 'stir-my-coffee', 'index.html'),
+        renderRouteHtml(template, seo, body)
+      )
+    );
+  }
+}
+
 // =====================================
 // 4. Post-Emit Zero-Leak Audit
 // =====================================
@@ -1070,7 +1421,9 @@ const FORBIDDEN_TERMS = [
   'LANZAR Resume',
   'LANZAR Disk Cleanup',
   'signInWithCustomToken',
-  'lanzar-95ae3'
+  'lanzar-95ae3',
+  'MF-LOGP',
+  'threadline.railway.internal'
 ];
 const leaks = [];
 for (const file of emittedFiles) {
@@ -1091,5 +1444,5 @@ if (leaks.length > 0) {
 }
 
 console.log(
-  `[Prerender] Emitted ${emittedFiles.length} static SEO routes (incl. 10 story chapters, 7 Field Notes essays, Contact, Draft Privacy/Terms, 6 Web Studio sub-routes, and 6 LANZAR ID sub-routes) & passed zero-leak audit.`
+  `[Prerender] Emitted ${emittedFiles.length} static SEO routes (incl. 10 story chapters, 7 Field Notes essays, Contact, Draft Privacy/Terms, 6 Web Studio, 6 LANZAR ID, and 9 Phase 1G facility sub-routes) & passed zero-leak audit.`
 );

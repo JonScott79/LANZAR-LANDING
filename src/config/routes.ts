@@ -27,6 +27,8 @@ import type { WebStudioReaderState } from '../components/world/WebStudioReaderMo
 import { WEB_STUDIO_DATA } from '../data/webStudioData';
 import type { LanzarIdReaderState } from '../components/world/LanzarIdReaderModal';
 import { LANZAR_ID_DATA } from '../data/lanzarIdData';
+import type { FacilityReaderState } from '../components/world/FacilityReaderModal';
+import { PHASE1G_DATA } from '../data/phase1gFacilitiesData';
 
 // =====================================
 // Types
@@ -55,6 +57,7 @@ export interface WorldRouteMatch {
   hqReader: HqReaderState | null;
   webStudioReader: WebStudioReaderState | null;
   lanzarIdReader: LanzarIdReaderState | null;
+  facilityReader: FacilityReaderState | null;
   product: ProductEntry | null;
   retiredProduct: ProductEntry | null;
   seo: ResolvedRouteSeo;
@@ -100,6 +103,7 @@ export function resolveWorldRoute(pathname: string, search: string = ''): WorldR
         hqReader: null,
         webStudioReader: null,
         lanzarIdReader: null,
+        facilityReader: null,
         product: null,
         retiredProduct: null,
         seo: WORLD_HOME_SEO
@@ -112,6 +116,7 @@ export function resolveWorldRoute(pathname: string, search: string = ''): WorldR
       hqReader: null,
       webStudioReader: null,
       lanzarIdReader: null,
+        facilityReader: null,
       product: null,
       retiredProduct: null,
       seo: WORLD_HOME_SEO
@@ -132,6 +137,7 @@ export function resolveWorldRoute(pathname: string, search: string = ''): WorldR
       hqReader: null,
       webStudioReader: null,
       lanzarIdReader: null,
+        facilityReader: null,
       product,
       retiredProduct: null,
       seo: {
@@ -160,6 +166,7 @@ export function resolveWorldRoute(pathname: string, search: string = ''): WorldR
       hqReader: { mode: 'story', slug: activeSlug },
       webStudioReader: null,
       lanzarIdReader: null,
+        facilityReader: null,
       product: null,
       retiredProduct: null,
       seo: {
@@ -188,6 +195,7 @@ export function resolveWorldRoute(pathname: string, search: string = ''): WorldR
       hqReader: { mode: 'blog', slug: null },
       webStudioReader: null,
       lanzarIdReader: null,
+        facilityReader: null,
       product: null,
       retiredProduct: null,
       seo: {
@@ -214,6 +222,7 @@ export function resolveWorldRoute(pathname: string, search: string = ''): WorldR
         hqReader: { mode: 'blog', slug: note.slug },
         webStudioReader: null,
         lanzarIdReader: null,
+        facilityReader: null,
         product: null,
         retiredProduct: null,
         seo: {
@@ -234,6 +243,7 @@ export function resolveWorldRoute(pathname: string, search: string = ''): WorldR
       hqReader: { mode: 'blog', slug: null },
       webStudioReader: null,
       lanzarIdReader: null,
+        facilityReader: null,
       product: null,
       retiredProduct: null,
       seo: {
@@ -255,6 +265,7 @@ export function resolveWorldRoute(pathname: string, search: string = ''): WorldR
       hqReader: { mode: 'contact' },
       webStudioReader: null,
       lanzarIdReader: null,
+        facilityReader: null,
       product: null,
       retiredProduct: null,
       seo: {
@@ -279,6 +290,7 @@ export function resolveWorldRoute(pathname: string, search: string = ''): WorldR
       hqReader: { mode: 'privacy' },
       webStudioReader: null,
       lanzarIdReader: null,
+        facilityReader: null,
       product: null,
       retiredProduct: null,
       seo: {
@@ -302,6 +314,7 @@ export function resolveWorldRoute(pathname: string, search: string = ''): WorldR
       hqReader: { mode: 'terms' },
       webStudioReader: null,
       lanzarIdReader: null,
+        facilityReader: null,
       product: null,
       retiredProduct: null,
       seo: {
@@ -329,6 +342,7 @@ export function resolveWorldRoute(pathname: string, search: string = ''): WorldR
       hqReader: null,
       webStudioReader: null,
       lanzarIdReader: null,
+        facilityReader: null,
       product,
       retiredProduct: null,
       seo: {
@@ -354,6 +368,7 @@ export function resolveWorldRoute(pathname: string, search: string = ''): WorldR
       hqReader: null,
       webStudioReader: { mode: 'capabilities' },
       lanzarIdReader: null,
+        facilityReader: null,
       product: null,
       retiredProduct: null,
       seo: {
@@ -377,6 +392,7 @@ export function resolveWorldRoute(pathname: string, search: string = ''): WorldR
       hqReader: null,
       webStudioReader: { mode: 'portfolio' },
       lanzarIdReader: null,
+        facilityReader: null,
       product: null,
       retiredProduct: null,
       seo: {
@@ -400,6 +416,7 @@ export function resolveWorldRoute(pathname: string, search: string = ''): WorldR
       hqReader: null,
       webStudioReader: { mode: 'pricing' },
       lanzarIdReader: null,
+        facilityReader: null,
       product: null,
       retiredProduct: null,
       seo: {
@@ -423,6 +440,7 @@ export function resolveWorldRoute(pathname: string, search: string = ''): WorldR
       hqReader: null,
       webStudioReader: { mode: 'brief' },
       lanzarIdReader: null,
+        facilityReader: null,
       product: null,
       retiredProduct: null,
       seo: {
@@ -446,6 +464,7 @@ export function resolveWorldRoute(pathname: string, search: string = ''): WorldR
       hqReader: null,
       webStudioReader: { mode: 'meet-jon' },
       lanzarIdReader: null,
+        facilityReader: null,
       product: null,
       retiredProduct: null,
       seo: {
@@ -469,6 +488,7 @@ export function resolveWorldRoute(pathname: string, search: string = ''): WorldR
       hqReader: null,
       webStudioReader: { mode: 'consultation' },
       lanzarIdReader: null,
+        facilityReader: null,
       product: null,
       retiredProduct: null,
       seo: {
@@ -496,6 +516,7 @@ export function resolveWorldRoute(pathname: string, search: string = ''): WorldR
       hqReader: null,
       webStudioReader: null,
       lanzarIdReader: null,
+        facilityReader: null,
       product,
       retiredProduct: null,
       seo: {
@@ -521,6 +542,7 @@ export function resolveWorldRoute(pathname: string, search: string = ''): WorldR
       hqReader: null,
       webStudioReader: null,
       lanzarIdReader: { mode: 'auth-server' },
+      facilityReader: null,
       product: null,
       retiredProduct: null,
       seo: {
@@ -544,6 +566,7 @@ export function resolveWorldRoute(pathname: string, search: string = ''): WorldR
       hqReader: null,
       webStudioReader: null,
       lanzarIdReader: { mode: 'developers' },
+      facilityReader: null,
       product: null,
       retiredProduct: null,
       seo: {
@@ -567,6 +590,7 @@ export function resolveWorldRoute(pathname: string, search: string = ''): WorldR
       hqReader: null,
       webStudioReader: null,
       lanzarIdReader: { mode: 'pricing' },
+      facilityReader: null,
       product: null,
       retiredProduct: null,
       seo: {
@@ -590,6 +614,7 @@ export function resolveWorldRoute(pathname: string, search: string = ''): WorldR
       hqReader: null,
       webStudioReader: null,
       lanzarIdReader: { mode: 'documentation' },
+      facilityReader: null,
       product: null,
       retiredProduct: null,
       seo: {
@@ -613,6 +638,7 @@ export function resolveWorldRoute(pathname: string, search: string = ''): WorldR
       hqReader: null,
       webStudioReader: null,
       lanzarIdReader: { mode: 'my-account' },
+      facilityReader: null,
       product: null,
       retiredProduct: null,
       seo: {
@@ -636,6 +662,7 @@ export function resolveWorldRoute(pathname: string, search: string = ''): WorldR
       hqReader: null,
       webStudioReader: null,
       lanzarIdReader: { mode: 'security' },
+      facilityReader: null,
       product: null,
       retiredProduct: null,
       seo: {
@@ -645,6 +672,304 @@ export function resolveWorldRoute(pathname: string, search: string = ''): WorldR
         indexable: true,
         jsonLdType: 'WebPage',
         productName: 'LANZAR ID Security & Trust'
+      }
+    };
+  }
+
+  // =====================================
+  // Phase 1G — Threadline, Operations Center & LANZAR Labs Routes
+  // =====================================
+
+  if (normalized === '/threadline') {
+    const product = getProductByRoute('/threadline');
+    return {
+      pathname: '/threadline',
+      level: 'interior',
+      buildingId: 'threadline',
+      initialStationId: null,
+      hqReader: null,
+      webStudioReader: null,
+      lanzarIdReader: null,
+      facilityReader: null,
+      product,
+      retiredProduct: null,
+      seo: {
+        title: product?.seo.title ?? 'Threadline | Forensic Chat Timeline Engine — LANZAR',
+        description:
+          product?.seo.description ??
+          'Local-first communication intelligence platform (v0.3.0) with SQLite WAL, FTS5 search, and portable .tl case files.',
+        canonicalUrl: 'https://lanzar.me/threadline',
+        indexable: true,
+        jsonLdType: 'SoftwareApplication',
+        productName: 'Threadline'
+      }
+    };
+  }
+
+  if (normalized === '/threadline/engine') {
+    const d = PHASE1G_DATA.threadline.engine;
+    return {
+      pathname: '/threadline/engine',
+      level: 'interior',
+      buildingId: 'threadline',
+      initialStationId: 'threadline-engine',
+      hqReader: null,
+      webStudioReader: null,
+      lanzarIdReader: null,
+      facilityReader: { facility: 'threadline', mode: 'engine' },
+      product: null,
+      retiredProduct: null,
+      seo: {
+        title: d.seoTitle,
+        description: d.seoDescription,
+        canonicalUrl: d.canonicalUrl,
+        indexable: true,
+        jsonLdType: 'SoftwareApplication',
+        productName: 'Threadline Timeline Engine'
+      }
+    };
+  }
+
+  if (normalized === '/threadline/cases') {
+    const d = PHASE1G_DATA.threadline.cases;
+    return {
+      pathname: '/threadline/cases',
+      level: 'interior',
+      buildingId: 'threadline',
+      initialStationId: 'threadline-cases',
+      hqReader: null,
+      webStudioReader: null,
+      lanzarIdReader: null,
+      facilityReader: { facility: 'threadline', mode: 'cases' },
+      product: null,
+      retiredProduct: null,
+      seo: {
+        title: d.seoTitle,
+        description: d.seoDescription,
+        canonicalUrl: d.canonicalUrl,
+        indexable: true,
+        jsonLdType: 'WebPage',
+        productName: 'Threadline Portable .tl Case Files'
+      }
+    };
+  }
+
+  if (normalized === '/threadline/launch') {
+    const d = PHASE1G_DATA.threadline.launch;
+    return {
+      pathname: '/threadline/launch',
+      level: 'interior',
+      buildingId: 'threadline',
+      initialStationId: 'threadline-launch',
+      hqReader: null,
+      webStudioReader: null,
+      lanzarIdReader: null,
+      facilityReader: { facility: 'threadline', mode: 'launch' },
+      product: null,
+      retiredProduct: null,
+      seo: {
+        title: d.seoTitle,
+        description: d.seoDescription,
+        canonicalUrl: d.canonicalUrl,
+        indexable: true,
+        jsonLdType: 'SoftwareApplication',
+        productName: 'Launch Threadline'
+      }
+    };
+  }
+
+  if (normalized === '/clients') {
+    const product = getProductByRoute('/clients');
+    return {
+      pathname: '/clients',
+      level: 'interior',
+      buildingId: 'clients',
+      initialStationId: null,
+      hqReader: null,
+      webStudioReader: null,
+      lanzarIdReader: null,
+      facilityReader: null,
+      product,
+      retiredProduct: null,
+      seo: {
+        title: product?.seo.title ?? 'Operations Center | Client Portal & Support — LANZAR',
+        description:
+          product?.seo.description ??
+          'Access the LANZAR Client Portal, guided 5-stage Support Tickets, and standalone Managed IT plans.',
+        canonicalUrl: 'https://lanzar.me/clients',
+        indexable: true,
+        jsonLdType: 'WebPage',
+        productName: 'Operations Center'
+      }
+    };
+  }
+
+  if (normalized === '/clients/portal') {
+    const d = PHASE1G_DATA.clients.portal;
+    return {
+      pathname: '/clients/portal',
+      level: 'interior',
+      buildingId: 'clients',
+      initialStationId: 'clients-portal',
+      hqReader: null,
+      webStudioReader: null,
+      lanzarIdReader: null,
+      facilityReader: { facility: 'clients', mode: 'portal' },
+      product: null,
+      retiredProduct: null,
+      seo: {
+        title: d.seoTitle,
+        description: d.seoDescription,
+        canonicalUrl: d.canonicalUrl,
+        indexable: true,
+        jsonLdType: 'WebPage',
+        productName: 'LANZAR Client Portal'
+      }
+    };
+  }
+
+  if (normalized === '/support') {
+    const d = PHASE1G_DATA.clients.support;
+    return {
+      pathname: '/support',
+      level: 'interior',
+      buildingId: 'clients',
+      initialStationId: 'clients-support',
+      hqReader: null,
+      webStudioReader: null,
+      lanzarIdReader: null,
+      facilityReader: { facility: 'clients', mode: 'support' },
+      product: null,
+      retiredProduct: null,
+      seo: {
+        title: d.seoTitle,
+        description: d.seoDescription,
+        canonicalUrl: d.canonicalUrl,
+        indexable: true,
+        jsonLdType: 'WebPage',
+        productName: 'LANZAR Support Tickets'
+      }
+    };
+  }
+
+  if (normalized === '/clients/it-plans') {
+    const d = PHASE1G_DATA.clients.itPlans;
+    return {
+      pathname: '/clients/it-plans',
+      level: 'interior',
+      buildingId: 'clients',
+      initialStationId: 'clients-it-plans',
+      hqReader: null,
+      webStudioReader: null,
+      lanzarIdReader: null,
+      facilityReader: { facility: 'clients', mode: 'it-plans' },
+      product: null,
+      retiredProduct: null,
+      seo: {
+        title: d.seoTitle,
+        description: d.seoDescription,
+        canonicalUrl: d.canonicalUrl,
+        indexable: true,
+        jsonLdType: 'ProfessionalService',
+        productName: 'LANZAR Managed IT Support Plans'
+      }
+    };
+  }
+
+  if (normalized === '/labs') {
+    const product = getProductByRoute('/labs');
+    return {
+      pathname: '/labs',
+      level: 'interior',
+      buildingId: 'labs',
+      initialStationId: null,
+      hqReader: null,
+      webStudioReader: null,
+      lanzarIdReader: null,
+      facilityReader: null,
+      product,
+      retiredProduct: null,
+      seo: {
+        title: product?.seo.title ?? 'LANZAR Labs | AI Workbench, Research & Prototypes — LANZAR',
+        description:
+          product?.seo.description ??
+          'Explore LANZAR Labs: LANZAR AI dual-persona workbench, ThermoPredict (WPI collaboration), and Stir My Coffee.',
+        canonicalUrl: 'https://lanzar.me/labs',
+        indexable: true,
+        jsonLdType: 'SoftwareApplication',
+        productName: 'LANZAR Labs'
+      }
+    };
+  }
+
+  if (normalized === '/labs/ai') {
+    const d = PHASE1G_DATA.labs.ai;
+    return {
+      pathname: '/labs/ai',
+      level: 'interior',
+      buildingId: 'labs',
+      initialStationId: 'labs-ai',
+      hqReader: null,
+      webStudioReader: null,
+      lanzarIdReader: null,
+      facilityReader: { facility: 'labs', mode: 'ai' },
+      product: null,
+      retiredProduct: null,
+      seo: {
+        title: d.seoTitle,
+        description: d.seoDescription,
+        canonicalUrl: d.canonicalUrl,
+        indexable: true,
+        jsonLdType: 'SoftwareApplication',
+        productName: 'LANZAR AI'
+      }
+    };
+  }
+
+  if (normalized === '/labs/thermopredict') {
+    const d = PHASE1G_DATA.labs.thermopredict;
+    return {
+      pathname: '/labs/thermopredict',
+      level: 'interior',
+      buildingId: 'labs',
+      initialStationId: 'labs-thermopredict',
+      hqReader: null,
+      webStudioReader: null,
+      lanzarIdReader: null,
+      facilityReader: { facility: 'labs', mode: 'thermopredict' },
+      product: null,
+      retiredProduct: null,
+      seo: {
+        title: d.seoTitle,
+        description: d.seoDescription,
+        canonicalUrl: d.canonicalUrl,
+        indexable: true,
+        jsonLdType: 'WebPage',
+        productName: 'ThermoPredict'
+      }
+    };
+  }
+
+  if (normalized === '/labs/stir-my-coffee') {
+    const d = PHASE1G_DATA.labs.stirMyCoffee;
+    return {
+      pathname: '/labs/stir-my-coffee',
+      level: 'interior',
+      buildingId: 'labs',
+      initialStationId: 'labs-stir-my-coffee',
+      hqReader: null,
+      webStudioReader: null,
+      lanzarIdReader: null,
+      facilityReader: { facility: 'labs', mode: 'stir-my-coffee' },
+      product: null,
+      retiredProduct: null,
+      seo: {
+        title: d.seoTitle,
+        description: d.seoDescription,
+        canonicalUrl: d.canonicalUrl,
+        indexable: true,
+        jsonLdType: 'SoftwareApplication',
+        productName: 'Stir My Coffee™'
       }
     };
   }
@@ -663,6 +988,7 @@ export function resolveWorldRoute(pathname: string, search: string = ''): WorldR
         hqReader: null,
         webStudioReader: null,
         lanzarIdReader: null,
+        facilityReader: null,
         product: null,
         retiredProduct: product,
         seo: {
@@ -680,8 +1006,11 @@ export function resolveWorldRoute(pathname: string, search: string = ''): WorldR
       (product.id === 'pythos' ||
         product.buildingId === 'hq' ||
         product.buildingId === 'web-studio' ||
-        product.buildingId === 'lanzar-id') &&
-      product.interiorType === 'bespoke'
+        product.buildingId === 'lanzar-id' ||
+        product.buildingId === 'threadline' ||
+        product.buildingId === 'clients' ||
+        product.buildingId === 'labs') &&
+      (product.interiorType === 'bespoke' || product.interiorType === 'reusable-facility')
         ? 'interior'
         : 'exterior';
 
@@ -692,6 +1021,7 @@ export function resolveWorldRoute(pathname: string, search: string = ''): WorldR
       hqReader: null,
       webStudioReader: null,
       lanzarIdReader: null,
+        facilityReader: null,
       product,
       retiredProduct: null,
       seo: {
@@ -712,6 +1042,7 @@ export function resolveWorldRoute(pathname: string, search: string = ''): WorldR
     hqReader: null,
     webStudioReader: null,
     lanzarIdReader: null,
+        facilityReader: null,
     product: null,
     retiredProduct: null,
     seo: WORLD_HOME_SEO
@@ -737,13 +1068,16 @@ export function getPathForWorldState(
     return match?.routing.internalRoute ?? '/';
   }
 
-  // Buildings with bespoke interiors (pythos, hq, web-studio, lanzar-id)
-  // use /?focus=<id> on exterior approach so /pythos, /hq, /web, and /id always land inside directly.
+  // Buildings with interiors (bespoke or reusable) use /?focus=<id> on exterior
+  // approach so /pythos, /hq, /web, /id, /threadline, /clients, and /labs open inside directly.
   if (
     buildingId === 'pythos' ||
     buildingId === 'hq' ||
     buildingId === 'web-studio' ||
-    buildingId === 'lanzar-id'
+    buildingId === 'lanzar-id' ||
+    buildingId === 'threadline' ||
+    buildingId === 'clients' ||
+    buildingId === 'labs'
   ) {
     return `/?focus=${encodeURIComponent(buildingId)}`;
   }

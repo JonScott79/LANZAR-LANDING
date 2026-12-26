@@ -174,6 +174,76 @@ export function InteriorInformationPanel({
             OIDC Discovery Metadata ↗
           </a>
         )}
+        {(action === 'open-threadline-engine' || action === 'open-threadline-launch') && (
+          <a
+            className="telemetry-cta is-secondary"
+            href="https://threadline.lanzar.me"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Launch Threadline ↗
+          </a>
+        )}
+        {action === 'open-clients-portal' && (
+          <a
+            className="telemetry-cta is-secondary"
+            href="https://portal.lanzar.me"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Open Client Portal ↗
+          </a>
+        )}
+        {action === 'open-clients-support' && (
+          <a
+            className="telemetry-cta is-secondary"
+            href="https://tickets.lanzar.me"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Open Support Tickets ↗
+          </a>
+        )}
+        {action === 'open-clients-it-plans' && (
+          <a
+            className="telemetry-cta is-secondary"
+            href="https://it.lanzar.me"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Visit Managed IT ↗
+          </a>
+        )}
+        {action === 'open-labs-ai' && (
+          <a
+            className="telemetry-cta is-secondary"
+            href="https://ai.lanzar.me"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Launch LANZAR AI ↗
+          </a>
+        )}
+        {action === 'open-labs-thermopredict' && (
+          <a
+            className="telemetry-cta is-secondary"
+            href="https://predict.wpi.edu"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Visit ThermoPredict ↗
+          </a>
+        )}
+        {action === 'open-labs-stir-my-coffee' && (
+          <a
+            className="telemetry-cta is-secondary"
+            href="https://stirmycoffee.com"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Explore Stir My Coffee ↗
+          </a>
+        )}
       </>
     );
   };

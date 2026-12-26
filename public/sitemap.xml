@@ -40,6 +40,15 @@
   <url><loc>https://lanzar.me/id/my-account</loc></url>
   <url><loc>https://lanzar.me/id/security</loc></url>
   <url><loc>https://lanzar.me/threadline</loc></url>
+  <url><loc>https://lanzar.me/threadline/engine</loc></url>
+  <url><loc>https://lanzar.me/threadline/cases</loc></url>
+  <url><loc>https://lanzar.me/threadline/launch</loc></url>
   <url><loc>https://lanzar.me/clients</loc></url>
+  <url><loc>https://lanzar.me/clients/portal</loc></url>
+  <url><loc>https://lanzar.me/support</loc></url>
+  <url><loc>https://lanzar.me/clients/it-plans</loc></url>
   <url><loc>https://lanzar.me/labs</loc></url>
+  <url><loc>https://lanzar.me/labs/ai</loc></url>
+  <url><loc>https://lanzar.me/labs/thermopredict</loc></url>
+  <url><loc>https://lanzar.me/labs/stir-my-coffee</loc></url>
 </urlset>

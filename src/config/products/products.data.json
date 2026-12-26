@@ -457,6 +457,16 @@
     },
     "links": [
       {
+        "label": "Engine & Parsers",
+        "href": "/threadline/engine",
+        "external": false
+      },
+      {
+        "label": "Portable .tl Case Files",
+        "href": "/threadline/cases",
+        "external": false
+      },
+      {
         "label": "Launch Threadline",
         "href": "https://threadline.lanzar.me",
         "external": true
@@ -504,6 +514,16 @@
       "docsUrl": null
     },
     "links": [
+      {
+        "label": "Guided Support Tickets",
+        "href": "/support",
+        "external": false
+      },
+      {
+        "label": "Managed IT Plans",
+        "href": "/clients/it-plans",
+        "external": false
+      },
       {
         "label": "Open Client Portal",
         "href": "https://portal.lanzar.me",
@@ -600,6 +620,21 @@
       "docsUrl": null
     },
     "links": [
+      {
+        "label": "LANZAR AI Workbench",
+        "href": "/labs/ai",
+        "external": false
+      },
+      {
+        "label": "ThermoPredict (WPI)",
+        "href": "/labs/thermopredict",
+        "external": false
+      },
+      {
+        "label": "Stir My Coffee™",
+        "href": "/labs/stir-my-coffee",
+        "external": false
+      },
       {
         "label": "Launch LANZAR AI",
         "href": "https://ai.lanzar.me",

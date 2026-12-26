@@ -24,6 +24,7 @@ const PythosLabInterior = lazy(() => import('./PythosLabInterior'));
 const HqTowerInterior = lazy(() => import('./HqTowerInterior'));
 const WebStudioInterior = lazy(() => import('./WebStudioInterior'));
 const LanzarIdInterior = lazy(() => import('./LanzarIdInterior'));
+const ReusableFacilityInterior = lazy(() => import('./ReusableFacilityInterior'));
 
 // =====================================
 // Props
@@ -62,7 +63,13 @@ export function InteriorScene({
         ? 'ENTERING WEB STUDIO'
         : buildingId === 'lanzar-id'
           ? 'ENTERING LANZAR ID COMPLEX'
-          : 'ENTERING OBSERVATORY';
+          : buildingId === 'threadline'
+            ? 'ENTERING THREADLINE FACILITY'
+            : buildingId === 'clients'
+              ? 'ENTERING OPERATIONS CENTER'
+              : buildingId === 'labs'
+                ? 'ENTERING LANZAR LABS'
+                : 'ENTERING OBSERVATORY';
   const loadingSub =
     buildingId === 'hq'
       ? 'ASCENDING TO GOOGIE TOWER OBSERVATION DECK...'
@@ -70,7 +77,13 @@ export function InteriorScene({
         ? 'ILLUMINATING BUTTERFLY-ROOF DESIGN FLOOR...'
         : buildingId === 'lanzar-id'
           ? 'INITIALIZING IDENTITY & AUTHENTICATION ATRIUM...'
-          : 'CALIBRATING LABORATORY INSTRUMENTS...';
+          : buildingId === 'threadline'
+            ? 'SYNCHRONIZING COMMUNICATIONS SIGNAL DECK...'
+            : buildingId === 'clients'
+              ? 'CONNECTING TO MISSION CONTROL...'
+              : buildingId === 'labs'
+                ? 'POWERING UP R&D WORKSHOP...'
+                : 'CALIBRATING LABORATORY INSTRUMENTS...';
 
   if (!webglReady || contextLost) {
     return (
@@ -81,7 +94,11 @@ export function InteriorScene({
   const initialCameraPos: [number, number, number] =
     buildingId === 'hq'
       ? [0.2, 2.05, 3.65]
-      : buildingId === 'web-studio' || buildingId === 'lanzar-id'
+      : buildingId === 'web-studio' ||
+          buildingId === 'lanzar-id' ||
+          buildingId === 'threadline' ||
+          buildingId === 'clients' ||
+          buildingId === 'labs'
         ? [0.15, 2.05, 3.6]
         : [0.4, 2.55, 5.15];
 
@@ -147,6 +164,19 @@ export function InteriorScene({
             )}
             {buildingId === 'lanzar-id' && (
               <LanzarIdInterior
+                activeObjectId={activeObjectId}
+                hoveredObjectId={hoveredObjectId}
+                reducedMotion={reducedMotion}
+                onSelectObject={onSelectObject}
+                onHoverObject={onHoverObject}
+                onExitInterior={onExitInterior}
+              />
+            )}
+            {(buildingId === 'threadline' ||
+              buildingId === 'clients' ||
+              buildingId === 'labs') && (
+              <ReusableFacilityInterior
+                buildingId={buildingId}
                 activeObjectId={activeObjectId}
                 hoveredObjectId={hoveredObjectId}
                 reducedMotion={reducedMotion}

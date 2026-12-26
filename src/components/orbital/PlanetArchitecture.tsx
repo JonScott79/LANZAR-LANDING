@@ -349,10 +349,14 @@ function GeodesicObservatoryModel({
 
 function RadarStationModel({
   reducedMotion,
-  active
+  active,
+  isFocused,
+  onEnterInterior
 }: {
   reducedMotion: boolean;
   active: boolean;
+  isFocused: boolean;
+  onEnterInterior?: () => void;
 }) {
   const dishRef = useRef<THREE.Group>(null);
 
@@ -420,7 +424,7 @@ function RadarStationModel({
           <cylinderGeometry args={[0.01, 0.024, 0.52, 8]} />
           <meshStandardMaterial color="#e2e8f0" metalness={0.5} roughness={0.3} />
         </mesh>
-        <mesh position={[0, 0.52, 0]}>
+          <mesh position={[0, 0.52, 0]}>
           <octahedronGeometry args={[0.038, 0]} />
           <meshStandardMaterial
             color="#f5c444"
@@ -429,6 +433,14 @@ function RadarStationModel({
           />
         </mesh>
       </group>
+      <BuildingEntrance
+        accentColor="#38bdf8"
+        active={active}
+        interactive={isFocused}
+        reducedMotion={reducedMotion}
+        position={[0, 0.08, 0.21]}
+        onEnter={() => onEnterInterior?.()}
+      />
     </group>
   );
 }
@@ -611,7 +623,17 @@ function DesignStudioModel({
 // 6. Operations Center (Clients & Portal)
 // =====================================
 
-function OperationsCenterModel({ active }: { active: boolean }) {
+function OperationsCenterModel({
+  active,
+  isFocused,
+  reducedMotion,
+  onEnterInterior
+}: {
+  active: boolean;
+  isFocused: boolean;
+  reducedMotion: boolean;
+  onEnterInterior?: () => void;
+}) {
   return (
     <group>
       <mesh position={[0, 0.025, 0]}>
@@ -643,6 +665,14 @@ function OperationsCenterModel({ active }: { active: boolean }) {
           emissiveIntensity={active ? 2.8 : 1.35}
         />
       </mesh>
+      <BuildingEntrance
+        accentColor="#38bdf8"
+        active={active}
+        interactive={isFocused}
+        reducedMotion={reducedMotion}
+        position={[0, 0.08, 0.23]}
+        onEnter={() => onEnterInterior?.()}
+      />
     </group>
   );
 }
@@ -696,10 +726,14 @@ function MarketingComplexModel({ active }: { active: boolean }) {
 
 function LabsFacilityModel({
   reducedMotion,
-  active
+  active,
+  isFocused,
+  onEnterInterior
 }: {
   reducedMotion: boolean;
   active: boolean;
+  isFocused: boolean;
+  onEnterInterior?: () => void;
 }) {
   const coreRef = useRef<THREE.MeshStandardMaterial>(null);
   const coilRef = useRef<THREE.Group>(null);
@@ -793,6 +827,14 @@ function LabsFacilityModel({
           />
         </mesh>
       </group>
+      <BuildingEntrance
+        accentColor="#f5c444"
+        active={active}
+        interactive={isFocused}
+        reducedMotion={reducedMotion}
+        position={[-0.08, 0.08, 0.14]}
+        onEnter={() => onEnterInterior?.()}
+      />
     </group>
   );
 }
@@ -1285,7 +1327,12 @@ export function PlanetArchitecture({
       case 'radarStation':
         return (
           <>
-            <RadarStationModel reducedMotion={reducedMotion} active={active} />
+            <RadarStationModel
+              reducedMotion={reducedMotion}
+              active={active}
+              isFocused={isFocused}
+              onEnterInterior={() => onEnterInterior(config.id)}
+            />
             {enabled && (
               <BuildingSignage
                 text={config.signageText}
@@ -1343,7 +1390,12 @@ export function PlanetArchitecture({
       case 'operationsCenter':
         return (
           <>
-            <OperationsCenterModel active={active} />
+            <OperationsCenterModel
+              active={active}
+              isFocused={isFocused}
+              reducedMotion={reducedMotion}
+              onEnterInterior={() => onEnterInterior(config.id)}
+            />
             {enabled && (
               <BuildingSignage
                 text={config.signageText}
@@ -1375,7 +1427,12 @@ export function PlanetArchitecture({
       case 'labsFacility':
         return (
           <>
-            <LabsFacilityModel reducedMotion={reducedMotion} active={active} />
+            <LabsFacilityModel
+              reducedMotion={reducedMotion}
+              active={active}
+              isFocused={isFocused}
+              onEnterInterior={() => onEnterInterior(config.id)}
+            />
             {enabled && (
               <BuildingSignage
                 text={config.signageText}

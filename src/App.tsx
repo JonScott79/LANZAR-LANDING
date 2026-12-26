@@ -15,6 +15,8 @@
     - Route all Phase 1F LANZAR ID Complex destinations (/id, /id/auth-server,
       /id/developers, /id/pricing, /id/documentation, /id/my-account, /id/security)
       directly into the Identity Atrium interior
+    - Route all Phase 1G facility destinations (/threadline/*, /clients/*, /support,
+      /labs/*) directly into their reusable immersive interiors
 */
 
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
@@ -56,8 +58,17 @@ export function App() {
         <Route path="/id/my-account" element={<HomePage />} />
         <Route path="/id/security" element={<HomePage />} />
         <Route path="/threadline" element={<HomePage />} />
+        <Route path="/threadline/engine" element={<HomePage />} />
+        <Route path="/threadline/cases" element={<HomePage />} />
+        <Route path="/threadline/launch" element={<HomePage />} />
         <Route path="/clients" element={<HomePage />} />
+        <Route path="/clients/portal" element={<HomePage />} />
+        <Route path="/support" element={<HomePage />} />
+        <Route path="/clients/it-plans" element={<HomePage />} />
         <Route path="/labs" element={<HomePage />} />
+        <Route path="/labs/ai" element={<HomePage />} />
+        <Route path="/labs/thermopredict" element={<HomePage />} />
+        <Route path="/labs/stir-my-coffee" element={<HomePage />} />
         <Route path="*" element={<HomePage />} />
       </Routes>
     </BrowserRouter>

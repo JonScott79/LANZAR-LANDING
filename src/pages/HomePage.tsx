@@ -32,6 +32,7 @@ import { InWorldReader } from '../components/world/InWorldReader';
 import { HqReaderModal } from '../components/world/HqReaderModal';
 import { WebStudioReaderModal } from '../components/world/WebStudioReaderModal';
 import { LanzarIdReaderModal } from '../components/world/LanzarIdReaderModal';
+import { FacilityReaderModal } from '../components/world/FacilityReaderModal';
 import { InteriorScene } from '../components/interiors/InteriorScene';
 import { InteriorInformationPanel } from '../components/interiors/InteriorInformationPanel';
 import { InteriorNavigation } from '../components/interiors/InteriorNavigation';
@@ -184,7 +185,8 @@ export function HomePage() {
       routeMatch.retiredProduct ||
       routeMatch.hqReader ||
       routeMatch.webStudioReader ||
-      routeMatch.lanzarIdReader
+      routeMatch.lanzarIdReader ||
+      routeMatch.facilityReader
     ) {
       return routeMatch.seo;
     }
@@ -275,7 +277,9 @@ export function HomePage() {
       id === 'pythos-character' ||
       id === 'mina-podium' ||
       id === 'penny-podium' ||
-      id === 'stella-podium'
+      id === 'stella-podium' ||
+      id === 'pete-podium' ||
+      id === 'rusty-podium'
     ) {
       setDialogueIndex((prev) => prev + 1);
     }
@@ -335,6 +339,33 @@ export function HomePage() {
         case 'open-id-security':
           navigate('/id/security');
           break;
+        case 'open-threadline-engine':
+          navigate('/threadline/engine');
+          break;
+        case 'open-threadline-cases':
+          navigate('/threadline/cases');
+          break;
+        case 'open-threadline-launch':
+          navigate('/threadline/launch');
+          break;
+        case 'open-clients-portal':
+          navigate('/clients/portal');
+          break;
+        case 'open-clients-support':
+          navigate('/support');
+          break;
+        case 'open-clients-it-plans':
+          navigate('/clients/it-plans');
+          break;
+        case 'open-labs-ai':
+          navigate('/labs/ai');
+          break;
+        case 'open-labs-thermopredict':
+          navigate('/labs/thermopredict');
+          break;
+        case 'open-labs-stir-my-coffee':
+          navigate('/labs/stir-my-coffee');
+          break;
         case 'exit-interior':
           handleExitInterior();
           break;
@@ -361,6 +392,13 @@ export function HomePage() {
   const handleCloseHqReader = useCallback(() => navigate('/hq'), [navigate]);
   const handleCloseWebStudioReader = useCallback(() => navigate('/web'), [navigate]);
   const handleCloseLanzarIdReader = useCallback(() => navigate('/id'), [navigate]);
+  const handleCloseFacilityReader = useCallback(() => {
+    const facility = routeMatch.facilityReader?.facility;
+    if (facility === 'threadline') navigate('/threadline');
+    else if (facility === 'clients') navigate('/clients');
+    else if (facility === 'labs') navigate('/labs');
+    else navigate('/');
+  }, [navigate, routeMatch.facilityReader?.facility]);
   const handleReaderNavigate = useCallback((path: string) => navigate(path), [navigate]);
   const handleCloseDirectory = useCallback(() => setDirectoryOpen(false), []);
   const handleCloseBrief = useCallback(() => setBriefBuildingId(null), []);
@@ -378,7 +416,8 @@ export function HomePage() {
         briefBuildingId ||
         routeMatch.hqReader ||
         routeMatch.webStudioReader ||
-        routeMatch.lanzarIdReader
+        routeMatch.lanzarIdReader ||
+        routeMatch.facilityReader
       ) {
         return;
       }
@@ -396,6 +435,7 @@ export function HomePage() {
     routeMatch.hqReader,
     routeMatch.webStudioReader,
     routeMatch.lanzarIdReader,
+    routeMatch.facilityReader,
     level,
     handleExitInterior,
     handleReturnToWorld
@@ -421,6 +461,7 @@ export function HomePage() {
     routeMatch.hqReader ||
       routeMatch.webStudioReader ||
       routeMatch.lanzarIdReader ||
+      routeMatch.facilityReader ||
       briefBuilding ||
       retiredNoticeProduct
   );
@@ -567,6 +608,13 @@ export function HomePage() {
       <LanzarIdReaderModal
         reader={routeMatch.lanzarIdReader}
         onClose={handleCloseLanzarIdReader}
+        onNavigate={handleReaderNavigate}
+      />
+
+      {/* Phase 1G Reusable Facility Console Reader (Threadline, Operations Center, LANZAR Labs) */}
+      <FacilityReaderModal
+        reader={routeMatch.facilityReader}
+        onClose={handleCloseFacilityReader}
         onNavigate={handleReaderNavigate}
       />
 
