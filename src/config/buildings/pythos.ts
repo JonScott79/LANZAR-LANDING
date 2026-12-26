@@ -34,11 +34,11 @@ export const PYTHOS_BUILDING: BuildingConfig = {
   status: 'LIVE • FREE STEM',
   tagline: 'Mathematics & Physics Intelligence',
   description:
-    'Explore the free mathematics and physics learning platform built by LANZAR with a proven zero-spend AI guardrail and zero subscription paywalls.',
+    'Free AI mathematics and physics tutor with Socratic step-by-step guidance, Study Hub (Worksheet Mode, SymPy CAS-Verified Drills, Adaptive Mastery Map), symbolic CAS verification, interactive graphing and physics simulations, and Pythos for Education classrooms.',
   highlights: [
-    'Interactive Check Work & Sim Lab',
-    '$0 AI spending guardrail',
-    'Free forever — no ads or paywalls'
+    'Study Hub: Worksheet Mode, CAS-Verified Drills & Mastery Map',
+    'SymPy CAS & Math.js deterministic verification',
+    'Interactive 2D graphing, simulations & Education classrooms'
   ],
   featured: true,
   hasInterior: true,

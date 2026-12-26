@@ -3,7 +3,7 @@
     "id": "pythos",
     "name": "PYTHOS",
     "tagline": "Mathematics & Physics Intelligence",
-    "description": "Explore the mathematics and physics intelligence platform built by LANZAR — step inside the observatory lab to inspect equations, simulations, and launch the live software.",
+    "description": "Free AI mathematics and physics tutor with Socratic step-by-step guidance, Study Hub (Worksheet Mode, SymPy CAS-Verified Drills, Adaptive Mastery Map), conditional symbolic equivalence & CAS verification, interactive 2D graphing and physics simulations, and Pythos for Education classrooms — free with zero paywalls.",
     "category": "software",
     "status": "available",
     "visibility": "public",
@@ -20,19 +20,24 @@
       "internalRoute": "/pythos",
       "externalAppUrl": "https://pythos.lanzar.me",
       "canonicalUrl": "https://lanzar.me/pythos",
-      "docsUrl": "https://pythos.lanzar.me"
+      "docsUrl": "https://pythos.lanzar.me/education/"
     },
     "links": [
       {
         "label": "Launch PYTHOS",
         "href": "https://pythos.lanzar.me",
         "external": true
+      },
+      {
+        "label": "Pythos for Education",
+        "href": "https://pythos.lanzar.me/education/",
+        "external": true
       }
     ],
     "highlights": [
-      "Interactive Check Work & Physics Sim Lab",
-      "Interactive geodesic laboratory interior",
-      "$0 AI spending guardrail — no ads or paywalls"
+      "Study Hub: Worksheet Mode, CAS-Verified Drills & Mastery Map",
+      "SymPy CAS & Math.js deterministic symbolic verification",
+      "Interactive 2D graphing, physics simulations & Education classrooms"
     ],
     "seo": {
       "title": "PYTHOS Observatory | Mathematics & Physics Engine — LANZAR",
@@ -142,6 +147,16 @@
       "externalAppUrl": "https://web.lanzar.me",
       "canonicalUrl": null,
       "docsUrl": null
+    },
+    "pricing": {
+      "billingOperational": true,
+      "tiers": [
+        {
+          "name": "Brand Identity & Design",
+          "price": "Custom Quote",
+          "summary": "Custom brand identity systems, visual direction, and graphics scoped by project requirements."
+        }
+      ]
     },
     "links": [
       {
@@ -745,18 +760,18 @@
   {
     "id": "lanzar-disk-cleanup",
     "name": "LANZAR Disk Cleanup",
-    "tagline": "Windows Storage Recovery & Cache Utility (Internal).",
-    "description": "Local Windows storage recovery, cache purger, and large-file analyzer utility with dry-run guardrails. Kept internal pending release decision.",
-    "category": "internal-tool",
+    "tagline": "Free Windows Storage Recovery & Cache Utility (In Development).",
+    "description": "Free, non-monetized Windows storage recovery, cache purger, and large-file analyzer utility under development for future LANZAR Labs release once packaging, security, documentation, and distribution readiness are verified.",
+    "category": "software",
     "status": "development",
-    "visibility": "internal",
+    "visibility": "hidden",
     "buildingId": "labs",
     "characterId": null,
     "interiorType": "terminal-exhibit",
     "branding": {
       "accentColor": "#94a3b8",
       "signageText": "",
-      "badgeLabel": "INTERNAL",
+      "badgeLabel": "IN DEVELOPMENT",
       "statusLabel": "DEVELOPMENT"
     },
     "routing": {
@@ -764,6 +779,17 @@
       "externalAppUrl": null,
       "canonicalUrl": null,
       "docsUrl": null
+    },
+    "pricing": {
+      "billingOperational": false,
+      "billingNotice": "Free utility with no monetization. Remains hidden during development until packaging, security, documentation, and distribution readiness are verified.",
+      "tiers": [
+        {
+          "name": "LANZAR Disk Cleanup",
+          "price": "Free",
+          "summary": "Free Windows storage recovery and cache utility (no monetization)."
+        }
+      ]
     },
     "links": [],
     "highlights": [],
