@@ -10,7 +10,7 @@
     - Support Escape key dismissal and accessible dialog semantics
 */
 
-import { useEffect } from 'react';
+import { useDialogFocusTrap } from './useDialogFocusTrap';
 
 // =====================================
 // Props
@@ -37,17 +37,7 @@ export function InWorldReader({
   onClose,
   children
 }: InWorldReaderProps) {
-  useEffect(() => {
-    if (!isOpen) return;
-    const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') {
-        e.stopPropagation();
-        onClose();
-      }
-    };
-    window.addEventListener('keydown', onKeyDown, true);
-    return () => window.removeEventListener('keydown', onKeyDown, true);
-  }, [isOpen, onClose]);
+  const dialogRef = useDialogFocusTrap(isOpen, onClose);
 
   if (!isOpen) return null;
 
@@ -60,10 +50,12 @@ export function InWorldReader({
       }}
     >
       <div
+        ref={dialogRef}
         className="in-world-reader"
         role="dialog"
         aria-modal="true"
         aria-label={title}
+        tabIndex={-1}
         style={{ '--reader-accent': accentColor } as React.CSSProperties}
       >
         <header className="in-world-reader-header">

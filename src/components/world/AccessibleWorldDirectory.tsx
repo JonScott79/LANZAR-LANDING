@@ -10,10 +10,10 @@
     - Respect visibility, lifecycle status, and feature-flag gating via Product Registry
 */
 
-import { useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { getVisibleBuildings } from '../../config/buildings';
 import { getDirectoryProducts } from '../../config/products';
+import { useDialogFocusTrap } from './useDialogFocusTrap';
 
 // =====================================
 // Props
@@ -36,18 +36,7 @@ export function AccessibleWorldDirectory({
 }: AccessibleWorldDirectoryProps) {
   const buildings = getVisibleBuildings();
   const directoryProducts = getDirectoryProducts();
-
-  useEffect(() => {
-    if (!isOpen) return;
-    const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') {
-        e.stopPropagation();
-        onClose();
-      }
-    };
-    window.addEventListener('keydown', onKeyDown, true);
-    return () => window.removeEventListener('keydown', onKeyDown, true);
-  }, [isOpen, onClose]);
+  const dialogRef = useDialogFocusTrap(isOpen, onClose);
 
   const content = (
     <section
@@ -165,6 +154,8 @@ export function AccessibleWorldDirectory({
 
   return (
     <div
+      ref={dialogRef}
+      tabIndex={-1}
       className="in-world-reader-backdrop"
       role="presentation"
       onClick={(e) => {

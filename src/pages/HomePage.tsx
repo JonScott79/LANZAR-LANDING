@@ -17,6 +17,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { getBuildingById } from '../config/buildings';
 import type { ExplorationLevel } from '../config/buildings';
+import { getProductsByBuilding } from '../config/products';
 import {
   getPathForWorldState,
   resolveWorldRoute,
@@ -79,6 +80,7 @@ export function HomePage() {
   const [enteringInterior, setEnteringInterior] = useState(false);
   const [veilActive, setVeilActive] = useState(false);
   const [directoryOpen, setDirectoryOpen] = useState(false);
+  const [briefBuildingId, setBriefBuildingId] = useState<string | null>(null);
   const [retiredDismissed, setRetiredDismissed] = useState(false);
 
   // Level 3 Interior state
@@ -266,7 +268,7 @@ export function HomePage() {
   // Escape steps cleanly backward through the 3 exploration levels
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key !== 'Escape' || directoryOpen) return;
+      if (e.key !== 'Escape' || directoryOpen || briefBuildingId) return;
       if (level === 'interior') {
         handleExitInterior();
       } else if (level === 'exterior') {
@@ -275,7 +277,10 @@ export function HomePage() {
     };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, [directoryOpen, level, handleExitInterior, handleReturnToWorld]);
+  }, [briefBuildingId, directoryOpen, level, handleExitInterior, handleReturnToWorld]);
+
+  const briefBuilding = getBuildingById(briefBuildingId);
+  const briefProducts = briefBuilding ? getProductsByBuilding(briefBuilding.id) : [];
 
   const interiorObjects = selectedBuilding?.interior?.objects ?? [];
   const activeInteriorObject =
@@ -334,6 +339,7 @@ export function HomePage() {
             onHoverBuilding={handleHoverBuilding}
             onSelectBuilding={handleSelectBuilding}
             onEnterInterior={handleEnterInterior}
+            onOpenBrief={(id) => setBriefBuildingId(id)}
             onReturnToWorld={handleReturnToWorld}
             projectedRef={projectedRef}
           />
@@ -402,6 +408,95 @@ export function HomePage() {
         onClose={() => setDirectoryOpen(false)}
         onSelectBuilding={handleSelectBuilding}
       />
+
+      {/* In-World Facility Brief reader driven directly by Product Registry */}
+      <InWorldReader
+        isOpen={Boolean(briefBuilding)}
+        eyebrow={`${briefBuilding?.buildingName.toUpperCase() ?? ''} // FACILITY BRIEF`}
+        title={briefBuilding?.name ?? ''}
+        accentColor={briefBuilding?.accentColor ?? '#14b8a6'}
+        onClose={() => setBriefBuildingId(null)}
+      >
+        {briefBuilding && (
+          <div className="facility-brief">
+            <p className="in-world-reader-copy">{briefBuilding.description}</p>
+
+            <ul className="facility-brief-highlights">
+              {briefBuilding.highlights.map((item) => (
+                <li key={item}>{item}</li>
+              ))}
+            </ul>
+
+            {briefProducts.map((product) => (
+              <section key={product.id} className="facility-brief-section">
+                <div className="facility-brief-head">
+                  <h3>{product.name}</h3>
+                  <span className="telemetry-status">{product.branding.statusLabel}</span>
+                </div>
+                <p className="facility-brief-tagline">{product.tagline}</p>
+                <p className="in-world-reader-copy">{product.description}</p>
+
+                {product.highlights.length > 0 && (
+                  <ul className="facility-brief-highlights">
+                    {product.highlights.map((h) => (
+                      <li key={h}>{h}</li>
+                    ))}
+                  </ul>
+                )}
+
+                {product.pricing && (
+                  <div className="facility-brief-pricing">
+                    {!product.pricing.billingOperational && product.pricing.billingNotice && (
+                      <div className="facility-brief-notice" role="note">
+                        <strong>Billing Status:</strong> {product.pricing.billingNotice}
+                      </div>
+                    )}
+                    <div className="facility-brief-tiers">
+                      {product.pricing.tiers.map((tier) => (
+                        <div key={tier.name} className="facility-brief-tier">
+                          <div className="facility-brief-tier-top">
+                            <strong>{tier.name}</strong>
+                            <span>{tier.price}</span>
+                          </div>
+                          <p>{tier.summary}</p>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                )}
+
+                {product.links.length > 0 && (
+                  <div className="facility-brief-links">
+                    {product.links.map((link) =>
+                      link.external ? (
+                        <a
+                          key={link.href}
+                          className="telemetry-cta is-secondary"
+                          style={{ width: 'auto', paddingInline: '16px' }}
+                          href={link.href}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                        >
+                          {link.label} ↗
+                        </a>
+                      ) : (
+                        <a
+                          key={link.href}
+                          className="telemetry-cta is-secondary"
+                          style={{ width: 'auto', paddingInline: '16px' }}
+                          href={link.href}
+                        >
+                          {link.label} →
+                        </a>
+                      )
+                    )}
+                  </div>
+                )}
+              </section>
+            ))}
+          </div>
+        )}
+      </InWorldReader>
 
       {/* Graceful archival notice for retired products (zero hard 404s) */}
       <InWorldReader

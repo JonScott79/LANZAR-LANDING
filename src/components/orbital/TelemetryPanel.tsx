@@ -27,6 +27,7 @@ interface TelemetryPanelProps {
   level: ExplorationLevel;
   onApproach: (buildingId: string) => void;
   onEnterInterior: (buildingId: string) => void;
+  onOpenBrief?: (buildingId: string) => void;
   onReturnToWorld: () => void;
   panelRef?: React.RefObject<HTMLElement>;
 }
@@ -40,6 +41,7 @@ export function TelemetryPanel({
   level,
   onApproach,
   onEnterInterior,
+  onOpenBrief,
   onReturnToWorld,
   panelRef
 }: TelemetryPanelProps) {
@@ -198,6 +200,16 @@ export function TelemetryPanel({
         )}
 
         {renderPrimaryLink()}
+
+        {onOpenBrief && (
+          <button
+            type="button"
+            className="telemetry-cta is-secondary telemetry-brief-btn"
+            onClick={() => onOpenBrief(building.id)}
+          >
+            Read Facility Brief
+          </button>
+        )}
 
         {isExterior && (
           <button

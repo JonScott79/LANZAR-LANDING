@@ -34,7 +34,7 @@ export const LANZAR_ID_BUILDING: BuildingConfig = {
   status: 'OIDC + PKCE • COMMERCIAL PREP',
   tagline: 'Multi-Tenant Authentication Infrastructure.',
   description:
-    'Standards-compliant OpenID Connect authentication service for external developers and LANZAR apps. Planned Launch ($29.99/mo), Growth ($99.99/mo), and Scale ($299.99/mo) tiers are prepared ahead of live billing activation.',
+    'Standards-compliant OpenID Connect authentication service for external developers and LANZAR apps. Planned Launch ($29.99/mo), Growth ($99.99/mo), and Scale ($299.99/mo) tiers are prepared for evaluation — live billing is not yet activated and paid Stripe checkout remains gated.',
   highlights: [
     'Multi-tenant OIDC & automated RS256 JWKS rotation',
     'Enforced PKCE S256 & refresh-token replay protection',

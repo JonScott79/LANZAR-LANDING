@@ -32,10 +32,10 @@ export const CLIENTS_BUILDING: BuildingConfig = {
   status: 'MISSION CONTROL',
   tagline: 'Client Portal, Assets & Guided Support.',
   description:
-    'Dedicated operations hub uniting the Customer Portal (locations, equipment registries, authorized users, Stripe billing) and Stella-guided Support Tickets across Managed IT, Web, and Threadline.',
+    'Dedicated operations hub uniting the Customer Portal (locations, equipment registries, authorized users, Stripe billing) and guided Support Tickets across Managed IT, Web, and Threadline.',
   highlights: [
     'Locations, equipment & authorized users registry',
-    'Stella-guided 5-stage diagnostic ticket intake',
+    '5-stage diagnostic ticket intake across Managed IT, Web & Threadline',
     'Secured by LANZAR ID with TOTP MFA'
   ],
   hasInterior: false,

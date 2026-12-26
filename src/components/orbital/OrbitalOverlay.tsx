@@ -32,6 +32,7 @@ interface OrbitalOverlayProps {
   onHoverBuilding: (id: string | null) => void;
   onSelectBuilding: (id: string) => void;
   onEnterInterior: (id: string) => void;
+  onOpenBrief: (id: string) => void;
   onReturnToWorld: () => void;
   projectedRef: React.MutableRefObject<ProjectedLandmarkMap>;
 }
@@ -48,6 +49,7 @@ export function OrbitalOverlay({
   onHoverBuilding,
   onSelectBuilding,
   onEnterInterior,
+  onOpenBrief,
   onReturnToWorld,
   projectedRef
 }: OrbitalOverlayProps) {
@@ -76,11 +78,15 @@ export function OrbitalOverlay({
         const shouldReveal = showPins && (showAllPins || hoveredId === b.id);
         if (!proj || !shouldReveal || proj.visibility <= 0.02) {
           el.style.opacity = '0';
+          el.style.visibility = 'hidden';
           el.style.pointerEvents = 'none';
+          el.tabIndex = -1;
           return;
         }
         el.style.opacity = proj.visibility.toFixed(2);
+        el.style.visibility = 'visible';
         el.style.pointerEvents = proj.frontFacing ? 'auto' : 'none';
+        el.tabIndex = proj.frontFacing ? 0 : -1;
         el.style.transform = `translate3d(${proj.x.toFixed(1)}px, ${proj.y.toFixed(1)}px, 0) translate(-50%, -100%)`;
       });
 
@@ -177,6 +183,7 @@ export function OrbitalOverlay({
           level={level}
           onApproach={onSelectBuilding}
           onEnterInterior={onEnterInterior}
+          onOpenBrief={onOpenBrief}
           onReturnToWorld={onReturnToWorld}
         />
       </div>
@@ -214,6 +221,7 @@ export function OrbitalOverlay({
             level={level}
             onApproach={onSelectBuilding}
             onEnterInterior={onEnterInterior}
+            onOpenBrief={onOpenBrief}
             onReturnToWorld={onReturnToWorld}
           />
         </div>

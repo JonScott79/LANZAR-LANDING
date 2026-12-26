@@ -30,9 +30,9 @@
       }
     ],
     "highlights": [
-      "Step-by-step mathematical & physics solver",
+      "Interactive Check Work & Physics Sim Lab",
       "Interactive geodesic laboratory interior",
-      "12 indexed STEM guides & live calculators"
+      "$0 AI spending guardrail — no ads or paywalls"
     ],
     "seo": {
       "title": "PYTHOS Observatory | Mathematics & Physics Engine — LANZAR",
@@ -153,7 +153,7 @@
     "highlights": [
       "The Future They Imagined (10 chapters)",
       "7 Field Notes engineering essays",
-      "Direct founder contact & compliance archive"
+      "Direct founder contact & company archive"
     ],
     "seo": {
       "title": "LANZAR Headquarters | Story, Field Notes & Mission",
@@ -352,7 +352,7 @@
     ],
     "seo": {
       "title": "Operations Center | Client Portal & Support — LANZAR",
-      "description": "Access the LANZAR Client Portal for organization equipment, locations, billing plans, and Stella-guided Support Tickets.",
+      "description": "Access the LANZAR Client Portal for organization equipment, locations, billing plans, and guided Support Tickets.",
       "indexable": true,
       "jsonLdType": "WebPage"
     },
@@ -366,13 +366,13 @@
   {
     "id": "support-tickets",
     "name": "Support Tickets",
-    "tagline": "Stella-Guided Diagnostic Helpdesk.",
+    "tagline": "Guided Diagnostic Helpdesk.",
     "description": "Customer-aware 5-stage ticket intake powered by dynamic diagnostic trees for Managed IT Support, Web Services, and Threadline App Support.",
     "category": "platform",
     "status": "available",
     "visibility": "public",
     "buildingId": "clients",
-    "characterId": "stella",
+    "characterId": null,
     "interiorType": "terminal-exhibit",
     "branding": {
       "accentColor": "#14b8a6",
