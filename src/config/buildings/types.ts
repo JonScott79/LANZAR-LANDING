@@ -31,7 +31,13 @@ export type InteriorActionKey =
   | 'open-hq-blog'
   | 'open-hq-contact'
   | 'open-hq-privacy'
-  | 'open-hq-terms';
+  | 'open-hq-terms'
+  | 'open-web-capabilities'
+  | 'open-web-portfolio'
+  | 'open-web-pricing'
+  | 'open-web-brief'
+  | 'open-web-meet-jon'
+  | 'open-web-consultation';
 
 export type InteriorObjectCTA =
   | {
@@ -58,6 +64,11 @@ export interface InteriorObjectConfig {
     | 'broadcast'
     | 'contact'
     | 'compliance'
+    | 'gallery'
+    | 'pricing'
+    | 'brief'
+    | 'founder'
+    | 'consult'
     | 'exit';
   position: [number, number, number];
   cameraOffset: [number, number, number];

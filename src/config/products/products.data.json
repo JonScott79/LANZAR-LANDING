@@ -97,6 +97,21 @@
     },
     "links": [
       {
+        "label": "Explore Services",
+        "href": "/services",
+        "external": false
+      },
+      {
+        "label": "Active Missions Portfolio",
+        "href": "/web/portfolio",
+        "external": false
+      },
+      {
+        "label": "Official Pricing",
+        "href": "/web/pricing",
+        "external": false
+      },
+      {
         "label": "Visit Web Showcase",
         "href": "https://web.lanzar.me",
         "external": true

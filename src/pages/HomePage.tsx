@@ -30,6 +30,7 @@ import { WorldNavigation } from '../components/world/WorldNavigation';
 import { AccessibleWorldDirectory } from '../components/world/AccessibleWorldDirectory';
 import { InWorldReader } from '../components/world/InWorldReader';
 import { HqReaderModal } from '../components/world/HqReaderModal';
+import { WebStudioReaderModal } from '../components/world/WebStudioReaderModal';
 import { InteriorScene } from '../components/interiors/InteriorScene';
 import { InteriorInformationPanel } from '../components/interiors/InteriorInformationPanel';
 import { InteriorNavigation } from '../components/interiors/InteriorNavigation';
@@ -171,7 +172,9 @@ export function HomePage() {
       : getBuildingById(hoveredId ?? inspectedId);
 
   const activeSeo = useMemo(() => {
-    if (routeMatch.retiredProduct || routeMatch.hqReader) return routeMatch.seo;
+    if (routeMatch.retiredProduct || routeMatch.hqReader || routeMatch.webStudioReader) {
+      return routeMatch.seo;
+    }
     if (level === 'world') return WORLD_HOME_SEO;
     return routeMatch.seo;
   }, [level, routeMatch]);
@@ -255,7 +258,7 @@ export function HomePage() {
 
   const handleSelectInteriorObject = useCallback((id: string) => {
     setActiveObjectId(id);
-    if (id === 'pythos-character' || id === 'mina-podium') {
+    if (id === 'pythos-character' || id === 'mina-podium' || id === 'penny-podium') {
       setDialogueIndex((prev) => prev + 1);
     }
   }, []);
@@ -277,6 +280,24 @@ export function HomePage() {
           break;
         case 'open-hq-terms':
           navigate('/terms');
+          break;
+        case 'open-web-capabilities':
+          navigate('/services');
+          break;
+        case 'open-web-portfolio':
+          navigate('/web/portfolio');
+          break;
+        case 'open-web-pricing':
+          navigate('/web/pricing');
+          break;
+        case 'open-web-brief':
+          navigate('/web/brief');
+          break;
+        case 'open-web-meet-jon':
+          navigate('/web/meet-jon');
+          break;
+        case 'open-web-consultation':
+          navigate('/web/consultation');
           break;
         case 'exit-interior':
           handleExitInterior();
@@ -304,7 +325,15 @@ export function HomePage() {
   // Escape steps cleanly backward through the 3 exploration levels (unless a modal is open)
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key !== 'Escape' || directoryOpen || briefBuildingId || routeMatch.hqReader) return;
+      if (
+        e.key !== 'Escape' ||
+        directoryOpen ||
+        briefBuildingId ||
+        routeMatch.hqReader ||
+        routeMatch.webStudioReader
+      ) {
+        return;
+      }
       if (level === 'interior') {
         handleExitInterior();
       } else if (level === 'exterior') {
@@ -317,6 +346,7 @@ export function HomePage() {
     briefBuildingId,
     directoryOpen,
     routeMatch.hqReader,
+    routeMatch.webStudioReader,
     level,
     handleExitInterior,
     handleReturnToWorld
@@ -458,6 +488,13 @@ export function HomePage() {
       <HqReaderModal
         reader={routeMatch.hqReader}
         onClose={() => navigate('/hq')}
+        onNavigate={(path) => navigate(path)}
+      />
+
+      {/* Web Studio In-World Console Reader (Capabilities, Portfolio, Pricing, Brief, Meet Jon, Consult) */}
+      <WebStudioReaderModal
+        reader={routeMatch.webStudioReader}
+        onClose={() => navigate('/web')}
         onNavigate={(path) => navigate(path)}
       />
 

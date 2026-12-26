@@ -23,6 +23,8 @@ import { getStoryChapterBySlug } from '../data/hqStoryChapters';
 import { getFieldNoteBySlug } from '../data/hqFieldNotes';
 import { HQ_POLICIES } from '../data/hqPolicies';
 import type { HqReaderState } from '../components/world/HqReaderModal';
+import type { WebStudioReaderState } from '../components/world/WebStudioReaderModal';
+import { WEB_STUDIO_DATA } from '../data/webStudioData';
 
 // =====================================
 // Types
@@ -49,6 +51,7 @@ export interface WorldRouteMatch {
   buildingId: string | null;
   initialStationId?: string | null;
   hqReader: HqReaderState | null;
+  webStudioReader: WebStudioReaderState | null;
   product: ProductEntry | null;
   retiredProduct: ProductEntry | null;
   seo: ResolvedRouteSeo;
@@ -92,6 +95,7 @@ export function resolveWorldRoute(pathname: string, search: string = ''): WorldR
         level: 'exterior',
         buildingId: focusId,
         hqReader: null,
+        webStudioReader: null,
         product: null,
         retiredProduct: null,
         seo: WORLD_HOME_SEO
@@ -102,6 +106,7 @@ export function resolveWorldRoute(pathname: string, search: string = ''): WorldR
       level: 'world',
       buildingId: null,
       hqReader: null,
+      webStudioReader: null,
       product: null,
       retiredProduct: null,
       seo: WORLD_HOME_SEO
@@ -120,6 +125,7 @@ export function resolveWorldRoute(pathname: string, search: string = ''): WorldR
       buildingId: 'hq',
       initialStationId: 'story-archive',
       hqReader: null,
+      webStudioReader: null,
       product,
       retiredProduct: null,
       seo: {
@@ -146,6 +152,7 @@ export function resolveWorldRoute(pathname: string, search: string = ''): WorldR
       buildingId: 'hq',
       initialStationId: 'story-archive',
       hqReader: { mode: 'story', slug: activeSlug },
+      webStudioReader: null,
       product: null,
       retiredProduct: null,
       seo: {
@@ -172,6 +179,7 @@ export function resolveWorldRoute(pathname: string, search: string = ''): WorldR
       buildingId: 'hq',
       initialStationId: 'mission-log',
       hqReader: { mode: 'blog', slug: null },
+      webStudioReader: null,
       product: null,
       retiredProduct: null,
       seo: {
@@ -196,6 +204,7 @@ export function resolveWorldRoute(pathname: string, search: string = ''): WorldR
         buildingId: 'hq',
         initialStationId: 'mission-log',
         hqReader: { mode: 'blog', slug: note.slug },
+        webStudioReader: null,
         product: null,
         retiredProduct: null,
         seo: {
@@ -214,6 +223,7 @@ export function resolveWorldRoute(pathname: string, search: string = ''): WorldR
       buildingId: 'hq',
       initialStationId: 'mission-log',
       hqReader: { mode: 'blog', slug: null },
+      webStudioReader: null,
       product: null,
       retiredProduct: null,
       seo: {
@@ -233,6 +243,7 @@ export function resolveWorldRoute(pathname: string, search: string = ''): WorldR
       buildingId: 'hq',
       initialStationId: 'transmission-desk',
       hqReader: { mode: 'contact' },
+      webStudioReader: null,
       product: null,
       retiredProduct: null,
       seo: {
@@ -255,6 +266,7 @@ export function resolveWorldRoute(pathname: string, search: string = ''): WorldR
       buildingId: 'hq',
       initialStationId: 'compliance-terminal',
       hqReader: { mode: 'privacy' },
+      webStudioReader: null,
       product: null,
       retiredProduct: null,
       seo: {
@@ -276,6 +288,7 @@ export function resolveWorldRoute(pathname: string, search: string = ''): WorldR
       buildingId: 'hq',
       initialStationId: 'compliance-terminal',
       hqReader: { mode: 'terms' },
+      webStudioReader: null,
       product: null,
       retiredProduct: null,
       seo: {
@@ -285,6 +298,166 @@ export function resolveWorldRoute(pathname: string, search: string = ''): WorldR
         indexable: true,
         jsonLdType: 'WebPage',
         productName: t.title
+      }
+    };
+  }
+
+  // =====================================
+  // Phase 1E — LANZAR Web Studio Routes
+  // =====================================
+
+  if (normalized === '/web') {
+    const product = getProductByRoute('/web');
+    return {
+      pathname: '/web',
+      level: 'interior',
+      buildingId: 'web-studio',
+      initialStationId: 'capabilities-wall',
+      hqReader: null,
+      webStudioReader: null,
+      product,
+      retiredProduct: null,
+      seo: {
+        title: product?.seo.title ?? 'LANZAR Web Studio | Websites Worth Remembering.',
+        description:
+          product?.seo.description ??
+          'Custom-engineered websites, web applications, and brand identities by LANZAR starting at $500.',
+        canonicalUrl: 'https://lanzar.me/web',
+        indexable: true,
+        jsonLdType: 'ProfessionalService',
+        productName: 'LANZAR Web Studio'
+      }
+    };
+  }
+
+  if (normalized === '/services' || normalized === '/web/capabilities') {
+    const cap = WEB_STUDIO_DATA.capabilities;
+    return {
+      pathname: '/services',
+      level: 'interior',
+      buildingId: 'web-studio',
+      initialStationId: 'capabilities-wall',
+      hqReader: null,
+      webStudioReader: { mode: 'capabilities' },
+      product: null,
+      retiredProduct: null,
+      seo: {
+        title: cap.seoTitle,
+        description: cap.seoDescription,
+        canonicalUrl: cap.canonicalUrl,
+        indexable: true,
+        jsonLdType: 'ProfessionalService',
+        productName: 'LANZAR Web Studio Services'
+      }
+    };
+  }
+
+  if (normalized === '/web/portfolio') {
+    const port = WEB_STUDIO_DATA.portfolio;
+    return {
+      pathname: '/web/portfolio',
+      level: 'interior',
+      buildingId: 'web-studio',
+      initialStationId: 'portfolio-gallery',
+      hqReader: null,
+      webStudioReader: { mode: 'portfolio' },
+      product: null,
+      retiredProduct: null,
+      seo: {
+        title: port.seoTitle,
+        description: port.seoDescription,
+        canonicalUrl: port.canonicalUrl,
+        indexable: true,
+        jsonLdType: 'CollectionPage',
+        productName: 'LANZAR Active Missions Portfolio'
+      }
+    };
+  }
+
+  if (normalized === '/web/pricing') {
+    const pricing = WEB_STUDIO_DATA.pricing;
+    return {
+      pathname: '/web/pricing',
+      level: 'interior',
+      buildingId: 'web-studio',
+      initialStationId: 'pricing-console',
+      hqReader: null,
+      webStudioReader: { mode: 'pricing' },
+      product: null,
+      retiredProduct: null,
+      seo: {
+        title: pricing.seoTitle,
+        description: pricing.seoDescription,
+        canonicalUrl: pricing.canonicalUrl,
+        indexable: true,
+        jsonLdType: 'ProfessionalService',
+        productName: 'LANZAR Web Studio Pricing'
+      }
+    };
+  }
+
+  if (normalized === '/web/brief') {
+    const brief = WEB_STUDIO_DATA.serviceBrief;
+    return {
+      pathname: '/web/brief',
+      level: 'interior',
+      buildingId: 'web-studio',
+      initialStationId: 'service-brief-desk',
+      hqReader: null,
+      webStudioReader: { mode: 'brief' },
+      product: null,
+      retiredProduct: null,
+      seo: {
+        title: brief.seoTitle,
+        description: brief.seoDescription,
+        canonicalUrl: brief.canonicalUrl,
+        indexable: true,
+        jsonLdType: 'Article',
+        productName: brief.heading
+      }
+    };
+  }
+
+  if (normalized === '/web/meet-jon') {
+    const jon = WEB_STUDIO_DATA.meetJon;
+    return {
+      pathname: '/web/meet-jon',
+      level: 'interior',
+      buildingId: 'web-studio',
+      initialStationId: 'meet-jon-bench',
+      hqReader: null,
+      webStudioReader: { mode: 'meet-jon' },
+      product: null,
+      retiredProduct: null,
+      seo: {
+        title: jon.seoTitle,
+        description: jon.seoDescription,
+        canonicalUrl: jon.canonicalUrl,
+        indexable: true,
+        jsonLdType: 'WebPage',
+        productName: 'Meet Jon — LANZAR'
+      }
+    };
+  }
+
+  if (normalized === '/web/consultation') {
+    const consult = WEB_STUDIO_DATA.consultation;
+    return {
+      pathname: '/web/consultation',
+      level: 'interior',
+      buildingId: 'web-studio',
+      initialStationId: 'consultation-terminal',
+      hqReader: null,
+      webStudioReader: { mode: 'consultation' },
+      product: null,
+      retiredProduct: null,
+      seo: {
+        title: consult.seoTitle,
+        description: consult.seoDescription,
+        canonicalUrl: consult.canonicalUrl,
+        indexable: true,
+        jsonLdType: 'ContactPage',
+        productName: 'LANZAR Web Studio Consultation'
       }
     };
   }
@@ -301,6 +474,7 @@ export function resolveWorldRoute(pathname: string, search: string = ''): WorldR
         level: 'world',
         buildingId: null,
         hqReader: null,
+        webStudioReader: null,
         product: null,
         retiredProduct: product,
         seo: {
@@ -315,7 +489,9 @@ export function resolveWorldRoute(pathname: string, search: string = ''): WorldR
     }
 
     const level: ExplorationLevel =
-      (product.id === 'pythos' || product.buildingId === 'hq') &&
+      (product.id === 'pythos' ||
+        product.buildingId === 'hq' ||
+        product.buildingId === 'web-studio') &&
       product.interiorType === 'bespoke'
         ? 'interior'
         : 'exterior';
@@ -325,6 +501,7 @@ export function resolveWorldRoute(pathname: string, search: string = ''): WorldR
       level,
       buildingId: product.buildingId,
       hqReader: null,
+      webStudioReader: null,
       product,
       retiredProduct: null,
       seo: {
@@ -343,6 +520,7 @@ export function resolveWorldRoute(pathname: string, search: string = ''): WorldR
     level: 'world',
     buildingId: null,
     hqReader: null,
+    webStudioReader: null,
     product: null,
     retiredProduct: null,
     seo: WORLD_HOME_SEO

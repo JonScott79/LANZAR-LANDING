@@ -78,6 +78,7 @@ export function WebGLFallback({ message }: { message?: string }) {
             {p.name}
           </a>
         ))}
+        <a href="/services">Services</a>
         <a href="/about/">About LANZAR</a>
         <a href="/blog">Field Notes</a>
         <a href="/contact">Contact</a>

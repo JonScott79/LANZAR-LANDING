@@ -934,6 +934,7 @@
 .in-world-reader,
 .world-directory-sheet {
   --reader-accent: #14b8a6;
+  --panel-accent: var(--reader-accent);
   width: min(980px, 100%);
   max-height: min(86dvh, 820px);
   overflow-y: auto;
@@ -1450,6 +1451,176 @@
   border-top: 1px solid rgba(251, 247, 238, 0.1);
   font-size: 0.8rem;
   color: var(--text-secondary);
+}
+
+/* =====================================
+   Phase 1E — Web Studio Reader Cards
+===================================== */
+
+.ws-card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 12px;
+}
+
+.ws-card {
+  --ws-accent: #f46b45;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 14px 16px;
+  border-radius: 10px;
+  border: 1px solid color-mix(in srgb, var(--ws-accent) 34%, transparent);
+  border-top: 2px solid var(--ws-accent);
+  background: rgba(11, 24, 41, 0.84);
+  color: var(--warm-cream);
+}
+
+.ws-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.ws-status-pill {
+  font-family: var(--font-mono);
+  font-size: 0.58rem;
+  letter-spacing: 0.1em;
+  padding: 2px 7px;
+  border-radius: var(--radius-pill);
+  border: 1px solid color-mix(in srgb, var(--ws-accent) 52%, transparent);
+  background: color-mix(in srgb, var(--ws-accent) 16%, transparent);
+  color: var(--warm-cream);
+  white-space: nowrap;
+}
+
+.ws-price-tag,
+.ws-url-label {
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  letter-spacing: 0.06em;
+  color: var(--ws-accent);
+}
+
+.ws-card-title {
+  font-family: var(--font-display);
+  font-size: 1.45rem;
+  line-height: 1.04;
+  letter-spacing: 0.04em;
+  color: var(--warm-cream);
+}
+
+.ws-price-hero {
+  font-family: var(--font-display);
+  font-size: 1.9rem;
+  line-height: 1;
+  color: var(--ws-accent);
+}
+
+.ws-card-copy {
+  font-size: 0.8rem;
+  line-height: 1.48;
+  color: var(--text-secondary);
+}
+
+.ws-checklist {
+  list-style: none;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 4px;
+  font-size: 0.76rem;
+  color: var(--warm-cream);
+}
+
+.ws-checklist li::before {
+  content: '✓ ';
+  color: var(--ws-accent);
+  font-weight: 700;
+}
+
+.ws-card-btn {
+  margin-top: auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 12px;
+  border-radius: 7px;
+  border: 1px solid color-mix(in srgb, var(--ws-accent) 58%, transparent);
+  background: color-mix(in srgb, var(--ws-accent) 16%, rgba(11, 24, 41, 0.92));
+  color: var(--warm-cream);
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+}
+
+.ws-card-btn:hover {
+  background: var(--ws-accent);
+  color: var(--space-navy);
+  border-color: var(--ws-accent);
+}
+
+.ws-note-box {
+  padding: 12px 14px;
+  border-radius: 9px;
+  border: 1px solid rgba(56, 189, 248, 0.28);
+  border-left: 3px solid var(--reader-accent);
+  background: rgba(11, 24, 41, 0.78);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.ws-note-box strong {
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  letter-spacing: 0.12em;
+  color: var(--reader-accent);
+}
+
+.ws-note-box p {
+  font-size: 0.8rem;
+  line-height: 1.48;
+  color: var(--text-secondary);
+}
+
+.ws-included-grid {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 7px;
+  margin-top: 10px;
+  font-size: 0.8rem;
+  color: var(--warm-cream);
+}
+
+.ws-included-grid li::before {
+  content: '✓ ';
+  color: var(--atomic-gold);
+  font-weight: 700;
+}
+
+.ws-consult-primary {
+  margin: 4px 0;
+}
+
+.ws-trust-row {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  padding-top: 10px;
+  border-top: 1px solid rgba(251, 247, 238, 0.12);
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.08em;
+  color: var(--atomic-gold);
+  text-transform: uppercase;
 }
 
 @media (max-width: 899px) {

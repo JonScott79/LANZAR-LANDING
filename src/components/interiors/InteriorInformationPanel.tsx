@@ -136,6 +136,24 @@ export function InteriorInformationPanel({
             Open Terms of Service (Draft) →
           </button>
         )}
+        {(action === 'open-web-brief' || action === 'open-web-meet-jon') && (
+          <button
+            type="button"
+            className="telemetry-cta is-secondary"
+            onClick={() => onTriggerAction?.('open-web-consultation')}
+          >
+            Schedule Free Briefing →
+          </button>
+        )}
+        {action === 'open-web-capabilities' && (
+          <button
+            type="button"
+            className="telemetry-cta is-secondary"
+            onClick={() => onTriggerAction?.('open-web-pricing')}
+          >
+            View Official Pricing →
+          </button>
+        )}
       </>
     );
   };

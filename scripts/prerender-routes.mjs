@@ -26,6 +26,7 @@ const REGISTRY_PATH = path.join(ROOT_DIR, 'src', 'config', 'products', 'products
 const STORY_PATH = path.join(ROOT_DIR, 'src', 'data', 'hqStoryChapters.json');
 const NOTES_PATH = path.join(ROOT_DIR, 'src', 'data', 'hqFieldNotes.json');
 const POLICIES_PATH = path.join(ROOT_DIR, 'src', 'data', 'hqPolicies.json');
+const WEB_STUDIO_PATH = path.join(ROOT_DIR, 'src', 'data', 'webStudioData.json');
 const BUILDINGS_DIR = path.join(ROOT_DIR, 'src', 'config', 'buildings');
 const CHARACTERS_PATH = path.join(ROOT_DIR, 'src', 'config', 'characters.ts');
 
@@ -386,6 +387,7 @@ const products = JSON.parse(fs.readFileSync(REGISTRY_PATH, 'utf8'));
 const storyChapters = JSON.parse(fs.readFileSync(STORY_PATH, 'utf8'));
 const fieldNotes = JSON.parse(fs.readFileSync(NOTES_PATH, 'utf8'));
 const policies = JSON.parse(fs.readFileSync(POLICIES_PATH, 'utf8'));
+const webStudio = JSON.parse(fs.readFileSync(WEB_STUDIO_PATH, 'utf8'));
 
 const validBuildings = readValidBuildingIds();
 const validCharacters = readValidCharacterIds();
@@ -646,6 +648,207 @@ ${sectionsHtml}
   );
 }
 
+// 3G. Phase 1E — Web Studio Routes (/web enriched + /services, /web/portfolio, /web/pricing, /web/brief, /web/meet-jon, /web/consultation)
+const webStudioNavHtml = [
+  '<a href="/web">Design Floor</a>',
+  '<a href="/services">Capabilities</a>',
+  '<a href="/web/portfolio">Portfolio</a>',
+  '<a href="/web/pricing">Pricing</a>',
+  '<a href="/web/brief">Service Brief</a>',
+  '<a href="/web/meet-jon">Meet Jon</a>',
+  '<a href="/web/consultation">Consultation</a>'
+].join(' · ');
+
+// Replace generic /web index.html with rich semantic studio overview
+{
+  const wsSeo = {
+    title: 'LANZAR Web Studio | Websites Worth Remembering.',
+    description:
+      'Custom-engineered websites, web applications, and brand identities by LANZAR with transparent flat-rate pricing starting at $500.',
+    canonicalUrl: 'https://lanzar.me/web',
+    indexable: true,
+    jsonLdType: 'ProfessionalService',
+    productName: 'LANZAR Web Studio'
+  };
+  const wsBody = `<main class="prerendered-shell" data-prerendered="true">
+<h1>LANZAR Web Studio — Websites Worth Remembering.</h1>
+<p>${escapeHtml(webStudio.intro)}</p>
+<nav aria-label="LANZAR Ecosystem">${navHtml}</nav>
+<nav aria-label="Web Studio Sections">${webStudioNavHtml}</nav>
+<ul>
+${webStudio.capabilities.services.map((s) => `<li><strong>${escapeHtml(s.name)}</strong>${s.priceLabel ? ` (${escapeHtml(s.priceLabel)})` : ''} — ${escapeHtml(s.description)}</li>`).join('\n')}
+</ul>
+<p><a href="${escapeHtml(webStudio.consultation.calendlyUrl)}">Schedule Free Mission Briefing</a></p>
+</main>`;
+  writeOutHtml(path.join('web', 'index.html'), renderRouteHtml(template, wsSeo, wsBody));
+}
+
+// /services
+{
+  const cap = webStudio.capabilities;
+  const seo = {
+    title: cap.seoTitle,
+    description: cap.seoDescription,
+    canonicalUrl: cap.canonicalUrl,
+    indexable: true,
+    jsonLdType: 'ProfessionalService',
+    productName: 'LANZAR Web Studio Services'
+  };
+  const body = `<main class="prerendered-shell" data-prerendered="true">
+<h1>${escapeHtml(cap.heading)}</h1>
+<p>${escapeHtml(cap.intro)}</p>
+<nav aria-label="LANZAR Ecosystem">${navHtml}</nav>
+<nav aria-label="Web Studio Sections">${webStudioNavHtml}</nav>
+${cap.services
+  .map(
+    (s) =>
+      `<article><h2>${escapeHtml(s.name)}</h2>${s.priceLabel ? `<p><strong>${escapeHtml(s.priceLabel)}</strong></p>` : ''}<p>${escapeHtml(s.description)}</p>${s.checklist ? `<ul>${s.checklist.map((i) => `<li>${escapeHtml(i)}</li>`).join('')}</ul>` : ''}</article>`
+  )
+  .join('\n')}
+</main>`;
+  emittedFiles.push(writeOutHtml(path.join('services', 'index.html'), renderRouteHtml(template, seo, body)));
+}
+
+// /web/portfolio
+{
+  const port = webStudio.portfolio;
+  const seo = {
+    title: port.seoTitle,
+    description: port.seoDescription,
+    canonicalUrl: port.canonicalUrl,
+    indexable: true,
+    jsonLdType: 'CollectionPage',
+    productName: 'LANZAR Active Missions Portfolio'
+  };
+  const body = `<main class="prerendered-shell" data-prerendered="true">
+<h1>${escapeHtml(port.heading)}</h1>
+${port.watchUsBuild.map((p) => `<p>${escapeHtml(p)}</p>`).join('\n')}
+<nav aria-label="LANZAR Ecosystem">${navHtml}</nav>
+<nav aria-label="Web Studio Sections">${webStudioNavHtml}</nav>
+${port.projects
+  .map(
+    (p) =>
+      `<article><h2>${escapeHtml(p.name)} (${escapeHtml(p.status)})</h2><p>${escapeHtml(p.description)}</p><p><a href="${escapeHtml(p.href)}">${escapeHtml(p.displayUrl)}</a></p></article>`
+  )
+  .join('\n')}
+</main>`;
+  emittedFiles.push(
+    writeOutHtml(path.join('web', 'portfolio', 'index.html'), renderRouteHtml(template, seo, body))
+  );
+}
+
+// /web/pricing
+{
+  const pricing = webStudio.pricing;
+  const seo = {
+    title: pricing.seoTitle,
+    description: pricing.seoDescription,
+    canonicalUrl: pricing.canonicalUrl,
+    indexable: true,
+    jsonLdType: 'ProfessionalService',
+    productName: 'LANZAR Web Studio Pricing'
+  };
+  const body = `<main class="prerendered-shell" data-prerendered="true">
+<h1>${escapeHtml(pricing.heading)}</h1>
+<p>${escapeHtml(pricing.intro)}</p>
+<nav aria-label="LANZAR Ecosystem">${navHtml}</nav>
+<nav aria-label="Web Studio Sections">${webStudioNavHtml}</nav>
+<ul>
+${pricing.tiers.map((t) => `<li><strong>${escapeHtml(t.name)}</strong>: ${escapeHtml(t.price)} — ${escapeHtml(t.summary)}</li>`).join('\n')}
+</ul>
+<h2>${escapeHtml(pricing.includedHeading)}</h2>
+<ul>${pricing.included.map((i) => `<li>${escapeHtml(i)}</li>`).join('')}</ul>
+</main>`;
+  emittedFiles.push(
+    writeOutHtml(path.join('web', 'pricing', 'index.html'), renderRouteHtml(template, seo, body))
+  );
+}
+
+// /web/brief
+{
+  const brief = webStudio.serviceBrief;
+  const seo = {
+    title: brief.seoTitle,
+    description: brief.seoDescription,
+    canonicalUrl: brief.canonicalUrl,
+    indexable: true,
+    jsonLdType: 'Article',
+    productName: brief.heading
+  };
+  const body = `<main class="prerendered-shell" data-prerendered="true">
+<p>${escapeHtml(brief.eyebrow)}</p>
+<h1>${escapeHtml(brief.heading)}</h1>
+<p>${escapeHtml(brief.lead)}</p>
+<nav aria-label="LANZAR Ecosystem">${navHtml}</nav>
+<nav aria-label="Web Studio Sections">${webStudioNavHtml}</nav>
+${brief.sections
+  .map(
+    (s) =>
+      `<section><h2>${escapeHtml(s.heading)}</h2>${s.paragraphs.map((p) => `<p>${escapeHtml(p)}</p>`).join('')}${s.bullets ? `<ul>${s.bullets.map((b) => `<li><strong>${escapeHtml(b.label)}:</strong> ${escapeHtml(b.text)}</li>`).join('')}</ul>` : ''}</section>`
+  )
+  .join('\n')}
+</main>`;
+  emittedFiles.push(
+    writeOutHtml(path.join('web', 'brief', 'index.html'), renderRouteHtml(template, seo, body))
+  );
+}
+
+// /web/meet-jon
+{
+  const jon = webStudio.meetJon;
+  const seo = {
+    title: jon.seoTitle,
+    description: jon.seoDescription,
+    canonicalUrl: jon.canonicalUrl,
+    indexable: true,
+    jsonLdType: 'WebPage',
+    productName: 'Meet Jon — LANZAR'
+  };
+  const body = `<main class="prerendered-shell" data-prerendered="true">
+<h1>${escapeHtml(jon.heading)}</h1>
+<p><strong>${escapeHtml(jon.greeting)}</strong></p>
+<nav aria-label="LANZAR Ecosystem">${navHtml}</nav>
+<nav aria-label="Web Studio Sections">${webStudioNavHtml}</nav>
+${jon.paragraphs.map((p) => `<p>${escapeHtml(p)}</p>`).join('\n')}
+<p><strong>${escapeHtml(jon.closing)}</strong></p>
+</main>`;
+  emittedFiles.push(
+    writeOutHtml(path.join('web', 'meet-jon', 'index.html'), renderRouteHtml(template, seo, body))
+  );
+}
+
+// /web/consultation
+{
+  const consult = webStudio.consultation;
+  const seo = {
+    title: consult.seoTitle,
+    description: consult.seoDescription,
+    canonicalUrl: consult.canonicalUrl,
+    indexable: true,
+    jsonLdType: 'ContactPage',
+    productName: 'LANZAR Web Studio Consultation'
+  };
+  const body = `<main class="prerendered-shell" data-prerendered="true">
+<h1>${escapeHtml(consult.heading)}</h1>
+<p><strong>${escapeHtml(consult.lead)}</strong></p>
+<nav aria-label="LANZAR Ecosystem">${navHtml}</nav>
+<nav aria-label="Web Studio Sections">${webStudioNavHtml}</nav>
+${consult.paragraphs.map((p) => `<p>${escapeHtml(p)}</p>`).join('\n')}
+<ul>
+<li><a href="${escapeHtml(consult.calendlyUrl)}">Schedule Your Free Mission Briefing (Calendly)</a></li>
+<li><a href="mailto:${escapeHtml(consult.email)}">${escapeHtml(consult.email)}</a></li>
+<li><a href="${escapeHtml(consult.phoneHref)}">${escapeHtml(consult.phoneDisplay)}</a></li>
+</ul>
+<ul>${consult.trustPoints.map((t) => `<li>${escapeHtml(t)}</li>`).join('')}</ul>
+</main>`;
+  emittedFiles.push(
+    writeOutHtml(
+      path.join('web', 'consultation', 'index.html'),
+      renderRouteHtml(template, seo, body)
+    )
+  );
+}
+
 // =====================================
 // 4. Post-Emit Zero-Leak Audit
 // =====================================
@@ -670,5 +873,5 @@ if (leaks.length > 0) {
 }
 
 console.log(
-  `[Prerender] Emitted ${emittedFiles.length} static SEO routes (incl. 10 story chapters, 7 Field Notes essays, Contact, Draft Privacy/Terms) & passed zero-leak audit.`
+  `[Prerender] Emitted ${emittedFiles.length} static SEO routes (incl. 10 story chapters, 7 Field Notes essays, Contact, Draft Privacy/Terms, and 6 Web Studio sub-routes) & passed zero-leak audit.`
 );

@@ -297,6 +297,48 @@ for (const hqExtra of ['about/index.html', 'blog/index.html', 'contact/index.htm
   }
 }
 
+// Verify Phase 1E Web Studio prerendered routes, official pricing, portfolio links, and Calendly
+const webStudioChecks = [
+  { file: 'services/index.html', canonical: 'https://lanzar.me/services', mustInclude: ['Custom Website Design', 'Custom Quote'] },
+  {
+    file: 'web/portfolio/index.html',
+    canonical: 'https://lanzar.me/web/portfolio',
+    mustInclude: ['lanzar.me', 'threadline.lanzar.me', 'predict.wpi.edu', 'stirmycoffee.com', 'it.lanzar.me']
+  },
+  {
+    file: 'web/pricing/index.html',
+    canonical: 'https://lanzar.me/web/pricing',
+    mustInclude: ['$500', '$1,200', '$5,000', 'Custom Quote']
+  },
+  { file: 'web/brief/index.html', canonical: 'https://lanzar.me/web/brief', mustInclude: ['SaaS Trap', 'Architecture'] },
+  { file: 'web/meet-jon/index.html', canonical: 'https://lanzar.me/web/meet-jon', mustInclude: ['Meet Jon'] },
+  {
+    file: 'web/consultation/index.html',
+    canonical: 'https://lanzar.me/web/consultation',
+    mustInclude: ['https://calendly.com/jonny-scott79/web-design-consultation', 'jon@lanzar.me', '(508) 571-8819']
+  }
+];
+
+for (const chk of webStudioChecks) {
+  const f = path.join(DIST_DIR, chk.file);
+  if (!fs.existsSync(f)) {
+    errors.push(`[ws-route-html] Missing prerendered Web Studio page: dist/${chk.file}`);
+    continue;
+  }
+  const html = fs.readFileSync(f, 'utf8');
+  if (!html.includes(`rel="canonical" href="${chk.canonical}"`)) {
+    errors.push(`[ws-canonical] dist/${chk.file} missing canonical ${chk.canonical}`);
+  }
+  if (!html.includes('<h1>')) {
+    errors.push(`[ws-h1] dist/${chk.file} missing semantic <h1>`);
+  }
+  for (const token of chk.mustInclude) {
+    if (!html.includes(token)) {
+      errors.push(`[ws-content] dist/${chk.file} missing expected content "${token}"`);
+    }
+  }
+}
+
 const sitemapPath = path.join(ROOT_DIR, 'public', 'sitemap.xml');
 if (fs.existsSync(sitemapPath)) {
   const sm = fs.readFileSync(sitemapPath, 'utf8');

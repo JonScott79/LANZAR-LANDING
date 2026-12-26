@@ -528,7 +528,17 @@ function LaunchFacilityModel({ active }: { active: boolean }) {
 // 5. Design Studio (Web Studio)
 // =====================================
 
-function DesignStudioModel({ active }: { active: boolean }) {
+function DesignStudioModel({
+  active,
+  isFocused,
+  reducedMotion,
+  onEnterInterior
+}: {
+  active: boolean;
+  isFocused: boolean;
+  reducedMotion: boolean;
+  onEnterInterior?: () => void;
+}) {
   return (
     <group>
       <mesh position={[0, 0.032, 0]}>
@@ -566,6 +576,14 @@ function DesignStudioModel({ active }: { active: boolean }) {
           />
         </mesh>
       </group>
+      <BuildingEntrance
+        accentColor="#f46b45"
+        active={active}
+        interactive={isFocused}
+        reducedMotion={reducedMotion}
+        position={[0, 0.088, 0.115]}
+        onEnter={() => onEnterInterior?.()}
+      />
     </group>
   );
 }
@@ -1280,7 +1298,12 @@ export function PlanetArchitecture({
       case 'designStudio':
         return (
           <>
-            <DesignStudioModel active={active} />
+            <DesignStudioModel
+              active={active}
+              isFocused={isFocused}
+              reducedMotion={reducedMotion}
+              onEnterInterior={() => onEnterInterior(config.id)}
+            />
             {enabled && (
               <BuildingSignage
                 text={config.signageText}
