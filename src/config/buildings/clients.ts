@@ -30,13 +30,13 @@ export const CLIENTS_BUILDING: BuildingConfig = {
   },
   accentColor: '#38bdf8',
   status: 'MISSION CONTROL',
-  tagline: 'Client Portal, Assets & Guided Support.',
+  tagline: 'Client Portal, Support & Managed IT.',
   description:
-    'Dedicated operations hub uniting the Customer Portal (locations, equipment registries, authorized users, Stripe billing) and guided Support Tickets across Managed IT, Web, and Threadline.',
+    'Dedicated operations hub uniting the Customer Portal (locations, equipment registries, authorized users, Stripe billing), 5-stage diagnostic Support Tickets, and Managed IT plans ($49 / $250 / $500 monthly plus $150/hr one-time).',
   highlights: [
-    'Locations, equipment & authorized users registry',
-    '5-stage diagnostic ticket intake across Managed IT, Web & Threadline',
-    'Secured by LANZAR ID with TOTP MFA'
+    'Client Portal — locations, equipment & billing',
+    'Support Tickets — Managed IT, Web & Threadline intake',
+    'Managed IT plans ($49 / $250 / $500) & $150/hr one-time'
   ],
   hasInterior: false,
   primaryAction: {

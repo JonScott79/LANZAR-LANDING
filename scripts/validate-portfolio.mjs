@@ -1,0 +1,331 @@
+/*
+    validate-portfolio.mjs
+
+    Comprehensive automated portfolio & link validator for LANZAR Mothership.
+
+    Responsibilities
+
+    - Validate every Product Registry rule against src/config/buildings/ and characters.ts
+    - Verify every public routed entry matches a <Route> in src/App.tsx and emitted dist/ HTML
+    - Detect unintended duplicate primary external URLs while reporting intentional shared links
+    - Scan all emitted HTML files under dist/ to prove zero leaks of hidden/internal/dev entries
+    - Verify every public directory entry maps to an enabled visible building
+    - With --check-urls, run read-only HTTP HEAD checks (GET fallback on 405 only) on all https:// URLs
+*/
+
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const ROOT_DIR = path.resolve(__dirname, '..');
+const DIST_DIR = path.join(ROOT_DIR, 'dist');
+const REGISTRY_PATH = path.join(ROOT_DIR, 'src', 'config', 'products', 'products.data.json');
+const BUILDINGS_DIR = path.join(ROOT_DIR, 'src', 'config', 'buildings');
+const CHARACTERS_PATH = path.join(ROOT_DIR, 'src', 'config', 'characters.ts');
+const APP_TSX_PATH = path.join(ROOT_DIR, 'src', 'App.tsx');
+
+const CHECK_URLS = process.argv.includes('--check-urls');
+
+const FORBIDDEN_PUBLIC_URL_PATTERNS = [
+  'localhost',
+  '127.0.0.1',
+  'railway.internal',
+  'staging',
+  'homenetsolutions.netlify.app',
+  'stirmycoffeeoldversion.netlify.app',
+  'lanzar.ai',
+  '/admin'
+];
+
+const FORBIDDEN_LEAK_TERMS = [
+  'LANZAR ATOM',
+  'LANZAR Reach',
+  'LANZAR Resume',
+  'LANZAR Disk Cleanup',
+  '/atom'
+];
+
+// =====================================
+// Helpers
+// =====================================
+
+function readBuildings() {
+  const files = fs
+    .readdirSync(BUILDINGS_DIR)
+    .filter((f) => f.endsWith('.ts') && f !== 'types.ts' && f !== 'index.ts');
+  const map = new Map();
+  for (const file of files) {
+    const content = fs.readFileSync(path.join(BUILDINGS_DIR, file), 'utf8');
+    const idMatch = content.match(/\bid:\s*['"]([^'"]+)['"]/);
+    const flagMatch = content.match(/\bfeatureFlag:\s*['"]([^'"]+)['"]/);
+    if (idMatch) {
+      map.set(idMatch[1], {
+        id: idMatch[1],
+        featureFlag: flagMatch ? flagMatch[1] : null,
+        file
+      });
+    }
+  }
+  return map;
+}
+
+function readCharacterIds() {
+  const content = fs.readFileSync(CHARACTERS_PATH, 'utf8');
+  const match = content.match(/export type CharacterId\s*=\s*([^;]+);/);
+  if (!match) return [];
+  return [...match[1].matchAll(/['"]([^'"]+)['"]/g)].map((m) => m[1]);
+}
+
+function readAppRoutes() {
+  const content = fs.readFileSync(APP_TSX_PATH, 'utf8');
+  return new Set([...content.matchAll(/<Route\s+path="([^"]+)"/g)].map((m) => m[1]));
+}
+
+function walkHtmlFiles(dir) {
+  if (!fs.existsSync(dir)) return [];
+  const results = [];
+  for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+    const full = path.join(dir, entry.name);
+    if (entry.isDirectory()) {
+      results.push(...walkHtmlFiles(full));
+    } else if (entry.isFile() && entry.name.endsWith('.html')) {
+      results.push(full);
+    }
+  }
+  return results;
+}
+
+function isProductPublic(entry) {
+  if (entry.visibility !== 'public') return false;
+  if (entry.status === 'planned' || entry.status === 'development') return false;
+  if (entry.launchControls?.featureFlag === 'ATOM_ENABLED' && process.env.VITE_ENABLE_ATOM !== 'true') {
+    return false;
+  }
+  return true;
+}
+
+// =====================================
+// Run Checks
+// =====================================
+
+const products = JSON.parse(fs.readFileSync(REGISTRY_PATH, 'utf8'));
+const buildings = readBuildings();
+const characterIds = new Set(readCharacterIds());
+const appRoutes = readAppRoutes();
+
+const errors = [];
+const warnings = [];
+const info = [];
+
+const seenIds = new Set();
+const seenRoutes = new Set();
+const externalAppOwners = new Map();
+
+for (const p of products) {
+  if (!p.id || seenIds.has(p.id)) {
+    errors.push(`[unique-id] Missing or duplicate id: "${p.id}"`);
+  }
+  seenIds.add(p.id);
+
+  const building = buildings.get(p.buildingId);
+  if (!building) {
+    errors.push(`[valid-building] (${p.id}) Unknown buildingId "${p.buildingId}"`);
+  }
+
+  if (p.characterId && !characterIds.has(p.characterId)) {
+    errors.push(`[valid-character] (${p.id}) Unknown characterId "${p.characterId}"`);
+  }
+
+  const route = p.routing?.internalRoute ?? null;
+  if (route !== null) {
+    if (!route.startsWith('/')) {
+      errors.push(`[route-format] (${p.id}) Invalid route "${route}"`);
+    } else if (seenRoutes.has(route)) {
+      errors.push(`[unique-route] (${p.id}) Duplicate route "${route}"`);
+    }
+    seenRoutes.add(route);
+
+    if (isProductPublic(p) && !appRoutes.has(route)) {
+      errors.push(`[app-route-match] (${p.id}) Internal route "${route}" missing explicit <Route> in src/App.tsx`);
+    }
+
+    if (isProductPublic(p) && p.seo?.indexable && p.launchControls?.allowSitemap) {
+      const slug = route.replace(/^\/+|\/+$/g, '');
+      const distFile = path.join(DIST_DIR, slug, 'index.html');
+      if (!fs.existsSync(distFile)) {
+        errors.push(`[dist-html] (${p.id}) Expected prerendered file missing: ${path.relative(ROOT_DIR, distFile)}`);
+      } else {
+        const html = fs.readFileSync(distFile, 'utf8');
+        const expectedCanonical = p.routing.canonicalUrl ?? `https://lanzar.me${route}`;
+        if (!html.includes(`rel="canonical" href="${expectedCanonical}"`)) {
+          errors.push(`[canonical-mismatch] (${p.id}) ${path.relative(ROOT_DIR, distFile)} missing canonical "${expectedCanonical}"`);
+        }
+      }
+    }
+  }
+
+  const unreleased =
+    p.visibility !== 'public' || p.status === 'planned' || p.status === 'development';
+  if (unreleased) {
+    if (
+      p.launchControls?.allowPublicNav ||
+      p.launchControls?.allowDirectory ||
+      p.launchControls?.allowSitemap ||
+      p.seo?.indexable
+    ) {
+      errors.push(`[zero-leak-invariant] (${p.id}) Unreleased/hidden entry exposes public flags`);
+    }
+  }
+
+  if (p.status === 'retired') {
+    if (!p.routing?.retiredNotice && !p.routing?.retiredRedirectTo) {
+      errors.push(`[retired-handling] (${p.id}) Retired product missing retiredNotice or retiredRedirectTo`);
+    }
+    if (p.launchControls?.allowSitemap || p.seo?.indexable) {
+      errors.push(`[retired-seo] (${p.id}) Retired product must not be indexable or in sitemap`);
+    }
+  }
+
+  if (p.pricing && !p.pricing.billingOperational && !String(p.pricing.billingNotice ?? '').trim()) {
+    errors.push(`[billing-honesty] (${p.id}) Non-operational billing requires billingNotice`);
+  }
+
+  if (isProductPublic(p) && p.status !== 'retired') {
+    const hasDest =
+      Boolean(p.routing?.internalRoute) ||
+      Boolean(p.routing?.externalAppUrl) ||
+      (p.links ?? []).length > 0;
+    if (!hasDest) {
+      errors.push(`[public-destination-required] (${p.id}) Public entry lacks destination`);
+    }
+
+    if (p.launchControls?.allowDirectory && building?.featureFlag === 'ATOM_ENABLED') {
+      errors.push(`[directory-building-gated] (${p.id}) Public directory entry assigned to hidden building "${p.buildingId}"`);
+    }
+
+    const isOperational = ['software', 'platform', 'infrastructure'].includes(p.category);
+    if (isOperational && !p.routing?.externalAppUrl) {
+      errors.push(`[independent-app-url] (${p.id}) Operational ${p.category} entry missing externalAppUrl`);
+    }
+
+    const urls = [
+      p.routing?.externalAppUrl,
+      p.routing?.canonicalUrl,
+      p.routing?.docsUrl,
+      ...(p.links ?? []).map((l) => l.href)
+    ].filter(Boolean);
+
+    for (const u of urls) {
+      const lower = u.toLowerCase();
+      for (const pat of FORBIDDEN_PUBLIC_URL_PATTERNS) {
+        if (lower.includes(pat)) {
+          errors.push(`[no-private-or-stale-urls] (${p.id}) Forbidden pattern "${pat}" in "${u}"`);
+        }
+      }
+    }
+
+    if (p.routing?.externalAppUrl) {
+      const key = p.routing.externalAppUrl.replace(/\/+$/, '');
+      const list = externalAppOwners.get(key) ?? [];
+      list.push(p.id);
+      externalAppOwners.set(key, list);
+    }
+  }
+}
+
+// Report shared externalAppUrls cleanly as info (e.g. web-studio & brand-identity both pointing to web.lanzar.me)
+for (const [url, owners] of externalAppOwners.entries()) {
+  if (owners.length > 1) {
+    info.push(`[shared-external-url] ${url} -> shared by [${owners.join(', ')}]`);
+  }
+}
+
+// Full dist/**/*.html zero-leak scan
+const htmlFiles = walkHtmlFiles(DIST_DIR);
+if (htmlFiles.length === 0) {
+  warnings.push('[dist-missing] No HTML files found in dist/. Run npm run build first.');
+} else {
+  for (const file of htmlFiles) {
+    const html = fs.readFileSync(file, 'utf8');
+    const lower = html.toLowerCase();
+    for (const term of FORBIDDEN_LEAK_TERMS) {
+      if (lower.includes(term.toLowerCase())) {
+        errors.push(`[html-leak] ${path.relative(ROOT_DIR, file)} contains forbidden term "${term}"`);
+      }
+    }
+  }
+}
+
+// Optional read-only HTTP HEAD reachability verification (--check-urls)
+const urlResults = [];
+if (CHECK_URLS) {
+  const uniqueUrls = new Set();
+  for (const p of products) {
+    if (!isProductPublic(p) || p.status === 'retired') continue;
+    for (const u of [
+      p.routing?.externalAppUrl,
+      p.routing?.docsUrl,
+      ...(p.links ?? []).map((l) => l.href)
+    ]) {
+      if (u && /^https:\/\//i.test(u)) {
+        uniqueUrls.add(u);
+      }
+    }
+  }
+
+  for (const url of [...uniqueUrls].sort()) {
+    try {
+      let res = await fetch(url, { method: 'HEAD', redirect: 'follow', signal: AbortSignal.timeout(10000) });
+      if (res.status === 405) {
+        res = await fetch(url, { method: 'GET', redirect: 'follow', signal: AbortSignal.timeout(10000) });
+      }
+      const ok = res.status >= 200 && res.status < 400;
+      urlResults.push({ url, status: res.status, ok });
+      if (!ok) {
+        errors.push(`[url-unreachable] ${url} returned HTTP ${res.status}`);
+      }
+    } catch (err) {
+      urlResults.push({ url, status: 'ERR', ok: false, error: err.message });
+      errors.push(`[url-error] ${url} failed: ${err.message}`);
+    }
+  }
+}
+
+// =====================================
+// Print Report
+// =====================================
+
+const publicProducts = products.filter((p) => isProductPublic(p) && p.status !== 'retired');
+const hiddenProducts = products.filter((p) => !isProductPublic(p));
+
+console.log('=== LANZAR PORTFOLIO VALIDATION REPORT ===');
+console.log(`Registry entries : ${products.length} (${publicProducts.length} public, ${hiddenProducts.length} hidden/internal/planned/dev)`);
+console.log(`Buildings        : ${buildings.size}`);
+console.log(`Characters       : ${characterIds.size}`);
+console.log(`HTML files scanned: ${htmlFiles.length}`);
+
+if (info.length > 0) {
+  console.log('\nInfo:');
+  for (const line of info) console.log(`  - ${line}`);
+}
+
+if (urlResults.length > 0) {
+  console.log('\nLive External URL Checks (Read-Only HEAD):');
+  for (const r of urlResults) {
+    console.log(`  - ${r.status} ${r.ok ? 'OK' : 'FAIL'} -> ${r.url}${r.error ? ` (${r.error})` : ''}`);
+  }
+}
+
+if (warnings.length > 0) {
+  console.log('\nWarnings:');
+  for (const w of warnings) console.log(`  - ${w}`);
+}
+
+if (errors.length > 0) {
+  console.error('\nERRORS:');
+  for (const e of errors) console.error(`  - ${e}`);
+  process.exit(1);
+}
+
+console.log('\nRESULT: PASS (0 errors, LEAK_COUNT=0)');

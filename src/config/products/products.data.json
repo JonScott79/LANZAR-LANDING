@@ -92,6 +92,11 @@
     },
     "links": [
       {
+        "label": "Visit Web Showcase",
+        "href": "https://web.lanzar.me",
+        "external": true
+      },
+      {
         "label": "Schedule Free Briefing",
         "href": "https://calendly.com/jonny-scott79/web-design-consultation",
         "external": true
@@ -113,6 +118,59 @@
       "allowPublicNav": true,
       "allowDirectory": true,
       "allowSitemap": true
+    }
+  },
+  {
+    "id": "brand-identity",
+    "name": "Brand Identity & Design",
+    "tagline": "Cohesive Visual Systems & Custom Graphics.",
+    "description": "Brand identity, visual systems, and custom graphics engineered alongside LANZAR Web Studio engagements.",
+    "category": "service",
+    "status": "available",
+    "visibility": "public",
+    "buildingId": "web-studio",
+    "characterId": "penny",
+    "interiorType": "terminal-exhibit",
+    "branding": {
+      "accentColor": "#f46b45",
+      "signageText": "BRAND",
+      "badgeLabel": "DESIGN",
+      "statusLabel": "AVAILABLE"
+    },
+    "routing": {
+      "internalRoute": null,
+      "externalAppUrl": "https://web.lanzar.me",
+      "canonicalUrl": null,
+      "docsUrl": null
+    },
+    "links": [
+      {
+        "label": "Explore Web & Brand Studio",
+        "href": "https://web.lanzar.me",
+        "external": true
+      },
+      {
+        "label": "Schedule Free Briefing",
+        "href": "https://calendly.com/jonny-scott79/web-design-consultation",
+        "external": true
+      }
+    ],
+    "highlights": [
+      "Brand identity systems & visual direction",
+      "Custom graphics & promotional design",
+      "Integrated with LANZAR Web Studio builds"
+    ],
+    "seo": {
+      "title": "Brand Identity & Design — LANZAR Web Studio",
+      "description": "Brand identity, visual systems, and custom graphics alongside LANZAR Web Studio.",
+      "indexable": false,
+      "jsonLdType": "ProfessionalService"
+    },
+    "launchControls": {
+      "featureFlag": null,
+      "allowPublicNav": false,
+      "allowDirectory": true,
+      "allowSitemap": false
     }
   },
   {
@@ -148,6 +206,16 @@
         "label": "Read Field Notes",
         "href": "/blog.html",
         "external": false
+      },
+      {
+        "label": "Email Jon",
+        "href": "mailto:jon@lanzar.me",
+        "external": true
+      },
+      {
+        "label": "Call (508) 571-8819",
+        "href": "tel:+15085718819",
+        "external": true
       }
     ],
     "highlights": [
@@ -166,6 +234,58 @@
       "allowPublicNav": true,
       "allowDirectory": true,
       "allowSitemap": true
+    }
+  },
+  {
+    "id": "the-dispatch",
+    "name": "The LANZAR Dispatch",
+    "tagline": "Official Engineering & Launch Updates.",
+    "description": "Opt-in company updates and engineering notes managed through your LANZAR ID account preferences.",
+    "category": "company",
+    "status": "available",
+    "visibility": "public",
+    "buildingId": "hq",
+    "characterId": null,
+    "interiorType": "terminal-exhibit",
+    "branding": {
+      "accentColor": "#f5c444",
+      "signageText": "DISPATCH",
+      "badgeLabel": "NEWSLETTER",
+      "statusLabel": "LIVE"
+    },
+    "routing": {
+      "internalRoute": null,
+      "externalAppUrl": null,
+      "canonicalUrl": null,
+      "docsUrl": null
+    },
+    "links": [
+      {
+        "label": "Manage Subscription (LANZAR ID)",
+        "href": "https://auth.lanzar.me",
+        "external": true
+      },
+      {
+        "label": "Read Field Notes",
+        "href": "/blog.html",
+        "external": false
+      }
+    ],
+    "highlights": [
+      "Opt-in subscription managed in LANZAR ID",
+      "Product launches & engineering notes"
+    ],
+    "seo": {
+      "title": "The LANZAR Dispatch",
+      "description": "Opt-in updates and engineering notes managed through LANZAR ID.",
+      "indexable": false,
+      "jsonLdType": "WebPage"
+    },
+    "launchControls": {
+      "featureFlag": null,
+      "allowPublicNav": false,
+      "allowDirectory": true,
+      "allowSitemap": false
     }
   },
   {
@@ -189,7 +309,7 @@
       "internalRoute": "/id",
       "externalAppUrl": "https://auth.lanzar.me",
       "canonicalUrl": "https://lanzar.me/id",
-      "docsUrl": "https://auth.lanzar.me"
+      "docsUrl": "https://auth-api.lanzar.me/.well-known/openid-configuration"
     },
     "pricing": {
       "billingOperational": false,
@@ -227,6 +347,11 @@
         "label": "Open LANZAR ID",
         "href": "https://auth.lanzar.me",
         "external": true
+      },
+      {
+        "label": "OIDC Discovery Metadata",
+        "href": "https://auth-api.lanzar.me/.well-known/openid-configuration",
+        "external": true
       }
     ],
     "highlights": [
@@ -251,7 +376,7 @@
     "id": "threadline",
     "name": "Threadline",
     "tagline": "Offline Forensic Chat Timeline Engine.",
-    "description": "AI-assisted communication intelligence platform transforming SMS, WhatsApp, and HTML message archives into searchable, chronological evidence timelines.",
+    "description": "Local-first communication intelligence platform (v0.3.0) transforming SMS/MMS XML, WhatsApp, HTML, RFC 5322 Email/MBOX, and ZIP archives into searchable chronological evidence timelines with portable .tl case files.",
     "category": "software",
     "status": "beta",
     "visibility": "public",
@@ -278,9 +403,9 @@
       }
     ],
     "highlights": [
-      "Offline-first SQLite WAL & FTS5 search",
-      "SMS, WhatsApp & HTML conversation imports",
-      "Chronological timeline intelligence"
+      "SMS/MMS XML, WhatsApp, HTML, Email/MBOX & ZIP imports",
+      "Local-first SQLite WAL & FTS5 search",
+      "Portable .tl case files with SHA-256 verification"
     ],
     "seo": {
       "title": "Threadline | Forensic Chat Timeline Engine — LANZAR",
@@ -317,26 +442,6 @@
       "externalAppUrl": "https://portal.lanzar.me",
       "canonicalUrl": "https://lanzar.me/clients",
       "docsUrl": null
-    },
-    "pricing": {
-      "billingOperational": true,
-      "tiers": [
-        {
-          "name": "Homeowner Support Plan",
-          "price": "$49/mo",
-          "summary": "1 hour direct monthly support, PC & Mac, Wi-Fi, printers, priority remote help."
-        },
-        {
-          "name": "Small Business Support Plan",
-          "price": "$250/mo",
-          "summary": "2 hours direct monthly support, office network, Microsoft 365 / Google Workspace."
-        },
-        {
-          "name": "Full Admin Support Plan",
-          "price": "$500/mo",
-          "summary": "5 hours direct monthly support, firewall/server admin, backup monitoring."
-        }
-      ]
     },
     "links": [
       {
@@ -556,41 +661,77 @@
   },
   {
     "id": "managed-it",
-    "name": "Managed IT (Legacy)",
+    "name": "Managed IT Support",
     "tagline": "Home & Small Business IT Support.",
-    "description": "Standalone Managed IT and HomeNetHudson support service maintained independently from the main LANZAR mothership.",
+    "description": "Standalone Managed IT support plans and one-time troubleshooting for homes and small businesses in the Boston to Worcester area, operated independently at it.lanzar.me.",
     "category": "service",
     "status": "available",
     "visibility": "public",
-    "buildingId": "hq",
+    "buildingId": "clients",
     "characterId": null,
     "interiorType": "terminal-exhibit",
     "branding": {
       "accentColor": "#94a3b8",
       "signageText": "IT",
-      "badgeLabel": "LEGACY SERVICE",
+      "badgeLabel": "MANAGED IT",
       "statusLabel": "LIVE"
     },
     "routing": {
       "internalRoute": null,
       "externalAppUrl": "https://it.lanzar.me",
       "canonicalUrl": null,
-      "docsUrl": null
+      "docsUrl": "https://it.lanzar.me/tech-pricing.html"
+    },
+    "pricing": {
+      "billingOperational": true,
+      "tiers": [
+        {
+          "name": "Homeowner Support Plan",
+          "price": "$49/mo",
+          "summary": "1 hour direct monthly support, PC & Mac, Wi-Fi, printers, priority remote help."
+        },
+        {
+          "name": "Small Business Support Plan",
+          "price": "$250/mo",
+          "summary": "2 hours direct monthly support, office network, Microsoft 365 / Google Workspace."
+        },
+        {
+          "name": "Full Admin Support Plan",
+          "price": "$500/mo",
+          "summary": "5 hours direct monthly support, firewall/Windows Server admin, backup monitoring."
+        },
+        {
+          "name": "One-Time Support",
+          "price": "$150/hr",
+          "summary": "As-needed troubleshooting and setup with upfront cost explanation."
+        }
+      ]
     },
     "links": [
       {
         "label": "Visit Managed IT",
         "href": "https://it.lanzar.me",
         "external": true
+      },
+      {
+        "label": "View IT Pricing",
+        "href": "https://it.lanzar.me/tech-pricing.html",
+        "external": true
+      },
+      {
+        "label": "Book IT Consultation",
+        "href": "https://calendly.com/jonny-scott79/it-support-consultation",
+        "external": true
       }
     ],
     "highlights": [
-      "Standalone operation at it.lanzar.me",
-      "Workstation, Wi-Fi & small business support"
+      "Monthly support plans ($49 / $250 / $500) & $150/hr one-time",
+      "Boston to Worcester area remote & on-site support",
+      "Standalone operation at it.lanzar.me"
     ],
     "seo": {
-      "title": "LANZAR Managed IT",
-      "description": "Standalone Managed IT services at it.lanzar.me.",
+      "title": "LANZAR Managed IT Support",
+      "description": "Standalone Managed IT services and support plans at it.lanzar.me.",
       "indexable": false,
       "jsonLdType": "ProfessionalService"
     },
@@ -598,6 +739,44 @@
       "featureFlag": null,
       "allowPublicNav": false,
       "allowDirectory": true,
+      "allowSitemap": false
+    }
+  },
+  {
+    "id": "lanzar-disk-cleanup",
+    "name": "LANZAR Disk Cleanup",
+    "tagline": "Windows Storage Recovery & Cache Utility (Internal).",
+    "description": "Local Windows storage recovery, cache purger, and large-file analyzer utility with dry-run guardrails. Kept internal pending release decision.",
+    "category": "internal-tool",
+    "status": "development",
+    "visibility": "internal",
+    "buildingId": "labs",
+    "characterId": null,
+    "interiorType": "terminal-exhibit",
+    "branding": {
+      "accentColor": "#94a3b8",
+      "signageText": "",
+      "badgeLabel": "INTERNAL",
+      "statusLabel": "DEVELOPMENT"
+    },
+    "routing": {
+      "internalRoute": null,
+      "externalAppUrl": null,
+      "canonicalUrl": null,
+      "docsUrl": null
+    },
+    "links": [],
+    "highlights": [],
+    "seo": {
+      "title": "",
+      "description": "",
+      "indexable": false,
+      "jsonLdType": "SoftwareApplication"
+    },
+    "launchControls": {
+      "featureFlag": null,
+      "allowPublicNav": false,
+      "allowDirectory": false,
       "allowSitemap": false
     }
   },

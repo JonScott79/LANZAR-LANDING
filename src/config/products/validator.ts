@@ -24,6 +24,17 @@ export interface ValidationIssue {
   message: string;
 }
 
+const FORBIDDEN_PUBLIC_URL_PATTERNS = [
+  'localhost',
+  '127.0.0.1',
+  'railway.internal',
+  'staging',
+  'homenetsolutions.netlify.app',
+  'stirmycoffeeoldversion.netlify.app',
+  'lanzar.ai',
+  '/admin'
+] as const;
+
 // =====================================
 // Registry Validator
 // =====================================
@@ -160,6 +171,50 @@ export function validateProductRegistry(
         rule: 'independent-app-url',
         message: `Public ${product.category} entry "${product.id}" must define routing.externalAppUrl so the app remains independent.`
       });
+    }
+
+    // 9. Public entries must have at least one valid destination
+    const isPublicActive =
+      product.visibility === 'public' &&
+      product.status !== 'planned' &&
+      product.status !== 'development' &&
+      product.status !== 'retired';
+
+    if (isPublicActive) {
+      const hasDestination =
+        Boolean(product.routing.internalRoute) ||
+        Boolean(product.routing.externalAppUrl) ||
+        product.links.length > 0;
+      if (!hasDestination) {
+        issues.push({
+          productId: product.id,
+          severity: 'error',
+          rule: 'public-destination-required',
+          message: `Public product "${product.id}" must define internalRoute, externalAppUrl, or at least one link.`
+        });
+      }
+
+      // 10. Block dev, staging, private admin, and stale/deprecated URLs in public entries
+      const urlsToCheck = [
+        product.routing.externalAppUrl,
+        product.routing.canonicalUrl,
+        product.routing.docsUrl,
+        ...product.links.map((l) => l.href)
+      ].filter((u): u is string => Boolean(u));
+
+      for (const url of urlsToCheck) {
+        const lower = url.toLowerCase();
+        for (const pattern of FORBIDDEN_PUBLIC_URL_PATTERNS) {
+          if (lower.includes(pattern)) {
+            issues.push({
+              productId: product.id,
+              severity: 'error',
+              rule: 'no-private-or-stale-urls',
+              message: `Public URL "${url}" contains forbidden private/staging/stale pattern "${pattern}".`
+            });
+          }
+        }
+      }
     }
   }
 

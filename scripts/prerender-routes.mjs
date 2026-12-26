@@ -133,6 +133,47 @@ function validateRegistry(products, validBuildingIds, validCharacterIds) {
     if (isOperational && !p.routing?.externalAppUrl) {
       errors.push(`[independent-app-url] (${p.id}) Operational ${p.category} entry must specify externalAppUrl.`);
     }
+
+    const isPublicActive =
+      p.visibility === 'public' &&
+      p.status !== 'planned' &&
+      p.status !== 'development' &&
+      p.status !== 'retired';
+
+    if (isPublicActive) {
+      const hasDest =
+        Boolean(p.routing?.internalRoute) ||
+        Boolean(p.routing?.externalAppUrl) ||
+        (p.links ?? []).length > 0;
+      if (!hasDest) {
+        errors.push(`[public-destination-required] (${p.id}) Public entry must define internalRoute, externalAppUrl, or links.`);
+      }
+
+      const forbiddenPatterns = [
+        'localhost',
+        '127.0.0.1',
+        'railway.internal',
+        'staging',
+        'homenetsolutions.netlify.app',
+        'stirmycoffeeoldversion.netlify.app',
+        'lanzar.ai',
+        '/admin'
+      ];
+      const urls = [
+        p.routing?.externalAppUrl,
+        p.routing?.canonicalUrl,
+        p.routing?.docsUrl,
+        ...(p.links ?? []).map((l) => l.href)
+      ].filter(Boolean);
+      for (const u of urls) {
+        const lower = u.toLowerCase();
+        for (const pat of forbiddenPatterns) {
+          if (lower.includes(pat)) {
+            errors.push(`[no-private-or-stale-urls] (${p.id}) Forbidden URL pattern "${pat}" in "${u}".`);
+          }
+        }
+      }
+    }
   }
 
   return errors;
@@ -352,7 +393,7 @@ for (const product of products) {
 // 4. Post-Emit Zero-Leak Audit
 // =====================================
 
-const FORBIDDEN_TERMS = ['LANZAR ATOM', 'LANZAR Reach', 'LANZAR Resume'];
+const FORBIDDEN_TERMS = ['LANZAR ATOM', 'LANZAR Reach', 'LANZAR Resume', 'LANZAR Disk Cleanup'];
 const leaks = [];
 for (const file of emittedFiles) {
   const html = fs.readFileSync(file, 'utf8');

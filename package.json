@@ -7,7 +7,8 @@
     "dev": "vite --port 5173 --host",
     "build": "tsc -b && vite build && node scripts/prerender-routes.mjs",
     "preview": "vite preview --port 4173",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "validate:portfolio": "node scripts/validate-portfolio.mjs"
   },
   "dependencies": {
     "@react-three/drei": "^9.120.4",

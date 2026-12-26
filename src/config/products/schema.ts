@@ -27,7 +27,8 @@ export type ProductCategory =
   | 'platform'
   | 'infrastructure'
   | 'research'
-  | 'company';
+  | 'company'
+  | 'internal-tool';
 
 export type InteriorExperienceType =
   | 'bespoke'
