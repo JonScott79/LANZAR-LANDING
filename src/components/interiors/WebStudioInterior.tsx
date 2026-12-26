@@ -431,9 +431,9 @@ export default function WebStudioInterior({
         text="LANZAR WEB STUDIO"
         accentColor="#f46b45"
         active
-        position={[0, 2.75, -3.45]}
-        width={2.6}
-        height={0.5}
+        position={[0, 2.24, -3.55]}
+        width={2.15}
+        height={0.42}
       />
 
       {/* 1. Capabilities Wall */}
