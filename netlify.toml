@@ -2,6 +2,62 @@
   command = "npm run build"
   publish = "dist"
 
+# Canonical legacy URL redirects (Phase 1D HQ migration)
+[[redirects]]
+  from = "/about"
+  to = "/about/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blog.html"
+  to = "/blog"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blog/philosophy.html"
+  to = "/blog/philosophy"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blog/public-built.html"
+  to = "/blog/public-built"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blog/origin.html"
+  to = "/blog/origin"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blog/digital-frontier.html"
+  to = "/blog/digital-frontier"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blog/catting-code.html"
+  to = "/blog/catting-code"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blog/ninety-nine-login.html"
+  to = "/blog/ninety-nine-login"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blog/free-is-harder-than-it-sounds.html"
+  to = "/blog/free-is-harder-than-it-sounds"
+  status = 301
+  force = true
+
+# SPA fallback for client routes
 [[redirects]]
   from = "/*"
   to = "/index.html"

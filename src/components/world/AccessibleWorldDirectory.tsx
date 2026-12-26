@@ -134,8 +134,11 @@ export function AccessibleWorldDirectory({
       </div>
 
       <nav className="world-directory-footer" aria-label="Company Archive Links">
-        <a href="/about/">Our Story (About LANZAR)</a>
-        <a href="/blog.html">Field Notes (Blog)</a>
+        <a href="/about/">Our Story (10 Chapters)</a>
+        <a href="/blog">Field Notes (001–007)</a>
+        <a href="/contact">Contact</a>
+        <a href="/privacy">Privacy (Draft)</a>
+        <a href="/terms">Terms (Draft)</a>
         <a href="https://it.lanzar.me" target="_blank" rel="noopener noreferrer">
           Managed IT ↗
         </a>

@@ -195,7 +195,7 @@ export function TelemetryPanel({
             className="telemetry-cta is-primary"
             onClick={() => onEnterInterior(building.id)}
           >
-            Enter Observatory →
+            {building.enterLabel ?? 'Enter Facility →'}
           </button>
         )}
 

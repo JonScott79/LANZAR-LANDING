@@ -241,7 +241,73 @@ for (const [url, owners] of externalAppOwners.entries()) {
   }
 }
 
-// Full dist/**/*.html zero-leak scan
+// Verify all Phase 1D HQ routes, 10 story chapters, 7 Field Notes essays (no duplicate TRANSMISSION 004!), and sitemap.xml
+const storyChapters = JSON.parse(
+  fs.readFileSync(path.join(ROOT_DIR, 'src', 'data', 'hqStoryChapters.json'), 'utf8')
+);
+const fieldNotes = JSON.parse(
+  fs.readFileSync(path.join(ROOT_DIR, 'src', 'data', 'hqFieldNotes.json'), 'utf8')
+);
+
+if (storyChapters.length !== 10) {
+  errors.push(`[hq-story-count] Expected 10 story chapters, found ${storyChapters.length}`);
+}
+for (const ch of storyChapters) {
+  const f = path.join(DIST_DIR, 'about', ch.slug, 'index.html');
+  if (!fs.existsSync(f)) {
+    errors.push(`[hq-story-html] Missing prerendered chapter: ${path.relative(ROOT_DIR, f)}`);
+  } else {
+    const html = fs.readFileSync(f, 'utf8');
+    if (!html.includes(`rel="canonical" href="${ch.canonicalUrl}"`)) {
+      errors.push(`[hq-story-canonical] ${ch.slug} missing canonical ${ch.canonicalUrl}`);
+    }
+  }
+}
+
+if (fieldNotes.length !== 7) {
+  errors.push(`[hq-blog-count] Expected 7 Field Notes essays, found ${fieldNotes.length}`);
+}
+const seenTransmissions = new Set();
+for (const note of fieldNotes) {
+  if (seenTransmissions.has(note.transmissionLabel)) {
+    errors.push(`[hq-duplicate-transmission] Duplicate label "${note.transmissionLabel}" on ${note.slug}`);
+  }
+  seenTransmissions.add(note.transmissionLabel);
+  const f = path.join(DIST_DIR, 'blog', note.slug, 'index.html');
+  if (!fs.existsSync(f)) {
+    errors.push(`[hq-blog-html] Missing prerendered essay: ${path.relative(ROOT_DIR, f)}`);
+  } else {
+    const html = fs.readFileSync(f, 'utf8');
+    if (!html.includes(`rel="canonical" href="${note.canonicalUrl}"`)) {
+      errors.push(`[hq-blog-canonical] ${note.slug} missing canonical ${note.canonicalUrl}`);
+    }
+    if (!html.includes('"@type":"Article"')) {
+      errors.push(`[hq-blog-jsonld] ${note.slug} missing Article JSON-LD`);
+    }
+    if (!html.includes(`<h1>`)) {
+      errors.push(`[hq-blog-h1] ${note.slug} missing semantic <h1>`);
+    }
+  }
+}
+
+for (const hqExtra of ['about/index.html', 'blog/index.html', 'contact/index.html', 'privacy/index.html', 'terms/index.html']) {
+  const f = path.join(DIST_DIR, hqExtra);
+  if (!fs.existsSync(f)) {
+    errors.push(`[hq-route-html] Missing prerendered HQ page: dist/${hqExtra}`);
+  }
+}
+
+const sitemapPath = path.join(ROOT_DIR, 'public', 'sitemap.xml');
+if (fs.existsSync(sitemapPath)) {
+  const sm = fs.readFileSync(sitemapPath, 'utf8');
+  for (const term of FORBIDDEN_LEAK_TERMS) {
+    if (sm.toLowerCase().includes(term.toLowerCase())) {
+      errors.push(`[sitemap-leak] public/sitemap.xml contains forbidden term "${term}"`);
+    }
+  }
+}
+
+// Full dist HTML zero-leak scan
 const htmlFiles = walkHtmlFiles(DIST_DIR);
 if (htmlFiles.length === 0) {
   warnings.push('[dist-missing] No HTML files found in dist/. Run npm run build first.');

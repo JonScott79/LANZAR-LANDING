@@ -5,12 +5,14 @@
 
     Responsibilities
 
-    - Show station title, subtitle, Pythos character portrait & rotating dialogue
-    - Provide direct CTA to launch https://pythos.lanzar.me or exit back to exterior
+    - Show station title, subtitle, dialogue/concept-status card, highlights, and CTAs
+    - Trigger HQ in-world readers (Story Archive, Field Notes, Contact, Privacy/Terms)
+    - Avoid substituting portrait cards for characters awaiting approved 3D concept renders
 */
 
 import type {
   BuildingConfig,
+  InteriorActionKey,
   InteriorObjectConfig
 } from '../../config/buildings';
 
@@ -23,6 +25,7 @@ interface InteriorInformationPanelProps {
   activeObject: InteriorObjectConfig;
   dialogueIndex: number;
   onNextDialogue: () => void;
+  onTriggerAction?: (action: InteriorActionKey) => void;
   onExitInterior: () => void;
   onReturnToWorld: () => void;
 }
@@ -36,6 +39,7 @@ export function InteriorInformationPanel({
   activeObject,
   dialogueIndex,
   onNextDialogue,
+  onTriggerAction,
   onExitInterior,
   onReturnToWorld
 }: InteriorInformationPanelProps) {
@@ -47,6 +51,94 @@ export function InteriorInformationPanel({
     activeObject.dialogues && activeObject.dialogues.length > 0
       ? activeObject.dialogues[dialogueIndex % activeObject.dialogues.length]
       : null;
+
+  const isConceptPending =
+    activeObject.category === 'character' && activeObject.characterConceptReady === false;
+
+  const renderActionCTA = () => {
+    if (!activeObject.cta) return null;
+
+    if ('href' in activeObject.cta) {
+      return (
+        <a
+          className="telemetry-cta is-primary"
+          href={activeObject.cta.href}
+          target={activeObject.cta.external ? '_blank' : undefined}
+          rel={activeObject.cta.external ? 'noopener noreferrer' : undefined}
+        >
+          {activeObject.cta.label} {activeObject.cta.external ? '↗' : '→'}
+        </a>
+      );
+    }
+
+    const { action, label } = activeObject.cta;
+
+    if (action === 'next-dialogue') {
+      return (
+        <>
+          <button
+            type="button"
+            className="telemetry-cta is-primary"
+            onClick={onNextDialogue}
+          >
+            {label} →
+          </button>
+          {building.primaryAction.external && (
+            <a
+              className="telemetry-cta is-secondary"
+              href={building.primaryAction.href}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              {building.primaryAction.label} ↗
+            </a>
+          )}
+        </>
+      );
+    }
+
+    if (action === 'exit-interior') {
+      return (
+        <>
+          <button
+            type="button"
+            className="telemetry-cta is-primary"
+            onClick={onExitInterior}
+          >
+            ← Exit to Exterior
+          </button>
+          <button
+            type="button"
+            className="telemetry-cta is-secondary"
+            onClick={onReturnToWorld}
+          >
+            Return to World
+          </button>
+        </>
+      );
+    }
+
+    return (
+      <>
+        <button
+          type="button"
+          className="telemetry-cta is-primary"
+          onClick={() => onTriggerAction?.(action)}
+        >
+          {label} →
+        </button>
+        {action === 'open-hq-privacy' && (
+          <button
+            type="button"
+            className="telemetry-cta is-secondary"
+            onClick={() => onTriggerAction?.('open-hq-terms')}
+          >
+            Open Terms of Service (Draft) →
+          </button>
+        )}
+      </>
+    );
+  };
 
   return (
     <aside
@@ -63,19 +155,25 @@ export function InteriorInformationPanel({
       <h2 className="telemetry-title">{activeObject.name}</h2>
 
       {activeObject.category === 'character' && building.character && currentDialogue && (
-        <div className="telemetry-character-card">
-          <img
-            className="telemetry-character-avatar"
-            src={building.character.portraitUrl}
-            alt={building.character.name}
-          />
-          <div>
-            <div className="telemetry-character-name">
-              {building.character.name}
-            </div>
-            <p className="telemetry-character-quote">“{currentDialogue}”</p>
+        isConceptPending ? (
+          <div className="facility-brief-notice" role="status" style={{ marginBottom: '10px' }}>
+            <strong>3D Model Pending Concept Approval:</strong> {currentDialogue}
           </div>
-        </div>
+        ) : (
+          <div className="telemetry-character-card">
+            <img
+              className="telemetry-character-avatar"
+              src={building.character.portraitUrl}
+              alt={building.character.name}
+            />
+            <div>
+              <div className="telemetry-character-name">
+                {building.character.name}
+              </div>
+              <p className="telemetry-character-quote">“{currentDialogue}”</p>
+            </div>
+          </div>
+        )
       )}
 
       <p className="telemetry-desc">{activeObject.description}</p>
@@ -86,57 +184,7 @@ export function InteriorInformationPanel({
         ))}
       </ul>
 
-      <div className="telemetry-actions">
-        {activeObject.cta && 'href' in activeObject.cta && (
-          <a
-            className="telemetry-cta is-primary"
-            href={activeObject.cta.href}
-            target={activeObject.cta.external ? '_blank' : undefined}
-            rel={activeObject.cta.external ? 'noopener noreferrer' : undefined}
-          >
-            {activeObject.cta.label} {activeObject.cta.external ? '↗' : '→'}
-          </a>
-        )}
-
-        {activeObject.cta && 'action' in activeObject.cta && activeObject.cta.action === 'next-dialogue' && (
-          <>
-            <button
-              type="button"
-              className="telemetry-cta is-primary"
-              onClick={onNextDialogue}
-            >
-              {activeObject.cta.label} →
-            </button>
-            <a
-              className="telemetry-cta is-secondary"
-              href={building.primaryAction.href}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Launch Pythos App ↗
-            </a>
-          </>
-        )}
-
-        {activeObject.cta && 'action' in activeObject.cta && activeObject.cta.action === 'exit-interior' && (
-          <>
-            <button
-              type="button"
-              className="telemetry-cta is-primary"
-              onClick={onExitInterior}
-            >
-              ← Exit to Exterior
-            </button>
-            <button
-              type="button"
-              className="telemetry-cta is-secondary"
-              onClick={onReturnToWorld}
-            >
-              Return to World
-            </button>
-          </>
-        )}
-      </div>
+      <div className="telemetry-actions">{renderActionCTA()}</div>
 
       <div className="telemetry-footer">
         <span>{building.buildingName.toUpperCase()}</span>

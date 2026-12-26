@@ -219,7 +219,22 @@
       },
       {
         "label": "Read Field Notes",
-        "href": "/blog.html",
+        "href": "/blog",
+        "external": false
+      },
+      {
+        "label": "Contact Desk",
+        "href": "/contact",
+        "external": false
+      },
+      {
+        "label": "Privacy Policy (Draft)",
+        "href": "/privacy",
+        "external": false
+      },
+      {
+        "label": "Terms of Service (Draft)",
+        "href": "/terms",
         "external": false
       },
       {
@@ -282,7 +297,7 @@
       },
       {
         "label": "Read Field Notes",
-        "href": "/blog.html",
+        "href": "/blog",
         "external": false
       }
     ],

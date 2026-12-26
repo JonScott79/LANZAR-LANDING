@@ -1,12 +1,12 @@
 /*
     InteriorScene.tsx
 
-    On-demand lazy-loading wrapper for building interior 3D environments.
+    On-demand lazy-loading wrapper for bespoke building interior 3D environments.
 
     Responsibilities
 
-    - Lazy-load PythosLabInterior via React.lazy + Suspense into its own chunk
-    - Display a crisp Atomic Age loading veil while assets calibrate
+    - Lazy-load PythosLabInterior and HqTowerInterior into their own code-split chunks
+    - Display building-specific Atomic Age loading veil while assets calibrate
     - Protect the experience with WebGLErrorBoundary and fallback messaging
 */
 
@@ -19,8 +19,9 @@ import {
   isWebGLAvailable
 } from '../orbital/WebGLFallback';
 
-// Lazy-loaded interior chunk (only downloaded when entering the observatory!)
+// Lazy-loaded bespoke interior chunks
 const PythosLabInterior = lazy(() => import('./PythosLabInterior'));
+const HqTowerInterior = lazy(() => import('./HqTowerInterior'));
 
 // =====================================
 // Props
@@ -52,11 +53,21 @@ export function InteriorScene({
   const [contextLost, setContextLost] = useState(false);
   const [webglReady] = useState(() => isWebGLAvailable());
 
+  const loadingTitle =
+    buildingId === 'hq' ? 'ENTERING HEADQUARTERS' : 'ENTERING OBSERVATORY';
+  const loadingSub =
+    buildingId === 'hq'
+      ? 'ASCENDING TO GOOGIE TOWER OBSERVATION DECK...'
+      : 'CALIBRATING LABORATORY INSTRUMENTS...';
+
   if (!webglReady || contextLost) {
     return (
-      <WebGLFallback message="Interactive 3D interior requires WebGL. Use the lab station panel below to explore Pythos and launch the app." />
+      <WebGLFallback message="Interactive 3D interior requires WebGL. Use the station panel below to explore every section directly." />
     );
   }
+
+  const initialCameraPos: [number, number, number] =
+    buildingId === 'hq' ? [0.2, 2.05, 3.65] : [0.4, 2.55, 5.15];
 
   return (
     <WebGLErrorBoundary>
@@ -65,16 +76,15 @@ export function InteriorScene({
           fallback={
             <div className="interior-loading-veil" role="status" aria-live="polite">
               <div className="interior-loading-ring" aria-hidden="true" />
-              <span className="interior-loading-title">ENTERING OBSERVATORY</span>
-              <span className="interior-loading-sub">
-                CALIBRATING LABORATORY INSTRUMENTS...
-              </span>
+              <span className="interior-loading-title">{loadingTitle}</span>
+              <span className="interior-loading-sub">{loadingSub}</span>
             </div>
           }
         >
           <Canvas
+            key={buildingId}
             dpr={[1, 2]}
-            camera={{ position: [0.4, 2.55, 5.15], fov: 46, near: 0.1, far: 80 }}
+            camera={{ position: initialCameraPos, fov: 46, near: 0.1, far: 80 }}
             gl={{
               antialias: true,
               powerPreference: 'high-performance',
@@ -91,6 +101,16 @@ export function InteriorScene({
           >
             {buildingId === 'pythos' && (
               <PythosLabInterior
+                activeObjectId={activeObjectId}
+                hoveredObjectId={hoveredObjectId}
+                reducedMotion={reducedMotion}
+                onSelectObject={onSelectObject}
+                onHoverObject={onHoverObject}
+                onExitInterior={onExitInterior}
+              />
+            )}
+            {buildingId === 'hq' && (
+              <HqTowerInterior
                 activeObjectId={activeObjectId}
                 hoveredObjectId={hoveredObjectId}
                 reducedMotion={reducedMotion}

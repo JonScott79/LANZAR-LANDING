@@ -663,12 +663,26 @@
   }
 
   .world-nav {
-    padding: 12px 14px;
+    padding: 10px 12px;
     gap: 8px;
+    flex-wrap: wrap;
+    max-width: 100vw;
+    box-sizing: border-box;
+  }
+
+  .world-nav-left {
+    flex-shrink: 0;
+  }
+
+  .world-nav-actions {
+    gap: 6px;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    min-width: 0;
   }
 
   .hud-brand-logo {
-    height: 26px;
+    height: 24px;
   }
 
   .breadcrumb-trail {
@@ -681,8 +695,9 @@
 
   .nav-pill-btn,
   .hud-replay-btn {
-    padding: 6px 10px;
-    font-size: 0.62rem;
+    padding: 5px 8px;
+    font-size: 0.58rem;
+    letter-spacing: 0.06em;
   }
 
   .orbital-leader-svg,
@@ -694,22 +709,33 @@
   .explorer-dock-shell {
     top: 46dvh;
     bottom: 0;
+    left: 0;
+    right: 0;
+    width: 100%;
+    max-width: 100vw;
+    min-width: 0;
     height: 54dvh;
-    padding: 12px 14px 14px;
+    padding: 12px 12px 14px;
     gap: 10px;
     justify-content: flex-start;
     align-items: stretch;
     background: linear-gradient(180deg, #0b1829 0%, #07101c 100%);
     border-top: 1px solid rgba(20, 184, 166, 0.38);
+    overflow-x: hidden;
     overflow-y: auto;
+    box-sizing: border-box;
     pointer-events: auto;
     scrollbar-width: thin;
     scrollbar-color: rgba(56, 189, 248, 0.35) transparent;
   }
 
   .landmark-dock {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
     flex-shrink: 0;
-    min-height: 52px;
+    min-height: 50px;
     border-radius: 12px;
     padding: 8px 10px;
     justify-content: flex-start;
@@ -730,10 +756,17 @@
   .telemetry-panel-mobile {
     display: block;
     width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
   }
 
   .telemetry-panel {
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
     padding: 14px;
+    overflow-wrap: break-word;
   }
 
   .telemetry-title {
@@ -752,6 +785,31 @@
 
   .studio-card {
     padding: 24px;
+  }
+}
+
+@media (max-width: 520px) {
+  .world-nav {
+    padding: 8px 10px;
+    gap: 4px;
+    flex-wrap: nowrap;
+  }
+
+  .hud-brand-logo {
+    height: 20px;
+  }
+
+  .world-nav-actions {
+    gap: 4px;
+    flex-wrap: nowrap;
+  }
+
+  .nav-pill-btn,
+  .hud-replay-btn {
+    padding: 4px 6px;
+    font-size: 0.52rem;
+    letter-spacing: 0.04em;
+    gap: 3px;
   }
 }
 
@@ -1201,6 +1259,197 @@
   flex-wrap: wrap;
   gap: 10px;
   margin-top: 12px;
+}
+
+/* =====================================
+   Phase 1D — HQ In-World Reader Styles
+===================================== */
+
+.hq-reader-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.hq-pill-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.hq-pill {
+  padding: 6px 12px;
+  border-radius: var(--radius-pill);
+  border: 1px solid rgba(251, 247, 238, 0.22);
+  background: rgba(11, 24, 41, 0.85);
+  color: var(--text-secondary);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+  transition: border-color 0.16s ease, color 0.16s ease, background 0.16s ease;
+}
+
+.hq-pill:hover,
+.hq-pill.is-active {
+  border-color: var(--reader-accent);
+  color: var(--warm-cream);
+  background: color-mix(in srgb, var(--reader-accent) 20%, rgba(11, 24, 41, 0.96));
+}
+
+.hq-story-figure {
+  margin: 0;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid rgba(245, 196, 68, 0.28);
+  background: #07101c;
+}
+
+.hq-story-artwork {
+  display: block;
+  width: 100%;
+  max-height: 290px;
+  object-fit: cover;
+}
+
+.hq-reader-article {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.hq-reader-h1 {
+  font-family: var(--font-display);
+  font-size: clamp(1.75rem, 3.2vw, 2.3rem);
+  line-height: 1;
+  letter-spacing: 0.04em;
+  color: var(--warm-cream);
+  margin-bottom: 4px;
+}
+
+.hq-reader-subheading {
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+  letter-spacing: 0.04em;
+  color: var(--reader-accent);
+  margin-top: 12px;
+}
+
+.hq-reader-p {
+  font-size: 0.94rem;
+  line-height: 1.62;
+  color: #e2e8f0;
+}
+
+.hq-reader-closing {
+  margin-top: 8px;
+  padding: 12px 14px;
+  border-left: 3px solid var(--reader-accent);
+  background: rgba(16, 33, 51, 0.65);
+  color: var(--warm-cream);
+  font-weight: 600;
+  line-height: 1.55;
+}
+
+.hq-reader-inline-link {
+  color: var(--atomic-cyan);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.hq-reader-inline-link:hover {
+  color: var(--atomic-gold);
+}
+
+.hq-reader-cta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.hq-reader-pager {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-top: 12px;
+  border-top: 1px solid rgba(251, 247, 238, 0.12);
+}
+
+.hq-reader-pager button:disabled {
+  opacity: 0.42;
+  cursor: not-allowed;
+}
+
+.hq-essay-nav-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.hq-essay-grid,
+.hq-contact-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 12px;
+}
+
+.hq-essay-card,
+.hq-contact-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 5px;
+  padding: 14px 16px;
+  border-radius: 10px;
+  border: 1px solid rgba(56, 189, 248, 0.24);
+  background: rgba(11, 24, 41, 0.8);
+  color: var(--warm-cream);
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+  transition: border-color 0.18s ease, background 0.18s ease, transform 0.18s ease;
+}
+
+.hq-essay-card:hover,
+.hq-contact-card:hover {
+  border-color: var(--reader-accent);
+  background: color-mix(in srgb, var(--reader-accent) 12%, rgba(11, 24, 41, 0.94));
+  transform: translateY(-1px);
+}
+
+.hq-essay-kicker {
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.12em;
+  color: var(--reader-accent);
+}
+
+.hq-essay-title {
+  font-family: var(--font-display);
+  font-size: 1.38rem;
+  line-height: 1.05;
+  color: var(--warm-cream);
+}
+
+.hq-essay-desc {
+  font-size: 0.78rem;
+  line-height: 1.44;
+  color: var(--text-secondary);
+}
+
+.hq-policy-section {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.hq-quiet-footer {
+  padding-top: 10px;
+  border-top: 1px solid rgba(251, 247, 238, 0.1);
+  font-size: 0.8rem;
+  color: var(--text-secondary);
 }
 
 @media (max-width: 899px) {

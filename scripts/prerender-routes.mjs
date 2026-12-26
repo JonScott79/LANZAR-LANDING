@@ -9,7 +9,9 @@
     - Validate src/config/products/products.data.json before emitting HTML
     - Generate static crawlable HTML with exact titles, canonicals, OG/Twitter,
       JSON-LD, and semantic facility/product links for every public indexable route
-    - Never overwrite legacy static pages (dist/about/, dist/blog.html, dist/blog/)
+    - Prerender all Phase 1D HQ routes: /hq, /about/, all 10 /about/:slug chapters,
+      /blog, all 7 /blog/:slug essays (with Article JSON-LD & sequential 001-007),
+      /contact, /privacy (Draft), and /terms (Draft)
     - Fail the build if any hidden/development product leaks into emitted public HTML
 */
 
@@ -21,6 +23,9 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT_DIR = path.resolve(__dirname, '..');
 const DIST_DIR = path.join(ROOT_DIR, 'dist');
 const REGISTRY_PATH = path.join(ROOT_DIR, 'src', 'config', 'products', 'products.data.json');
+const STORY_PATH = path.join(ROOT_DIR, 'src', 'data', 'hqStoryChapters.json');
+const NOTES_PATH = path.join(ROOT_DIR, 'src', 'data', 'hqFieldNotes.json');
+const POLICIES_PATH = path.join(ROOT_DIR, 'src', 'data', 'hqPolicies.json');
 const BUILDINGS_DIR = path.join(ROOT_DIR, 'src', 'config', 'buildings');
 const CHARACTERS_PATH = path.join(ROOT_DIR, 'src', 'config', 'characters.ts');
 
@@ -38,7 +43,9 @@ function escapeHtml(str) {
 }
 
 function readValidBuildingIds() {
-  const files = fs.readdirSync(BUILDINGS_DIR).filter((f) => f.endsWith('.ts') && f !== 'types.ts' && f !== 'index.ts');
+  const files = fs
+    .readdirSync(BUILDINGS_DIR)
+    .filter((f) => f.endsWith('.ts') && f !== 'types.ts' && f !== 'index.ts');
   const ids = [];
   for (const file of files) {
     const content = fs.readFileSync(path.join(BUILDINGS_DIR, file), 'utf8');
@@ -62,6 +69,13 @@ function isProductPublic(entry) {
     return false;
   }
   return true;
+}
+
+function writeOutHtml(relPath, html) {
+  const outFile = path.join(DIST_DIR, relPath);
+  fs.mkdirSync(path.dirname(outFile), { recursive: true });
+  fs.writeFileSync(outFile, html, 'utf8');
+  return outFile;
 }
 
 // =====================================
@@ -180,7 +194,7 @@ function validateRegistry(products, validBuildingIds, validCharacterIds) {
 }
 
 // =====================================
-// 2. HTML Prerendering Helpers
+// 2. HTML & JSON-LD Prerendering Helpers
 // =====================================
 
 function replaceTag(html, regex, replacement) {
@@ -197,6 +211,32 @@ function buildJsonLd(seo) {
       description: seo.description,
       logo: 'https://lanzar.me/assets/svg/logo.svg',
       sameAs: ['https://pythos.lanzar.me', 'https://threadline.lanzar.me', 'https://ai.lanzar.me']
+    };
+  }
+  if (seo.jsonLdType === 'Article') {
+    return {
+      '@context': 'https://schema.org',
+      '@type': 'Article',
+      headline: seo.productName ?? seo.title,
+      description: seo.description,
+      author: {
+        '@type': 'Organization',
+        name: 'LANZAR',
+        url: 'https://lanzar.me/'
+      },
+      publisher: {
+        '@type': 'Organization',
+        name: 'LANZAR',
+        url: 'https://lanzar.me/',
+        logo: {
+          '@type': 'ImageObject',
+          url: 'https://lanzar.me/assets/svg/logo.svg'
+        }
+      },
+      mainEntityOfPage: {
+        '@type': 'WebPage',
+        '@id': seo.canonicalUrl
+      }
     };
   }
   if (seo.jsonLdType === 'SoftwareApplication') {
@@ -219,13 +259,48 @@ function buildJsonLd(seo) {
   };
 }
 
-function renderSemanticBody(seo, primaryProduct, buildingProducts, directoryProducts) {
-  const navLinks = directoryProducts
+function renderBlocksHtml(blocks) {
+  return blocks
+    .map((b) => {
+      if (b.type === 'h2') return `<h2>${escapeHtml(b.text)}</h2>`;
+      if (b.type === 'closing') {
+        const inner = b.lines ? b.lines.map(escapeHtml).join('<br />') : escapeHtml(b.text);
+        return `<p class="closing"><strong>${inner}</strong></p>`;
+      }
+      if (b.parts) {
+        const inner = b.parts
+          .map((part) => {
+            if (part.href) return `<a href="${escapeHtml(part.href)}">${escapeHtml(part.text)}</a>`;
+            if (part.strong) return `<strong>${escapeHtml(part.text)}</strong>`;
+            if (part.em) return `<em>${escapeHtml(part.text)}</em>`;
+            return escapeHtml(part.text);
+          })
+          .join('');
+        return `<p>${inner}</p>`;
+      }
+      if (b.strong) return `<p><strong>${escapeHtml(b.text)}</strong></p>`;
+      if (b.em) return `<p><em>${escapeHtml(b.text)}</em></p>`;
+      return `<p>${escapeHtml(b.text)}</p>`;
+    })
+    .join('\n');
+}
+
+function renderNavBar(directoryProducts) {
+  return directoryProducts
     .filter((p) => p.routing.internalRoute)
     .map((p) => `<a href="${escapeHtml(p.routing.internalRoute)}">${escapeHtml(p.name)}</a>`)
-    .concat(['<a href="/about/">About LANZAR</a>', '<a href="/blog.html">Field Notes</a>'])
+    .concat([
+      '<a href="/about/">About LANZAR</a>',
+      '<a href="/blog">Field Notes</a>',
+      '<a href="/contact">Contact</a>',
+      '<a href="/privacy">Privacy (Draft)</a>',
+      '<a href="/terms">Terms (Draft)</a>'
+    ])
     .join(' · ');
+}
 
+function renderSemanticBody(seo, primaryProduct, buildingProducts, directoryProducts) {
+  const navLinks = renderNavBar(directoryProducts);
   const itemsHtml = (primaryProduct ? buildingProducts : directoryProducts)
     .map((p) => {
       const extLink = p.routing.externalAppUrl
@@ -281,6 +356,11 @@ function renderRouteHtml(template, seo, bodyHtml) {
   );
   html = replaceTag(
     html,
+    /<meta\s+property="og:type"\s+content="[^"]*"\s*\/>/i,
+    `<meta property="og:type" content="${seo.jsonLdType === 'Article' ? 'article' : 'website'}" />`
+  );
+  html = replaceTag(
+    html,
     /<meta\s+name="twitter:title"\s+content="[^"]*"\s*\/>/i,
     `<meta name="twitter:title" content="${escapeHtml(seo.title)}" />`
   );
@@ -303,6 +383,10 @@ function renderRouteHtml(template, seo, bodyHtml) {
 // =====================================
 
 const products = JSON.parse(fs.readFileSync(REGISTRY_PATH, 'utf8'));
+const storyChapters = JSON.parse(fs.readFileSync(STORY_PATH, 'utf8'));
+const fieldNotes = JSON.parse(fs.readFileSync(NOTES_PATH, 'utf8'));
+const policies = JSON.parse(fs.readFileSync(POLICIES_PATH, 'utf8'));
+
 const validBuildings = readValidBuildingIds();
 const validCharacters = readValidCharacterIds();
 
@@ -328,13 +412,10 @@ const template = fs.readFileSync(indexHtmlPath, 'utf8');
 const directoryProducts = products.filter(
   (p) => isProductPublic(p) && p.status !== 'retired' && p.launchControls?.allowDirectory
 );
-
-// Protected legacy static paths we must NEVER overwrite
-const PROTECTED_PREFIXES = ['about', 'blog', 'blog.html'];
-
+const navHtml = renderNavBar(directoryProducts);
 const emittedFiles = [];
 
-// Root route '/'
+// 3A. Root '/'
 const homeSeo = {
   title: 'LANZAR | Launch Bigger.',
   description:
@@ -350,7 +431,7 @@ fs.writeFileSync(
 );
 emittedFiles.push(indexHtmlPath);
 
-// Public indexable internal product routes
+// 3B. Public indexable product routes (/pythos, /web, /hq, /id, /threadline, /clients, /labs)
 for (const product of products) {
   const isIndexable =
     isProductPublic(product) &&
@@ -360,16 +441,8 @@ for (const product of products) {
     Boolean(product.routing?.internalRoute);
 
   if (!isIndexable) continue;
-
   const slug = product.routing.internalRoute.replace(/^\/+|\/+$/g, '');
-  if (!slug || PROTECTED_PREFIXES.some((prefix) => slug === prefix || slug.startsWith(`${prefix}/`))) {
-    console.warn(`[Prerender] Skipping protected legacy path: /${slug}`);
-    continue;
-  }
-
-  const outDir = path.join(DIST_DIR, slug);
-  const outFile = path.join(outDir, 'index.html');
-  fs.mkdirSync(outDir, { recursive: true });
+  if (!slug) continue;
 
   const buildingProducts = directoryProducts.filter((p) => p.buildingId === product.buildingId);
   const seo = {
@@ -381,12 +454,196 @@ for (const product of products) {
     productName: product.name
   };
 
-  fs.writeFileSync(
-    outFile,
-    renderRouteHtml(template, seo, renderSemanticBody(seo, product, buildingProducts, directoryProducts)),
-    'utf8'
+  emittedFiles.push(
+    writeOutHtml(
+      path.join(slug, 'index.html'),
+      renderRouteHtml(template, seo, renderSemanticBody(seo, product, buildingProducts, directoryProducts))
+    )
   );
-  emittedFiles.push(outFile);
+}
+
+// 3C. HQ Story Archive (/about/ + all 10 /about/:slug chapters)
+const chapterLinksHtml = storyChapters
+  .map((c) => `<li><a href="${escapeHtml(c.route)}">${escapeHtml(c.numberLabel)} — ${escapeHtml(c.title)}</a></li>`)
+  .join('\n');
+
+const aboutRootSeo = {
+  title: 'About LANZAR | The Future They Imagined',
+  description: storyChapters[0].summary,
+  canonicalUrl: 'https://lanzar.me/about/',
+  indexable: true,
+  jsonLdType: 'CollectionPage',
+  productName: 'About LANZAR'
+};
+emittedFiles.push(
+  writeOutHtml(
+    path.join('about', 'index.html'),
+    renderRouteHtml(
+      template,
+      aboutRootSeo,
+      `<main class="prerendered-shell" data-prerendered="true">
+<h1>THE FUTURE THEY IMAGINED</h1>
+<p>${escapeHtml(aboutRootSeo.description)}</p>
+<nav aria-label="LANZAR Ecosystem">${navHtml}</nav>
+<nav aria-label="Story Chapters"><ol>${chapterLinksHtml}</ol></nav>
+<article>${renderBlocksHtml(storyChapters[0].blocks)}</article>
+</main>`
+    )
+  )
+);
+
+for (const chapter of storyChapters) {
+  const seo = {
+    title: `${chapter.title} | About LANZAR`,
+    description: chapter.summary,
+    canonicalUrl: chapter.canonicalUrl,
+    indexable: true,
+    jsonLdType: 'CollectionPage',
+    productName: chapter.title
+  };
+  emittedFiles.push(
+    writeOutHtml(
+      path.join('about', chapter.slug, 'index.html'),
+      renderRouteHtml(
+        template,
+        seo,
+        `<main class="prerendered-shell" data-prerendered="true">
+<p>CHAPTER ${escapeHtml(chapter.numberLabel)} OF 10</p>
+<h1>${escapeHtml(chapter.title)}</h1>
+<nav aria-label="LANZAR Ecosystem">${navHtml}</nav>
+<article>${renderBlocksHtml(chapter.blocks)}</article>
+<nav aria-label="Story Chapters"><ol>${chapterLinksHtml}</ol></nav>
+</main>`
+      )
+    )
+  );
+}
+
+// 3D. HQ Mission Log / Field Notes (/blog + all 7 /blog/:slug essays with Article JSON-LD)
+const essayLinksHtml = fieldNotes
+  .map((n) => `<li><a href="${escapeHtml(n.route)}">${escapeHtml(n.transmissionLabel)} — ${escapeHtml(n.title)}</a></li>`)
+  .join('\n');
+
+const blogRootSeo = {
+  title: 'LANZAR Field Notes | Mission Log (Transmissions 001–007)',
+  description:
+    'All seven LANZAR Field Notes essays on building software, AI guardrails, identity infrastructure, and optimistic engineering.',
+  canonicalUrl: 'https://lanzar.me/blog',
+  indexable: true,
+  jsonLdType: 'CollectionPage',
+  productName: 'LANZAR Field Notes'
+};
+emittedFiles.push(
+  writeOutHtml(
+    path.join('blog', 'index.html'),
+    renderRouteHtml(
+      template,
+      blogRootSeo,
+      `<main class="prerendered-shell" data-prerendered="true">
+<h1>LANZAR Field Notes — Mission Log</h1>
+<p>${escapeHtml(blogRootSeo.description)}</p>
+<nav aria-label="LANZAR Ecosystem">${navHtml}</nav>
+<ul>${essayLinksHtml}</ul>
+</main>`
+    )
+  )
+);
+
+for (const note of fieldNotes) {
+  const seo = {
+    title: note.seoTitle,
+    description: note.description,
+    canonicalUrl: note.canonicalUrl,
+    indexable: true,
+    jsonLdType: 'Article',
+    productName: note.title
+  };
+  emittedFiles.push(
+    writeOutHtml(
+      path.join('blog', note.slug, 'index.html'),
+      renderRouteHtml(
+        template,
+        seo,
+        `<main class="prerendered-shell" data-prerendered="true">
+<p>${escapeHtml(note.transmissionLabel)}</p>
+<h1>${escapeHtml(note.title)}</h1>
+<nav aria-label="LANZAR Ecosystem">${navHtml}</nav>
+<article>${renderBlocksHtml(note.blocks)}</article>
+<nav aria-label="All Field Notes"><ul>${essayLinksHtml}</ul></nav>
+</main>`
+      )
+    )
+  );
+}
+
+// 3E. Contact Desk (/contact)
+const contactSeo = {
+  title: 'Contact LANZAR | Transmission Desk',
+  description:
+    'Contact Jon Scott directly at jon@lanzar.me or (508) 571-8819, or book a consultation briefing.',
+  canonicalUrl: 'https://lanzar.me/contact',
+  indexable: true,
+  jsonLdType: 'ContactPage',
+  productName: 'Contact LANZAR'
+};
+emittedFiles.push(
+  writeOutHtml(
+    path.join('contact', 'index.html'),
+    renderRouteHtml(
+      template,
+      contactSeo,
+      `<main class="prerendered-shell" data-prerendered="true">
+<h1>Contact LANZAR</h1>
+<p>${escapeHtml(contactSeo.description)}</p>
+<nav aria-label="LANZAR Ecosystem">${navHtml}</nav>
+<ul>
+<li><a href="mailto:jon@lanzar.me">jon@lanzar.me</a></li>
+<li><a href="tel:+15085718819">(508) 571-8819</a></li>
+<li><a href="https://calendly.com/jonny-scott79/web-design-consultation">Schedule Consultation</a></li>
+<li><a href="https://it.lanzar.me">Managed IT Support</a></li>
+</ul>
+</main>`
+    )
+  )
+);
+
+// 3F. Compliance Terminal — Draft Privacy & Terms (/privacy, /terms)
+for (const key of ['privacy', 'terms']) {
+  const doc = policies[key];
+  const seo = {
+    title: doc.seoTitle,
+    description: doc.description,
+    canonicalUrl: doc.canonicalUrl,
+    indexable: true,
+    jsonLdType: 'WebPage',
+    productName: doc.title
+  };
+  const sectionsHtml = doc.sections
+    .map(
+      (s) =>
+        `<section><h2>${escapeHtml(s.heading)}</h2>${s.paragraphs
+          .map((p) => `<p>${escapeHtml(p)}</p>`)
+          .join('')}${
+          s.bullets ? `<ul>${s.bullets.map((b) => `<li>${escapeHtml(b)}</li>`).join('')}</ul>` : ''
+        }</section>`
+    )
+    .join('\n');
+
+  emittedFiles.push(
+    writeOutHtml(
+      path.join(key, 'index.html'),
+      renderRouteHtml(
+        template,
+        seo,
+        `<main class="prerendered-shell" data-prerendered="true">
+<h1>${escapeHtml(doc.title)}</h1>
+<p><strong>${escapeHtml(doc.draftReviewBanner)}</strong> — ${escapeHtml(doc.lastUpdatedLabel)}</p>
+<nav aria-label="LANZAR Ecosystem">${navHtml}</nav>
+${sectionsHtml}
+</main>`
+      )
+    )
+  );
 }
 
 // =====================================
@@ -413,7 +670,5 @@ if (leaks.length > 0) {
 }
 
 console.log(
-  `[Prerender] Emitted ${emittedFiles.length} static SEO routes & passed zero-leak audit:\n  ${emittedFiles
-    .map((f) => path.relative(DIST_DIR, f))
-    .join(', ')}`
+  `[Prerender] Emitted ${emittedFiles.length} static SEO routes (incl. 10 story chapters, 7 Field Notes essays, Contact, Draft Privacy/Terms) & passed zero-leak audit.`
 );

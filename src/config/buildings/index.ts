@@ -52,7 +52,12 @@ if (import.meta.env.DEV) {
 }
 
 export { LANZAR_CHARACTERS, getAllCharacters, getCharacterById } from '../characters';
-export type { BuildingConfig, InteriorObjectConfig, ExplorationLevel } from './types';
+export type {
+  BuildingConfig,
+  InteriorActionKey,
+  InteriorObjectConfig,
+  ExplorationLevel
+} from './types';
 
 // =====================================
 // Helpers

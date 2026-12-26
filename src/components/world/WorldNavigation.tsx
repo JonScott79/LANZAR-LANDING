@@ -103,7 +103,7 @@ export function WorldNavigation({
 
         {level === 'world' && (
           <>
-            <a className="nav-pill-link" href="/blog.html">
+            <a className="nav-pill-link" href="/blog">
               Field Notes
             </a>
             <button
@@ -131,7 +131,7 @@ export function WorldNavigation({
                 className="nav-pill-btn is-accent"
                 onClick={() => onEnterInterior(selectedBuilding.id)}
               >
-                Enter Observatory →
+                {selectedBuilding.enterLabel ?? 'Enter Facility →'}
               </button>
             )}
           </>

@@ -24,6 +24,15 @@ export type ExplorationLevel = 'world' | 'exterior' | 'interior';
 // Interior Object Schema
 // =====================================
 
+export type InteriorActionKey =
+  | 'exit-interior'
+  | 'next-dialogue'
+  | 'open-hq-story'
+  | 'open-hq-blog'
+  | 'open-hq-contact'
+  | 'open-hq-privacy'
+  | 'open-hq-terms';
+
 export type InteriorObjectCTA =
   | {
       label: string;
@@ -32,14 +41,24 @@ export type InteriorObjectCTA =
     }
   | {
       label: string;
-      action: 'exit-interior' | 'next-dialogue';
+      action: InteriorActionKey;
     };
 
 export interface InteriorObjectConfig {
   id: string;
   name: string;
   shortLabel: string;
-  category: 'character' | 'terminal' | 'display' | 'station' | 'desk' | 'exit';
+  category:
+    | 'character'
+    | 'terminal'
+    | 'display'
+    | 'station'
+    | 'desk'
+    | 'archive'
+    | 'broadcast'
+    | 'contact'
+    | 'compliance'
+    | 'exit';
   position: [number, number, number];
   cameraOffset: [number, number, number];
   accentColor: string;
@@ -47,6 +66,8 @@ export interface InteriorObjectConfig {
   description: string;
   highlights: string[];
   dialogues?: string[];
+  /** True when a finalized 3D character figurine is wired; false renders an ambassador anchor slot */
+  characterConceptReady?: boolean;
   cta?: InteriorObjectCTA;
 }
 
@@ -84,6 +105,8 @@ export interface BuildingConfig {
   highlights: string[];
   featured?: boolean;
   hasInterior: boolean;
+  /** Optional custom button label for entering the building interior */
+  enterLabel?: string;
   primaryAction: {
     label: string;
     href: string;

@@ -6,17 +6,17 @@
 
     Responsibilities
 
-    - Synchronize browser URL (/pythos, /id, /labs, /clients, /threadline, /hq, /) with 3D world state
+    - Synchronize browser URL (/pythos, /hq, /about/, /about/:slug, /blog, /blog/:slug,
+      /contact, /privacy, /terms, /id, /labs, /clients, /threadline, /) with 3D world state
     - Mount dynamic RouteMetadata (title, canonical, robots, JSON-LD) per route
-    - Keep the registry-driven AccessibleWorldDirectory available with zero WebGL
-    - Render graceful archival notices via InWorldReader for retired products
-    - Manage smooth doorway transition veil between Exterior and lazy Interior
+    - Keep AccessibleWorldDirectory and HqReaderModal accessible with zero WebGL
+    - Manage smooth doorway transition veil between Exterior and lazy Interiors
 */
 
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { getBuildingById } from '../config/buildings';
-import type { ExplorationLevel } from '../config/buildings';
+import type { ExplorationLevel, InteriorActionKey } from '../config/buildings';
 import { getProductsByBuilding } from '../config/products';
 import {
   getPathForWorldState,
@@ -29,6 +29,7 @@ import { OrbitalOverlay } from '../components/orbital/OrbitalOverlay';
 import { WorldNavigation } from '../components/world/WorldNavigation';
 import { AccessibleWorldDirectory } from '../components/world/AccessibleWorldDirectory';
 import { InWorldReader } from '../components/world/InWorldReader';
+import { HqReaderModal } from '../components/world/HqReaderModal';
 import { InteriorScene } from '../components/interiors/InteriorScene';
 import { InteriorInformationPanel } from '../components/interiors/InteriorInformationPanel';
 import { InteriorNavigation } from '../components/interiors/InteriorNavigation';
@@ -84,7 +85,9 @@ export function HomePage() {
   const [retiredDismissed, setRetiredDismissed] = useState(false);
 
   // Level 3 Interior state
-  const [activeObjectId, setActiveObjectId] = useState<string>('pythos-character');
+  const [activeObjectId, setActiveObjectId] = useState<string>(
+    initialMatch.initialStationId ?? 'pythos-character'
+  );
   const [hoveredObjectId, setHoveredObjectId] = useState<string | null>(null);
   const [dialogueIndex, setDialogueIndex] = useState(0);
 
@@ -121,7 +124,11 @@ export function HomePage() {
         setSelectedId(routeMatch.buildingId);
         setInspectedId(routeMatch.buildingId);
         setHoveredId(null);
-        setActiveObjectId(building.interior.objects[0]?.id ?? 'pythos-character');
+        setActiveObjectId((prev) => {
+          if (routeMatch.initialStationId) return routeMatch.initialStationId;
+          const stillValid = building.interior!.objects.some((o) => o.id === prev);
+          return stillValid ? prev : building.interior!.objects[0]?.id ?? 'pythos-character';
+        });
         setHoveredObjectId(null);
         setDialogueIndex(0);
         setLevel('interior');
@@ -143,7 +150,7 @@ export function HomePage() {
     setLevel('world');
     setSelectedId(null);
     setHoveredId(null);
-  }, [routeMatch.level, routeMatch.buildingId]);
+  }, [routeMatch.level, routeMatch.buildingId, routeMatch.initialStationId]);
 
   const currentUrl = location.pathname + location.search;
 
@@ -164,7 +171,7 @@ export function HomePage() {
       : getBuildingById(hoveredId ?? inspectedId);
 
   const activeSeo = useMemo(() => {
-    if (routeMatch.retiredProduct) return routeMatch.seo;
+    if (routeMatch.retiredProduct || routeMatch.hqReader) return routeMatch.seo;
     if (level === 'world') return WORLD_HOME_SEO;
     return routeMatch.seo;
   }, [level, routeMatch]);
@@ -248,10 +255,39 @@ export function HomePage() {
 
   const handleSelectInteriorObject = useCallback((id: string) => {
     setActiveObjectId(id);
-    if (id === 'pythos-character') {
+    if (id === 'pythos-character' || id === 'mina-podium') {
       setDialogueIndex((prev) => prev + 1);
     }
   }, []);
+
+  const handleTriggerInteriorAction = useCallback(
+    (action: InteriorActionKey) => {
+      switch (action) {
+        case 'open-hq-story':
+          navigate('/about/');
+          break;
+        case 'open-hq-blog':
+          navigate('/blog');
+          break;
+        case 'open-hq-contact':
+          navigate('/contact');
+          break;
+        case 'open-hq-privacy':
+          navigate('/privacy');
+          break;
+        case 'open-hq-terms':
+          navigate('/terms');
+          break;
+        case 'exit-interior':
+          handleExitInterior();
+          break;
+        case 'next-dialogue':
+          setDialogueIndex((prev) => prev + 1);
+          break;
+      }
+    },
+    [handleExitInterior, navigate]
+  );
 
   const handleClickCharacter = useCallback(
     (buildingId: string) => {
@@ -265,10 +301,10 @@ export function HomePage() {
     [handleEnterInterior]
   );
 
-  // Escape steps cleanly backward through the 3 exploration levels
+  // Escape steps cleanly backward through the 3 exploration levels (unless a modal is open)
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key !== 'Escape' || directoryOpen || briefBuildingId) return;
+      if (e.key !== 'Escape' || directoryOpen || briefBuildingId || routeMatch.hqReader) return;
       if (level === 'interior') {
         handleExitInterior();
       } else if (level === 'exterior') {
@@ -277,7 +313,14 @@ export function HomePage() {
     };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, [briefBuildingId, directoryOpen, level, handleExitInterior, handleReturnToWorld]);
+  }, [
+    briefBuildingId,
+    directoryOpen,
+    routeMatch.hqReader,
+    level,
+    handleExitInterior,
+    handleReturnToWorld
+  ]);
 
   const briefBuilding = getBuildingById(briefBuildingId);
   const briefProducts = briefBuilding ? getProductsByBuilding(briefBuilding.id) : [];
@@ -364,6 +407,7 @@ export function HomePage() {
                 activeObject={activeInteriorObject}
                 dialogueIndex={dialogueIndex}
                 onNextDialogue={() => setDialogueIndex((prev) => prev + 1)}
+                onTriggerAction={handleTriggerInteriorAction}
                 onExitInterior={handleExitInterior}
                 onReturnToWorld={handleReturnToWorld}
               />
@@ -383,13 +427,14 @@ export function HomePage() {
                   activeObject={activeInteriorObject}
                   dialogueIndex={dialogueIndex}
                   onNextDialogue={() => setDialogueIndex((prev) => prev + 1)}
+                  onTriggerAction={handleTriggerInteriorAction}
                   onExitInterior={handleExitInterior}
                   onReturnToWorld={handleReturnToWorld}
                 />
               </div>
               <footer className="hud-bottombar">
                 <div className="hud-cue">
-                  <span>Click Objects to Inspect</span>
+                  <span>Click Stations to Inspect</span>
                   <span className="hud-cue-sep" aria-hidden="true">•</span>
                   <span>Esc to Exit</span>
                 </div>
@@ -407,6 +452,13 @@ export function HomePage() {
         isOpen={directoryOpen}
         onClose={() => setDirectoryOpen(false)}
         onSelectBuilding={handleSelectBuilding}
+      />
+
+      {/* HQ In-World Console Reader (Story Archive, Field Notes, Contact, Policies) */}
+      <HqReaderModal
+        reader={routeMatch.hqReader}
+        onClose={() => navigate('/hq')}
+        onNavigate={(path) => navigate(path)}
       />
 
       {/* In-World Facility Brief reader driven directly by Product Registry */}

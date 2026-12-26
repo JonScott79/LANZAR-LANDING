@@ -21,6 +21,7 @@ import * as THREE from 'three';
 interface InteractiveObjectProps {
   id: string;
   position: [number, number, number];
+  rotation?: [number, number, number];
   accentColor: string;
   active: boolean;
   hitRadius?: number;
@@ -39,6 +40,7 @@ interface InteractiveObjectProps {
 export function InteractiveObject({
   id,
   position,
+  rotation,
   accentColor,
   active,
   hitRadius = 0.72,
@@ -98,7 +100,7 @@ export function InteractiveObject({
   };
 
   return (
-    <group position={position}>
+    <group position={position} rotation={rotation}>
       {/* Generous invisible hit sphere for effortless clicking inside interiors */}
       <mesh
         position={[0, hitCenterY, 0]}

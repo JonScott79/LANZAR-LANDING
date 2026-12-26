@@ -7,7 +7,7 @@
 
     - Keep title, meta description, canonical, Open Graph, and Twitter tags accurate
     - Respect indexable=false with noindex, follow on retired/non-indexable views
-    - Manage a single Schema.org JSON-LD script block (#lanzar-route-jsonld)
+    - Emit Article, Organization, SoftwareApplication, ContactPage, or CollectionPage JSON-LD
 */
 
 import { useEffect } from 'react';
@@ -54,6 +54,33 @@ function buildJsonLd(seo: ResolvedRouteSeo): Record<string, unknown> {
     };
   }
 
+  if (seo.jsonLdType === 'Article') {
+    return {
+      '@context': 'https://schema.org',
+      '@type': 'Article',
+      headline: seo.productName ?? seo.title,
+      description: seo.description,
+      author: {
+        '@type': 'Organization',
+        name: 'LANZAR',
+        url: 'https://lanzar.me/'
+      },
+      publisher: {
+        '@type': 'Organization',
+        name: 'LANZAR',
+        url: 'https://lanzar.me/',
+        logo: {
+          '@type': 'ImageObject',
+          url: 'https://lanzar.me/assets/svg/logo.svg'
+        }
+      },
+      mainEntityOfPage: {
+        '@type': 'WebPage',
+        '@id': seo.canonicalUrl
+      }
+    };
+  }
+
   if (seo.jsonLdType === 'SoftwareApplication') {
     return {
       '@context': 'https://schema.org',
@@ -93,6 +120,7 @@ export function RouteMetadata({ seo }: { seo: ResolvedRouteSeo }) {
     upsertMeta('property', 'og:title', seo.title);
     upsertMeta('property', 'og:description', seo.description);
     upsertMeta('property', 'og:url', seo.canonicalUrl);
+    upsertMeta('property', 'og:type', seo.jsonLdType === 'Article' ? 'article' : 'website');
 
     upsertMeta('name', 'twitter:title', seo.title);
     upsertMeta('name', 'twitter:description', seo.description);

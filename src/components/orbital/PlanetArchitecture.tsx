@@ -83,10 +83,14 @@ function SurfaceMount({
 
 function GoogieTowerModel({
   reducedMotion,
-  active
+  active,
+  isFocused = false,
+  onEnterInterior
 }: {
   reducedMotion: boolean;
   active: boolean;
+  isFocused?: boolean;
+  onEnterInterior?: () => void;
 }) {
   const beaconRef = useRef<THREE.MeshStandardMaterial>(null);
   const windowRef = useRef<THREE.MeshStandardMaterial>(null);
@@ -190,6 +194,17 @@ function GoogieTowerModel({
           emissiveIntensity={1.8}
         />
       </mesh>
+
+      {isFocused && onEnterInterior && (
+        <BuildingEntrance
+          accentColor="#f5c444"
+          active={active}
+          interactive={isFocused}
+          reducedMotion={reducedMotion}
+          position={[0, 0.08, 0.25]}
+          onEnter={onEnterInterior}
+        />
+      )}
     </group>
   );
 }
@@ -1189,7 +1204,12 @@ export function PlanetArchitecture({
       case 'googieTower':
         return (
           <>
-            <GoogieTowerModel reducedMotion={reducedMotion} active={active} />
+            <GoogieTowerModel
+              reducedMotion={reducedMotion}
+              active={active}
+              isFocused={isFocused}
+              onEnterInterior={() => onEnterInterior(config.id)}
+            />
             {enabled && (
               <BuildingSignage
                 text={config.signageText}
