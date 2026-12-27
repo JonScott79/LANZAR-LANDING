@@ -1766,6 +1766,163 @@
   text-transform: uppercase;
 }
 
+.ws-card-featured {
+  width: 100%;
+  border-left: 3px solid var(--ws-accent);
+  background: linear-gradient(
+    135deg,
+    color-mix(in srgb, var(--ws-accent) 14%, rgba(11, 24, 41, 0.92)) 0%,
+    rgba(11, 24, 41, 0.92) 60%
+  );
+}
+
+.ws-group-kicker {
+  font-family: var(--font-mono);
+  font-size: 0.56rem;
+  letter-spacing: 0.12em;
+  color: var(--text-muted);
+  text-transform: uppercase;
+}
+
+.ws-comparison-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 10px;
+}
+
+@media (max-width: 600px) {
+  .ws-comparison-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.ws-brief-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.ws-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+@media (max-width: 600px) {
+  .ws-form-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.ws-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+}
+
+.ws-field input,
+.ws-field select,
+.ws-field textarea {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 8px 10px;
+  border-radius: 7px;
+  border: 1px solid rgba(56, 189, 248, 0.28);
+  background: rgba(7, 15, 27, 0.9);
+  color: var(--warm-cream);
+  font-family: var(--font-body);
+  font-size: 0.84rem;
+  text-transform: none;
+  letter-spacing: normal;
+}
+
+.ws-field input:focus,
+.ws-field select:focus,
+.ws-field textarea:focus {
+  outline: 2px solid var(--atomic-gold);
+  outline-offset: 1px;
+  border-color: var(--atomic-gold);
+}
+
+.ws-fieldset {
+  border: 1px solid rgba(251, 247, 238, 0.14);
+  border-radius: 8px;
+  padding: 10px 12px;
+}
+
+.ws-fieldset legend {
+  padding: 0 6px;
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+}
+
+.ws-checkbox-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+  gap: 6px 10px;
+}
+
+.ws-checkbox-item {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 0.78rem;
+  color: var(--warm-cream);
+  cursor: pointer;
+}
+
+.ws-form-error {
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid rgba(239, 68, 68, 0.55);
+  background: rgba(239, 68, 68, 0.14);
+  color: #fecaca;
+  font-size: 0.8rem;
+  line-height: 1.45;
+}
+
+.ws-form-error ul {
+  margin: 6px 0 0 18px;
+}
+
+.ws-brief-ready {
+  margin-top: 14px;
+  padding: 12px 14px;
+  border-radius: 9px;
+  border: 1px solid rgba(20, 184, 166, 0.52);
+  background: rgba(20, 184, 166, 0.12);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  color: var(--warm-cream);
+  font-size: 0.8rem;
+  line-height: 1.45;
+}
+
+.ws-brief-preview {
+  margin: 0;
+  padding: 10px 12px;
+  border-radius: 7px;
+  border: 1px solid rgba(251, 247, 238, 0.12);
+  background: rgba(7, 15, 27, 0.92);
+  color: #e2e8f0;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  line-height: 1.5;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
 /* =====================================
    Phase 1F — LANZAR ID Reader Styles
 ===================================== */

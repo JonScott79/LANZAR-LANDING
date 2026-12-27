@@ -805,15 +805,15 @@ ${d.missionPillars.map((p) => `<article><h2>${escapeHtml(p.title)}</h2><p>${esca
   }
 }
 
-// 3G. Phase 1E — Web Studio Routes (/web enriched + /services, /web/portfolio, /web/pricing, /web/brief, /web/meet-jon, /web/consultation)
+// 3G. Phase 1E / 1J-C — Web Studio Routes (/web enriched + /services, /web/portfolio, /web/pricing, /web/brief, /web/meet-jon, /web/consultation)
 const webStudioNavHtml = [
-  '<a href="/web">Design Floor</a>',
-  '<a href="/services">Capabilities</a>',
-  '<a href="/web/portfolio">Portfolio</a>',
-  '<a href="/web/pricing">Pricing</a>',
-  '<a href="/web/brief">Service Brief</a>',
-  '<a href="/web/meet-jon">Meet Jon</a>',
-  '<a href="/web/consultation">Consultation</a>'
+  '<a href="/web/">Design Floor</a>',
+  '<a href="/services/">Capabilities</a>',
+  '<a href="/web/portfolio/">Portfolio</a>',
+  '<a href="/web/pricing/">Pricing</a>',
+  '<a href="/web/brief/">Service Brief</a>',
+  '<a href="/web/meet-jon/">Meet Jon</a>',
+  '<a href="/web/consultation/">Consultation</a>'
 ].join(' · ');
 
 // Replace generic /web index.html with rich semantic studio overview
@@ -851,6 +851,7 @@ ${webStudio.capabilities.services.map((s) => `<li><strong>${escapeHtml(s.name)}<
     jsonLdType: 'ProfessionalService',
     productName: 'LANZAR Web Studio Services'
   };
+  const cmp = cap.comparison;
   const body = `<main class="prerendered-shell" data-prerendered="true">
 <h1>${escapeHtml(cap.heading)}</h1>
 <p>${escapeHtml(cap.intro)}</p>
@@ -862,6 +863,11 @@ ${cap.services
       `<article><h2>${escapeHtml(s.name)}</h2>${s.priceLabel ? `<p><strong>${escapeHtml(s.priceLabel)}</strong></p>` : ''}<p>${escapeHtml(s.description)}</p>${s.checklist ? `<ul>${s.checklist.map((i) => `<li>${escapeHtml(i)}</li>`).join('')}</ul>` : ''}</article>`
   )
   .join('\n')}
+<section><h2>${escapeHtml(cmp.heading)}</h2>
+<article><h3>${escapeHtml(cmp.standardSite.title)}</h3><p>${escapeHtml(cmp.standardSite.summary)}</p><ul>${cmp.standardSite.points.map((pt) => `<li>${escapeHtml(pt)}</li>`).join('')}</ul></article>
+<article><h3>${escapeHtml(cmp.customApp.title)}</h3><p>${escapeHtml(cmp.customApp.summary)}</p><ul>${cmp.customApp.points.map((pt) => `<li>${escapeHtml(pt)}</li>`).join('')}</ul></article>
+</section>
+<p>${escapeHtml(cap.expandingNote)}</p>
 </main>`;
   emittedFiles.push(writeOutHtml(path.join('services', 'index.html'), renderRouteHtml(template, seo, body)));
 }
@@ -885,7 +891,7 @@ ${port.watchUsBuild.map((p) => `<p>${escapeHtml(p)}</p>`).join('\n')}
 ${port.projects
   .map(
     (p) =>
-      `<article><h2>${escapeHtml(p.name)} (${escapeHtml(p.status)})</h2><p>${escapeHtml(p.description)}</p><p><a href="${escapeHtml(p.href)}">${escapeHtml(p.displayUrl)}</a></p></article>`
+      `<article><p>${escapeHtml(p.group)}</p><h2>${escapeHtml(p.name)} (${escapeHtml(p.status)})</h2><p>${escapeHtml(p.description)}</p><p><a href="${escapeHtml(p.href)}">${escapeHtml(p.displayUrl)}</a></p></article>`
   )
   .join('\n')}
 </main>`;
@@ -908,6 +914,7 @@ ${port.projects
   const body = `<main class="prerendered-shell" data-prerendered="true">
 <h1>${escapeHtml(pricing.heading)}</h1>
 <p>${escapeHtml(pricing.intro)}</p>
+<p><strong>Pricing Transparency:</strong> ${escapeHtml(pricing.pricingNotice)}</p>
 <nav aria-label="LANZAR Ecosystem">${navHtml}</nav>
 <nav aria-label="Web Studio Sections">${webStudioNavHtml}</nav>
 <ul>
@@ -938,6 +945,7 @@ ${pricing.tiers.map((t) => `<li><strong>${escapeHtml(t.name)}</strong>: ${escape
 <p>${escapeHtml(brief.lead)}</p>
 <nav aria-label="LANZAR Ecosystem">${navHtml}</nav>
 <nav aria-label="Web Studio Sections">${webStudioNavHtml}</nav>
+<section><h2>${escapeHtml(brief.briefBuilder.heading)}</h2><p>${escapeHtml(brief.briefBuilder.intro)}</p></section>
 ${brief.sections
   .map(
     (s) =>
@@ -967,7 +975,7 @@ ${brief.sections
 <nav aria-label="LANZAR Ecosystem">${navHtml}</nav>
 <nav aria-label="Web Studio Sections">${webStudioNavHtml}</nav>
 ${jon.paragraphs.map((p) => `<p>${escapeHtml(p)}</p>`).join('\n')}
-<p><strong>${escapeHtml(jon.closing)}</strong></p>
+<p><strong>${escapeHtml(jon.closing)}</strong> <a href="/about/human/">Read Chapter 09 in Headquarters</a></p>
 </main>`;
   emittedFiles.push(
     writeOutHtml(path.join('web', 'meet-jon', 'index.html'), renderRouteHtml(template, seo, body))
@@ -991,10 +999,13 @@ ${jon.paragraphs.map((p) => `<p>${escapeHtml(p)}</p>`).join('\n')}
 <nav aria-label="LANZAR Ecosystem">${navHtml}</nav>
 <nav aria-label="Web Studio Sections">${webStudioNavHtml}</nav>
 ${consult.paragraphs.map((p) => `<p>${escapeHtml(p)}</p>`).join('\n')}
+<h2>What Happens Next</h2>
+<ol>${consult.whatHappensNext.map((s) => `<li><strong>${escapeHtml(s.title)}:</strong> ${escapeHtml(s.detail)}</li>`).join('')}</ol>
 <ul>
 <li><a href="${escapeHtml(consult.calendlyUrl)}">Schedule Your Free Mission Briefing (Calendly)</a></li>
 <li><a href="mailto:${escapeHtml(consult.email)}">${escapeHtml(consult.email)}</a></li>
 <li><a href="${escapeHtml(consult.phoneHref)}">${escapeHtml(consult.phoneDisplay)}</a></li>
+<li><a href="/web/brief/">Open Project Brief Builder</a></li>
 </ul>
 <ul>${consult.trustPoints.map((t) => `<li>${escapeHtml(t)}</li>`).join('')}</ul>
 </main>`;

@@ -125,8 +125,8 @@ export default function WebStudioInterior({
         'MISSION CAPABILITIES',
         '5 VERIFIED SERVICES // NO TEMPLATES',
         [
-          '• Custom Website Design ($500+)',
-          '• Custom Web Applications ($5,000+)',
+          '• Custom Websites ($500–$1,200+)',
+          '• Web Applications ($5,000+)',
           '• Brand Identity (Custom Quote)',
           '• Hosting, Support & Technical SEO'
         ],
@@ -145,7 +145,7 @@ export default function WebStudioInterior({
       ),
       pricing: createStudioScreenTexture(
         'MISSION PRICING',
-        'OFFICIAL FLAT-RATE STARTING POINTS',
+        'STARTING POINTS // WRITTEN QUOTES',
         [
           'Landing Page              $500',
           'Business Website        $1,200',
@@ -156,7 +156,7 @@ export default function WebStudioInterior({
       ),
       brief: createStudioScreenTexture(
         'ESCAPE THE SAAS TRAP',
-        'SERVICE BRIEF // CUSTOM WEB DESIGN',
+        'SERVICE BRIEF & PROJECT BUILDER',
         [
           '01  Architecture & User Journey',
           '02  Custom Brand-First UI Design',
@@ -785,6 +785,7 @@ export default function WebStudioInterior({
         maxDistance={3.95}
         minPolarAngle={Math.PI * 0.2}
         maxPolarAngle={Math.PI * 0.56}
+        onStart={() => tweenRef.current?.kill()}
       />
     </>
   );

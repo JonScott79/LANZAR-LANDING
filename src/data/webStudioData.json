@@ -9,7 +9,7 @@
     "seoTitle": "Services & Capabilities | LANZAR Web Studio",
     "seoDescription": "Custom website design, web applications, brand identity (Custom Quote), hosting & ongoing support, and built-in technical SEO from LANZAR Web Studio.",
     "heading": "Mission Capabilities",
-    "intro": "Every business has different goals. Whether you're launching a brand-new company or modernizing an existing one, LANZAR provides the technology to help you grow.",
+    "intro": "Every business has different goals. Whether you're launching a brand-new company or modernizing an existing one, LANZAR builds custom websites and applications engineered to fit the way you work.",
     "services": [
       {
         "id": "custom-website-design",
@@ -69,13 +69,40 @@
         "actionRoute": "/web/brief"
       }
     ],
-    "expandingNote": "LANZAR is continuously expanding into managed IT, AI solutions, automation, and digital products—giving businesses one trusted technology partner instead of several."
+    "comparison": {
+      "heading": "Business Website vs. Custom Web Application",
+      "standardSite": {
+        "badge": "WEBSITES · $500–$1,200+",
+        "title": "Standard Business Website",
+        "accent": "#f46b45",
+        "summary": "Best when visitors need to understand who you are, trust your work, and take action.",
+        "points": [
+          "Brand storytelling & clear service positioning",
+          "Responsive multi-page layout built without templates",
+          "Fast static performance & clean technical SEO",
+          "Direct lead capture, scheduling & contact paths"
+        ]
+      },
+      "customApp": {
+        "badge": "APPLICATIONS · $5,000+",
+        "title": "Custom Web Application",
+        "accent": "#38bdf8",
+        "summary": "Best when your team or customers need interactive software rather than marketing pages.",
+        "points": [
+          "Interactive workflows, dashboards & client portals",
+          "Authentication, roles & database-backed records",
+          "Custom API integrations & automated processing",
+          "Tailored architecture built to evolve over time"
+        ]
+      }
+    },
+    "expandingNote": "LANZAR builds across custom websites, web applications, AI tools, automation, and digital products — giving businesses a focused engineering partner from first blueprint to launch."
   },
   "portfolio": {
     "route": "/web/portfolio",
     "canonicalUrl": "https://lanzar.me/web/portfolio/",
     "seoTitle": "Active Missions & Portfolio | LANZAR Web Studio",
-    "seoDescription": "Explore LANZAR's active builds and live deployments: LANZAR Mothership, Threadline, ThermoPredict (WPI collaboration), Stir My Coffee, and LANZAR IT.",
+    "seoDescription": "Explore LANZAR's active builds and live deployments: LANZAR Mothership, Threadline, ThermoPredict (WPI collaboration), Stir My Coffee, and the IT support web build transitioning to HomeNet Hudson.",
     "heading": "Active Missions",
     "watchUsBuild": [
       "Every great project starts with an idea.",
@@ -90,6 +117,7 @@
         "displayUrl": "lanzar.me",
         "href": "https://lanzar.me",
         "internalRoute": "/",
+        "group": "LANZAR ECOSYSTEM",
         "status": "FLAGSHIP",
         "accent": "#f5c444",
         "description": "The interactive Atomic Age home of LANZAR, uniting custom web design, engineered software, AI tools, and digital experiences."
@@ -100,6 +128,7 @@
         "displayUrl": "threadline.lanzar.me",
         "href": "https://threadline.lanzar.me",
         "internalRoute": null,
+        "group": "LANZAR ECOSYSTEM",
         "status": "ACTIVE DEVELOPMENT",
         "accent": "#38bdf8",
         "description": "Local-first communication intelligence and forensic chat timeline engine (v0.3.0) transforming SMS/MMS, WhatsApp, HTML, Email/MBOX, and ZIP archives into searchable chronological timelines."
@@ -110,6 +139,7 @@
         "displayUrl": "predict.wpi.edu",
         "href": "https://predict.wpi.edu",
         "internalRoute": null,
+        "group": "RESEARCH COLLABORATION",
         "status": "BUILDING",
         "accent": "#38bdf8",
         "description": "AI-powered chemical prediction platform developed in collaboration with Worcester Polytechnic Institute."
@@ -120,6 +150,7 @@
         "displayUrl": "stirmycoffee.com",
         "href": "https://stirmycoffee.com",
         "internalRoute": null,
+        "group": "LANZAR ECOSYSTEM",
         "status": "LIVE",
         "accent": "#14b8a6",
         "description": "Community-powered coffee ratings helping people discover consistently great coffee shops."
@@ -130,9 +161,10 @@
         "displayUrl": "it.lanzar.me",
         "href": "https://it.lanzar.me",
         "internalRoute": null,
-        "status": "LIVE",
+        "group": "PORTFOLIO BUILD",
+        "status": "LIVE · PORTFOLIO BUILD",
         "accent": "#14b8a6",
-        "description": "Technology support, managed services, and digital solutions for homes and small businesses."
+        "description": "Local service website designed and engineered for home and small-business IT support — transitioning to its standalone HomeNet Hudson brand."
       }
     ]
   },
@@ -140,9 +172,10 @@
     "route": "/web/pricing",
     "canonicalUrl": "https://lanzar.me/web/pricing/",
     "seoTitle": "Transparent Pricing | LANZAR Web Studio",
-    "seoDescription": "Official flat-rate starting prices for LANZAR Web Studio: Landing Page ($500), Business Website ($1,200), Custom Solutions & Applications ($5,000), and Brand Identity (Custom Quote).",
+    "seoDescription": "Official starting prices for LANZAR Web Studio: Landing Page ($500), Business Website ($1,200), Custom Solutions & Applications ($5,000), and Brand Identity (Custom Quote).",
     "heading": "Mission Pricing",
-    "intro": "Every project is custom, but these are our typical starting points.",
+    "intro": "Every project is custom, and the tiers below represent our typical starting points.",
+    "pricingNotice": "Starting prices are starting points, not guaranteed final quotes. Final project pricing is confirmed in a written flat-rate proposal based on scope, complexity, custom integrations, and timeline.",
     "tiers": [
       {
         "id": "landing-page",
@@ -184,17 +217,51 @@
       "Performance Optimization",
       "Secure HTTPS Configuration",
       "Free Consultation",
-      "Fixed Project Pricing"
+      "Written Flat-Rate Proposal"
     ]
   },
   "serviceBrief": {
     "route": "/web/brief",
     "canonicalUrl": "https://lanzar.me/web/brief/",
-    "seoTitle": "Custom Web Design & Development Brief | LANZAR Web Studio",
-    "seoDescription": "Escape the SaaS trap: own your website code with custom architecture, design, clean development, optimization, and direct founder involvement.",
+    "seoTitle": "Project Brief Builder & Service Brief | LANZAR Web Studio",
+    "seoDescription": "Build a project brief to share your website or web application goals, and read why LANZAR builds custom code you own without the SaaS trap.",
     "eyebrow": "SERVICE BRIEF // ESCAPE THE SAAS TRAP",
     "heading": "Custom Web Design & Development",
     "lead": "Your website is often the first, and sometimes the only, impression a potential client has of your business. In an internet crowded with generic, mass-produced templates, a custom-built website is your definitive competitive advantage.",
+    "briefBuilder": {
+      "heading": "Project Brief Builder",
+      "intro": "Outline what you want to build so we can prepare a focused conversation. Only the essentials are requested — nothing is stored or transmitted automatically.",
+      "projectTypes": [
+        "Landing Page (from $500)",
+        "Business Website (from $1,200)",
+        "Custom Web Application (from $5,000)",
+        "Brand Identity & Design (Custom Quote)",
+        "Website Redesign / Modernization",
+        "Not Sure Yet"
+      ],
+      "featureOptions": [
+        "Responsive Redesign",
+        "Custom Application / Portal",
+        "Brand Identity",
+        "Technical SEO",
+        "Hosting & Support",
+        "Scheduling / Integrations"
+      ],
+      "budgetRanges": [
+        "Under $1,000",
+        "$1,000 – $2,500",
+        "$2,500 – $5,000",
+        "$5,000+",
+        "Need Guidance"
+      ],
+      "timelines": [
+        "As soon as practical",
+        "Within 1–2 months",
+        "3–6 months",
+        "Flexible / Exploring"
+      ],
+      "deliveryNotice": "Brief ready — nothing has been transmitted automatically. Click below to open this brief in your email client (it is only sent once you press Send) or copy it to your clipboard."
+    },
     "sections": [
       {
         "heading": "What Is It?",
@@ -245,7 +312,7 @@
       {
         "heading": "What Does It Cost?",
         "paragraphs": [
-          "We provide transparent, upfront, flat-rate pricing based on the scope of the mission. No surprises. For a complete breakdown of our service tiers, from standard business deployments to complex application engineering, please refer to our Pricing Console."
+          "We provide transparent, upfront, written flat-rate proposals based on the scope of the mission. Final quotes depend on complexity, integrations, and timeline. Refer to our Pricing Console for typical starting points."
         ]
       },
       {
@@ -259,21 +326,18 @@
   "meetJon": {
     "route": "/web/meet-jon",
     "canonicalUrl": "https://lanzar.me/web/meet-jon/",
-    "seoTitle": "Meet Jon | Founder — LANZAR Web Studio",
-    "seoDescription": "Meet Jon Scott, veteran web designer, developer, and founder of LANZAR in Hudson, Massachusetts.",
-    "heading": "Meet Jon",
-    "greeting": "Hi, I'm Jon. Welcome aboard.",
+    "seoTitle": "Meet Jon — Studio Approach | LANZAR Web Studio",
+    "seoDescription": "How founder Jon Scott approaches custom web design and engineering at LANZAR Web Studio — directly, thoughtfully, and without outsourcing.",
+    "heading": "Meet Jon — Studio Approach",
+    "greeting": "Direct from the founder's desk in Hudson, Massachusetts.",
     "paragraphs": [
-      "I'm a veteran web designer, developer, and lifelong builder with an obsession for creating websites people actually remember.",
-      "I don't believe every business deserves another generic template with stock photos and the same layout everyone else is using.",
-      "Every company has a story, a personality, and something that makes it different. My job is to uncover that and build a website that feels like an extension of the business—not just another page on the internet.",
-      "I approach every project from multiple angles: developer, designer, business owner, and customer.",
-      "That means thinking beyond the code. How will visitors navigate? What builds trust? What makes someone stay... or leave? Every animation, every color, every button, and every sentence has a purpose.",
-      "My background spans technology, business, psychology, economics, and design. Those disciplines come together in every project I build, creating websites that aren't just attractive—they're intuitive, memorable, and designed with real people in mind.",
-      "I'm always learning. Always improving. Always asking how the next website can be better than the last.",
-      "If you're looking for someone who genuinely cares about your business as much as the technology behind it..."
+      "Every Web Studio project is designed and built directly with me — no account managers translating your goals, and no outsourcing to third-party teams.",
+      "I look at each build through four lenses at once: developer, designer, business owner, and first-time customer. That keeps technical decisions grounded in what actually builds trust and helps visitors take action.",
+      "My background spans technology, business, psychology, economics, and design. Combined with clean modern engineering, that lets us build fast websites and custom applications where every color, button, layout, and sentence has a clear job.",
+      "I'm constantly learning and refining how the next build can outperform the last — delivering code you own outright."
     ],
-    "closing": "I'd love to build something remarkable together."
+    "closing": "Want the full origin story behind LANZAR? Read Chapter 09 in Headquarters.",
+    "storyArchiveRoute": "/about/human"
   },
   "consultation": {
     "route": "/web/consultation",
@@ -284,8 +348,25 @@
     "lead": "Let's Build Something Worth Remembering.",
     "paragraphs": [
       "Whether you're launching a new business, refreshing an outdated website, or building custom software, every successful project starts with a conversation.",
-      "We'll discuss your goals, your audience, your budget, and what success looks like—then build a solution tailored specifically to your business.",
+      "We'll discuss your goals, your audience, your budget, and what success looks like — then propose a solution tailored specifically to your business.",
       "No sales pressure. No obligation. Just honest advice and a clear plan forward."
+    ],
+    "whatHappensNext": [
+      {
+        "step": "01",
+        "title": "Pick a Time on Calendly",
+        "detail": "The button below opens our external Calendly scheduler in a new tab. No appointment is booked until Calendly confirms your time."
+      },
+      {
+        "step": "02",
+        "title": "Talk Through Your Goals",
+        "detail": "We review what you're building, any existing site or platform, required features, and practical timeline."
+      },
+      {
+        "step": "03",
+        "title": "Receive a Written Flat-Rate Proposal",
+        "detail": "After the call, you get clear scope and flat-rate pricing before deciding whether to move forward."
+      }
     ],
     "calendlyUrl": "https://calendly.com/jonny-scott79/web-design-consultation",
     "email": "jon@lanzar.me",
@@ -294,7 +375,7 @@
     "trustPoints": [
       "Veteran Owned",
       "Free Consultation",
-      "Fixed Project Pricing",
+      "Written Flat-Rate Quotes",
       "No Obligation"
     ]
   }

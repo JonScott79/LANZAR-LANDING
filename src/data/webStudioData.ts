@@ -24,12 +24,21 @@ export interface WebStudioService {
   actionRoute: string;
 }
 
+export interface WebStudioComparisonCard {
+  badge: string;
+  title: string;
+  accent: string;
+  summary: string;
+  points: string[];
+}
+
 export interface WebStudioProject {
   id: string;
   name: string;
   displayUrl: string;
   href: string;
   internalRoute: string | null;
+  group: string;
   status: string;
   accent: string;
   description: string;
@@ -55,6 +64,22 @@ export interface WebStudioBriefSection {
   bullets?: WebStudioBriefBullet[];
 }
 
+export interface WebStudioBriefBuilder {
+  heading: string;
+  intro: string;
+  projectTypes: string[];
+  featureOptions: string[];
+  budgetRanges: string[];
+  timelines: string[];
+  deliveryNotice: string;
+}
+
+export interface WebStudioNextStep {
+  step: string;
+  title: string;
+  detail: string;
+}
+
 export interface WebStudioData {
   eyebrow: string;
   headline: string;
@@ -68,6 +93,11 @@ export interface WebStudioData {
     heading: string;
     intro: string;
     services: WebStudioService[];
+    comparison: {
+      heading: string;
+      standardSite: WebStudioComparisonCard;
+      customApp: WebStudioComparisonCard;
+    };
     expandingNote: string;
   };
   portfolio: {
@@ -86,6 +116,7 @@ export interface WebStudioData {
     seoDescription: string;
     heading: string;
     intro: string;
+    pricingNotice: string;
     tiers: WebStudioPricingTier[];
     includedHeading: string;
     included: string[];
@@ -98,6 +129,7 @@ export interface WebStudioData {
     eyebrow: string;
     heading: string;
     lead: string;
+    briefBuilder: WebStudioBriefBuilder;
     sections: WebStudioBriefSection[];
   };
   meetJon: {
@@ -109,6 +141,7 @@ export interface WebStudioData {
     greeting: string;
     paragraphs: string[];
     closing: string;
+    storyArchiveRoute: string;
   };
   consultation: {
     route: string;
@@ -118,6 +151,7 @@ export interface WebStudioData {
     heading: string;
     lead: string;
     paragraphs: string[];
+    whatHappensNext: WebStudioNextStep[];
     calendlyUrl: string;
     email: string;
     phoneDisplay: string;
