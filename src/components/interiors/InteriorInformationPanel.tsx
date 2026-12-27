@@ -233,7 +233,7 @@ export function InteriorInformationPanel({
             target="_blank"
             rel="noopener noreferrer"
           >
-            Visit Managed IT ↗
+            Visit Local IT (it.lanzar.me) ↗
           </a>
         )}
         {action === 'open-labs-ai' && (

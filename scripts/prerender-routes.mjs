@@ -1357,10 +1357,10 @@ ${d.principles.map((p) => `<article><h2>${escapeHtml(p.title)}</h2><p>${escapeHt
 {
   const ops = phase1g.clients;
   const opsNav = [
-    '<a href="/clients">Mission Control</a>',
-    '<a href="/clients/portal">Client Portal</a>',
-    '<a href="/support">Support Tickets</a>',
-    '<a href="/clients/it-plans">Managed IT Plans</a>'
+    '<a href="/clients/">Mission Control</a>',
+    '<a href="/clients/portal/">Client Portal</a>',
+    '<a href="/support/">Support Tickets</a>',
+    '<a href="/clients/it-plans/">Local IT (HomeNet)</a>'
   ].join(' · ');
 
   // Enrich /clients/index.html
@@ -1456,6 +1456,7 @@ ${d.modules.map((m) => `<article><h2>${escapeHtml(m.title)}</h2><p>${escapeHtml(
     const body = `<main class="prerendered-shell" data-prerendered="true">
 <h1>${escapeHtml(d.heading)}</h1>
 <p>${escapeHtml(d.lead)}</p>
+<p><strong>Standalone Local IT — HomeNet Hudson:</strong> ${escapeHtml(d.homenetNote)}</p>
 <nav aria-label="LANZAR Ecosystem">${navHtml}</nav>
 <nav aria-label="Operations Center Sections">${opsNav}</nav>
 ${d.plans.map((p) => `<article><h2>${escapeHtml(p.name)} — ${escapeHtml(p.price)}</h2><p>${escapeHtml(p.summary)}</p></article>`).join('\n')}

@@ -137,11 +137,11 @@
     }
   },
   "clients": {
-    "eyebrow": "OPERATIONS CENTER // PORTAL, SUPPORT & MANAGED IT",
+    "eyebrow": "OPERATIONS CENTER // CLIENT PORTAL, SUPPORT & LOCAL IT",
     "headline": "Clients & Portal",
-    "tagline": "Client Portal, Support & Managed IT.",
+    "tagline": "Client Portal, Guided Support & Local IT Access.",
     "status": "MISSION CONTROL",
-    "intro": "Unified client operations hub connecting the Customer Portal, guided 5-stage Support Tickets, and standalone Managed IT support plans.",
+    "intro": "Unified client operations hub connecting the Customer Portal, guided 5-stage Support Tickets, and standalone Boston-to-Worcester local IT support (HomeNet Hudson at it.lanzar.me).",
     "portalUrl": "https://portal.lanzar.me",
     "ticketsUrl": "https://tickets.lanzar.me",
     "itUrl": "https://it.lanzar.me",
@@ -207,7 +207,7 @@
         {
           "step": "01",
           "title": "Sign In via LANZAR ID",
-          "detail": "Authenticates securely using PKCE S256 against the LANZAR ID identity authority."
+          "detail": "Sign in securely with your LANZAR ID account — one sign-in across Portal and Support."
         },
         {
           "step": "02",
@@ -234,10 +234,11 @@
     "itPlans": {
       "route": "/clients/it-plans",
       "canonicalUrl": "https://lanzar.me/clients/it-plans/",
-      "seoTitle": "Managed IT Support Plans | Operations Center — LANZAR",
-      "seoDescription": "Standalone Managed IT support plans for Boston to Worcester area homes and small businesses: $49/mo Homeowner, $250/mo Small Business, $500/mo Full Admin, and $150/hr one-time.",
-      "heading": "Managed IT Support Plans",
-      "lead": "Standalone home and small business IT support for the Boston to Worcester area, operated independently at it.lanzar.me.",
+      "seoTitle": "Local IT Support Plans (HomeNet Hudson) | Operations Center — LANZAR",
+      "seoDescription": "Standalone local home and small-business IT support for the Boston to Worcester area via HomeNet Hudson at it.lanzar.me: $49/mo Homeowner, $250/mo Small Business, $500/mo Full Admin, and $150/hr one-time.",
+      "heading": "Local IT Support (HomeNet Hudson)",
+      "lead": "Local home and small-business IT support for the Boston-to-Worcester area is operated independently as HomeNet Hudson at it.lanzar.me — separate from LANZAR’s software and web engineering studio.",
+      "homenetNote": "HomeNet Hudson owns local managed IT service delivery on its existing it.lanzar.me domain. All plan enrollments, pricing details, and IT consultations continue directly at it.lanzar.me.",
       "plans": [
         {
           "name": "Homeowner Support Plan",

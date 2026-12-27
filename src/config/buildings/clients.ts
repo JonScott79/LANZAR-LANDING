@@ -33,13 +33,13 @@ export const CLIENTS_BUILDING: BuildingConfig = {
   },
   accentColor: '#38bdf8',
   status: 'MISSION CONTROL',
-  tagline: 'Client Portal, Support & Managed IT.',
+  tagline: 'Client Portal, Guided Support & Local IT Access.',
   description:
-    'Dedicated operations hub uniting the Customer Portal (locations, equipment registries, authorized users, Stripe billing), 5-stage diagnostic Support Tickets, and Managed IT plans ($49 / $250 / $500 monthly plus $150/hr one-time).',
+    'Dedicated operations hub for the Customer Portal (locations, equipment registries, authorized users, Stripe billing) and guided 5-stage Support Tickets, with quick access to standalone Boston-to-Worcester local IT support (HomeNet Hudson at it.lanzar.me).',
   highlights: [
     'Client Portal — locations, equipment & billing',
     'Support Tickets — Managed IT, Web & Threadline intake',
-    'Managed IT plans ($49 / $250 / $500) & $150/hr one-time'
+    'Local IT support via HomeNet Hudson (it.lanzar.me)'
   ],
   hasInterior: true,
   enterLabel: 'Enter Operations Center →',
@@ -50,7 +50,7 @@ export const CLIENTS_BUILDING: BuildingConfig = {
   },
   interior: {
     roomTitle: 'MISSION CONTROL',
-    roomSubtitle: 'OPERATIONS CENTER // PORTAL, SUPPORT & IT',
+    roomSubtitle: 'OPERATIONS CENTER // PORTAL, SUPPORT & LOCAL IT',
     objects: [
       {
         id: 'clients-portal',
@@ -87,7 +87,7 @@ export const CLIENTS_BUILDING: BuildingConfig = {
         highlights: [
           'Managed IT, Web Services & Threadline scopes',
           'Location- & asset-filtered diagnostic questions',
-          'PKCE S256 SSO via LANZAR ID'
+          'Single sign-in via LANZAR ID'
         ],
         cta: {
           label: 'Inspect Support Intake',
@@ -96,22 +96,22 @@ export const CLIENTS_BUILDING: BuildingConfig = {
       },
       {
         id: 'clients-it-plans',
-        name: 'Managed IT Plans Console',
-        shortLabel: 'IT Plans',
+        name: 'Local IT Support (HomeNet Hudson)',
+        shortLabel: 'Local IT',
         category: 'pricing',
         position: [2.25, 0, -1.9],
         cameraOffset: [-1.85, 1.72, 2.5],
         accentColor: '#f5c444',
-        subtitle: 'IT.LANZAR.ME // BOSTON TO WORCESTER',
+        subtitle: 'HOMENET HUDSON // IT.LANZAR.ME',
         description:
-          'Standalone Managed IT plans operated at it.lanzar.me for homes and small businesses: Homeowner ($49/mo), Small Business ($250/mo), Full Admin ($500/mo), and One-Time ($150/hr).',
+          'Standalone Boston-to-Worcester local IT support operated independently as HomeNet Hudson at it.lanzar.me ($49 / $250 / $500 monthly plans and $150/hr one-time help).',
         highlights: [
           'Homeowner $49/mo · Small Business $250/mo',
           'Full Admin $500/mo · One-Time $150/hr',
           'Operated independently at it.lanzar.me'
         ],
         cta: {
-          label: 'View Managed IT Plans',
+          label: 'View Local IT Plans',
           action: 'open-clients-it-plans'
         }
       },
@@ -130,6 +130,7 @@ export const CLIENTS_BUILDING: BuildingConfig = {
           'Returns smoothly to Operations Center exterior',
           'Full planetary world always one click away'
         ],
+        hideFromDock: true,
         cta: {
           label: 'Exit to Exterior',
           action: 'exit-interior'

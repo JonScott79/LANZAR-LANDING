@@ -156,7 +156,7 @@ const FACILITY_THEMES: Record<ReusableFacilityId, FacilityTheme> = {
         accent: '#14b8a6'
       },
       'clients-it-plans': {
-        title: 'MANAGED IT PLANS',
+        title: 'LOCAL IT (HOMENET)',
         subtitle: 'STANDALONE // IT.LANZAR.ME',
         lines: [
           'Homeowner Plan       $49/mo',

@@ -2004,6 +2004,19 @@
   gap: 6px 20px;
 }
 
+.ops-three-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 8px;
+}
+
+@media (max-width: 767px) {
+  .ops-three-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
 @media (max-width: 640px) {
   .id-enterprise-specs {
     grid-template-columns: 1fr;

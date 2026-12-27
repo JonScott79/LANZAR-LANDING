@@ -44,7 +44,7 @@ const TABS_BY_FACILITY: Record<FacilityReaderState['facility'], TabItem[]> = {
   clients: [
     { mode: 'portal', label: 'Client Portal', route: '/clients/portal' },
     { mode: 'support', label: 'Support Tickets', route: '/support' },
-    { mode: 'it-plans', label: 'Managed IT Plans', route: '/clients/it-plans' }
+    { mode: 'it-plans', label: 'Local IT (HomeNet)', route: '/clients/it-plans' }
   ],
   labs: [
     { mode: 'ai', label: 'LANZAR AI', route: '/labs/ai' },
@@ -135,7 +135,7 @@ export function FacilityReaderModal({
         };
       }
       return {
-        eyebrow: 'OPERATIONS CENTER // MANAGED IT PLANS',
+        eyebrow: 'OPERATIONS CENTER // LOCAL IT (HOMENET HUDSON)',
         accentColor: '#f5c444',
         dialogLabel: `${PHASE1G_DATA.clients.itPlans.heading} — Operations Center`
       };
@@ -389,7 +389,7 @@ export function FacilityReaderModal({
                 <h2>Supported Service Scopes</h2>
                 <span className="telemetry-status">3 SCOPES</span>
               </div>
-              <div className="ws-card-grid">
+              <div className="ops-three-grid">
                 {d.scopes.map((s) => (
                   <article
                     key={s.title}
@@ -406,21 +406,15 @@ export function FacilityReaderModal({
             <section className="facility-brief-section" aria-label="5-Stage Intake Flow">
               <div className="facility-brief-head">
                 <h2>5-Stage Diagnostic Workflow</h2>
-                <span className="telemetry-status">PKCE SSO</span>
+                <span className="telemetry-status">5 STAGES</span>
               </div>
-              <div className="ws-card-grid">
+              <ol className="id-flow-list">
                 {d.stages.map((st) => (
-                  <article
-                    key={st.step}
-                    className="ws-card"
-                    style={{ '--ws-accent': '#38bdf8' } as React.CSSProperties}
-                  >
-                    <span className="ws-status-pill">STAGE {st.step}</span>
-                    <h2 className="ws-card-title">{st.title}</h2>
-                    <p className="ws-card-copy">{st.detail}</p>
-                  </article>
+                  <li key={st.step}>
+                    <strong>{st.title}:</strong> {st.detail}
+                  </li>
                 ))}
-              </div>
+              </ol>
             </section>
 
             <div className="hq-reader-cta-row">
@@ -439,7 +433,7 @@ export function FacilityReaderModal({
                 style={{ width: 'auto', paddingInline: '18px' }}
                 onClick={() => onNavigate('/clients/it-plans')}
               >
-                View Managed IT Plans →
+                View Local IT Plans →
               </button>
             </div>
           </div>
@@ -453,6 +447,13 @@ export function FacilityReaderModal({
           <h1 className="hq-reader-h1">{d.heading}</h1>
           <p className="in-world-reader-copy">{d.lead}</p>
 
+          {d.homenetNote && (
+            <div className="ws-note-box" role="note">
+              <strong>STANDALONE LOCAL IT · HOMENET HUDSON</strong>
+              <p>{d.homenetNote}</p>
+            </div>
+          )}
+
           <div className="ws-card-grid">
             {d.plans.map((plan) => (
               <article
@@ -460,7 +461,7 @@ export function FacilityReaderModal({
                 className="ws-card ws-pricing-card"
                 style={{ '--ws-accent': plan.accent } as React.CSSProperties}
               >
-                <span className="ws-status-pill">STANDALONE · IT.LANZAR.ME</span>
+                <span className="ws-status-pill">STANDALONE · HOMENET HUDSON · IT.LANZAR.ME</span>
                 <h2 className="ws-card-title">{plan.name}</h2>
                 <div className="ws-price-hero">{plan.price}</div>
                 <p className="ws-card-copy">{plan.summary}</p>

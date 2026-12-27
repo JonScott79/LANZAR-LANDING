@@ -540,7 +540,7 @@
         "external": false
       },
       {
-        "label": "Managed IT Plans",
+        "label": "Local IT Plans (HomeNet)",
         "href": "/clients/it-plans",
         "external": false
       },
@@ -601,7 +601,7 @@
     "highlights": [
       "Managed IT, Web Services & Threadline scopes",
       "Asset- and location-filtered diagnostic trees",
-      "PKCE SSO authenticated by LANZAR ID"
+      "Single sign-in via LANZAR ID"
     ],
     "seo": {
       "title": "LANZAR Support Tickets",
@@ -776,9 +776,9 @@
   },
   {
     "id": "managed-it",
-    "name": "Managed IT Support",
+    "name": "Local IT Support (HomeNet Hudson)",
     "tagline": "Home & Small Business IT Support.",
-    "description": "Standalone Managed IT support plans and one-time troubleshooting for homes and small businesses in the Boston to Worcester area, operated independently at it.lanzar.me.",
+    "description": "Standalone local IT support plans and one-time troubleshooting for homes and small businesses in the Boston to Worcester area, operated independently as HomeNet Hudson at it.lanzar.me.",
     "category": "service",
     "status": "available",
     "visibility": "public",
@@ -788,7 +788,7 @@
     "branding": {
       "accentColor": "#94a3b8",
       "signageText": "IT",
-      "badgeLabel": "MANAGED IT",
+      "badgeLabel": "LOCAL IT",
       "statusLabel": "LIVE"
     },
     "routing": {

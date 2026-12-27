@@ -89,6 +89,7 @@ export interface Phase1GFacilitiesData {
       seoDescription: string;
       heading: string;
       lead: string;
+      homenetNote?: string;
       plans: Array<{ name: string; price: string; accent: string; summary: string }>;
     };
   };
