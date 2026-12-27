@@ -92,8 +92,8 @@ function GoogieTowerModel({
   isFocused?: boolean;
   onEnterInterior?: () => void;
 }) {
-  const beaconRef = useRef<THREE.MeshStandardMaterial>(null);
-  const windowRef = useRef<THREE.MeshStandardMaterial>(null);
+  const beaconRef = useRef<THREE.MeshLambertMaterial>(null);
+  const windowRef = useRef<THREE.MeshLambertMaterial>(null);
 
   useFrame((state) => {
     if (beaconRef.current) {
@@ -115,11 +115,11 @@ function GoogieTowerModel({
     <group>
       <mesh position={[0, 0.04, 0]}>
         <cylinderGeometry args={[0.24, 0.29, 0.1, 18]} />
-        <meshStandardMaterial color="#fbf7ee" roughness={0.65} />
+        <meshLambertMaterial color="#fbf7ee" />
       </mesh>
       <mesh position={[0, 0.095, 0]}>
         <cylinderGeometry args={[0.19, 0.21, 0.03, 18]} />
-        <meshStandardMaterial color="#f5c444" roughness={0.4} metalness={0.35} />
+        <meshLambertMaterial color="#f5c444" />
       </mesh>
 
       {[0, 1, 2].map((i) => {
@@ -128,11 +128,11 @@ function GoogieTowerModel({
           <group key={i} rotation={[0, angle, 0]}>
             <mesh position={[0.095, 0.36, 0]} rotation={[0, 0, 0.18]}>
               <boxGeometry args={[0.038, 0.62, 0.05]} />
-              <meshStandardMaterial color="#fbf7ee" roughness={0.5} metalness={0.18} />
+              <meshLambertMaterial color="#fbf7ee" />
             </mesh>
             <mesh position={[0.135, 0.22, 0]} rotation={[0, 0, -0.34]}>
               <boxGeometry args={[0.02, 0.24, 0.026]} />
-              <meshStandardMaterial color="#f46b45" roughness={0.45} />
+              <meshLambertMaterial color="#f46b45" />
             </mesh>
           </group>
         );
@@ -140,54 +140,51 @@ function GoogieTowerModel({
 
       <mesh position={[0, 0.36, 0]}>
         <cylinderGeometry args={[0.048, 0.062, 0.6, 12]} />
-        <meshStandardMaterial color="#162c44" roughness={0.35} metalness={0.45} />
+        <meshLambertMaterial color="#162c44" />
       </mesh>
 
       <mesh position={[0, 0.42, 0]}>
         <cylinderGeometry args={[0.095, 0.075, 0.04, 16]} />
-        <meshStandardMaterial
+        <meshLambertMaterial
           color="#f5c444"
           emissive="#f5c444"
           emissiveIntensity={active ? 1.8 : 0.9}
-          roughness={0.3}
         />
       </mesh>
 
       <mesh position={[0, 0.66, 0]}>
         <cylinderGeometry args={[0.25, 0.11, 0.065, 24]} />
-        <meshStandardMaterial color="#fbf7ee" roughness={0.38} metalness={0.22} />
+        <meshLambertMaterial color="#fbf7ee" />
       </mesh>
 
       <mesh position={[0, 0.715, 0]}>
         <cylinderGeometry args={[0.245, 0.245, 0.055, 24]} />
-        <meshStandardMaterial
+        <meshLambertMaterial
           ref={windowRef}
           color="#7dd3fc"
           emissive="#38bdf8"
           emissiveIntensity={1.55}
-          roughness={0.18}
-          metalness={0.2}
         />
       </mesh>
 
       <mesh position={[0, 0.765, 0]}>
         <cylinderGeometry args={[0.095, 0.275, 0.065, 24]} />
-        <meshStandardMaterial color="#f46b45" roughness={0.36} metalness={0.2} />
+        <meshLambertMaterial color="#f46b45" />
       </mesh>
 
       <mesh position={[0, 0.85, 0]} rotation={[Math.PI / 2, 0, 0]}>
         <torusGeometry args={[0.115, 0.012, 8, 24]} />
-        <meshStandardMaterial color="#f5c444" metalness={0.55} roughness={0.28} />
+        <meshLambertMaterial color="#f5c444" />
       </mesh>
 
       <mesh position={[0, 0.96, 0]}>
         <cylinderGeometry args={[0.008, 0.026, 0.36, 10]} />
-        <meshStandardMaterial color="#fbf7ee" metalness={0.5} roughness={0.25} />
+        <meshLambertMaterial color="#fbf7ee" />
       </mesh>
 
       <mesh position={[0, 1.15, 0]}>
         <sphereGeometry args={[0.032, 12, 12]} />
-        <meshStandardMaterial
+        <meshLambertMaterial
           ref={beaconRef}
           color="#ff9068"
           emissive="#f46b45"
@@ -233,32 +230,28 @@ function GeodesicObservatoryModel({
       {/* Expanded stepped observatory terrace plaza */}
       <mesh position={[0, 0.035, 0.04]}>
         <cylinderGeometry args={[0.36, 0.42, 0.09, 20]} />
-        <meshStandardMaterial color="#e6dcc8" roughness={0.74} />
+        <meshLambertMaterial color="#e6dcc8" />
       </mesh>
       <mesh position={[0, 0.082, 0]}>
         <cylinderGeometry args={[0.26, 0.28, 0.024, 18]} />
-        <meshStandardMaterial color="#102133" roughness={0.5} />
+        <meshLambertMaterial color="#102133" />
       </mesh>
 
       {/* Glowing teal-cyan interior core visible through geodesic glazing */}
       <mesh position={[0, 0.09, 0]}>
         <sphereGeometry args={[0.21, 18, 12, 0, Math.PI * 2, 0, Math.PI / 2]} />
-        <meshStandardMaterial
+        <meshLambertMaterial
           color="#5eead4"
           emissive="#14b8a6"
           emissiveIntensity={active ? 2.4 : 0.95}
-          roughness={0.22}
         />
       </mesh>
 
       {/* Solid faceted geodesic shell */}
       <mesh position={[0, 0.09, 0]}>
         <icosahedronGeometry args={[0.24, 1]} />
-        <meshStandardMaterial
+        <meshLambertMaterial
           color="#fbf7ee"
-          roughness={0.44}
-          metalness={0.18}
-          flatShading
           transparent
           opacity={0.76}
         />
@@ -273,25 +266,25 @@ function GeodesicObservatoryModel({
       {/* Brass-and-navy telescope barrel protruding cleanly upward */}
       <mesh position={[0.12, 0.26, 0.05]} rotation={[0.2, 0.4, -0.78]}>
         <cylinderGeometry args={[0.027, 0.036, 0.27, 12]} />
-        <meshStandardMaterial color="#162c44" metalness={0.62} roughness={0.28} />
+        <meshLambertMaterial color="#162c44" />
       </mesh>
       <mesh position={[0.21, 0.34, 0.08]} rotation={[0.2, 0.4, -0.78]}>
         <cylinderGeometry args={[0.034, 0.034, 0.03, 12]} />
-        <meshStandardMaterial color="#f5c444" metalness={0.7} roughness={0.22} />
+        <meshLambertMaterial color="#f5c444" />
       </mesh>
 
       {/* Adjoining curved mid-century research wing */}
       <mesh position={[-0.27, 0.09, -0.02]}>
         <boxGeometry args={[0.24, 0.1, 0.16]} />
-        <meshStandardMaterial color="#fbf7ee" roughness={0.58} />
+        <meshLambertMaterial color="#fbf7ee" />
       </mesh>
       <mesh position={[-0.27, 0.148, -0.02]}>
         <boxGeometry args={[0.28, 0.02, 0.2]} />
-        <meshStandardMaterial color="#14b8a6" roughness={0.42} />
+        <meshLambertMaterial color="#14b8a6" />
       </mesh>
       <mesh position={[-0.27, 0.095, 0.062]}>
         <boxGeometry args={[0.19, 0.038, 0.01]} />
-        <meshStandardMaterial
+        <meshLambertMaterial
           color="#fde68a"
           emissive="#f5c444"
           emissiveIntensity={active ? 2.6 : 1.3}
@@ -302,11 +295,11 @@ function GeodesicObservatoryModel({
       <group position={[-0.31, 0.14, -0.06]}>
         <mesh position={[0, 0.12, 0]}>
           <cylinderGeometry args={[0.007, 0.012, 0.24, 8]} />
-          <meshStandardMaterial color="#e2e8f0" metalness={0.55} />
+          <meshLambertMaterial color="#e2e8f0" />
         </mesh>
         <mesh position={[0, 0.25, 0]}>
           <sphereGeometry args={[0.02, 8, 8]} />
-          <meshStandardMaterial
+          <meshLambertMaterial
             color="#5eead4"
             emissive="#14b8a6"
             emissiveIntensity={active ? 2.6 : 1.2}
@@ -378,39 +371,36 @@ function RadarStationModel({
     <group>
       <mesh position={[0, 0.05, 0]}>
         <cylinderGeometry args={[0.19, 0.24, 0.12, 12]} />
-        <meshStandardMaterial color="#162c44" roughness={0.5} metalness={0.3} />
+        <meshLambertMaterial color="#162c44" />
       </mesh>
       <mesh position={[0, 0.17, 0]}>
         <cylinderGeometry args={[0.075, 0.11, 0.16, 12]} />
-        <meshStandardMaterial color="#fbf7ee" roughness={0.5} />
+        <meshLambertMaterial color="#fbf7ee" />
       </mesh>
 
       <group ref={dishRef} position={[0, 0.28, 0]}>
         <group rotation={[0.92, 0, 0]}>
           <mesh geometry={dishGeo}>
-            <meshStandardMaterial
+            <meshLambertMaterial
               color="#fbf7ee"
-              roughness={0.35}
-              metalness={0.28}
               side={THREE.DoubleSide}
             />
           </mesh>
           <mesh position={[0, 0.11, 0]} rotation={[Math.PI / 2, 0, 0]}>
             <torusGeometry args={[0.2, 0.014, 8, 24]} />
-            <meshStandardMaterial
+            <meshLambertMaterial
               color="#38bdf8"
               emissive="#38bdf8"
               emissiveIntensity={active ? 1.8 : 0.3}
-              roughness={0.35}
             />
           </mesh>
           <mesh position={[0, 0.11, 0]}>
             <cylinderGeometry args={[0.01, 0.015, 0.2, 8]} />
-            <meshStandardMaterial color="#f5c444" metalness={0.6} roughness={0.3} />
+            <meshLambertMaterial color="#f5c444" />
           </mesh>
           <mesh position={[0, 0.215, 0]}>
             <sphereGeometry args={[0.03, 10, 10]} />
-            <meshStandardMaterial
+            <meshLambertMaterial
               color="#7dd3fc"
               emissive="#38bdf8"
               emissiveIntensity={active ? 3.2 : 1.9}
@@ -422,11 +412,11 @@ function RadarStationModel({
       <group position={[0.26, 0, -0.1]}>
         <mesh position={[0, 0.26, 0]}>
           <cylinderGeometry args={[0.01, 0.024, 0.52, 8]} />
-          <meshStandardMaterial color="#e2e8f0" metalness={0.5} roughness={0.3} />
+          <meshLambertMaterial color="#e2e8f0" />
         </mesh>
           <mesh position={[0, 0.52, 0]}>
           <octahedronGeometry args={[0.038, 0]} />
-          <meshStandardMaterial
+          <meshLambertMaterial
             color="#f5c444"
             emissive="#f5c444"
             emissiveIntensity={active ? 2.6 : 1.3}
@@ -464,11 +454,11 @@ function LaunchFacilityModel({
     <group>
       <mesh position={[0, 0.03, 0]}>
         <cylinderGeometry args={[0.32, 0.36, 0.07, 20]} />
-        <meshStandardMaterial color="#102542" roughness={0.55} metalness={0.28} />
+        <meshLambertMaterial color="#102542" />
       </mesh>
       <mesh position={[0, 0.066, 0]} rotation={[Math.PI / 2, 0, 0]}>
         <torusGeometry args={[0.21, 0.014, 8, 28]} />
-        <meshStandardMaterial
+        <meshLambertMaterial
           color="#38bdf8"
           emissive={active ? '#38bdf8' : '#1d4ed8'}
           emissiveIntensity={active ? 2.4 : 1.15}
@@ -484,24 +474,24 @@ function LaunchFacilityModel({
         ].map(([x, z], i) => (
           <mesh key={i} position={[x, 0.25, z]}>
             <boxGeometry args={[0.016, 0.5, 0.016]} />
-            <meshStandardMaterial color="#ef4444" roughness={0.45} metalness={0.25} />
+            <meshLambertMaterial color="#ef4444" />
           </mesh>
         ))}
         {[0.14, 0.28, 0.42].map((y) => (
           <group key={y}>
             <mesh position={[0, y, 0]}>
               <boxGeometry args={[0.095, 0.016, 0.095]} />
-              <meshStandardMaterial color="#ef4444" roughness={0.45} />
+              <meshLambertMaterial color="#ef4444" />
             </mesh>
             <mesh position={[0.085, y, 0]}>
               <boxGeometry args={[0.12, 0.012, 0.024]} />
-              <meshStandardMaterial color="#fbf7ee" roughness={0.45} />
+              <meshLambertMaterial color="#fbf7ee" />
             </mesh>
           </group>
         ))}
         <mesh position={[0, 0.54, 0]}>
           <sphereGeometry args={[0.026, 10, 10]} />
-          <meshStandardMaterial
+          <meshLambertMaterial
             color="#fef08a"
             emissive="#f5c444"
             emissiveIntensity={active ? 3.1 : 1.8}
@@ -512,11 +502,11 @@ function LaunchFacilityModel({
       <group position={[0.02, 0.16, 0]}>
         <mesh position={[0, 0.08, 0]}>
           <cylinderGeometry args={[0.022, 0.036, 0.22, 12]} />
-          <meshStandardMaterial color="#fbf7ee" metalness={0.35} roughness={0.28} />
+          <meshLambertMaterial color="#fbf7ee" />
         </mesh>
         <mesh position={[0, 0.22, 0]}>
           <coneGeometry args={[0.022, 0.08, 12]} />
-          <meshStandardMaterial color="#1d4ed8" roughness={0.35} />
+          <meshLambertMaterial color="#1d4ed8" />
         </mesh>
         {[0, 1, 2].map((f) => (
           <mesh
@@ -529,18 +519,18 @@ function LaunchFacilityModel({
             rotation={[0, -(f * Math.PI * 2) / 3, 0]}
           >
             <boxGeometry args={[0.032, 0.06, 0.008]} />
-            <meshStandardMaterial color="#ef4444" roughness={0.4} />
+            <meshLambertMaterial color="#ef4444" />
           </mesh>
         ))}
       </group>
 
       <mesh position={[0.19, 0.125, -0.13]}>
         <sphereGeometry args={[0.072, 14, 14]} />
-        <meshStandardMaterial color="#fbf7ee" roughness={0.4} metalness={0.22} />
+        <meshLambertMaterial color="#fbf7ee" />
       </mesh>
       <mesh position={[0.06, 0.11, -0.22]}>
         <sphereGeometry args={[0.056, 14, 14]} />
-        <meshStandardMaterial color="#1d4ed8" roughness={0.38} metalness={0.28} />
+        <meshLambertMaterial color="#1d4ed8" />
       </mesh>
 
       <BuildingEntrance
@@ -574,33 +564,32 @@ function DesignStudioModel({
     <group>
       <mesh position={[0, 0.032, 0]}>
         <boxGeometry args={[0.38, 0.065, 0.28]} />
-        <meshStandardMaterial color="#fbf7ee" roughness={0.62} />
+        <meshLambertMaterial color="#fbf7ee" />
       </mesh>
       <mesh position={[0, 0.115, 0]}>
         <boxGeometry args={[0.31, 0.095, 0.21]} />
-        <meshStandardMaterial
+        <meshLambertMaterial
           color="#fde68a"
           emissive={active ? '#f46b45' : '#f5c444'}
           emissiveIntensity={active ? 2.15 : 1.15}
-          roughness={0.22}
         />
       </mesh>
       <mesh position={[-0.105, 0.195, 0]} rotation={[0, 0, -0.24]}>
         <boxGeometry args={[0.25, 0.024, 0.31]} />
-        <meshStandardMaterial color="#f46b45" roughness={0.38} />
+        <meshLambertMaterial color="#f46b45" />
       </mesh>
       <mesh position={[0.105, 0.195, 0]} rotation={[0, 0, 0.24]}>
         <boxGeometry args={[0.25, 0.024, 0.31]} />
-        <meshStandardMaterial color="#14b8a6" roughness={0.38} />
+        <meshLambertMaterial color="#14b8a6" />
       </mesh>
       <group position={[0.15, 0.21, 0.1]}>
         <mesh position={[0, 0.11, 0]}>
           <cylinderGeometry args={[0.01, 0.015, 0.22, 8]} />
-          <meshStandardMaterial color="#fbf7ee" metalness={0.5} roughness={0.28} />
+          <meshLambertMaterial color="#fbf7ee" />
         </mesh>
         <mesh position={[0, 0.23, 0]}>
           <boxGeometry args={[0.1, 0.05, 0.022]} />
-          <meshStandardMaterial
+          <meshLambertMaterial
             color="#f46b45"
             emissive="#f46b45"
             emissiveIntensity={active ? 2.4 : 0.9}
@@ -638,28 +627,27 @@ function OperationsCenterModel({
     <group>
       <mesh position={[0, 0.025, 0]}>
         <cylinderGeometry args={[0.26, 0.29, 0.06, 16]} />
-        <meshStandardMaterial color="#e6dcc8" roughness={0.7} />
+        <meshLambertMaterial color="#e6dcc8" />
       </mesh>
       <mesh position={[0, 0.06, 0]}>
         <torusGeometry args={[0.195, 0.03, 10, 28, Math.PI]} />
-        <meshStandardMaterial color="#fbf7ee" roughness={0.35} metalness={0.25} />
+        <meshLambertMaterial color="#fbf7ee" />
       </mesh>
       <mesh position={[0, 0.06, 0]} rotation={[0, Math.PI / 2, 0]}>
         <torusGeometry args={[0.195, 0.022, 10, 28, Math.PI]} />
-        <meshStandardMaterial
+        <meshLambertMaterial
           color="#38bdf8"
           emissive="#38bdf8"
           emissiveIntensity={active ? 1.5 : 0.3}
-          roughness={0.35}
         />
       </mesh>
       <mesh position={[0, 0.12, 0]}>
         <cylinderGeometry args={[0.095, 0.105, 0.145, 14]} />
-        <meshStandardMaterial color="#162c44" roughness={0.35} metalness={0.3} />
+        <meshLambertMaterial color="#162c44" />
       </mesh>
       <mesh position={[0, 0.135, 0]}>
         <cylinderGeometry args={[0.099, 0.099, 0.044, 14]} />
-        <meshStandardMaterial
+        <meshLambertMaterial
           color="#7dd3fc"
           emissive="#38bdf8"
           emissiveIntensity={active ? 2.8 : 1.35}
@@ -686,15 +674,15 @@ function MarketingComplexModel({ active }: { active: boolean }) {
     <group>
       <mesh position={[0, 0.035, 0]}>
         <cylinderGeometry args={[0.25, 0.3, 0.08, 16]} />
-        <meshStandardMaterial color="#162c44" roughness={0.55} metalness={0.3} />
+        <meshLambertMaterial color="#162c44" />
       </mesh>
       <mesh position={[0, 0.19, 0]}>
         <cylinderGeometry args={[0.08, 0.13, 0.28, 14]} />
-        <meshStandardMaterial color="#fbf7ee" roughness={0.42} metalness={0.22} />
+        <meshLambertMaterial color="#fbf7ee" />
       </mesh>
       <mesh position={[0, 0.36, 0]} rotation={[0.5, 0.2, 0.4]}>
         <torusGeometry args={[0.17, 0.015, 8, 28]} />
-        <meshStandardMaterial
+        <meshLambertMaterial
           color="#f46b45"
           emissive="#f46b45"
           emissiveIntensity={active ? 2.1 : 0.7}
@@ -702,7 +690,7 @@ function MarketingComplexModel({ active }: { active: boolean }) {
       </mesh>
       <mesh position={[0, 0.36, 0]} rotation={[-0.5, 0.4, -0.45]}>
         <torusGeometry args={[0.17, 0.015, 8, 28]} />
-        <meshStandardMaterial
+        <meshLambertMaterial
           color="#f5c444"
           emissive="#f5c444"
           emissiveIntensity={active ? 2.0 : 0.6}
@@ -710,7 +698,7 @@ function MarketingComplexModel({ active }: { active: boolean }) {
       </mesh>
       <mesh position={[0, 0.36, 0]}>
         <sphereGeometry args={[0.055, 14, 14]} />
-        <meshStandardMaterial
+        <meshLambertMaterial
           color="#ff9068"
           emissive="#f46b45"
           emissiveIntensity={active ? 2.8 : 1.1}
@@ -735,7 +723,7 @@ function LabsFacilityModel({
   isFocused: boolean;
   onEnterInterior?: () => void;
 }) {
-  const coreRef = useRef<THREE.MeshStandardMaterial>(null);
+  const coreRef = useRef<THREE.MeshLambertMaterial>(null);
   const coilRef = useRef<THREE.Group>(null);
 
   useFrame((state) => {
@@ -755,21 +743,21 @@ function LabsFacilityModel({
       {/* Stepped terrace plinth */}
       <mesh position={[0, 0.03, 0]}>
         <cylinderGeometry args={[0.31, 0.36, 0.07, 20]} />
-        <meshStandardMaterial color="#e6dcc8" roughness={0.72} />
+        <meshLambertMaterial color="#e6dcc8" />
       </mesh>
       {/* Split-level rounded cream laboratory bay */}
       <mesh position={[-0.08, 0.115, -0.02]}>
         <boxGeometry args={[0.34, 0.12, 0.24]} />
-        <meshStandardMaterial color="#fbf7ee" roughness={0.5} />
+        <meshLambertMaterial color="#fbf7ee" />
       </mesh>
       {/* Curved skylight roof */}
       <mesh position={[-0.08, 0.175, -0.02]} rotation={[0, 0, Math.PI / 2]}>
         <cylinderGeometry args={[0.095, 0.095, 0.34, 14, 1, false, 0, Math.PI]} />
-        <meshStandardMaterial color="#162c44" roughness={0.35} metalness={0.35} />
+        <meshLambertMaterial color="#162c44" />
       </mesh>
       <mesh position={[-0.08, 0.22, -0.02]}>
         <boxGeometry args={[0.28, 0.02, 0.06]} />
-        <meshStandardMaterial
+        <meshLambertMaterial
           color="#fde68a"
           emissive="#f5c444"
           emissiveIntensity={active ? 2.6 : 1.3}
@@ -778,7 +766,7 @@ function LabsFacilityModel({
       {/* Front workshop window strip */}
       <mesh position={[-0.08, 0.11, 0.102]}>
         <boxGeometry args={[0.26, 0.048, 0.012]} />
-        <meshStandardMaterial
+        <meshLambertMaterial
           color="#7dd3fc"
           emissive="#38bdf8"
           emissiveIntensity={active ? 2.4 : 1.1}
@@ -789,38 +777,37 @@ function LabsFacilityModel({
       <group position={[0.16, 0.065, 0.02]}>
         <mesh position={[0, 0.025, 0]}>
           <cylinderGeometry args={[0.115, 0.125, 0.05, 16]} />
-          <meshStandardMaterial color="#162c44" roughness={0.4} metalness={0.4} />
+          <meshLambertMaterial color="#162c44" />
         </mesh>
         <mesh position={[0, 0.16, 0]}>
           <cylinderGeometry args={[0.072, 0.072, 0.24, 16]} />
-          <meshStandardMaterial
+          <meshLambertMaterial
             ref={coreRef}
             color="#5eead4"
             emissive="#14b8a6"
             emissiveIntensity={1.45}
-            roughness={0.18}
           />
         </mesh>
         <group ref={coilRef} position={[0, 0.16, 0]}>
           {[-0.065, 0, 0.065].map((y) => (
             <mesh key={y} position={[0, y, 0]} rotation={[Math.PI / 2, 0, 0]}>
               <torusGeometry args={[0.095, 0.01, 8, 22]} />
-              <meshStandardMaterial color="#f5c444" metalness={0.65} roughness={0.25} />
+              <meshLambertMaterial color="#f5c444" />
             </mesh>
           ))}
         </group>
         <mesh position={[0, 0.295, 0]}>
           <cylinderGeometry args={[0.095, 0.11, 0.04, 16]} />
-          <meshStandardMaterial color="#f46b45" roughness={0.38} />
+          <meshLambertMaterial color="#f46b45" />
         </mesh>
         {/* Rooftop telemetry antenna */}
         <mesh position={[0, 0.4, 0]}>
           <cylinderGeometry args={[0.006, 0.011, 0.18, 8]} />
-          <meshStandardMaterial color="#e2e8f0" metalness={0.55} />
+          <meshLambertMaterial color="#e2e8f0" />
         </mesh>
         <mesh position={[0, 0.5, 0]}>
           <sphereGeometry args={[0.022, 10, 10]} />
-          <meshStandardMaterial
+          <meshLambertMaterial
             color="#fef08a"
             emissive="#f5c444"
             emissiveIntensity={active ? 3.0 : 1.7}
@@ -881,19 +868,19 @@ function HarborLife({ reducedMotion }: { reducedMotion: boolean }) {
       <SurfaceMount lat={2} lon={36} embed={0.02} scale={0.92}>
         <mesh position={[0, 0.03, 0]}>
           <cylinderGeometry args={[0.085, 0.105, 0.06, 14]} />
-          <meshStandardMaterial color="#e6dcc8" roughness={0.78} />
+          <meshLambertMaterial color="#e6dcc8" />
         </mesh>
         <mesh position={[0, 0.12, 0]}>
           <cylinderGeometry args={[0.038, 0.056, 0.15, 14]} />
-          <meshStandardMaterial color="#fbf7ee" roughness={0.45} />
+          <meshLambertMaterial color="#fbf7ee" />
         </mesh>
         <mesh position={[0, 0.14, 0]}>
           <cylinderGeometry args={[0.044, 0.051, 0.042, 14]} />
-          <meshStandardMaterial color="#f46b45" roughness={0.42} />
+          <meshLambertMaterial color="#f46b45" />
         </mesh>
         <mesh position={[0, 0.215, 0]}>
           <cylinderGeometry args={[0.036, 0.036, 0.042, 12]} />
-          <meshStandardMaterial
+          <meshLambertMaterial
             color="#fef08a"
             emissive="#f5c444"
             emissiveIntensity={2.3}
@@ -901,7 +888,7 @@ function HarborLife({ reducedMotion }: { reducedMotion: boolean }) {
         </mesh>
         <mesh position={[0, 0.25, 0]}>
           <coneGeometry args={[0.046, 0.04, 12]} />
-          <meshStandardMaterial color="#f46b45" roughness={0.4} />
+          <meshLambertMaterial color="#f46b45" />
         </mesh>
         <group ref={beaconRef} position={[0, 0.215, 0]}>
           <mesh position={[0.11, 0, 0]} rotation={[0, 0, -Math.PI / 2]}>
@@ -921,19 +908,19 @@ function HarborLife({ reducedMotion }: { reducedMotion: boolean }) {
       <group ref={ferryRef}>
         <mesh position={[0, 0.015, 0]} rotation={[Math.PI / 2, 0, 0]}>
           <capsuleGeometry args={[0.024, 0.075, 6, 10]} />
-          <meshStandardMaterial color="#fbf7ee" roughness={0.35} />
+          <meshLambertMaterial color="#fbf7ee" />
         </mesh>
         <mesh position={[0, 0.02, 0]}>
           <boxGeometry args={[0.052, 0.012, 0.088]} />
-          <meshStandardMaterial color="#14b8a6" roughness={0.4} />
+          <meshLambertMaterial color="#14b8a6" />
         </mesh>
         <mesh position={[0, 0.038, -0.005]}>
           <boxGeometry args={[0.034, 0.024, 0.052]} />
-          <meshStandardMaterial color="#fbf7ee" roughness={0.38} />
+          <meshLambertMaterial color="#fbf7ee" />
         </mesh>
         <mesh position={[0, 0.042, 0.022]}>
           <boxGeometry args={[0.028, 0.01, 0.006]} />
-          <meshStandardMaterial
+          <meshLambertMaterial
             color="#fef08a"
             emissive="#f5c444"
             emissiveIntensity={2.0}
@@ -988,15 +975,15 @@ function AeroSpeeder({ reducedMotion }: { reducedMotion: boolean }) {
     <group ref={craftRef}>
       <mesh rotation={[Math.PI / 2, 0, 0]}>
         <capsuleGeometry args={[0.022, 0.11, 6, 10]} />
-        <meshStandardMaterial color="#e2e8f0" metalness={0.55} roughness={0.22} />
+        <meshLambertMaterial color="#e2e8f0" />
       </mesh>
       <mesh position={[0, 0, -0.015]}>
         <boxGeometry args={[0.105, 0.008, 0.036]} />
-        <meshStandardMaterial color="#14b8a6" metalness={0.3} roughness={0.35} />
+        <meshLambertMaterial color="#14b8a6" />
       </mesh>
       <mesh position={[0, 0.018, 0.01]}>
         <boxGeometry args={[0.026, 0.016, 0.048]} />
-        <meshStandardMaterial
+        <meshLambertMaterial
           color="#7dd3fc"
           emissive="#38bdf8"
           emissiveIntensity={1.6}
@@ -1004,7 +991,7 @@ function AeroSpeeder({ reducedMotion }: { reducedMotion: boolean }) {
       </mesh>
       <mesh position={[0, 0, 0.072]}>
         <sphereGeometry args={[0.013, 8, 8]} />
-        <meshStandardMaterial
+        <meshLambertMaterial
           color="#fef08a"
           emissive="#f5c444"
           emissiveIntensity={2.6}
@@ -1012,7 +999,7 @@ function AeroSpeeder({ reducedMotion }: { reducedMotion: boolean }) {
       </mesh>
       <mesh position={[0, 0, -0.082]}>
         <sphereGeometry args={[0.016, 8, 8]} />
-        <meshStandardMaterial
+        <meshLambertMaterial
           color="#7dd3fc"
           emissive="#38bdf8"
           emissiveIntensity={2.4}
@@ -1087,15 +1074,14 @@ function MonorailSystem({ reducedMotion }: { reducedMotion: boolean }) {
     <group>
       <mesh>
         <tubeGeometry args={[curve, 48, 0.022, 8, false]} />
-        <meshStandardMaterial color="#fbf7ee" roughness={0.35} metalness={0.3} />
+        <meshLambertMaterial color="#fbf7ee" />
       </mesh>
       <mesh>
         <tubeGeometry args={[curve, 48, 0.011, 6, false]} />
-        <meshStandardMaterial
+        <meshLambertMaterial
           color="#f46b45"
           emissive="#f46b45"
           emissiveIntensity={0.45}
-          roughness={0.4}
         />
       </mesh>
 
@@ -1103,11 +1089,11 @@ function MonorailSystem({ reducedMotion }: { reducedMotion: boolean }) {
         <group key={idx} position={p.pos} quaternion={p.quat}>
           <mesh>
             <cylinderGeometry args={[0.016, 0.026, p.height, 8]} />
-            <meshStandardMaterial color="#e5dcc8" roughness={0.5} metalness={0.2} />
+            <meshLambertMaterial color="#e5dcc8" />
           </mesh>
           <mesh position={[0, p.height * 0.4, 0]}>
             <boxGeometry args={[0.068, 0.02, 0.026]} />
-            <meshStandardMaterial color="#f5c444" metalness={0.45} roughness={0.35} />
+            <meshLambertMaterial color="#f5c444" />
           </mesh>
         </group>
       ))}
@@ -1115,15 +1101,15 @@ function MonorailSystem({ reducedMotion }: { reducedMotion: boolean }) {
       <group ref={shuttleRef}>
         <mesh rotation={[Math.PI / 2, 0, 0]}>
           <capsuleGeometry args={[0.032, 0.14, 6, 12]} />
-          <meshStandardMaterial color="#fbf7ee" roughness={0.25} metalness={0.35} />
+          <meshLambertMaterial color="#fbf7ee" />
         </mesh>
         <mesh position={[0, -0.008, 0]}>
           <boxGeometry args={[0.072, 0.014, 0.15]} />
-          <meshStandardMaterial color="#f46b45" roughness={0.35} />
+          <meshLambertMaterial color="#f46b45" />
         </mesh>
         <mesh position={[0, 0.014, 0]}>
           <boxGeometry args={[0.068, 0.016, 0.11]} />
-          <meshStandardMaterial
+          <meshLambertMaterial
             color="#7dd3fc"
             emissive="#38bdf8"
             emissiveIntensity={1.6}
@@ -1131,7 +1117,7 @@ function MonorailSystem({ reducedMotion }: { reducedMotion: boolean }) {
         </mesh>
         <mesh position={[0, 0.005, 0.095]}>
           <sphereGeometry args={[0.016, 8, 8]} />
-          <meshStandardMaterial
+          <meshLambertMaterial
             color="#fef08a"
             emissive="#f5c444"
             emissiveIntensity={2.2}
@@ -1198,15 +1184,15 @@ function MiniProp({ spec }: { spec: MiniBuildingSpec }) {
       <SurfaceMount lat={spec.lat} lon={spec.lon} embed={0.02}>
         <mesh position={[0, spec.h * 0.3, 0]}>
           <cylinderGeometry args={[0.01, 0.014, spec.h * 0.6, 6]} />
-          <meshStandardMaterial color="#8d6e52" roughness={0.9} />
+          <meshLambertMaterial color="#8d6e52" />
         </mesh>
         <mesh position={[0, spec.h * 0.8, 0]}>
           <dodecahedronGeometry args={[spec.w, 0]} />
-          <meshStandardMaterial color={spec.color} roughness={0.78} flatShading />
+          <meshLambertMaterial color={spec.color} />
         </mesh>
         <mesh position={[spec.w * 0.55, spec.h * 0.66, 0]}>
           <dodecahedronGeometry args={[spec.w * 0.62, 0]} />
-          <meshStandardMaterial color={spec.trim} roughness={0.78} flatShading />
+          <meshLambertMaterial color={spec.trim} />
         </mesh>
       </SurfaceMount>
     );
@@ -1217,15 +1203,15 @@ function MiniProp({ spec }: { spec: MiniBuildingSpec }) {
       <SurfaceMount lat={spec.lat} lon={spec.lon} embed={0.03}>
         <mesh position={[0, 0.02, 0]}>
           <cylinderGeometry args={[spec.w * 1.05, spec.w * 1.15, 0.04, 12]} />
-          <meshStandardMaterial color="#e6dcc8" roughness={0.68} />
+          <meshLambertMaterial color="#e6dcc8" />
         </mesh>
         <mesh position={[0, 0.035, 0]}>
           <sphereGeometry args={[spec.w, 12, 10, 0, Math.PI * 2, 0, Math.PI / 2]} />
-          <meshStandardMaterial color={spec.color} roughness={0.42} metalness={0.2} />
+          <meshLambertMaterial color={spec.color} />
         </mesh>
         <mesh position={[0, 0.04, 0]} rotation={[Math.PI / 2, 0, 0]}>
           <torusGeometry args={[spec.w * 0.92, 0.008, 6, 16]} />
-          <meshStandardMaterial color={spec.trim} emissive={spec.trim} emissiveIntensity={0.6} />
+          <meshLambertMaterial color={spec.trim} emissive={spec.trim} emissiveIntensity={0.6} />
         </mesh>
       </SurfaceMount>
     );
@@ -1235,24 +1221,23 @@ function MiniProp({ spec }: { spec: MiniBuildingSpec }) {
     <SurfaceMount lat={spec.lat} lon={spec.lon} embed={0.03}>
       <mesh position={[0, spec.h / 2, 0]}>
         <boxGeometry args={[spec.w, spec.h, spec.w]} />
-        <meshStandardMaterial color={spec.color} roughness={0.5} metalness={0.18} />
+        <meshLambertMaterial color={spec.color} />
       </mesh>
       <mesh position={[0, spec.h * 0.64, 0]}>
         <boxGeometry args={[spec.w * 1.04, spec.h * 0.16, spec.w * 1.04]} />
-        <meshStandardMaterial
+        <meshLambertMaterial
           color={spec.trim}
           emissive={spec.trim}
           emissiveIntensity={1.1}
-          roughness={0.25}
         />
       </mesh>
       <mesh position={[0, spec.h + 0.012, 0]}>
         <boxGeometry args={[spec.w * 1.24, 0.018, spec.w * 1.24]} />
-        <meshStandardMaterial color={spec.trim} roughness={0.4} metalness={0.3} />
+        <meshLambertMaterial color={spec.trim} />
       </mesh>
       <mesh position={[0, spec.h + 0.048, 0]}>
         <cylinderGeometry args={[0.005, 0.008, 0.06, 6]} />
-        <meshStandardMaterial color="#fbf7ee" metalness={0.5} />
+        <meshLambertMaterial color="#fbf7ee" />
       </mesh>
     </SurfaceMount>
   );

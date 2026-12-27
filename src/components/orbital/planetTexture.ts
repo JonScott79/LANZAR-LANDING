@@ -29,7 +29,6 @@ export interface ContinentPatch {
 export interface PlanetTextures {
   colorMap: THREE.CanvasTexture;
   bumpMap: THREE.CanvasTexture;
-  roughnessMap: THREE.CanvasTexture;
 }
 
 // =====================================
@@ -169,12 +168,6 @@ export function createPlanetTextures(quality: 'compact' | 'standard' = 'standard
   bumpCanvas.height = auxHeight;
   const bCtx = bumpCanvas.getContext('2d')!;
 
-  // Roughness Canvas (dark = glossy water, light = matte clay land)
-  const roughCanvas = document.createElement('canvas');
-  roughCanvas.width = auxWidth;
-  roughCanvas.height = auxHeight;
-  const rCtx = roughCanvas.getContext('2d')!;
-
   // Deep teal / cerulean ocean gradient
   const oceanGrad = cCtx.createLinearGradient(0, 0, 0, height);
   oceanGrad.addColorStop(0, '#0f5e73');
@@ -192,11 +185,9 @@ export function createPlanetTextures(quality: 'compact' | 'standard' = 'standard
     cCtx.fillRect(0, y, width, quality === 'compact' ? 8 : 12);
   }
 
-  // Base bump / roughness oceans
+  // Base bump ocean
   bCtx.fillStyle = '#202020';
   bCtx.fillRect(0, 0, auxWidth, auxHeight);
-  rCtx.fillStyle = '#484848'; // Smooth reflective ocean (~0.28)
-  rCtx.fillRect(0, 0, auxWidth, auxHeight);
 
   // Shallow turquoise coastal halos
   CONTINENTS.forEach((patch, idx) => {
@@ -209,7 +200,6 @@ export function createPlanetTextures(quality: 'compact' | 'standard' = 'standard
   CONTINENTS.forEach((patch, idx) => {
     drawWrappedBlob(cCtx, width, height, patch, 1.0, 1.0, idx + 1, patch.color);
     drawWrappedBlob(bCtx, auxWidth, auxHeight, patch, 1.0, 1.0, idx + 1, '#9c9c9c');
-    drawWrappedBlob(rCtx, auxWidth, auxHeight, patch, 1.0, 1.0, idx + 1, '#d8d8d8'); // Matte clay (~0.85)
   });
 
   // Mid-century topographic terrace plateaus
@@ -248,8 +238,5 @@ export function createPlanetTextures(quality: 'compact' | 'standard' = 'standard
   const bumpMap = new THREE.CanvasTexture(bumpCanvas);
   bumpMap.wrapS = THREE.RepeatWrapping;
 
-  const roughnessMap = new THREE.CanvasTexture(roughCanvas);
-  roughnessMap.wrapS = THREE.RepeatWrapping;
-
-  return { colorMap, bumpMap, roughnessMap };
+  return { colorMap, bumpMap };
 }

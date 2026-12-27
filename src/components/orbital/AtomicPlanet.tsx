@@ -77,19 +77,19 @@ function CloudPuff({ spec }: { spec: CloudSpec }) {
     <group position={pos} quaternion={quat} scale={spec.scale}>
       <mesh position={[0, 0, 0]}>
         <sphereGeometry args={[0.11, 10, 10]} />
-        <meshStandardMaterial color="#fbf7ee" roughness={0.92} flatShading />
+        <meshLambertMaterial color="#fbf7ee" />
       </mesh>
       <mesh position={[0.095, -0.015, 0.02]}>
         <sphereGeometry args={[0.082, 10, 10]} />
-        <meshStandardMaterial color="#f2ead9" roughness={0.92} flatShading />
+        <meshLambertMaterial color="#f2ead9" />
       </mesh>
       <mesh position={[-0.095, -0.018, -0.015]}>
         <sphereGeometry args={[0.078, 10, 10]} />
-        <meshStandardMaterial color="#fbf7ee" roughness={0.92} flatShading />
+        <meshLambertMaterial color="#fbf7ee" />
       </mesh>
       <mesh position={[0.03, 0.055, -0.02]}>
         <sphereGeometry args={[0.068, 10, 10]} />
-        <meshStandardMaterial color="#ffffff" roughness={0.92} flatShading />
+        <meshLambertMaterial color="#ffffff" />
       </mesh>
     </group>
   );
@@ -171,7 +171,6 @@ export function AtomicPlanet({
     return () => {
       textures.colorMap.dispose();
       textures.bumpMap.dispose();
-      textures.roughnessMap.dispose();
     };
   }, [textures]);
 
@@ -200,15 +199,12 @@ export function AtomicPlanet({
   return (
     <group ref={rootRef}>
       {/* Stylized topographic planet sphere */}
-      <mesh receiveShadow castShadow rotation={[0, -Math.PI / 2, 0]}>
+      <mesh rotation={[0, -Math.PI / 2, 0]}>
         <sphereGeometry args={[PLANET_RADIUS, isCompact ? 48 : 64, isCompact ? 36 : 48]} />
-        <meshStandardMaterial
+        <meshLambertMaterial
           map={textures.colorMap}
           bumpMap={textures.bumpMap}
-          bumpScale={0.045}
-          roughnessMap={textures.roughnessMap}
-          roughness={1}
-          metalness={0.06}
+          bumpScale={0.04}
         />
       </mesh>
 

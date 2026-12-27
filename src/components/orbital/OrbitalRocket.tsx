@@ -112,36 +112,30 @@ export function OrbitalRocket({ reducedMotion, orbitState }: OrbitalRocketProps)
     <group ref={rocketRef}>
       {/* Cream / brushed silver metallic hull */}
       <mesh geometry={bodyGeo}>
-        <meshStandardMaterial
+        <meshLambertMaterial
           color="#f7f1e3"
-          metalness={0.42}
-          roughness={0.26}
         />
       </mesh>
 
       {/* Coral retro nose cone cap */}
       <mesh geometry={noseGeo}>
-        <meshStandardMaterial
+        <meshLambertMaterial
           color="#f46b45"
-          metalness={0.22}
-          roughness={0.3}
         />
       </mesh>
 
       {/* Gold fuselage accent collar bands */}
       <mesh position={[0, 0.245, 0]}>
         <cylinderGeometry args={[0.098, 0.102, 0.024, 24]} />
-        <meshStandardMaterial
+        <meshLambertMaterial
           color="#f5c444"
-          metalness={0.68}
-          roughness={0.24}
           emissive="#f5c444"
           emissiveIntensity={0.2}
         />
       </mesh>
       <mesh position={[0, -0.22, 0]}>
         <cylinderGeometry args={[0.1, 0.09, 0.02, 24]} />
-        <meshStandardMaterial color="#f5c444" metalness={0.65} roughness={0.25} />
+        <meshLambertMaterial color="#f5c444" />
       </mesh>
 
       {/* Circular brass-rimmed porthole on both visible sides */}
@@ -149,15 +143,14 @@ export function OrbitalRocket({ reducedMotion, orbitState }: OrbitalRocketProps)
         <group key={side} position={[side * 0.112, 0.055, 0]} rotation={[0, 0, side * -Math.PI / 2]}>
           <mesh>
             <cylinderGeometry args={[0.044, 0.044, 0.022, 18]} />
-            <meshStandardMaterial color="#f5c444" metalness={0.75} roughness={0.25} />
+            <meshLambertMaterial color="#f5c444" />
           </mesh>
           <mesh position={[0, 0.008, 0]}>
             <cylinderGeometry args={[0.032, 0.032, 0.014, 18]} />
-            <meshStandardMaterial
+            <meshLambertMaterial
               color="#7dd3fc"
               emissive="#38bdf8"
               emissiveIntensity={1.9}
-              roughness={0.12}
             />
           </mesh>
         </group>
@@ -167,15 +160,13 @@ export function OrbitalRocket({ reducedMotion, orbitState }: OrbitalRocketProps)
       {[0, 1, 2].map((i) => (
         <group key={i} rotation={[0, (i * Math.PI * 2) / 3, 0]}>
           <mesh geometry={finGeo}>
-            <meshStandardMaterial
+            <meshLambertMaterial
               color="#f46b45"
-              metalness={0.24}
-              roughness={0.34}
             />
           </mesh>
           <mesh position={[0.24, -0.34, 0]}>
             <capsuleGeometry args={[0.018, 0.06, 6, 8]} />
-            <meshStandardMaterial color="#f5c444" metalness={0.65} roughness={0.25} />
+            <meshLambertMaterial color="#f5c444" />
           </mesh>
         </group>
       ))}
@@ -183,7 +174,7 @@ export function OrbitalRocket({ reducedMotion, orbitState }: OrbitalRocketProps)
       {/* Dark metallic engine bell */}
       <mesh position={[0, -0.355, 0]}>
         <cylinderGeometry args={[0.054, 0.072, 0.08, 16]} />
-        <meshStandardMaterial color="#1e293b" metalness={0.78} roughness={0.28} />
+        <meshLambertMaterial color="#1e293b" />
       </mesh>
 
       {/* Inner bright cream-gold thruster flame */}

@@ -45,19 +45,28 @@ export function Starfield({ reducedMotion, isCompact = false }: StarfieldProps) 
   const ringedMoonRef = useRef<THREE.Group>(null);
   const coralMoonRef = useRef<THREE.Mesh>(null);
 
-  const { farPositions, brightPositions, brightColors, glowTexture } = useMemo(() => {
+  const { positions, colors } = useMemo(() => {
     const rand = seededRandom(19552075);
 
-    // Distant crisp white/cool stars
     const farCount = isCompact ? 480 : 950;
-    const farPos = new Float32Array(farCount * 3);
+    const brightCount = isCompact ? 105 : 190;
+    const total = farCount + brightCount;
+    const pos = new Float32Array(total * 3);
+    const col = new Float32Array(total * 3);
+
+    // Distant crisp white/cool stars
+    const cool = new THREE.Color('#dbeafe');
     for (let i = 0; i < farCount; i++) {
       const r = 24 + rand() * 38;
       const theta = rand() * Math.PI * 2;
       const phi = Math.acos(2 * rand() - 1);
-      farPos[i * 3] = r * Math.sin(phi) * Math.cos(theta);
-      farPos[i * 3 + 1] = r * Math.cos(phi);
-      farPos[i * 3 + 2] = r * Math.sin(phi) * Math.sin(theta);
+      pos[i * 3] = r * Math.sin(phi) * Math.cos(theta);
+      pos[i * 3 + 1] = r * Math.cos(phi);
+      pos[i * 3 + 2] = r * Math.sin(phi) * Math.sin(theta);
+      const dim = 0.72 + rand() * 0.25;
+      col[i * 3] = cool.r * dim;
+      col[i * 3 + 1] = cool.g * dim;
+      col[i * 3 + 2] = cool.b * dim;
     }
 
     // Accent Atomic Age stars (warm gold, cream, pale cyan)
@@ -67,42 +76,21 @@ export function Starfield({ reducedMotion, isCompact = false }: StarfieldProps) 
       new THREE.Color('#7dd3fc'),
       new THREE.Color('#ffb59e')
     ];
-    const brightCount = isCompact ? 105 : 190;
-    const bPos = new Float32Array(brightCount * 3);
-    const bCol = new Float32Array(brightCount * 3);
     for (let i = 0; i < brightCount; i++) {
+      const idx = farCount + i;
       const r = 18 + rand() * 28;
       const theta = rand() * Math.PI * 2;
       const phi = Math.acos(2 * rand() - 1);
-      bPos[i * 3] = r * Math.sin(phi) * Math.cos(theta);
-      bPos[i * 3 + 1] = r * Math.cos(phi);
-      bPos[i * 3 + 2] = r * Math.sin(phi) * Math.sin(theta);
-      const col = palette[Math.floor(rand() * palette.length)];
-      bCol[i * 3] = col.r;
-      bCol[i * 3 + 1] = col.g;
-      bCol[i * 3 + 2] = col.b;
+      pos[idx * 3] = r * Math.sin(phi) * Math.cos(theta);
+      pos[idx * 3 + 1] = r * Math.cos(phi);
+      pos[idx * 3 + 2] = r * Math.sin(phi) * Math.sin(theta);
+      const c = palette[Math.floor(rand() * palette.length)];
+      col[idx * 3] = c.r;
+      col[idx * 3 + 1] = c.g;
+      col[idx * 3 + 2] = c.b;
     }
 
-    // Soft radial glow sprite texture for backdrop depth
-    const canvas = document.createElement('canvas');
-    canvas.width = 256;
-    canvas.height = 256;
-    const ctx = canvas.getContext('2d')!;
-    const grad = ctx.createRadialGradient(128, 128, 8, 128, 128, 128);
-    grad.addColorStop(0, 'rgba(20, 184, 166, 0.24)');
-    grad.addColorStop(0.35, 'rgba(56, 189, 248, 0.08)');
-    grad.addColorStop(0.7, 'rgba(11, 21, 34, 0.02)');
-    grad.addColorStop(1, 'rgba(8, 16, 28, 0)');
-    ctx.fillStyle = grad;
-    ctx.fillRect(0, 0, 256, 256);
-    const gTex = new THREE.CanvasTexture(canvas);
-
-    return {
-      farPositions: farPos,
-      brightPositions: bPos,
-      brightColors: bCol,
-      glowTexture: gTex
-    };
+    return { positions: pos, colors: col };
   }, [isCompact]);
 
   useFrame((state, delta) => {
@@ -127,53 +115,26 @@ export function Starfield({ reducedMotion, isCompact = false }: StarfieldProps) 
 
   return (
     <group>
-      {/* Subtle deep-space radial nebula halo behind the hero planet */}
-      <sprite position={[0, 0.1, -6.5]} scale={[15.5, 15.5, 1]}>
-        <spriteMaterial
-          map={glowTexture}
-          transparent
-          depthWrite={false}
-          blending={THREE.AdditiveBlending}
-        />
-      </sprite>
-
-      {/* Dual-layer starfield */}
+      {/* Unified single-draw-call starfield (backdrop glow handled by CSS) */}
       <group ref={starGroupRef}>
         <points>
           <bufferGeometry>
             <bufferAttribute
               attach="attributes-position"
-              args={[farPositions, 3]}
-            />
-          </bufferGeometry>
-          <pointsMaterial
-            color="#f1f5f9"
-            size={0.11}
-            sizeAttenuation
-            transparent
-            opacity={0.85}
-            depthWrite={false}
-          />
-        </points>
-
-        <points>
-          <bufferGeometry>
-            <bufferAttribute
-              attach="attributes-position"
-              args={[brightPositions, 3]}
+              args={[positions, 3]}
             />
             <bufferAttribute
               attach="attributes-color"
-              args={[brightColors, 3]}
+              args={[colors, 3]}
             />
           </bufferGeometry>
           <pointsMaterial
             ref={brightStarsMatRef}
             vertexColors
-            size={0.22}
+            size={0.16}
             sizeAttenuation
             transparent
-            opacity={0.94}
+            opacity={0.92}
             depthWrite={false}
           />
         </points>
@@ -183,10 +144,8 @@ export function Starfield({ reducedMotion, isCompact = false }: StarfieldProps) 
       <group ref={ringedMoonRef} position={[5.6, 2.75, -8.2]} rotation={[0.42, 0, -0.45]}>
         <mesh>
           <sphereGeometry args={[0.46, 24, 24]} />
-          <meshStandardMaterial
+          <meshLambertMaterial
             color="#2dd4bf"
-            roughness={0.55}
-            metalness={0.1}
             emissive="#0d5f68"
             emissiveIntensity={0.5}
           />
@@ -194,10 +153,8 @@ export function Starfield({ reducedMotion, isCompact = false }: StarfieldProps) 
         {/* Inner golden band ring */}
         <mesh rotation={[Math.PI / 2, 0, 0]}>
           <torusGeometry args={[0.76, 0.034, 10, 48]} />
-          <meshStandardMaterial
+          <meshLambertMaterial
             color="#f5c444"
-            roughness={0.35}
-            metalness={0.4}
             emissive="#f5c444"
             emissiveIntensity={0.45}
           />
@@ -217,10 +174,8 @@ export function Starfield({ reducedMotion, isCompact = false }: StarfieldProps) 
       {/* Distant warm coral-terracotta moon (lower-left background, clear of planet rim) */}
       <mesh ref={coralMoonRef} position={[-6.45, -2.05, -8.8]}>
         <sphereGeometry args={[0.58, 24, 24]} />
-        <meshStandardMaterial
+        <meshLambertMaterial
           color="#e88362"
-          roughness={0.82}
-          metalness={0.05}
           emissive="#6d2a1c"
           emissiveIntensity={0.32}
         />

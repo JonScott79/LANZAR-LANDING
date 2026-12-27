@@ -48,7 +48,7 @@
       rel="stylesheet"
     />
 
-    <!-- Google Analytics (deferred until post-load idle to protect FCP/LCP/TBT) -->
+    <!-- Google Analytics (deferred until first user interaction or 6s post-load idle) -->
     <script>
       window.dataLayer = window.dataLayer || [];
       function gtag() {
@@ -57,20 +57,22 @@
       gtag('js', new Date());
       gtag('config', 'G-CY8BM4YE8C');
       (function () {
+        var loaded = false;
         function loadGtag() {
-          if (document.getElementById('ga-gtag-script')) return;
+          if (loaded || document.getElementById('ga-gtag-script')) return;
+          loaded = true;
           var s = document.createElement('script');
           s.id = 'ga-gtag-script';
           s.async = true;
           s.src = 'https://www.googletagmanager.com/gtag/js?id=G-CY8BM4YE8C';
           document.head.appendChild(s);
         }
+        var evts = ['pointerdown', 'keydown', 'scroll', 'touchstart'];
+        evts.forEach(function (ev) {
+          window.addEventListener(ev, loadGtag, { once: true, passive: true });
+        });
         window.addEventListener('load', function () {
-          if ('requestIdleCallback' in window) {
-            window.requestIdleCallback(loadGtag, { timeout: 3000 });
-          } else {
-            window.setTimeout(loadGtag, 1500);
-          }
+          window.setTimeout(loadGtag, 6000);
         }, { once: true });
       })();
     </script>

@@ -177,54 +177,52 @@ export function BuildingCharacter({
         {/* Sandals */}
         <mesh position={[-0.1, 0.035, 0.03]}>
           <boxGeometry args={[0.12, 0.07, 0.2]} />
-          <meshStandardMaterial color="#102133" roughness={0.7} />
+          <meshLambertMaterial color="#102133" />
         </mesh>
         <mesh position={[0.1, 0.035, 0.03]}>
           <boxGeometry args={[0.12, 0.07, 0.2]} />
-          <meshStandardMaterial color="#102133" roughness={0.7} />
+          <meshLambertMaterial color="#102133" />
         </mesh>
 
         {/* Cream classical toga robe (flared silhouette matching artwork) */}
         <mesh position={[0, 0.38, 0]}>
           <cylinderGeometry args={[0.19, 0.28, 0.64, 16]} />
-          <meshStandardMaterial color="#fbf7ee" roughness={0.68} />
+          <meshLambertMaterial color="#fbf7ee" />
         </mesh>
         {/* Teal geometric hem trim */}
         <mesh position={[0, 0.1, 0]}>
           <cylinderGeometry args={[0.268, 0.278, 0.048, 16]} />
-          <meshStandardMaterial color="#14b8a6" roughness={0.55} />
+          <meshLambertMaterial color="#14b8a6" />
         </mesh>
         {/* Coral sash drape across torso */}
         <mesh position={[0.02, 0.42, 0.12]} rotation={[0.1, 0, -0.52]}>
           <boxGeometry args={[0.09, 0.54, 0.16]} />
-          <meshStandardMaterial color="#f46b45" roughness={0.5} />
+          <meshLambertMaterial color="#f46b45" />
         </mesh>
         {/* Signature coral-and-navy shoulder clasp medallion */}
         <mesh position={[-0.14, 0.61, 0.14]} rotation={[Math.PI / 2, 0, 0]}>
           <cylinderGeometry args={[0.046, 0.046, 0.03, 14]} />
-          <meshStandardMaterial color="#f46b45" metalness={0.3} roughness={0.35} />
+          <meshLambertMaterial color="#f46b45" />
         </mesh>
         <mesh position={[-0.14, 0.61, 0.158]} rotation={[Math.PI / 2, 0, 0]}>
           <cylinderGeometry args={[0.025, 0.025, 0.012, 12]} />
-          <meshStandardMaterial color="#102133" roughness={0.4} />
+          <meshLambertMaterial color="#102133" />
         </mesh>
 
         {/* Left arm holding floating glowing icosahedron */}
         <group position={[-0.24, 0.52, 0.08]} rotation={[-0.45, 0, -0.4]}>
           <mesh position={[0, -0.09, 0]}>
             <capsuleGeometry args={[0.056, 0.16, 6, 10]} />
-            <meshStandardMaterial color="#e59a6f" roughness={0.65} />
+            <meshLambertMaterial color="#e59a6f" />
           </mesh>
         </group>
         <group ref={crystalRef} position={[-0.3, 0.64, 0.24]}>
           <mesh>
             <icosahedronGeometry args={[0.11, 0]} />
-            <meshStandardMaterial
+            <meshLambertMaterial
               color="#ff7e52"
               emissive="#f46b45"
               emissiveIntensity={mode === 'greet' || mode === 'talk' ? 2.4 : 1.5}
-              roughness={0.2}
-              metalness={0.1}
             />
           </mesh>
           <mesh scale={1.12}>
@@ -243,12 +241,12 @@ export function BuildingCharacter({
         <group ref={rightArmRef} position={[0.23, 0.58, 0.02]}>
           <mesh position={[0.04, -0.11, 0]}>
             <capsuleGeometry args={[0.056, 0.18, 6, 10]} />
-            <meshStandardMaterial color="#e59a6f" roughness={0.65} />
+            <meshLambertMaterial color="#e59a6f" />
           </mesh>
           {/* Hand */}
           <mesh position={[0.05, -0.24, 0.01]}>
             <sphereGeometry args={[0.055, 10, 10]} />
-            <meshStandardMaterial color="#e59a6f" roughness={0.65} />
+            <meshLambertMaterial color="#e59a6f" />
           </mesh>
         </group>
 
@@ -257,64 +255,64 @@ export function BuildingCharacter({
           {/* Face sphere */}
           <mesh>
             <sphereGeometry args={[0.175, 18, 16]} />
-            <meshStandardMaterial color="#e6a17a" roughness={0.62} />
+            <meshLambertMaterial color="#e6a17a" />
           </mesh>
 
           {/* Sculpted silver-gray beard */}
           <mesh position={[0, -0.11, 0.09]}>
             <sphereGeometry args={[0.145, 14, 12]} />
-            <meshStandardMaterial color="#8fa3ae" roughness={0.8} flatShading />
+            <meshLambertMaterial color="#8fa3ae" />
           </mesh>
           <mesh position={[0, -0.19, 0.08]} rotation={[0.15, 0, 0]}>
             <coneGeometry args={[0.115, 0.16, 10]} />
-            <meshStandardMaterial color="#7d929e" roughness={0.82} flatShading />
+            <meshLambertMaterial color="#7d929e" />
           </mesh>
 
           {/* Mustache */}
           <mesh position={[0, -0.04, 0.155]}>
             <boxGeometry args={[0.15, 0.042, 0.06]} />
-            <meshStandardMaterial color="#9fb3be" roughness={0.78} />
+            <meshLambertMaterial color="#9fb3be" />
           </mesh>
 
           {/* Friendly eyes */}
           <mesh position={[-0.055, 0.025, 0.155]}>
             <sphereGeometry args={[0.022, 8, 8]} />
-            <meshStandardMaterial color="#102133" />
+            <meshLambertMaterial color="#102133" />
           </mesh>
           <mesh position={[0.055, 0.025, 0.155]}>
             <sphereGeometry args={[0.022, 8, 8]} />
-            <meshStandardMaterial color="#102133" />
+            <meshLambertMaterial color="#102133" />
           </mesh>
 
           {/* Wavy silver-gray hair crown */}
           <mesh position={[0, 0.075, -0.04]}>
             <sphereGeometry args={[0.185, 14, 12]} />
-            <meshStandardMaterial color="#8fa3ae" roughness={0.82} flatShading />
+            <meshLambertMaterial color="#8fa3ae" />
           </mesh>
 
           {/* Signature teal philosopher headband */}
           <mesh position={[0, 0.095, 0]} rotation={[Math.PI / 2 - 0.12, 0, 0]}>
             <torusGeometry args={[0.176, 0.028, 8, 22]} />
-            <meshStandardMaterial color="#14b8a6" roughness={0.45} />
+            <meshLambertMaterial color="#14b8a6" />
           </mesh>
           {/* Trailing teal headband ribbons */}
           <mesh position={[-0.06, 0.04, -0.2]} rotation={[0.45, 0, -0.25]}>
             <boxGeometry args={[0.042, 0.22, 0.014]} />
-            <meshStandardMaterial color="#14b8a6" roughness={0.48} />
+            <meshLambertMaterial color="#14b8a6" />
           </mesh>
           <mesh position={[0.04, 0.02, -0.21]} rotation={[0.5, 0, 0.22]}>
             <boxGeometry args={[0.036, 0.18, 0.014]} />
-            <meshStandardMaterial color="#0d9488" roughness={0.48} />
+            <meshLambertMaterial color="#0d9488" />
           </mesh>
 
           {/* Coral laurel leaf accents on sides */}
           <mesh position={[0.17, 0.12, 0.05]} rotation={[0, 0.2, -0.5]}>
             <boxGeometry args={[0.03, 0.09, 0.05]} />
-            <meshStandardMaterial color="#f46b45" roughness={0.5} />
+            <meshLambertMaterial color="#f46b45" />
           </mesh>
           <mesh position={[-0.17, 0.12, 0.05]} rotation={[0, -0.2, 0.5]}>
             <boxGeometry args={[0.03, 0.09, 0.05]} />
-            <meshStandardMaterial color="#f46b45" roughness={0.5} />
+            <meshLambertMaterial color="#f46b45" />
           </mesh>
         </group>
       </group>

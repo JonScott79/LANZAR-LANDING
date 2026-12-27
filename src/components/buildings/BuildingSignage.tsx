@@ -91,11 +91,11 @@ export function BuildingSignage({
         <>
           <mesh position={[-width * 0.34, -height * 0.9, -0.01]}>
             <cylinderGeometry args={[0.008, 0.011, height * 1.3, 6]} />
-            <meshStandardMaterial color="#f5c444" metalness={0.65} roughness={0.28} />
+            <meshLambertMaterial color="#f5c444" />
           </mesh>
           <mesh position={[width * 0.34, -height * 0.9, -0.01]}>
             <cylinderGeometry args={[0.008, 0.011, height * 1.3, 6]} />
-            <meshStandardMaterial color="#f5c444" metalness={0.65} roughness={0.28} />
+            <meshLambertMaterial color="#f5c444" />
           </mesh>
         </>
       )}
@@ -103,10 +103,8 @@ export function BuildingSignage({
       {/* Metallic Atomic Age frame housing */}
       <mesh>
         <boxGeometry args={[width + 0.025, height + 0.022, 0.024]} />
-        <meshStandardMaterial
+        <meshLambertMaterial
           color={active ? '#f5c444' : '#162c44'}
-          metalness={0.55}
-          roughness={0.3}
           emissive={active ? accentColor : '#000000'}
           emissiveIntensity={active ? 0.55 : 0}
         />
@@ -115,25 +113,13 @@ export function BuildingSignage({
       {/* Front illuminated graphic face */}
       <mesh position={[0, 0, 0.013]}>
         <planeGeometry args={[width, height]} />
-        <meshStandardMaterial
-          map={texture}
-          emissiveMap={texture}
-          emissive="#ffffff"
-          emissiveIntensity={active ? 1.45 : 0.85}
-          roughness={0.28}
-        />
+        <meshBasicMaterial map={texture} toneMapped={false} />
       </mesh>
 
       {/* Rear face so orbiting around the building stays crisp */}
       <mesh position={[0, 0, -0.013]} rotation={[0, Math.PI, 0]}>
         <planeGeometry args={[width, height]} />
-        <meshStandardMaterial
-          map={texture}
-          emissiveMap={texture}
-          emissive="#ffffff"
-          emissiveIntensity={active ? 1.1 : 0.55}
-          roughness={0.35}
-        />
+        <meshBasicMaterial map={texture} toneMapped={false} />
       </mesh>
     </group>
   );

@@ -41,8 +41,8 @@ export function BuildingEntrance({
   rotation = [0, 0, 0],
   onEnter
 }: BuildingEntranceProps) {
-  const doorMatRef = useRef<THREE.MeshStandardMaterial>(null);
-  const archMatRef = useRef<THREE.MeshStandardMaterial>(null);
+  const doorMatRef = useRef<THREE.MeshLambertMaterial>(null);
+  const archMatRef = useRef<THREE.MeshLambertMaterial>(null);
 
   useFrame((state) => {
     const pulse = reducedMotion
@@ -95,45 +95,41 @@ export function BuildingEntrance({
       {/* Gold arched surround frame */}
       <mesh position={[0, 0.05, 0]}>
         <torusGeometry args={[0.075, 0.016, 8, 18, Math.PI]} />
-        <meshStandardMaterial
+        <meshLambertMaterial
           ref={archMatRef}
           color="#f5c444"
           emissive="#f5c444"
           emissiveIntensity={0.25}
-          metalness={0.65}
-          roughness={0.25}
         />
       </mesh>
       {/* Left/Right gold jambs */}
       <mesh position={[-0.075, 0.005, 0]}>
         <boxGeometry args={[0.02, 0.1, 0.026]} />
-        <meshStandardMaterial color="#f5c444" metalness={0.6} roughness={0.3} />
+        <meshLambertMaterial color="#f5c444" />
       </mesh>
       <mesh position={[0.075, 0.005, 0]}>
         <boxGeometry args={[0.02, 0.1, 0.026]} />
-        <meshStandardMaterial color="#f5c444" metalness={0.6} roughness={0.3} />
+        <meshLambertMaterial color="#f5c444" />
       </mesh>
 
       {/* Glowing backlit interior doorway glass */}
       <mesh position={[0, 0.02, 0]}>
         <boxGeometry args={[0.132, 0.115, 0.018]} />
-        <meshStandardMaterial
+        <meshLambertMaterial
           ref={doorMatRef}
           color="#99f6e4"
           emissive={accentColor}
           emissiveIntensity={0.9}
-          roughness={0.18}
         />
       </mesh>
 
       {/* Inviting welcome walkway mat */}
       <mesh position={[0, -0.04, 0.085]} rotation={[-Math.PI / 2, 0, 0]}>
         <planeGeometry args={[0.15, 0.14]} />
-        <meshStandardMaterial
+        <meshLambertMaterial
           color={accentColor}
           emissive={accentColor}
           emissiveIntensity={active ? 1.05 : 0.3}
-          roughness={0.5}
         />
       </mesh>
     </group>

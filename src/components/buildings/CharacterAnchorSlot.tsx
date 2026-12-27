@@ -106,16 +106,14 @@ export function CharacterAnchorSlot({
       {/* Brass & navy Atomic Age floor medallion */}
       <mesh position={[0, 0.025, 0]}>
         <cylinderGeometry args={[0.52, 0.56, 0.05, 24]} />
-        <meshStandardMaterial color="#162c44" metalness={0.45} roughness={0.35} />
+        <meshLambertMaterial color="#162c44" />
       </mesh>
       <mesh position={[0, 0.052, 0]} rotation={[Math.PI / 2, 0, 0]}>
         <torusGeometry args={[0.48, 0.022, 8, 32]} />
-        <meshStandardMaterial
+        <meshLambertMaterial
           color="#f5c444"
           emissive="#f5c444"
           emissiveIntensity={mode === 'idle' ? 0.55 : 1.3}
-          metalness={0.65}
-          roughness={0.28}
         />
       </mesh>
 
@@ -126,7 +124,7 @@ export function CharacterAnchorSlot({
         <group>
           <mesh ref={ringRef} position={[0, 0.08, 0]} rotation={[Math.PI / 2, 0, 0]}>
             <torusGeometry args={[0.34, 0.012, 8, 28]} />
-            <meshStandardMaterial
+            <meshLambertMaterial
               color={accentColor}
               emissive={accentColor}
               emissiveIntensity={mode === 'idle' ? 1.15 : 2.4}
@@ -148,12 +146,10 @@ export function CharacterAnchorSlot({
           </mesh>
           <mesh position={[0, 0.65, 0]}>
             <octahedronGeometry args={[0.075, 0]} />
-            <meshStandardMaterial
+            <meshLambertMaterial
               color="#fde68a"
               emissive={accentColor}
               emissiveIntensity={mode === 'idle' ? 1.3 : 2.5}
-              metalness={0.4}
-              roughness={0.22}
             />
           </mesh>
         </group>

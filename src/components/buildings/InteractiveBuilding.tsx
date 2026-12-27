@@ -56,7 +56,7 @@ export function InteractiveBuilding({
   const ringMatRef = useRef<THREE.MeshBasicMaterial>(null);
   const outerRingMeshRef = useRef<THREE.Mesh>(null);
   const outerRingMatRef = useRef<THREE.MeshBasicMaterial>(null);
-  const beaconMatRef = useRef<THREE.MeshStandardMaterial>(null);
+  const beaconMatRef = useRef<THREE.MeshLambertMaterial>(null);
   const beaconMeshRef = useRef<THREE.Mesh>(null);
   const glowLightRef = useRef<THREE.PointLight>(null);
   const glowRef = useRef(0);
@@ -194,12 +194,11 @@ export function InteractiveBuilding({
               scale={0.75}
             >
               <octahedronGeometry args={[0.048, 0]} />
-              <meshStandardMaterial
+              <meshLambertMaterial
                 ref={beaconMatRef}
                 color="#fbf7ee"
                 emissive={config.accentColor}
                 emissiveIntensity={0.85}
-                roughness={0.2}
               />
             </mesh>
 
