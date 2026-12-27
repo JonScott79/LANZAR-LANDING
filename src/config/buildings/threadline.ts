@@ -25,9 +25,9 @@ export const THREADLINE_BUILDING: BuildingConfig = {
   shortLabel: 'THREADLINE',
   signageText: 'THREADLINE',
   worldPosition: {
-    lat: 16,
-    lon: 74,
-    yaw: 0,
+    lat: 26,
+    lon: 134,
+    yaw: -0.15,
     scale: 1.08,
     beaconHeight: 0.68
   },

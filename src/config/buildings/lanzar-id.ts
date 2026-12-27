@@ -25,9 +25,9 @@ export const LANZAR_ID_BUILDING: BuildingConfig = {
   shortLabel: 'LANZAR ID',
   signageText: 'LANZAR ID',
   worldPosition: {
-    lat: -8,
-    lon: 56,
-    yaw: 0.4,
+    lat: -4,
+    lon: 68,
+    yaw: 0.35,
     scale: 1.1,
     beaconHeight: 0.7
   },
@@ -84,7 +84,7 @@ export const LANZAR_ID_BUILDING: BuildingConfig = {
         accentColor: '#14b8a6',
         subtitle: 'DEVELOPER ONBOARDING // OIDC CLIENT SETUP',
         description:
-          'Verified integration steps and live metadata links for connecting external applications using standard OpenID Connect libraries — zero fabricated SDKs or hidden endpoints.',
+          'Connect external applications using any standard OpenID Connect library — no proprietary SDK required.',
         highlights: [
           'Live OIDC discovery & JWKS endpoints',
           'Strict allowlisted redirect URI registration',
@@ -151,7 +151,7 @@ export const LANZAR_ID_BUILDING: BuildingConfig = {
         highlights: [
           'Profile, TOTP MFA & 8 recovery codes',
           'Device sessions & Sign Out Everywhere',
-          'Direct launch to Portal, Tickets & Threadline'
+          'Direct launch to Portal, Pythos, Tickets & Threadline'
         ],
         cta: {
           label: 'Explore My LANZAR',
@@ -168,11 +168,11 @@ export const LANZAR_ID_BUILDING: BuildingConfig = {
         accentColor: '#ef4444',
         subtitle: 'VERIFIED CONTROLS // ZERO UNENFORCED BOUNDARIES',
         description:
-          'Server-enforced security architecture covering PKCE S256, 60-second single-use codes, RS256 JWKS, AES-256-GCM TOTP encryption, replay defense, and three-tier session revocation.',
+          'Server-enforced security architecture covering PKCE S256, 60-second single-use codes, RS256 JWKS, AES-256-GCM TOTP encryption, constant-time replay defense, and three-tier session revocation.',
         highlights: [
           'AES-256-GCM encrypted TOTP secrets & SHA-256 recovery hashes',
-          '5-attempt / 10-min MFA lockout rate limiting',
-          'No unverified compliance certifications claimed'
+          'Constant-time TOTP checks & 90s step replay defense',
+          'Transparent security scope — no unverified certifications'
         ],
         cta: {
           label: 'Open Security Terminal',
@@ -181,25 +181,26 @@ export const LANZAR_ID_BUILDING: BuildingConfig = {
       },
       {
         id: 'stella-podium',
-        name: 'Stella’s Ambassador Station',
-        shortLabel: 'Stella Slot',
+        name: 'Stella — LANZAR ID Ambassador',
+        shortLabel: 'Stella',
         category: 'character',
         position: [-1.25, 0, 0.85],
-        cameraOffset: [1.3, 1.6, 2.05],
+        cameraOffset: [1.85, 1.65, -0.85],
         accentColor: '#ef4444',
-        subtitle: 'CHARACTER INTEGRATION SLOT // PENDING 3D CONCEPT',
+        subtitle: 'LANZAR ID AMBASSADOR // COMING SOON',
         description:
-          'Reserved ambassador station for Stella — cobalt-blue white polka-dot 1950s dress, white collar and gloves, red belt, red bow headband, and STELLA badge. Stella belongs exclusively to LANZAR ID; her finalized 3D figurine awaits approval of the permanent 3D concept library.',
+          'Stella is LANZAR ID’s identity and developer concierge here in the Identity Atrium. Her full interactive character appearance is arriving soon — explore Auth Server, OIDC documentation, My LANZAR, and Security in the meantime.',
         highlights: [
-          'Placement & hover/click interaction hooks active',
-          'Zero placeholder mannequin or portrait substitution',
-          'Stella belongs exclusively to LANZAR ID'
+          'Role: Identity & Developer Concierge',
+          'Home: LANZAR ID Complex',
+          'Status: Arriving Soon'
         ],
         characterConceptReady: false,
+        comingSoonLabel: 'Stella — LANZAR ID Ambassador · Coming Soon',
         dialogues: [
-          'Welcome to the LANZAR ID Complex! Let me show you how one unified identity connects every corner of the ecosystem.',
-          'Stella’s 3D character figurine is gated on the permanent 3D concept library (Pythos master style anchor first).',
-          'Inspect Auth Server Central for infrastructure, My LANZAR for user accounts, or the Developer Gateway for live OIDC discovery.'
+          'Welcome to the LANZAR ID Complex! I’ll be greeting visitors and developers here in the Identity Atrium soon.',
+          'Explore Auth Server Central for our three-layer identity architecture, or inspect live OIDC discovery and JWKS metadata in OIDC Docs.',
+          'Looking for personal security settings? Visit My LANZAR to see how profiles, TOTP MFA, and device sessions come together.'
         ],
         cta: {
           label: 'Next Note',
@@ -221,6 +222,7 @@ export const LANZAR_ID_BUILDING: BuildingConfig = {
           'Returns smoothly to LANZAR ID exterior view',
           'Full planetary world always one click away'
         ],
+        hideFromDock: true,
         cta: {
           label: 'Exit to Exterior',
           action: 'exit-interior'

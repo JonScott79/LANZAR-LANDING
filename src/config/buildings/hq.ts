@@ -25,9 +25,9 @@ export const HQ_BUILDING: BuildingConfig = {
   shortLabel: 'HQ • ABOUT',
   signageText: 'LANZAR HQ',
   worldPosition: {
-    lat: 22,
-    lon: -10,
-    yaw: 0,
+    lat: 26,
+    lon: 4,
+    yaw: 0.08,
     scale: 1.12,
     beaconHeight: 1.24
   },

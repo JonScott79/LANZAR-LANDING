@@ -1017,15 +1017,15 @@ ${consult.paragraphs.map((p) => `<p>${escapeHtml(p)}</p>`).join('\n')}
   );
 }
 
-// 3H. Phase 1F — LANZAR ID Complex Routes (/id enriched + 6 sub-routes -> 42 total)
+// 3H. Phase 1F / 1J-D — LANZAR ID Complex Routes (/id enriched + 6 sub-routes)
 const lanzarIdNavHtml = [
-  '<a href="/id">Identity Atrium</a>',
-  '<a href="/id/auth-server">Auth Server</a>',
-  '<a href="/id/developers">Developers</a>',
-  '<a href="/id/pricing">Pricing</a>',
-  '<a href="/id/documentation">OIDC Docs</a>',
-  '<a href="/id/my-account">My LANZAR</a>',
-  '<a href="/id/security">Security</a>'
+  '<a href="/id/">Identity Atrium</a>',
+  '<a href="/id/auth-server/">Auth Server</a>',
+  '<a href="/id/developers/">Developers</a>',
+  '<a href="/id/pricing/">Pricing</a>',
+  '<a href="/id/documentation/">OIDC Docs</a>',
+  '<a href="/id/my-account/">My LANZAR</a>',
+  '<a href="/id/security/">Security</a>'
 ].join(' · ');
 
 // Replace generic /id/index.html with rich semantic atrium overview
@@ -1098,6 +1098,11 @@ ${d.layerDistinction.map((l) => `<li><strong>${escapeHtml(l.layer)}</strong> (${
 <p><strong>Onboarding Status:</strong> ${escapeHtml(d.statusNote)}</p>
 <nav aria-label="LANZAR Ecosystem">${navHtml}</nav>
 <nav aria-label="LANZAR ID Complex Sections">${lanzarIdNavHtml}</nav>
+<h2>Live Today vs. Planned</h2>
+<h3>Live Today</h3>
+<ul>${d.statusBreakdown.operational.map((item) => `<li>${escapeHtml(item)}</li>`).join('\n')}</ul>
+<h3>Planned</h3>
+<ul>${d.statusBreakdown.planned.map((item) => `<li>${escapeHtml(item)}</li>`).join('\n')}</ul>
 <h2>Standard OIDC Integration Flow</h2>
 <ol>
 ${d.steps.map((s) => `<li><strong>${escapeHtml(s.title)}:</strong> ${escapeHtml(s.detail)}</li>`).join('\n')}
@@ -1168,6 +1173,12 @@ ${d.metadata.map((m) => `<tr><th>${escapeHtml(m.key)}</th><td><code>${escapeHtml
 <ul>${d.claims.map((c) => `<li><code>${escapeHtml(c)}</code></li>`).join('')}</ul>
 <h2>Authorization Code + PKCE S256 Flow</h2>
 <ol>${d.flowSteps.map((s) => `<li>${escapeHtml(s)}</li>`).join('\n')}</ol>
+<p><strong>JWKS Key Format:</strong> ${escapeHtml(d.jwksNote)}</p>
+<h2>Implemented vs. Planned</h2>
+<h3>Implemented Today</h3>
+<ul>${d.implementationStatus.live.map((item) => `<li>${escapeHtml(item)}</li>`).join('\n')}</ul>
+<h3>Planned Capabilities</h3>
+<ul>${d.implementationStatus.planned.map((item) => `<li>${escapeHtml(item)}</li>`).join('\n')}</ul>
 <p><a href="${escapeHtml(d.discoveryUrl)}">Discovery JSON</a> · <a href="${escapeHtml(d.jwksUrl)}">JWKS Public Keys</a></p>
 </main>`;
   emittedFiles.push(
@@ -1192,6 +1203,7 @@ ${d.metadata.map((m) => `<tr><th>${escapeHtml(m.key)}</th><td><code>${escapeHtml
   const body = `<main class="prerendered-shell" data-prerendered="true">
 <h1>${escapeHtml(d.heading)}</h1>
 <p>${escapeHtml(d.lead)}</p>
+<p><strong>Live vs. Pending Activation:</strong> ${escapeHtml(d.plannedNote)}</p>
 <nav aria-label="LANZAR Ecosystem">${navHtml}</nav>
 <nav aria-label="LANZAR ID Complex Sections">${lanzarIdNavHtml}</nav>
 ${d.features.map((f) => `<article><h2>${escapeHtml(f.title)}</h2><p>${escapeHtml(f.detail)}</p></article>`).join('\n')}
@@ -1216,7 +1228,7 @@ ${d.features.map((f) => `<article><h2>${escapeHtml(f.title)}</h2><p>${escapeHtml
   const body = `<main class="prerendered-shell" data-prerendered="true">
 <h1>${escapeHtml(d.heading)}</h1>
 <p>${escapeHtml(d.lead)}</p>
-<p><strong>${escapeHtml(d.disclaimer)}</strong></p>
+<p><strong>${escapeHtml(d.disclaimerTitle)}:</strong> ${escapeHtml(d.disclaimer)}</p>
 <nav aria-label="LANZAR Ecosystem">${navHtml}</nav>
 <nav aria-label="LANZAR ID Complex Sections">${lanzarIdNavHtml}</nav>
 ${d.controls.map((c) => `<article><h2>${escapeHtml(c.title)}</h2><p>${escapeHtml(c.detail)}</p></article>`).join('\n')}

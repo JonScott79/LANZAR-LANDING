@@ -49,6 +49,10 @@ export interface LanzarIdData {
     heading: string;
     lead: string;
     statusNote: string;
+    statusBreakdown: {
+      operational: string[];
+      planned: string[];
+    };
     steps: Array<{ step: string; title: string; detail: string }>;
     resources: Array<{ label: string; href: string; description: string }>;
   };
@@ -72,9 +76,14 @@ export interface LanzarIdData {
     lead: string;
     discoveryUrl: string;
     jwksUrl: string;
+    jwksNote: string;
     metadata: Array<{ key: string; value: string }>;
     claims: string[];
     flowSteps: string[];
+    implementationStatus: {
+      live: string[];
+      planned: string[];
+    };
   };
   myAccount: {
     route: string;
@@ -85,6 +94,7 @@ export interface LanzarIdData {
     lead: string;
     accountUrl: string;
     hubUrl: string;
+    plannedNote: string;
     features: Array<{ title: string; detail: string }>;
   };
   security: {
@@ -94,6 +104,7 @@ export interface LanzarIdData {
     seoDescription: string;
     heading: string;
     lead: string;
+    disclaimerTitle: string;
     disclaimer: string;
     controls: Array<{ title: string; detail: string }>;
   };

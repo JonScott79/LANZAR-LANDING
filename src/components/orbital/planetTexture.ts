@@ -36,51 +36,58 @@ export interface PlanetTextures {
 // =====================================
 
 /**
- * Curated mid-century continents arranged so key Atomic Age landmarks frame
- * the planet nicely on both front and back hemispheres, with a bright teal
- * bay around lat 12, lon 24..60 bridged by the elevated monorail.
+ * Curated mid-century continents distributed across the full 360-degree globe so
+ * every facility owns its own distinct landmass and silhouette, while a bright
+ * teal coastal bay around lat 6, lon 32 is bridged by the elevated monorail.
  */
 const CONTINENTS: ContinentPatch[] = [
-  // Primary Front-Left / Central Continent (Googie Tower + Civic Cluster)
-  { lat: 14, lon: -14, rx: 36, ry: 24, angle: 0.25, color: '#f3e3c3', plateauColor: '#eab458' },
-  { lat: 30, lon: -26, rx: 24, ry: 18, angle: -0.3, color: '#e68c5c', plateauColor: '#f5cfa0' },
-  { lat: -6, lon: -42, rx: 24, ry: 16, angle: 0.4, color: '#82a77f', plateauColor: '#c4d49e' },
+  // Central Civic Crest (LANZAR HQ — Googie Space Tower)
+  { lat: 22, lon: 2, rx: 32, ry: 22, angle: 0.2, color: '#f3e3c3', plateauColor: '#eab458' },
 
-  // Front-Right Peninsula (Launch Facility + Radar Ridge)
-  { lat: 10, lon: 68, rx: 30, ry: 22, angle: -0.18, color: '#f4e5c8', plateauColor: '#e9895b' },
-  { lat: -14, lon: 52, rx: 26, ry: 18, angle: 0.35, color: '#eab658', plateauColor: '#f7e9cd' },
+  // Northwestern Observatory Highland (PYTHOS)
+  { lat: 46, lon: -64, rx: 30, ry: 18, angle: -0.25, color: '#e68c5c', plateauColor: '#f5cfa0' },
 
-  // Southern Equatorial Continent (Mid-Century Arch & City)
-  { lat: -30, lon: 8, rx: 34, ry: 20, angle: 0.12, color: '#e48556', plateauColor: '#f4c878' },
-  { lat: -22, lon: -18, rx: 22, ry: 14, angle: -0.22, color: '#86ab82', plateauColor: '#f3e3c3' },
+  // Western Creative Coast (Web Studio)
+  { lat: -8, lon: -48, rx: 28, ry: 18, angle: 0.32, color: '#82a77f', plateauColor: '#c4d49e' },
 
-  // Northern Polar Cap / Observatory Highland
-  { lat: 56, lon: 14, rx: 46, ry: 18, angle: 0.08, color: '#fbf4e4', plateauColor: '#e8d8b9' },
-  { lat: 48, lon: 120, rx: 42, ry: 20, angle: -0.15, color: '#f2e0be', plateauColor: '#eab658' },
+  // Eastern Launch Peninsula (LANZAR ID Complex — across the teal harbor bay)
+  { lat: -6, lon: 68, rx: 28, ry: 20, angle: -0.15, color: '#f4e5c8', plateauColor: '#e9895b' },
 
-  // Back Hemisphere Continents (keeps 360 deg dragging equally rich)
-  { lat: 12, lon: 145, rx: 38, ry: 24, angle: 0.2, color: '#e78b59', plateauColor: '#f5d493' },
-  { lat: -12, lon: -135, rx: 36, ry: 24, angle: -0.28, color: '#f2e2c2', plateauColor: '#86ab82' },
-  { lat: 24, lon: -115, rx: 28, ry: 18, angle: 0.42, color: '#e9b254', plateauColor: '#fbf2df' },
-  { lat: -36, lon: 155, rx: 32, ry: 18, angle: -0.12, color: '#82a77f', plateauColor: '#e6c58b' },
-  { lat: -58, lon: -65, rx: 48, ry: 16, angle: 0.05, color: '#f5ecda', plateauColor: '#e1d1b5' }
+  // Southern Operations Continent (Clients & Portal)
+  { lat: -36, lon: 16, rx: 34, ry: 18, angle: 0.12, color: '#e48556', plateauColor: '#f4c878' },
+
+  // Far-East Communications Ridge (Threadline)
+  { lat: 22, lon: 138, rx: 36, ry: 22, angle: 0.18, color: '#e78b59', plateauColor: '#f5d493' },
+
+  // Far-West Innovation Continent (LANZAR Labs)
+  { lat: -14, lon: -132, rx: 36, ry: 22, angle: -0.25, color: '#f2e2c2', plateauColor: '#86ab82' },
+
+  // South-East Dormant Skyline Island (ATOM gated)
+  { lat: -32, lon: 166, rx: 30, ry: 18, angle: -0.12, color: '#82a77f', plateauColor: '#e6c58b' },
+
+  // Northern Polar Cap & Back Highland (decorative observatory)
+  { lat: 58, lon: 20, rx: 44, ry: 16, angle: 0.08, color: '#fbf4e4', plateauColor: '#e8d8b9' },
+  { lat: 48, lon: 172, rx: 38, ry: 18, angle: -0.15, color: '#f2e0be', plateauColor: '#eab658' },
+
+  // Southern Polar Cap
+  { lat: -60, lon: -65, rx: 46, ry: 16, angle: 0.05, color: '#f5ecda', plateauColor: '#e1d1b5' }
 ];
 
 /**
- * Coordinates matched cleanly onto the continents above.
+ * Coordinates matched cleanly onto the continents above (min visible separation 56.8 deg).
  */
 export const LANDMARK_SITES = {
-  googieTower: { lat: 22, lon: -10 },
-  observatory: { lat: 44, lon: -32 },
-  radarStation: { lat: 16, lon: 74 },
-  launchFacility: { lat: -8, lon: 56 },
-  designStudio: { lat: 4, lon: -24 },
-  operationsCenter: { lat: -22, lon: 12 },
-  labsFacility: { lat: -8, lon: -40 },
-  marketingComplex: { lat: 14, lon: 142 },
-  backObservatory: { lat: -8, lon: -132 },
-  monorailStart: { lat: 16, lon: -4 },
-  monorailEnd: { lat: 8, lon: 52 }
+  googieTower: { lat: 26, lon: 4 },
+  observatory: { lat: 48, lon: -66 },
+  radarStation: { lat: 26, lon: 134 },
+  launchFacility: { lat: -4, lon: 68 },
+  designStudio: { lat: -6, lon: -46 },
+  operationsCenter: { lat: -38, lon: 18 },
+  labsFacility: { lat: -14, lon: -132 },
+  marketingComplex: { lat: -28, lon: 168 },
+  backObservatory: { lat: 46, lon: 176 },
+  monorailStart: { lat: 18, lon: 8 },
+  monorailEnd: { lat: 4, lon: 56 }
 } as const;
 
 // =====================================

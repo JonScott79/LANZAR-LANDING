@@ -1986,6 +1986,30 @@
   font-weight: 700;
 }
 
+.id-enterprise-card {
+  gap: 10px;
+}
+
+.id-enterprise-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px 18px;
+}
+
+.id-enterprise-specs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px 20px;
+}
+
+@media (max-width: 640px) {
+  .id-enterprise-specs {
+    grid-template-columns: 1fr;
+  }
+}
+
 .id-table-scroll {
   width: 100%;
   overflow-x: auto;

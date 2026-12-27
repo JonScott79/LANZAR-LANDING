@@ -40,9 +40,9 @@
         "role": "The user-facing unified account hub for managing personal profile, TOTP MFA, active device sessions, and optional Dispatch updates."
       },
       {
-        "layer": "Developer Console",
-        "destination": "auth.lanzar.me/developers",
-        "role": "Application registration, redirect URI allowlisting, and OAuth client integration for teams connecting apps to LANZAR ID."
+        "layer": "Developer Gateway & Onboarding",
+        "destination": "auth-api.lanzar.me (OIDC Discovery) · Early Onboarding",
+        "role": "Live OIDC discovery and JWKS metadata for external application integration today, with self-service client console and commercial subscription billing planned."
       }
     ],
     "primaryAppUrl": "https://auth.lanzar.me",
@@ -56,6 +56,19 @@
     "heading": "Developer Gateway",
     "lead": "Integrate standard OpenID Connect authentication using any OIDC-compatible client library — no proprietary lock-in required.",
     "statusNote": "Commercial self-service subscription billing is pending activation. The live OIDC discovery and JWKS endpoints are online for inspection; contact Jon directly for early OAuth client registration.",
+    "statusBreakdown": {
+      "operational": [
+        "Live OIDC Discovery metadata at auth-api.lanzar.me/.well-known/openid-configuration",
+        "Public RS256 JWKS signing keys at auth-api.lanzar.me/.well-known/jwks.json",
+        "Authorization Code + PKCE S256 and refresh_token grant flows",
+        "Direct founder onboarding for early OAuth client registration via jon@lanzar.me"
+      ],
+      "planned": [
+        "Self-service Developer Console for automated client & redirect URI management",
+        "Automated commercial subscription billing (Developer through Enterprise tiers)",
+        "Per-plan live SMS carrier MFA and custom domain provisioning"
+      ]
+    },
     "steps": [
       {
         "step": "01",
@@ -177,6 +190,7 @@
     "lead": "Values below match the live discovery document published at https://auth-api.lanzar.me/.well-known/openid-configuration.",
     "discoveryUrl": "https://auth-api.lanzar.me/.well-known/openid-configuration",
     "jwksUrl": "https://auth-api.lanzar.me/.well-known/jwks.json",
+    "jwksNote": "Public signing keys are published as RSA signature keys (kty: RSA, use: sig, alg: RS256) at https://auth-api.lanzar.me/.well-known/jwks.json.",
     "metadata": [
       { "key": "Issuer", "value": "https://auth.lanzar.me" },
       { "key": "Authorization Endpoint", "value": "https://auth-api.lanzar.me/oauth/authorize" },
@@ -184,6 +198,7 @@
       { "key": "UserInfo Endpoint", "value": "https://auth-api.lanzar.me/oauth/userinfo" },
       { "key": "JWKS URI", "value": "https://auth-api.lanzar.me/.well-known/jwks.json" },
       { "key": "Response Types", "value": "code" },
+      { "key": "Subject Types", "value": "public" },
       { "key": "Grant Types", "value": "authorization_code, refresh_token" },
       { "key": "ID Token Signing Alg", "value": "RS256" },
       { "key": "PKCE Challenge Method", "value": "S256" },
@@ -213,7 +228,19 @@
       "After user authentication (and MFA verification when required), LANZAR ID returns a short-lived, single-use authorization code bound to the client, redirect URI, and PKCE challenge.",
       "Client verifies that the returned state matches its stored state, then submits code and code_verifier to https://auth-api.lanzar.me/oauth/token.",
       "Upon verification, LANZAR ID returns signed RS256 tokens validated via the public JWKS URI, and standard user claims are readable from /oauth/userinfo."
-    ]
+    ],
+    "implementationStatus": {
+      "live": [
+        "OIDC Discovery JSON (/.well-known/openid-configuration) & RSA JWKS keys (/.well-known/jwks.json)",
+        "Authorization Code + PKCE S256 (/oauth/authorize, /oauth/token) & /oauth/userinfo endpoints",
+        "RS256 asymmetric token signing & standard 15-claim identity payload"
+      ],
+      "planned": [
+        "Self-service external client provisioning & dashboard",
+        "Commercial subscription billing & usage tier enforcement",
+        "Live SMS carrier MFA delivery"
+      ]
+    }
   },
   "myAccount": {
     "route": "/id/my-account",
@@ -224,6 +251,7 @@
     "lead": "The unified user account hub where people manage their identity, security settings, and connected LANZAR apps in one place.",
     "accountUrl": "https://auth.lanzar.me/account",
     "hubUrl": "https://auth.lanzar.me",
+    "plannedNote": "Live Today: profile management, RFC 6238 TOTP MFA & recovery codes, device session revocation, 4-app launchpad, Dispatch newsletter preference, JSON data export, self-service account erasure, and founder designations. Pending Carrier Activation: live SMS carrier delivery for phone OTP verification and SMS MFA is currently deferred and not yet active for public users.",
     "features": [
       {
         "title": "Personal Identity Profile",
@@ -238,16 +266,24 @@
         "detail": "Review active device sessions, revoke an individual device, or trigger Sign Out Everywhere across all active sessions."
       },
       {
-        "title": "Phone Verification",
-        "detail": "Optional phone number verification workflow integrated directly in the account security panel."
+        "title": "Connected Ecosystem Launchpad",
+        "detail": "Launch Client Portal, Pythos AI, Support Tickets, and Threadline directly from one unified account hub."
       },
       {
         "title": "The LANZAR Dispatch Preference",
         "detail": "Opt in or out of official company and engineering update emails at any time."
       },
       {
-        "title": "Connected App Shortcuts & Erasure",
-        "detail": "Launch Client Portal, Support Tickets, and Threadline directly, or initiate self-service account deletion."
+        "title": "JSON Data Export & Account Erasure",
+        "detail": "Download a JSON export of your profile data or initiate irreversible self-service account deletion."
+      },
+      {
+        "title": "Founder Designations",
+        "detail": "View product-specific pioneer designations linked to your LANZAR identity across participating applications."
+      },
+      {
+        "title": "Phone Verification (Carrier Pending)",
+        "detail": "Account UI and verification workflow are prepared for optional E.164 phone numbers; live SMS carrier delivery is currently deferred and not yet active."
       }
     ]
   },
@@ -258,6 +294,7 @@
     "seoDescription": "Verified authentication security controls powering LANZAR ID: PKCE S256, RS256 JWKS, AES-256-GCM TOTP storage, replay defense, and server-enforced session revocation.",
     "heading": "Security & Trust",
     "lead": "Every authentication boundary, token check, and session revocation is enforced server-side — never trusted purely from the browser.",
+    "disclaimerTitle": "SECURITY TRANSPARENCY NOTICE",
     "disclaimer": "Transparency Notice: LANZAR does not claim third-party compliance certifications (such as SOC 2, ISO 27001, or HIPAA), external penetration-test attestations, or formal uptime SLA guarantees.",
     "controls": [
       {
@@ -277,12 +314,12 @@
         "detail": "Enrolled RFC 6238 TOTP secrets are encrypted at rest with AES-256-GCM; recovery codes are stored solely as SHA-256 hashes."
       },
       {
-        "title": "Replay Defense & MFA Rate Limiting",
-        "detail": "Consumed TOTP tokens are rejected within their 30-second window. Five failed MFA attempts within 10 minutes trigger a temporary 15-minute lockout."
+        "title": "TOTP Replay Defense & Constant-Time Checks",
+        "detail": "TOTP codes are verified using constant-time comparison with a +/- 30-second drift window. Consumed 30-second steps are cached for 90 seconds to block code replay, and unconfirmed TOTP enrollments expire after 10 minutes."
       },
       {
         "title": "Three-Tier Server Session Revocation",
-        "detail": "Supports per-device session revocation, global refresh-token revocation ('Sign Out Everywhere'), and immediate account suspension checks on protected requests."
+        "detail": "Supports per-device session revocation, global refresh-token revocation ('Sign Out Everywhere' via tokenVersion increment), and immediate account suspension checks on protected requests."
       }
     ]
   }

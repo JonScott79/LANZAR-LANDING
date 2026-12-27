@@ -25,9 +25,9 @@ export const CLIENTS_BUILDING: BuildingConfig = {
   shortLabel: 'CLIENTS',
   signageText: 'PORTAL',
   worldPosition: {
-    lat: -22,
-    lon: 12,
-    yaw: 0.22,
+    lat: -38,
+    lon: 18,
+    yaw: 0.15,
     scale: 1.12,
     beaconHeight: 0.54
   },

@@ -845,10 +845,10 @@ function HarborLife({ reducedMotion }: { reducedMotion: boolean }) {
     }
     const t = phaseRef.current;
     // Gentle elliptical loop inside the bright teal bay under the elevated monorail
-    const lat = 4 + Math.sin(t) * 6.5;
-    const lon = 22 + Math.cos(t) * 9.5;
-    const nextLat = 4 + Math.sin(t + 0.05) * 6.5;
-    const nextLon = 22 + Math.cos(t + 0.05) * 9.5;
+    const lat = 6 + Math.sin(t) * 5.5;
+    const lon = 32 + Math.cos(t) * 8.5;
+    const nextLat = 6 + Math.sin(t + 0.05) * 5.5;
+    const nextLon = 32 + Math.cos(t + 0.05) * 8.5;
 
     const pos = latLonToVector3(lat, lon, PLANET_RADIUS + 0.02);
     const nextPos = latLonToVector3(nextLat, nextLon, PLANET_RADIUS + 0.02);
@@ -865,7 +865,7 @@ function HarborLife({ reducedMotion }: { reducedMotion: boolean }) {
   return (
     <group>
       {/* Mid-century cream-and-coral headland lighthouse */}
-      <SurfaceMount lat={2} lon={36} embed={0.02} scale={0.92}>
+      <SurfaceMount lat={2} lon={46} embed={0.02} scale={0.92}>
         <mesh position={[0, 0.03, 0]}>
           <cylinderGeometry args={[0.085, 0.105, 0.06, 14]} />
           <meshLambertMaterial color="#e6dcc8" />
@@ -1147,32 +1147,32 @@ const MINI_WORLD_PROPS: MiniBuildingSpec[] = [
   { lat: 20, lon: -24, h: 0.22, w: 0.07, color: '#e68c5c', trim: '#38bdf8', shape: 'tower' },
   { lat: 28, lon: -16, h: 0.18, w: 0.065, color: '#fbf7ee', trim: '#14b8a6', shape: 'tower' },
   { lat: 10, lon: -10, h: 0.1, w: 0.085, color: '#f46b45', trim: '#fbf7ee', shape: 'dome' },
-  { lat: 26, lon: -4, h: 0.16, w: 0.06, color: '#162c44', trim: '#f5c444', shape: 'tower' },
-  { lat: 8, lon: -32, h: 0.14, w: 0.055, color: '#fbf7ee', trim: '#f46b45', shape: 'tower' },
+  { lat: 44, lon: 6, h: 0.16, w: 0.06, color: '#162c44', trim: '#f5c444', shape: 'tower' },
+  { lat: 10, lon: -30, h: 0.14, w: 0.055, color: '#fbf7ee', trim: '#f46b45', shape: 'tower' },
   { lat: 34, lon: -24, h: 0.09, w: 0.072, color: '#14b8a6', trim: '#fbf7ee', shape: 'dome' },
   { lat: 12, lon: -28, h: 0.11, w: 0.055, color: '#5b8f64', trim: '#8cc084', shape: 'tree' },
-  { lat: -4, lon: -40, h: 0.12, w: 0.06, color: '#52875c', trim: '#98cb8e', shape: 'tree' },
-  { lat: -10, lon: -36, h: 0.1, w: 0.05, color: '#61966a', trim: '#a3d398', shape: 'tree' },
+  { lat: -22, lon: -58, h: 0.12, w: 0.06, color: '#52875c', trim: '#98cb8e', shape: 'tree' },
+  { lat: -22, lon: -36, h: 0.1, w: 0.05, color: '#61966a', trim: '#a3d398', shape: 'tree' },
   { lat: -18, lon: -16, h: 0.11, w: 0.052, color: '#548b5e', trim: '#8ec286', shape: 'tree' },
   { lat: -24, lon: -12, h: 0.09, w: 0.046, color: '#65996e', trim: '#a5d49c', shape: 'tree' },
-  { lat: 4, lon: 68, h: 0.24, w: 0.075, color: '#fbf7ee', trim: '#38bdf8', shape: 'tower' },
+  { lat: 12, lon: 78, h: 0.24, w: 0.075, color: '#fbf7ee', trim: '#38bdf8', shape: 'tower' },
   { lat: 12, lon: 60, h: 0.19, w: 0.065, color: '#f5c444', trim: '#fbf7ee', shape: 'tower' },
   { lat: -16, lon: 46, h: 0.17, w: 0.062, color: '#fbf7ee', trim: '#f46b45', shape: 'tower' },
   { lat: -20, lon: 58, h: 0.09, w: 0.08, color: '#14b8a6', trim: '#fbf7ee', shape: 'dome' },
   { lat: 22, lon: 62, h: 0.15, w: 0.056, color: '#162c44', trim: '#38bdf8', shape: 'tower' },
-  { lat: -32, lon: 2, h: 0.22, w: 0.07, color: '#fbf7ee', trim: '#f5c444', shape: 'tower' },
-  { lat: -30, lon: 20, h: 0.2, w: 0.068, color: '#e68c5c', trim: '#fbf7ee', shape: 'tower' },
-  { lat: -36, lon: 14, h: 0.1, w: 0.078, color: '#f5c444', trim: '#162c44', shape: 'dome' },
-  { lat: 18, lon: 136, h: 0.3, w: 0.08, color: '#fbf7ee', trim: '#f46b45', shape: 'tower' },
+  { lat: -36, lon: -6, h: 0.22, w: 0.07, color: '#fbf7ee', trim: '#f5c444', shape: 'tower' },
+  { lat: -26, lon: 34, h: 0.2, w: 0.068, color: '#e68c5c', trim: '#fbf7ee', shape: 'tower' },
+  { lat: -48, lon: 36, h: 0.1, w: 0.078, color: '#f5c444', trim: '#162c44', shape: 'dome' },
+  { lat: 8, lon: 146, h: 0.3, w: 0.08, color: '#fbf7ee', trim: '#f46b45', shape: 'tower' },
   { lat: 10, lon: 150, h: 0.24, w: 0.072, color: '#162c44', trim: '#38bdf8', shape: 'tower' },
   { lat: 4, lon: 142, h: 0.11, w: 0.085, color: '#14b8a6', trim: '#fbf7ee', shape: 'dome' },
-  { lat: 22, lon: 148, h: 0.18, w: 0.06, color: '#f5c444', trim: '#fbf7ee', shape: 'tower' },
-  { lat: -14, lon: -142, h: 0.24, w: 0.072, color: '#fbf7ee', trim: '#14b8a6', shape: 'tower' },
-  { lat: -18, lon: -128, h: 0.19, w: 0.065, color: '#f46b45', trim: '#fbf7ee', shape: 'tower' },
+  { lat: 20, lon: 154, h: 0.18, w: 0.06, color: '#f5c444', trim: '#fbf7ee', shape: 'tower' },
+  { lat: -6, lon: -150, h: 0.24, w: 0.072, color: '#fbf7ee', trim: '#14b8a6', shape: 'tower' },
+  { lat: -26, lon: -116, h: 0.19, w: 0.065, color: '#f46b45', trim: '#fbf7ee', shape: 'tower' },
   { lat: 24, lon: -116, h: 0.26, w: 0.074, color: '#fbf7ee', trim: '#f5c444', shape: 'tower' },
   { lat: 28, lon: -122, h: 0.16, w: 0.056, color: '#162c44', trim: '#38bdf8', shape: 'tower' },
-  { lat: -36, lon: 154, h: 0.11, w: 0.055, color: '#5b8f64', trim: '#98cb8e', shape: 'tree' },
-  { lat: -32, lon: 162, h: 0.1, w: 0.05, color: '#61966a', trim: '#a3d398', shape: 'tree' },
+  { lat: -44, lon: 146, h: 0.11, w: 0.055, color: '#5b8f64', trim: '#98cb8e', shape: 'tree' },
+  { lat: -46, lon: 162, h: 0.1, w: 0.05, color: '#61966a', trim: '#a3d398', shape: 'tree' },
   { lat: 54, lon: 22, h: 0.1, w: 0.082, color: '#fbf7ee', trim: '#38bdf8', shape: 'dome' },
   { lat: 52, lon: 118, h: 0.2, w: 0.068, color: '#f46b45', trim: '#fbf7ee', shape: 'tower' },
   { lat: 46, lon: 128, h: 0.12, w: 0.076, color: '#f5c444', trim: '#162c44', shape: 'dome' }

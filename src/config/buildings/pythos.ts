@@ -24,9 +24,9 @@ export const PYTHOS_BUILDING: BuildingConfig = {
   shortLabel: 'PYTHOS',
   signageText: 'PYTHOS',
   worldPosition: {
-    lat: 44,
-    lon: -32,
-    yaw: 0.45,
+    lat: 48,
+    lon: -66,
+    yaw: 0.55,
     scale: 1.12,
     beaconHeight: 0.58
   },

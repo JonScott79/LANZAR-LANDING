@@ -56,12 +56,12 @@ function IdNavStrip({
   onNavigate: (path: string) => void;
 }) {
   return (
-    <nav className="hq-pill-strip" aria-label="LANZAR ID Complex Sections">
+    <nav className="hq-section-nav" aria-label="LANZAR ID Complex Sections">
       {NAV_TABS.map((tab) => (
         <button
           key={tab.mode}
           type="button"
-          className={`hq-pill ${tab.mode === activeMode ? 'is-active' : ''}`}
+          className={`hq-section-tab ${tab.mode === activeMode ? 'is-active' : ''}`}
           aria-current={tab.mode === activeMode ? 'page' : undefined}
           onClick={() => onNavigate(tab.route)}
         >
@@ -199,6 +199,39 @@ export function LanzarIdReaderModal({
             <p>{data.statusNote}</p>
           </div>
 
+          <section className="facility-brief-section" aria-label="Live vs Planned Capabilities">
+            <div className="facility-brief-head">
+              <h2>Live Today vs. Planned</h2>
+              <span className="telemetry-status">STATUS</span>
+            </div>
+            <div className="ws-card-grid">
+              <article
+                className="ws-card"
+                style={{ '--ws-accent': '#14b8a6' } as React.CSSProperties}
+              >
+                <span className="ws-status-pill">LIVE TODAY</span>
+                <h2 className="ws-card-title">Operational Endpoints &amp; Onboarding</h2>
+                <ul className="id-plan-specs">
+                  {data.statusBreakdown.operational.map((item) => (
+                    <li key={item}>{item}</li>
+                  ))}
+                </ul>
+              </article>
+              <article
+                className="ws-card"
+                style={{ '--ws-accent': '#f5c444' } as React.CSSProperties}
+              >
+                <span className="ws-status-pill">PLANNED</span>
+                <h2 className="ws-card-title">Upcoming Self-Service &amp; Billing</h2>
+                <ul className="id-plan-specs">
+                  {data.statusBreakdown.planned.map((item) => (
+                    <li key={item}>{item}</li>
+                  ))}
+                </ul>
+              </article>
+            </div>
+          </section>
+
           <section className="facility-brief-section" aria-label="Integration Steps">
             <div className="facility-brief-head">
               <h2>Standard OIDC Integration Flow</h2>
@@ -282,19 +315,46 @@ export function LanzarIdReaderModal({
           </div>
 
           <div className="ws-card-grid">
-            {data.tiers.map((tier) => (
+            {data.tiers
+              .filter((t) => t.id !== 'enterprise')
+              .map((tier) => (
+                <article
+                  key={tier.id}
+                  className="ws-card ws-pricing-card"
+                  style={{ '--ws-accent': tier.accent } as React.CSSProperties}
+                >
+                  <span className="ws-status-pill">PLANNED TIER</span>
+                  <h2 className="ws-card-title">{tier.name}</h2>
+                  <div className="ws-price-hero">
+                    {tier.price}
+                    {tier.cadence && <span className="id-price-cadence">{tier.cadence}</span>}
+                  </div>
+                  <ul className="id-plan-specs">
+                    <li>{tier.apps}</li>
+                    <li>{tier.mau}</li>
+                    <li>{tier.smsMfa}</li>
+                    <li>{tier.customDomain}</li>
+                  </ul>
+                </article>
+              ))}
+          </div>
+
+          {data.tiers
+            .filter((t) => t.id === 'enterprise')
+            .map((tier) => (
               <article
                 key={tier.id}
-                className="ws-card ws-pricing-card"
+                className="ws-card ws-pricing-card id-enterprise-card"
                 style={{ '--ws-accent': tier.accent } as React.CSSProperties}
               >
-                <span className="ws-status-pill">PLANNED TIER</span>
-                <h2 className="ws-card-title">{tier.name}</h2>
-                <div className="ws-price-hero">
-                  {tier.price}
-                  {tier.cadence && <span className="id-price-cadence">{tier.cadence}</span>}
+                <div className="id-enterprise-head">
+                  <div>
+                    <span className="ws-status-pill">PLANNED TIER // HIGH VOLUME</span>
+                    <h2 className="ws-card-title">{tier.name}</h2>
+                  </div>
+                  <div className="ws-price-hero">{tier.price}</div>
                 </div>
-                <ul className="id-plan-specs">
+                <ul className="id-plan-specs id-enterprise-specs">
                   <li>{tier.apps}</li>
                   <li>{tier.mau}</li>
                   <li>{tier.smsMfa}</li>
@@ -302,7 +362,6 @@ export function LanzarIdReaderModal({
                 </ul>
               </article>
             ))}
-          </div>
 
           <div className="hq-reader-cta-row">
             <a
@@ -386,6 +445,44 @@ export function LanzarIdReaderModal({
             </ol>
           </section>
 
+          <div className="ws-note-box" role="note">
+            <strong>JWKS KEY FORMAT</strong>
+            <p>{data.jwksNote}</p>
+          </div>
+
+          <section className="facility-brief-section" aria-label="Implemented vs Planned">
+            <div className="facility-brief-head">
+              <h2>Implemented vs. Planned</h2>
+              <span className="telemetry-status">SCOPE</span>
+            </div>
+            <div className="ws-card-grid">
+              <article
+                className="ws-card"
+                style={{ '--ws-accent': '#14b8a6' } as React.CSSProperties}
+              >
+                <span className="ws-status-pill">LIVE</span>
+                <h2 className="ws-card-title">Implemented Today</h2>
+                <ul className="id-plan-specs">
+                  {data.implementationStatus.live.map((item) => (
+                    <li key={item}>{item}</li>
+                  ))}
+                </ul>
+              </article>
+              <article
+                className="ws-card"
+                style={{ '--ws-accent': '#f5c444' } as React.CSSProperties}
+              >
+                <span className="ws-status-pill">PLANNED</span>
+                <h2 className="ws-card-title">Planned Capabilities</h2>
+                <ul className="id-plan-specs">
+                  {data.implementationStatus.planned.map((item) => (
+                    <li key={item}>{item}</li>
+                  ))}
+                </ul>
+              </article>
+            </div>
+          </section>
+
           <div className="hq-reader-cta-row">
             <a
               className="telemetry-cta is-primary"
@@ -417,6 +514,11 @@ export function LanzarIdReaderModal({
           <IdNavStrip activeMode="my-account" onNavigate={onNavigate} />
           <h1 className="hq-reader-h1">{data.heading}</h1>
           <p className="in-world-reader-copy">{data.lead}</p>
+
+          <div className="ws-note-box" role="note">
+            <strong>LIVE VS. PENDING ACTIVATION</strong>
+            <p>{data.plannedNote}</p>
+          </div>
 
           <div className="ws-card-grid">
             {data.features.map((feat) => (
@@ -463,7 +565,7 @@ export function LanzarIdReaderModal({
         <p className="in-world-reader-copy">{data.lead}</p>
 
         <div className="id-billing-banner is-security" role="note">
-          <strong>NO UNVERIFIED CERTIFICATIONS CLAIMED</strong>
+          <strong>{data.disclaimerTitle}</strong>
           <p>{data.disclaimer}</p>
         </div>
 

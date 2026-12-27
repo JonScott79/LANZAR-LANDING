@@ -27,9 +27,9 @@ export const LABS_BUILDING: BuildingConfig = {
   shortLabel: 'LABS',
   signageText: 'LABS',
   worldPosition: {
-    lat: -8,
-    lon: -40,
-    yaw: 0.45,
+    lat: -14,
+    lon: -132,
+    yaw: 0.35,
     scale: 1.06,
     beaconHeight: 0.54
   },

@@ -153,7 +153,7 @@ export default function LanzarIdInterior({
           'Developer $0     • 3 apps  / 1k MAU',
           'Launch $29.99    • 10 apps / 10k MAU',
           'Growth $99.99    • 25 apps / 50k MAU',
-          'Scale $299.99    • 100 apps / 250k MAU'
+          'Scale $299.99 • Enterprise Custom'
         ],
         '#f5c444'
       ),
@@ -175,7 +175,7 @@ export default function LanzarIdInterior({
           'Profile • Bio • Avatar Identity',
           'Universal TOTP MFA + Recovery Codes',
           'Device Sessions • Sign Out Everywhere',
-          'Dispatch Toggle & App Launchpad'
+          'Portal • Pythos • Tickets • Threadline'
         ],
         '#f46b45'
       ),
@@ -185,7 +185,7 @@ export default function LanzarIdInterior({
         [
           '60s Single-Use Authorization Codes',
           'AES-256-GCM Encrypted TOTP Secrets',
-          '5-Attempt / 10m MFA Lockout',
+          'Constant-Time TOTP + Replay Defense',
           '3-Tier Session Revocation'
         ],
         '#ef4444'
@@ -744,6 +744,7 @@ export default function LanzarIdInterior({
         maxDistance={3.95}
         minPolarAngle={Math.PI * 0.2}
         maxPolarAngle={Math.PI * 0.56}
+        onStart={() => tweenRef.current?.kill()}
       />
     </>
   );

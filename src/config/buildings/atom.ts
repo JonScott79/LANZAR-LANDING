@@ -22,9 +22,9 @@ export const ATOM_BUILDING: BuildingConfig = {
   shortLabel: 'ATOM',
   signageText: 'ATOM',
   worldPosition: {
-    lat: 14,
-    lon: 142,
-    yaw: 0.9,
+    lat: -28,
+    lon: 168,
+    yaw: 0.6,
     scale: 1.08,
     beaconHeight: 0.66
   },
