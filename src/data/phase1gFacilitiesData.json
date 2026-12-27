@@ -281,20 +281,24 @@
       "heading": "LANZAR AI",
       "tagline": "Intelligence from the Future. Built for Today.",
       "axiom": "The user should not have to learn how to talk to LANZAR. LANZAR should learn how humans actually talk.",
-      "lead": "A character-driven engineering workbench powered by a pluggable model-provider layer, live dual-persona switching, 3-tier memory, and eight specialized instruments.",
+      "lead": "A character-driven engineering workbench uniting Penny (Web Studio) and Pete (Threadline) as live dual-persona cognitive modes you can switch between without losing memory — backed by a pluggable model-provider layer, 3-tier memory, and eight specialized instruments.",
       "appUrl": "https://ai.lanzar.me",
       "personas": [
         {
           "name": "Penelope (\"Penny\")",
           "accent": "#f46b45",
           "style": "Whimsical, spunky, adventurous, experimental",
-          "loop": "Act -> Observe -> Adapt"
+          "loop": "Act → Observe → Adapt",
+          "worldHome": "Web Studio · Creative Builder",
+          "worldRoute": "/web"
         },
         {
           "name": "Peter (\"Pete\")",
           "accent": "#38bdf8",
           "style": "Analytical, thoughtful, methodical, structured",
-          "loop": "Understand -> Discuss -> Plan -> Act"
+          "loop": "Understand → Discuss → Plan → Act",
+          "worldHome": "Threadline · Systems Analyst",
+          "worldRoute": "/threadline"
         }
       ],
       "memoryTiers": [
@@ -331,7 +335,7 @@
       "status": "BUILDING",
       "appUrl": "https://predict.wpi.edu",
       "lead": "AI-powered chemical prediction platform developed in collaboration with Worcester Polytechnic Institute (WPI).",
-      "attributionNotice": "Academic Collaboration Attribution: Underlying chemical-engineering research models are developed by researchers at Worcester Polytechnic Institute (WPI), not authored by LANZAR. Additional technical specifications and model metrics are withheld until an approved public source is supplied."
+      "attributionNotice": "Academic Collaboration Attribution: ThermoPredict is built in active collaboration with Worcester Polytechnic Institute (WPI). Underlying chemical-engineering research models are authored and led by WPI researchers, not LANZAR; LANZAR contributes software engineering and web platform support as the project builds in public."
     },
     "stirMyCoffee": {
       "route": "/labs/stir-my-coffee",

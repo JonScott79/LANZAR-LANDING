@@ -187,8 +187,8 @@ const FACILITY_THEMES: Record<ReusableFacilityId, FacilityTheme> = {
         title: 'LANZAR AI',
         subtitle: 'DUAL-PERSONA WORKBENCH // BETA',
         lines: [
-          'Penny: Act -> Observe -> Adapt',
-          'Pete:  Understand -> Plan -> Act',
+          'Penny: Act → Observe → Adapt',
+          'Pete:  Understand → Plan → Act',
           '3-Tier Memory & Adaptive Depth',
           '8 Canonical Engineering Tools'
         ],

@@ -524,8 +524,19 @@ export function FacilityReaderModal({
                   style={{ '--ws-accent': p.accent } as React.CSSProperties}
                 >
                   <span className="ws-status-pill">{p.loop}</span>
+                  {p.worldHome && <span className="ws-url-label">{p.worldHome}</span>}
                   <h2 className="ws-card-title">{p.name}</h2>
                   <p className="ws-card-copy">{p.style}</p>
+                  {p.worldRoute && p.worldHome && (
+                    <button
+                      type="button"
+                      className="telemetry-cta is-secondary"
+                      style={{ width: 'auto', paddingInline: '14px', marginTop: 'auto' }}
+                      onClick={() => onNavigate(p.worldRoute!)}
+                    >
+                      Visit {p.worldHome.split(' · ')[0]} →
+                    </button>
+                  )}
                 </article>
               ))}
             </div>
@@ -536,7 +547,7 @@ export function FacilityReaderModal({
               <h2>3-Tier Memory &amp; Adaptation</h2>
               <span className="telemetry-status">3 TIERS</span>
             </div>
-            <div className="ws-card-grid">
+            <div className="ops-three-grid">
               {d.memoryTiers.map((m) => (
                 <article
                   key={m.title}
@@ -593,8 +604,8 @@ export function FacilityReaderModal({
           <h1 className="hq-reader-h1">{d.heading}</h1>
           <p className="in-world-reader-copy">{d.lead}</p>
 
-          <div className="id-billing-banner" role="note">
-            <strong>STATUS: {d.status} · ACADEMIC COLLABORATION</strong>
+          <div className="ws-note-box" role="note">
+            <strong>STATUS: {d.status} · WPI ACADEMIC COLLABORATION</strong>
             <p>{d.attributionNotice}</p>
           </div>
 

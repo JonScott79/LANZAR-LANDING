@@ -1472,10 +1472,10 @@ ${d.plans.map((p) => `<article><h2>${escapeHtml(p.name)} — ${escapeHtml(p.pric
 {
   const labs = phase1g.labs;
   const labsNav = [
-    '<a href="/labs">R&amp;D Workshop</a>',
-    '<a href="/labs/ai">LANZAR AI</a>',
-    '<a href="/labs/thermopredict">ThermoPredict</a>',
-    '<a href="/labs/stir-my-coffee">Stir My Coffee™</a>'
+    '<a href="/labs/">R&amp;D Workshop</a>',
+    '<a href="/labs/ai/">LANZAR AI</a>',
+    '<a href="/labs/thermopredict/">ThermoPredict</a>',
+    '<a href="/labs/stir-my-coffee/">Stir My Coffee™</a>'
   ].join(' · ');
 
   // Enrich /labs/index.html

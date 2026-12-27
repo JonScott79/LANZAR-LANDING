@@ -73,7 +73,7 @@ export const LABS_BUILDING: BuildingConfig = {
         description:
           'Character-driven AI workbench pairing Penelope (Penny) and Peter (Pete) with a pluggable model-provider layer, 3-tier memory, adaptive technical depth, and 8 engineering instruments.',
         highlights: [
-          'Penny (Act -> Observe -> Adapt) & Pete (Understand -> Discuss -> Plan -> Act)',
+          'Penny (Act → Observe → Adapt) & Pete (Understand → Discuss → Plan → Act)',
           'Short-term, long-term & project-scoped memory',
           '8 tools incl. Equation Solver & Diagram Studio'
         ],
@@ -126,25 +126,26 @@ export const LABS_BUILDING: BuildingConfig = {
       },
       {
         id: 'rusty-podium',
-        name: 'Rusty’s Tinker Bench',
-        shortLabel: 'Rusty Slot',
+        name: 'Rusty — Research & Development',
+        shortLabel: 'Rusty',
         category: 'character',
         position: [-1.25, 0, 0.9],
         cameraOffset: [1.3, 1.6, 2.05],
         accentColor: '#f5c444',
-        subtitle: 'CHARACTER INTEGRATION SLOT // PENDING 3D CONCEPT',
+        subtitle: 'ROAMING FIELD ENGINEER // COMING SOON',
         description:
-          'Reserved field-engineer anchor for Rusty — blue-and-cream LANZAR varsity jacket, hoodie, backwards rocket cap, headphones, backpack, and controller. His finalized 3D figurine awaits approval of the permanent 3D concept library.',
+          'Rusty is LANZAR Labs’ roaming field engineer — tuning monorail relays, wiring prototypes, and tinkering near the launchpad. His full interactive character appearance is arriving soon; explore LANZAR AI, ThermoPredict, and Stir My Coffee™ in the meantime.',
         highlights: [
-          'Placement & hover/click interaction hooks active',
-          'Zero placeholder mannequin or portrait substitution',
-          'Roaming engineer for Labs, prototypes & monorail'
+          'Role: Labs & Roaming Field Engineer',
+          'Home: LANZAR Labs, Monorail & Launchpad',
+          'Status: Arriving Soon'
         ],
         characterConceptReady: false,
+        comingSoonLabel: 'Rusty — Research & Development · Coming Soon',
         dialogues: [
-          'Welcome to LANZAR Labs! Here is where experiments earn their stripes before graduating into standalone apps.',
-          'Rusty’s 3D character figurine is gated on the permanent 3D concept library (Pythos master style anchor first).',
-          'Check out the dual-persona LANZAR AI workbench, the WPI ThermoPredict collaboration bay, or Stir My Coffee™.'
+          'Welcome to LANZAR Labs! Here is where prototypes earn their stripes before graduating into standalone apps.',
+          'I’m out tuning the monorail relays right now, so I’ll be greeting visitors at the tinker bench in person soon. Take LANZAR AI for a spin with Penny and Pete while you’re here!',
+          'Inspect the ThermoPredict bay to see our active WPI collaboration, or stop by the Coffee Lab to check out Stir My Coffee™.'
         ],
         cta: {
           label: 'Next Note',
@@ -166,6 +167,7 @@ export const LABS_BUILDING: BuildingConfig = {
           'Returns smoothly to LANZAR Labs exterior view',
           'Full planetary world always one click away'
         ],
+        hideFromDock: true,
         cta: {
           label: 'Exit to Exterior',
           action: 'exit-interior'

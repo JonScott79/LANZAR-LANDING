@@ -109,7 +109,14 @@ export interface Phase1GFacilitiesData {
       axiom: string;
       lead: string;
       appUrl: string;
-      personas: Array<{ name: string; accent: string; style: string; loop: string }>;
+      personas: Array<{
+        name: string;
+        accent: string;
+        style: string;
+        loop: string;
+        worldHome?: string;
+        worldRoute?: string;
+      }>;
       memoryTiers: Array<{ title: string; detail: string }>;
       instruments: string[];
     };
