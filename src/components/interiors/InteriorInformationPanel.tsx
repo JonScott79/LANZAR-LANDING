@@ -133,7 +133,7 @@ export function InteriorInformationPanel({
             className="telemetry-cta is-secondary"
             onClick={() => onTriggerAction?.('open-hq-terms')}
           >
-            Open Terms of Service (Draft) →
+            Open Terms of Service →
           </button>
         )}
         {(action === 'open-web-brief' || action === 'open-web-meet-jon') && (
@@ -265,7 +265,15 @@ export function InteriorInformationPanel({
       {activeObject.category === 'character' && building.character && currentDialogue && (
         isConceptPending ? (
           <div className="facility-brief-notice" role="status" style={{ marginBottom: '10px' }}>
-            <strong>3D Model Pending Concept Approval:</strong> {currentDialogue}
+            {activeObject.comingSoonLabel ? (
+              <>
+                <strong>{activeObject.comingSoonLabel}</strong> — {currentDialogue}
+              </>
+            ) : (
+              <>
+                <strong>3D Model Pending Concept Approval:</strong> {currentDialogue}
+              </>
+            )}
           </div>
         ) : (
           <div className="telemetry-character-card">

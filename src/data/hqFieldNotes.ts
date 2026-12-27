@@ -26,9 +26,12 @@ export interface FieldNoteBlock {
   parts?: FieldNoteInlinePart[];
 }
 
+export type FieldNoteCategory = 'Philosophy & Vision' | 'Engineering & Craft';
+
 export interface FieldNoteEssay {
   number: number;
   transmissionLabel: string;
+  category: FieldNoteCategory;
   slug: string;
   route: string;
   canonicalUrl: string;

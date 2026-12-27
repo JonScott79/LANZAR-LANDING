@@ -27,6 +27,7 @@ export interface StoryBlock {
 export interface StoryChapter {
   number: number;
   numberLabel: string;
+  arcLabel: string;
   slug: string;
   route: string;
   canonicalUrl: string;

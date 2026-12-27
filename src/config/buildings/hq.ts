@@ -7,7 +7,7 @@
 
     - Define exterior Googie Tower landmark position, signage, and Mina's profile
     - Define the lazy-loaded Observation Deck interior with 6 interactive stations
-      (Story Archive, Mission Log, Contact Desk, Compliance Terminal, Mina Podium, Sky-Lift)
+      (Story Archive, Field Notes, Contact Desk, Privacy & Terms, Mina, Sky-Lift)
 */
 
 import { LANZAR_CHARACTERS } from '../characters';
@@ -35,17 +35,17 @@ export const HQ_BUILDING: BuildingConfig = {
   status: 'COMPANY // EST. MA',
   tagline: 'The Future They Imagined.',
   description:
-    'Veteran-owned technology company built around a simple premise: there is always a person on the other side of the screen. Step inside the Googie Space Tower to read all 10 story chapters, 7 Field Notes transmissions, contact desk, and draft policies.',
+    'Veteran-owned technology company built around a simple belief: there is always a person on the other side of the screen. Step inside the Googie Space Tower to explore the story behind LANZAR, read Field Notes, meet the founder, or get in touch.',
   highlights: [
-    'Story Archive — 10 chapters of The Future They Imagined',
-    'Mission Log — Transmissions 001–007 (Field Notes)',
-    'Direct founder contact & draft policies'
+    'The Future They Imagined — 10-chapter origin story & Meet Jon',
+    'Field Notes — Philosophy, engineering, and product essays',
+    'Direct founder contact, Privacy Policy & Terms'
   ],
   hasInterior: true,
   enterLabel: 'Enter Headquarters →',
   character: LANZAR_CHARACTERS.mina,
   primaryAction: {
-    label: 'Read Story Archive',
+    label: 'Read Our Story',
     href: '/about/',
     external: false
   },
@@ -63,35 +63,35 @@ export const HQ_BUILDING: BuildingConfig = {
         accentColor: '#f5c444',
         subtitle: 'THE FUTURE THEY IMAGINED // 10 CHAPTERS',
         description:
-          'Read all ten chapters of the LANZAR origin story inside the Atomic Age holographic reader — each chapter preserves its original title, text, and artwork at its own URL.',
+          'Explore the ten-chapter story of why LANZAR exists — from Atomic Age optimism and engineering philosophy to Meet Jon, the person behind the work.',
         highlights: [
-          'Chapters 01–10 preserved verbatim',
-          'Original retro-futuristic city & vehicle artwork',
-          'Independently addressable /about/:slug routes'
+          'The Vision, The Philosophy & The Evolution',
+          'Chapter 09: Meet Jon — founder introduction',
+          'Original retro-futuristic world artwork'
         ],
         cta: {
-          label: 'Open Story Archive (10 Chapters)',
+          label: 'Open Story Archive',
           action: 'open-hq-story'
         }
       },
       {
         id: 'mission-log',
-        name: 'Mission Log Broadcast Desk',
+        name: 'Field Notes Broadcast Desk',
         shortLabel: 'Field Notes',
         category: 'broadcast',
         position: [0, 0, -2.55],
         cameraOffset: [0.45, 1.85, 4.15],
         accentColor: '#38bdf8',
-        subtitle: 'TRANSMISSIONS 001–007 // FIELD NOTES',
+        subtitle: 'ESSAYS & TRANSMISSIONS // 001–007',
         description:
-          'Broadcast archive containing all seven LANZAR Field Notes essays with corrected sequential numbering (001–007), proper headings, canonical URLs, and Article structured data.',
+          'Read seven essays covering optimism, building in public, debugging unfamiliar codebases, open authentication, and keeping Pythos free for students.',
         highlights: [
-          'All 7 essays migrated cleanly out of legacy iframes',
-          'Sequential Transmission 001–007 numbering',
-          'Independently crawlable /blog/:slug routes'
+          'Engineering & Craft (3 essays)',
+          'Philosophy & Vision (4 essays)',
+          'Featured: Free Is Harder Than It Sounds'
         ],
         cta: {
-          label: 'Open Field Notes (7 Essays)',
+          label: 'Open Field Notes',
           action: 'open-hq-blog'
         }
       },
@@ -103,13 +103,13 @@ export const HQ_BUILDING: BuildingConfig = {
         position: [2.55, 0, -1.3],
         cameraOffset: [-2.15, 1.8, 2.65],
         accentColor: '#f46b45',
-        subtitle: 'DIRECT DISPATCH // HUMAN IN THE LOOP',
+        subtitle: 'DIRECT CONTACT // HUMAN IN THE LOOP',
         description:
-          'Reach Jon directly by email, phone, or scheduled consultation briefing — no automated maze. Includes subscription access for The LANZAR Dispatch and a quiet link to Managed IT.',
+          'Reach Jon directly by email, phone, or a scheduled briefing — no ticket queues or automated mazes. Also manage optional updates from The LANZAR Dispatch.',
         highlights: [
           'Email: jon@lanzar.me',
           'Phone: (508) 571-8819',
-          'Direct Calendly consultation booking'
+          'Free web & software consultation booking'
         ],
         cta: {
           label: 'Open Contact Desk',
@@ -124,40 +124,41 @@ export const HQ_BUILDING: BuildingConfig = {
         position: [2.1, 0, 1.65],
         cameraOffset: [-1.85, 1.75, 1.55],
         accentColor: '#14b8a6',
-        subtitle: 'PRIVACY & TERMS // DRAFT REVIEW',
+        subtitle: 'PRIVACY & TERMS // PLAIN-LANGUAGE POLICIES',
         description:
-          'Plain-language draft Privacy Policy and Terms of Service reflecting current LANZAR services and data practices. Both documents are clearly marked pending founder and legal review.',
+          'Review how LANZAR handles analytics, LANZAR ID authentication, client portal records, payments, opt-in email updates, and general terms of use.',
         highlights: [
-          'GA4, LANZAR ID OIDC, Portal, Tickets & Stripe disclosures',
-          'Explicit DRAFT review status banner',
-          'Items flagged for Jon and legal counsel'
+          'Plain-language Privacy Policy',
+          'Website & product Terms of Service',
+          'Direct email for data & privacy requests'
         ],
         cta: {
-          label: 'Open Privacy & Terms',
+          label: 'Open Privacy Policy',
           action: 'open-hq-privacy'
         }
       },
       {
         id: 'mina-podium',
-        name: 'Mina’s Ambassador Podium',
-        shortLabel: 'Mina Slot',
+        name: 'Mina — LANZAR Ambassador',
+        shortLabel: 'Mina',
         category: 'character',
         position: [-1.65, 0, 0.7],
-        cameraOffset: [1.45, 1.65, 2.45],
+        cameraOffset: [1.65, 1.65, 2.35],
         accentColor: '#f46b45',
-        subtitle: 'CHARACTER INTEGRATION SLOT // PENDING 3D CONCEPT',
+        subtitle: 'LANZAR AMBASSADOR // COMING SOON',
         description:
-          'Reserved ambassador station and interaction anchor for Mina inside LANZAR Headquarters. Her placement, click/hover hooks, and animation interface are wired; her finalized 3D figurine awaits approval of the permanent 3D concept library.',
+          'Mina is LANZAR’s company ambassador here on the Observation Deck. Her full interactive character appearance is arriving soon — in the meantime, feel free to explore every station in Headquarters.',
         highlights: [
-          'Placement & hover/click interaction hooks active',
-          'Zero placeholder mannequin or portrait substitution',
-          'Ready to mount approved 3D model'
+          'Role: Company Ambassador & Host',
+          'Home: LANZAR Headquarters',
+          'Status: Arriving Soon'
         ],
         characterConceptReady: false,
+        comingSoonLabel: 'Mina — LANZAR Ambassador · Coming Soon',
         dialogues: [
-          'Welcome to LANZAR Headquarters! Let me show you the story behind everything we’re building.',
-          'Mina’s 3D character figurine is gated on the permanent 3D concept library (Pythos master style anchor first).',
-          'Try the Story Archive Console, Mission Log Broadcast Desk, Contact Desk, or Compliance Terminal while we wait for concept approval.'
+          'Welcome to LANZAR Headquarters! I’m Mina — I’ll be greeting visitors here in person soon.',
+          'Start with the Story Archive to meet the vision and founder, or stop by Field Notes for engineering essays.',
+          'Ready to talk about an idea? Head over to the Contact Desk to reach Jon directly.'
         ],
         cta: {
           label: 'Next Note',
@@ -174,11 +175,12 @@ export const HQ_BUILDING: BuildingConfig = {
         accentColor: '#f46b45',
         subtitle: 'RETURN TO GOOGIE TOWER EXTERIOR',
         description:
-          'Take the sky-lift back down to the exterior plaza to orbit the planet or travel to another LANZAR facility.',
+          'Take the sky-lift back outside to orbit the planet or visit another LANZAR facility.',
         highlights: [
           'Returns smoothly to HQ exterior view',
           'Full planetary world always one click away'
         ],
+        hideFromDock: true,
         cta: {
           label: 'Exit to Exterior',
           action: 'exit-interior'

@@ -123,45 +123,45 @@ export default function HqTowerInterior({
     return {
       story: createScreenTexture(
         'STORY ARCHIVE',
-        'THE FUTURE THEY IMAGINED // 01–10',
+        'THE FUTURE THEY IMAGINED',
         [
-          '01  The Future They Imagined',
-          '02  We Build Tomorrow',
-          '03  Technology Should Help People',
-          '04–10  Full 10-Chapter Archive'
+          '01–03   The Vision',
+          '04–06   The Philosophy',
+          '07–08   The Evolution',
+          '09–10   Founder & Invitation'
         ],
         '#f5c444'
       ),
       blog: createScreenTexture(
-        'MISSION LOG // SYS.01',
-        'FIELD NOTES • TRANSMISSIONS 001–007',
+        'FIELD NOTES',
+        'ESSAYS & TRANSMISSIONS',
         [
-          '001  The Future We Imagined',
-          '002  Building In Public',
-          '005  Catting the Code',
-          '007  Free Is Harder Than It Sounds'
+          'Engineering & Craft (3 Essays)',
+          'Philosophy & Vision (4 Essays)',
+          'Inside Pythos, Code & Identity',
+          'Select Desk to Read Archive'
         ],
         '#38bdf8'
       ),
       contact: createScreenTexture(
-        'DIRECT DISPATCH',
+        'CONTACT DESK',
         'HUMAN IN THE LOOP // HUDSON, MA',
         [
           'Email:  jon@lanzar.me',
           'Phone:  (508) 571-8819',
-          'Book:   Consultation Briefing',
-          'Alert:  The LANZAR Dispatch'
+          'Book:   Free Consultation',
+          'News:   The LANZAR Dispatch'
         ],
         '#f46b45'
       ),
       compliance: createScreenTexture(
-        'COMPLIANCE TERMINAL',
-        'DRAFT POLICY — PENDING REVIEW',
+        'PRIVACY & TERMS',
+        'HOW LANZAR HANDLES DATA',
         [
-          '/privacy   Privacy Policy (Draft)',
-          '/terms     Terms of Service (Draft)',
-          'Status:    Founder & Legal Review',
-          'Contact:   jon@lanzar.me'
+          'Privacy Policy',
+          'Terms of Service',
+          'Data & Account Requests',
+          'Contact:  jon@lanzar.me'
         ],
         '#14b8a6'
       )

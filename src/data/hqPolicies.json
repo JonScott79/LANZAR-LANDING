@@ -3,16 +3,15 @@
     "id": "privacy",
     "route": "/privacy",
     "canonicalUrl": "https://lanzar.me/privacy/",
-    "title": "Privacy Policy (Draft)",
-    "seoTitle": "Privacy Policy (Draft) | LANZAR Headquarters",
-    "description": "Plain-language draft Privacy Policy describing how LANZAR handles analytics, LANZAR ID authentication, client portals, support tickets, payments, and opt-in emails.",
-    "draftReviewBanner": "DRAFT POLICY — PENDING FINAL FOUNDER & LEGAL REVIEW",
-    "lastUpdatedLabel": "Draft Prepared: December 26, 2026",
+    "title": "Privacy Policy",
+    "seoTitle": "Privacy Policy | LANZAR Headquarters",
+    "description": "Plain-language Privacy Policy describing how LANZAR handles analytics, LANZAR ID authentication, client portals, support tickets, payments, and opt-in emails.",
+    "lastUpdatedLabel": "Last Updated: December 26, 2026",
     "sections": [
       {
         "heading": "1. Who We Are & Contact",
         "paragraphs": [
-          "LANZAR is a veteran-owned technology company based in Massachusetts. This draft Privacy Policy covers the public lanzar.me website and explains how data flows across our connected services."
+          "LANZAR is a veteran-owned technology company based in Massachusetts. This Privacy Policy covers the public lanzar.me website and explains how data flows across our connected services."
         ],
         "bullets": [
           "Email: jon@lanzar.me",
@@ -22,7 +21,7 @@
       {
         "heading": "2. Website Analytics",
         "paragraphs": [
-          "lanzar.me uses Google Analytics 4 (measurement ID G-CY8BM4YE8C) to understand aggregate page traffic, referral sources, and site performance. We do not sell personal information to third-party data brokers."
+          "lanzar.me uses Google Analytics 4 to understand aggregate page traffic, referral sources, and site performance. We do not sell personal information to third-party data brokers."
         ]
       },
       {
@@ -40,7 +39,7 @@
       {
         "heading": "5. Payments & Stripe Billing",
         "paragraphs": [
-          "Payments for active Managed IT support plans and eligible services are processed through Stripe. LANZAR does not intend to store full payment card numbers on its public website."
+          "Payments for active Managed IT support plans and eligible services are processed through Stripe. LANZAR does not store full payment card numbers on its public website."
         ]
       },
       {
@@ -61,28 +60,21 @@
           "To request access to, correction of, or deletion of personal data associated with LANZAR services, contact jon@lanzar.me or call (508) 571-8819."
         ]
       }
-    ],
-    "reviewItems": [
-      "Confirm exact registered Massachusetts legal entity name and mailing address.",
-      "Review commercial Auth Server Data Processing Addendum (DPA) & retention schedules before enabling live Stripe billing on auth.lanzar.me.",
-      "Confirm third-party cookie/consent requirements if expanding marketing or international traffic.",
-      "Have qualified legal counsel review before removing the DRAFT banner."
     ]
   },
   "terms": {
     "id": "terms",
     "route": "/terms",
     "canonicalUrl": "https://lanzar.me/terms/",
-    "title": "Terms of Service (Draft)",
-    "seoTitle": "Terms of Service (Draft) | LANZAR Headquarters",
-    "description": "Plain-language draft Terms of Service for the LANZAR mothership website, services, standalone applications, and pending commercial offerings.",
-    "draftReviewBanner": "DRAFT POLICY — PENDING FINAL FOUNDER & LEGAL REVIEW",
-    "lastUpdatedLabel": "Draft Prepared: December 26, 2026",
+    "title": "Terms of Service",
+    "seoTitle": "Terms of Service | LANZAR Headquarters",
+    "description": "Plain-language Terms of Service for the LANZAR mothership website, services, standalone applications, and pending commercial offerings.",
+    "lastUpdatedLabel": "Last Updated: December 26, 2026",
     "sections": [
       {
-        "heading": "1. Scope of These Draft Terms",
+        "heading": "1. Scope of These Terms",
         "paragraphs": [
-          "These draft Terms of Service govern general use of the lanzar.me website. Individual custom engagements (Web Studio builds, Managed IT support plans) and standalone products (Pythos, Threadline, LANZAR ID) may include separate written proposals, order terms, or product-specific agreements."
+          "These Terms of Service govern general use of the lanzar.me website. Individual custom engagements (Web Studio builds, Managed IT support plans) and standalone products (Pythos, Threadline, LANZAR ID) may include separate written proposals, order terms, or product-specific agreements."
         ]
       },
       {
@@ -112,15 +104,9 @@
       {
         "heading": "6. Contact & Questions",
         "paragraphs": [
-          "Questions about these draft terms or any LANZAR engagement may be sent to jon@lanzar.me or by calling (508) 571-8819."
+          "Questions about these terms or any LANZAR engagement may be sent to jon@lanzar.me or by calling (508) 571-8819."
         ]
       }
-    ],
-    "reviewItems": [
-      "Add formal governing law, venue, limitation of liability, and dispute resolution language approved by legal counsel.",
-      "Attach commercial SLA, uptime commitments, and termination/refund terms before activating live LANZAR ID paid billing.",
-      "Add explicit Web Studio payment milestone, revision, and IP transfer clauses matching your client contracts.",
-      "Have qualified legal counsel review before removing the DRAFT banner."
     ]
   }
 }

@@ -1,7 +1,7 @@
 /*
     hqPolicies.ts
 
-    Typed loader for Draft Privacy Policy and Terms of Service displayed in
+    Typed loader for Privacy Policy and Terms of Service displayed in
     LANZAR Headquarters Compliance Terminal.
 */
 
@@ -24,10 +24,8 @@ export interface HqPolicyDocument {
   title: string;
   seoTitle: string;
   description: string;
-  draftReviewBanner: string;
   lastUpdatedLabel: string;
   sections: PolicySection[];
-  reviewItems: string[];
 }
 
 // =====================================

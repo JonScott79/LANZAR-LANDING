@@ -2,6 +2,7 @@
   {
     "number": 1,
     "numberLabel": "01",
+    "arcLabel": "THE VISION",
     "slug": "future",
     "route": "/about/future",
     "canonicalUrl": "https://lanzar.me/about/future/",
@@ -29,6 +30,7 @@
   {
     "number": 2,
     "numberLabel": "02",
+    "arcLabel": "THE VISION",
     "slug": "build",
     "route": "/about/build",
     "canonicalUrl": "https://lanzar.me/about/build/",
@@ -36,11 +38,11 @@
     "shortTitle": "WE BUILD TOMORROW",
     "artworkUrl": "/assets/city/lanzar-hq.jpg",
     "artworkAlt": "LANZAR Headquarters tower in mid-century futuristic style",
-    "summary": "If something can be better, we should try to build it. Websites, software, AI, automation, IT, networks, and digital systems.",
+    "summary": "If something can be better, we should try to build it. Websites, software, AI, automation, and digital systems.",
     "blocks": [
       { "type": "p", "text": "LANZAR is a technology company built around a simple idea:" },
       { "type": "p", "text": "If something can be better, we should try to build it.", "strong": true },
-      { "type": "p", "text": "Websites. Software. AI. Automation. IT. Networks. Digital systems. Products." },
+      { "type": "p", "text": "Websites. Software. AI. Automation. Digital systems. Products." },
       { "type": "p", "text": "Some of the things we build solve problems for other people." },
       { "type": "p", "text": "Some become tools that we use ourselves." },
       { "type": "p", "text": "Some start as experiments, strange ideas, or a question that begins with:" },
@@ -53,6 +55,7 @@
   {
     "number": 3,
     "numberLabel": "03",
+    "arcLabel": "THE VISION",
     "slug": "help",
     "route": "/about/help",
     "canonicalUrl": "https://lanzar.me/about/help/",
@@ -79,6 +82,7 @@
   {
     "number": 4,
     "numberLabel": "04",
+    "arcLabel": "THE PHILOSOPHY",
     "slug": "endless",
     "route": "/about/endless",
     "canonicalUrl": "https://lanzar.me/about/endless/",
@@ -90,7 +94,7 @@
     "blocks": [
       { "type": "p", "text": "LANZAR isn't meant to be one thing forever." },
       { "type": "p", "text": "That's part of the point." },
-      { "type": "p", "text": "Today, that means web development, IT, networking, software, automation, and emerging AI." },
+      { "type": "p", "text": "Today, that means web development, software, automation, and emerging AI." },
       { "type": "p", "text": "Tomorrow, it might mean something we haven't even thought of yet." },
       { "type": "p", "text": "That's okay." },
       { "type": "p", "text": "We don't want to build a company around a list of things that already exist." },
@@ -104,6 +108,7 @@
   {
     "number": 5,
     "numberLabel": "05",
+    "arcLabel": "THE PHILOSOPHY",
     "slug": "box",
     "route": "/about/box",
     "canonicalUrl": "https://lanzar.me/about/box/",
@@ -127,6 +132,7 @@
   {
     "number": 6,
     "numberLabel": "06",
+    "arcLabel": "THE PHILOSOPHY",
     "slug": "way",
     "route": "/about/way",
     "canonicalUrl": "https://lanzar.me/about/way/",
@@ -152,6 +158,7 @@
   {
     "number": 7,
     "numberLabel": "07",
+    "arcLabel": "THE EVOLUTION",
     "slug": "world",
     "route": "/about/world",
     "canonicalUrl": "https://lanzar.me/about/world/",
@@ -177,6 +184,7 @@
   {
     "number": 8,
     "numberLabel": "08",
+    "arcLabel": "THE EVOLUTION",
     "slug": "unfinished",
     "route": "/about/unfinished",
     "canonicalUrl": "https://lanzar.me/about/unfinished/",
@@ -194,27 +202,38 @@
       { "type": "p", "text": "The first rocket doesn't determine every rocket that comes afterward." },
       { "type": "p", "text": "We're going to build websites. We're going to build software. We're going to build AI systems. We're going to build tools. We're going to experiment. We're going to launch things. We're going to break things. We're going to fix things. We're going to learn." },
       { "type": "p", "text": "And every once in a while, we're probably going to look at something we've built and say:" },
-      { "type": "p", "text": "\"Holy shit. We actually made that.\"", "strong": true }
+      { "type": "p", "text": "\"Wait a second. We actually made that.\"", "strong": true }
     ]
   },
   {
     "number": 9,
     "numberLabel": "09",
+    "arcLabel": "THE FOUNDER",
     "slug": "human",
     "route": "/about/human",
     "canonicalUrl": "https://lanzar.me/about/human/",
     "title": "MEET THE PERSON BEHIND LANZAR",
-    "shortTitle": "MEET THE HUMAN",
-    "artworkUrl": "/assets/characters/pedestrians.jpg",
-    "artworkAlt": "Citizens strolling through the sunny Atomic Age city plaza",
-    "summary": "LANZAR was created to build useful things while keeping technology human.",
+    "shortTitle": "MEET JON",
+    "artworkUrl": "/assets/city/lanzar-city-panorama.jpg",
+    "artworkAlt": "Panoramic view of the LANZAR Atomic Age city with elevated monorails, globe landmark, and citizens",
+    "summary": "Chapter 09 of The Future They Imagined: Meet Jon Scott, the founder behind LANZAR, and how his multidisciplinary background shapes everything we build.",
     "blocks": [
-      { "type": "p", "text": "LANZAR was created to build useful things while keeping technology human. There is a real person behind the scenes, and we intend to keep it that way." }
+      { "type": "p", "text": "Hi, I'm Jon. Welcome aboard.", "strong": true },
+      { "type": "p", "text": "I'm a veteran web designer, developer, and lifelong builder with an obsession for creating websites people actually remember." },
+      { "type": "p", "text": "I don't believe every business deserves another generic template with stock photos and the same layout everyone else is using." },
+      { "type": "p", "text": "Every company has a story, a personality, and something that makes it different. My job is to uncover that and build a website that feels like an extension of the business—not just another page on the internet." },
+      { "type": "p", "text": "I approach every project from multiple angles: developer, designer, business owner, and customer." },
+      { "type": "p", "text": "That means thinking beyond the code. How will visitors navigate? What builds trust? What makes someone stay... or leave? Every animation, every color, every button, and every sentence has a purpose." },
+      { "type": "p", "text": "My background spans technology, business, psychology, economics, and design. Those disciplines come together in every project I build, creating websites that aren't just attractive—they're intuitive, memorable, and designed with real people in mind." },
+      { "type": "p", "text": "I'm always learning. Always improving. Always asking how the next website can be better than the last." },
+      { "type": "p", "text": "If you're looking for someone who genuinely cares about your business as much as the technology behind it..." },
+      { "type": "p", "text": "I'd love to build something remarkable together.", "strong": true }
     ]
   },
   {
     "number": 10,
     "numberLabel": "10",
+    "arcLabel": "THE INVITATION",
     "slug": "more",
     "route": "/about/more",
     "canonicalUrl": "https://lanzar.me/about/more/",

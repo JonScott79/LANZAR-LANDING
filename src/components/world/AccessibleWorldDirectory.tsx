@@ -143,8 +143,8 @@ export function AccessibleWorldDirectory({
         <a href="/about/">Our Story (10 Chapters)</a>
         <a href="/blog">Field Notes (001–007)</a>
         <a href="/contact">Contact</a>
-        <a href="/privacy">Privacy (Draft)</a>
-        <a href="/terms">Terms (Draft)</a>
+        <a href="/privacy">Privacy</a>
+        <a href="/terms">Terms</a>
         <a href="https://it.lanzar.me" target="_blank" rel="noopener noreferrer">
           Managed IT ↗
         </a>

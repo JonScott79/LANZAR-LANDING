@@ -97,6 +97,10 @@ export interface InteriorObjectConfig {
   dialogues?: string[];
   /** True when a finalized 3D character figurine is wired; false renders an ambassador anchor slot */
   characterConceptReady?: boolean;
+  /** Optional visitor-facing label when a character station is Coming Soon */
+  comingSoonLabel?: string;
+  /** When true, hide from the bottom station dock (e.g. exit door already rendered in 3D & header) */
+  hideFromDock?: boolean;
   cta?: InteriorObjectCTA;
 }
 

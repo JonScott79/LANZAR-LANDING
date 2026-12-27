@@ -35,9 +35,11 @@ export function InteriorNavigation({
   onHoverObject,
   onExitInterior
 }: InteriorNavigationProps) {
+  const dockObjects = objects.filter((obj) => !obj.hideFromDock);
+
   return (
     <nav className="landmark-dock interior-station-dock" aria-label="Laboratory Stations">
-      {objects.map((obj) => {
+      {dockObjects.map((obj) => {
         const active = activeObjectId === obj.id;
         return (
           <button

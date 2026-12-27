@@ -302,8 +302,8 @@ function renderNavBar(directoryProducts) {
       '<a href="/about/">About LANZAR</a>',
       '<a href="/blog/">Field Notes</a>',
       '<a href="/contact/">Contact</a>',
-      '<a href="/privacy/">Privacy (Draft)</a>',
-      '<a href="/terms/">Terms (Draft)</a>'
+      '<a href="/privacy/">Privacy</a>',
+      '<a href="/terms/">Terms</a>'
     ])
     .join(' · ');
 }
@@ -624,7 +624,7 @@ emittedFiles.push(
   )
 );
 
-// 3F. Compliance Terminal — Draft Privacy & Terms (/privacy, /terms)
+// 3F. Compliance Terminal — Privacy & Terms (/privacy, /terms)
 for (const key of ['privacy', 'terms']) {
   const doc = policies[key];
   const seo = {
@@ -654,7 +654,7 @@ for (const key of ['privacy', 'terms']) {
         seo,
         `<main class="prerendered-shell" data-prerendered="true">
 <h1>${escapeHtml(doc.title)}</h1>
-<p><strong>${escapeHtml(doc.draftReviewBanner)}</strong> — ${escapeHtml(doc.lastUpdatedLabel)}</p>
+<p>${escapeHtml(doc.lastUpdatedLabel)}</p>
 <nav aria-label="LANZAR Ecosystem">${navHtml}</nav>
 ${sectionsHtml}
 </main>`

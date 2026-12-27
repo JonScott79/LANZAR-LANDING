@@ -2,6 +2,7 @@
   {
     "number": 1,
     "transmissionLabel": "TRANSMISSION 001",
+    "category": "Philosophy & Vision",
     "slug": "philosophy",
     "route": "/blog/philosophy",
     "canonicalUrl": "https://lanzar.me/blog/philosophy/",
@@ -19,6 +20,7 @@
   {
     "number": 2,
     "transmissionLabel": "TRANSMISSION 002",
+    "category": "Philosophy & Vision",
     "slug": "public-built",
     "route": "/blog/public-built",
     "canonicalUrl": "https://lanzar.me/blog/public-built/",
@@ -36,6 +38,7 @@
   {
     "number": 3,
     "transmissionLabel": "TRANSMISSION 003",
+    "category": "Philosophy & Vision",
     "slug": "origin",
     "route": "/blog/origin",
     "canonicalUrl": "https://lanzar.me/blog/origin/",
@@ -44,7 +47,7 @@
     "description": "LANZAR was created around a simple belief: technology should help people move forward, not stand in their way.",
     "blocks": [
       { "type": "p", "text": "Every mission begins with an idea." },
-      { "type": "p", "parts": [{ "text": "LANZAR was created around a simple belief: " }, { "text": "technology", "href": "https://it.lanzar.me/managed-it-support.html" }, { "text": " should help people move forward, not stand in their way." }] },
+      { "type": "p", "text": "LANZAR was created around a simple belief: technology should help people move forward, not stand in their way." },
       { "type": "p", "text": "Too many businesses have great ideas, but outdated tools holding them back." },
       { "type": "p", "text": "We build digital experiences that help those ideas take flight." },
       { "type": "closing", "text": "Every launch starts with a vision." }
@@ -53,6 +56,7 @@
   {
     "number": 4,
     "transmissionLabel": "TRANSMISSION 004",
+    "category": "Philosophy & Vision",
     "slug": "digital-frontier",
     "route": "/blog/digital-frontier",
     "canonicalUrl": "https://lanzar.me/blog/digital-frontier/",
@@ -60,9 +64,9 @@
     "seoTitle": "The Digital Frontier | Field Notes — LANZAR",
     "description": "A website is no longer just a digital business card. Build experiences, not just websites.",
     "blocks": [
-      { "type": "p", "parts": [{ "text": "A " }, { "text": "website", "href": "https://web.lanzar.me/custom-web-design.html" }, { "text": " is no longer just a digital business card." }] },
+      { "type": "p", "text": "A website is no longer just a digital business card." },
       { "type": "p", "text": "It is the first connection between an idea and the people searching for it." },
-      { "type": "p", "parts": [{ "text": "Great design creates trust. Great " }, { "text": "technology", "href": "https://it.lanzar.me/managed-it-support.html" }, { "text": " creates opportunity." }] },
+      { "type": "p", "text": "Great design creates trust. Great technology creates opportunity." },
       { "type": "p", "text": "Every pixel, interaction, and decision has a purpose." },
       { "type": "closing", "text": "Build experiences. Not just websites." }
     ]
@@ -70,6 +74,7 @@
   {
     "number": 5,
     "transmissionLabel": "TRANSMISSION 005",
+    "category": "Engineering & Craft",
     "slug": "catting-code",
     "route": "/blog/catting-code",
     "canonicalUrl": "https://lanzar.me/blog/catting-code/",
@@ -93,6 +98,7 @@
   {
     "number": 6,
     "transmissionLabel": "TRANSMISSION 006",
+    "category": "Engineering & Craft",
     "slug": "ninety-nine-login",
     "route": "/blog/ninety-nine-login",
     "canonicalUrl": "https://lanzar.me/blog/ninety-nine-login/",
@@ -101,7 +107,7 @@
     "description": "Thoughts on identity gates, developer freedom, and why technology should make it easier to build instead of creating unnecessary toll booths.",
     "blocks": [
       { "type": "p", "text": "There is something wonderfully strange about modern software development." },
-      { "type": "p", "parts": [{ "text": "You can build a " }, { "text": "website", "href": "https://web.lanzar.me/custom-web-design.html" }, { "text": "." }] },
+      { "type": "p", "text": "You can build a website." },
       { "type": "p", "text": "You can build a community." },
       { "type": "p", "text": "You can integrate authentication." },
       { "type": "p", "text": "You can put a “Sign in with Apple” button on your own website." },
@@ -114,7 +120,7 @@
       { "type": "p", "text": "Free exposure." },
       { "type": "p", "text": "Every time someone sees that Apple login button, Apple's ecosystem is right there in your product." },
       { "type": "p", "text": "But apparently the future they imagined came with a toll booth." },
-      { "type": "p", "parts": [{ "text": "At LANZAR, we believe " }, { "text": "technology", "href": "https://it.lanzar.me/managed-it-support.html" }, { "text": " should make it easier to build things, not create unnecessary gates around them." }] },
+      { "type": "p", "text": "At LANZAR, we believe technology should make it easier to build things, not create unnecessary gates around them." },
       { "type": "p", "text": "We understand that infrastructure costs money." },
       { "type": "p", "text": "We understand security costs money." },
       { "type": "p", "text": "We understand developers need to pay for serious services." },
@@ -133,6 +139,7 @@
   {
     "number": 7,
     "transmissionLabel": "TRANSMISSION 007",
+    "category": "Engineering & Craft",
     "slug": "free-is-harder-than-it-sounds",
     "route": "/blog/free-is-harder-than-it-sounds",
     "canonicalUrl": "https://lanzar.me/blog/free-is-harder-than-it-sounds/",
@@ -251,7 +258,7 @@
       { "type": "p", "text": "It means figuring out how to stretch every available resource as far as possible." },
       { "type": "p", "text": "And it means accepting that sometimes the easy solution is to put up a subscription wall." },
       { "type": "p", "text": "I'm choosing not to do that." },
-      { "type": "p", "text": "At least, I'm going to fight like hell to avoid it." },
+      { "type": "p", "text": "At least, I'm going to fight every step of the way to avoid it." },
       { "type": "p", "text": "Because I still believe the original idea is worth pursuing:" },
       { "type": "p", "text": "A student should be able to need help with math or physics, open Pythos, and get that help without worrying about whether their family can afford another subscription." },
       { "type": "p", "text": "I'm still one developer building this thing." },
