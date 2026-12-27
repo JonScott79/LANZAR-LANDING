@@ -1451,7 +1451,7 @@ ${d.modules.map((m) => `<article><h2>${escapeHtml(m.title)}</h2><p>${escapeHtml(
       canonicalUrl: d.canonicalUrl,
       indexable: true,
       jsonLdType: 'ProfessionalService',
-      productName: 'LANZAR Managed IT Support Plans'
+      productName: 'Local IT Support Plans (HomeNet Hudson)'
     };
     const body = `<main class="prerendered-shell" data-prerendered="true">
 <h1>${escapeHtml(d.heading)}</h1>

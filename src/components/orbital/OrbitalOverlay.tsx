@@ -212,7 +212,6 @@ export function OrbitalOverlay({
               >
                 <span className="dock-chip-dot" aria-hidden="true" />
                 <span>{b.name}</span>
-                {b.hasInterior && <span className="dock-chip-tag">LAB</span>}
               </button>
             );
           })}
@@ -252,7 +251,7 @@ export function OrbitalOverlay({
               target="_blank"
               rel="noopener noreferrer"
             >
-              Managed IT ↗
+              Local IT (HomeNet) ↗
             </a>
           </div>
         </footer>

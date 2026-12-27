@@ -19,6 +19,7 @@ import type { InteriorObjectConfig } from '../../config/buildings';
 interface InteriorNavigationProps {
   objects: InteriorObjectConfig[];
   activeObjectId: string | null;
+  facilityName?: string;
   onSelectObject: (id: string) => void;
   onHoverObject: (id: string | null) => void;
   onExitInterior: () => void;
@@ -31,6 +32,7 @@ interface InteriorNavigationProps {
 export function InteriorNavigation({
   objects,
   activeObjectId,
+  facilityName,
   onSelectObject,
   onHoverObject,
   onExitInterior
@@ -38,7 +40,10 @@ export function InteriorNavigation({
   const dockObjects = objects.filter((obj) => !obj.hideFromDock);
 
   return (
-    <nav className="landmark-dock interior-station-dock" aria-label="Laboratory Stations">
+    <nav
+      className="landmark-dock interior-station-dock"
+      aria-label={facilityName ? `${facilityName} Stations` : 'Facility Stations'}
+    >
       {dockObjects.map((obj) => {
         const active = activeObjectId === obj.id;
         return (

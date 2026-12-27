@@ -97,7 +97,7 @@ export function AccessibleWorldDirectory({
                             onClick={onClose}
                             className="world-directory-link"
                           >
-                            Visit {product.routing.internalRoute} →
+                            Explore {product.name} →
                           </Link>
                         )}
                         {product.routing.externalAppUrl && (
@@ -125,7 +125,7 @@ export function AccessibleWorldDirectory({
                     onSelectBuilding(building.id);
                   }}
                 >
-                  Approach {building.shortLabel} in 3D →
+                  Approach {building.buildingName} in 3D →
                 </button>
               )}
             </article>
@@ -134,19 +134,19 @@ export function AccessibleWorldDirectory({
       </div>
 
       <nav className="world-directory-footer" aria-label="Company Archive Links">
-        <a href="/services">Web Services</a>
-        <a href="/web/pricing">Web Pricing</a>
-        <a href="/id/pricing">ID Pricing (Planned)</a>
-        <a href="/id/documentation">OIDC Docs</a>
-        <a href="/support">Support Tickets</a>
-        <a href="/labs/ai">LANZAR AI</a>
-        <a href="/about/">Our Story (10 Chapters)</a>
-        <a href="/blog">Field Notes (001–007)</a>
-        <a href="/contact">Contact</a>
-        <a href="/privacy">Privacy</a>
-        <a href="/terms">Terms</a>
+        <Link to="/services/" onClick={onClose}>Web Services</Link>
+        <Link to="/web/pricing/" onClick={onClose}>Web Pricing</Link>
+        <Link to="/id/pricing/" onClick={onClose}>ID Pricing (Planned)</Link>
+        <Link to="/id/documentation/" onClick={onClose}>OIDC Docs</Link>
+        <Link to="/support/" onClick={onClose}>Support Tickets</Link>
+        <Link to="/labs/ai/" onClick={onClose}>LANZAR AI</Link>
+        <Link to="/about/" onClick={onClose}>Our Story (10 Chapters)</Link>
+        <Link to="/blog/" onClick={onClose}>Field Notes (001–007)</Link>
+        <Link to="/contact/" onClick={onClose}>Contact</Link>
+        <Link to="/privacy/" onClick={onClose}>Privacy</Link>
+        <Link to="/terms/" onClick={onClose}>Terms</Link>
         <a href="https://it.lanzar.me" target="_blank" rel="noopener noreferrer">
-          Managed IT ↗
+          Local IT (HomeNet) ↗
         </a>
         <a
           href="https://calendly.com/jonny-scott79/web-design-consultation"

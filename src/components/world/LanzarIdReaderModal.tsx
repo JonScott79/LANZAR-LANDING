@@ -145,7 +145,7 @@ export function LanzarIdReaderModal({
 
           <section className="facility-brief-section" aria-label="Identity Architecture Layers">
             <div className="facility-brief-head">
-              <h2>Auth Server vs. My LANZAR vs. Developer Console</h2>
+              <h2>Auth Server vs. My LANZAR vs. Developer Gateway</h2>
               <span className="telemetry-status">3 LAYERS</span>
             </div>
             <div className="ws-card-grid">

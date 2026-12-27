@@ -9,6 +9,7 @@
     - Provide context-aware return/exit actions so visitors are never trapped
 */
 
+import { Link } from 'react-router-dom';
 import type { BuildingConfig, ExplorationLevel } from '../../config/buildings';
 
 // =====================================
@@ -103,9 +104,9 @@ export function WorldNavigation({
 
         {level === 'world' && (
           <>
-            <a className="nav-pill-link" href="/blog">
+            <Link className="nav-pill-link" to="/blog">
               Field Notes
-            </a>
+            </Link>
             <button
               type="button"
               className="hud-replay-btn"

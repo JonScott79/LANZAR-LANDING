@@ -620,7 +620,7 @@
     "id": "lanzar-ai",
     "name": "LANZAR AI",
     "tagline": "Dual-Persona Engineering Intelligence.",
-    "description": "Character-driven AI workbench pairing Penny (Act -> Observe -> Adapt) and Pete (Understand -> Discuss -> Plan -> Act) with 3-tier memory and 8 canonical engineering instruments.",
+    "description": "Character-driven AI workbench pairing Penny (Act → Observe → Adapt) and Pete (Understand → Discuss → Plan → Act) with 3-tier memory and 8 canonical engineering instruments.",
     "category": "software",
     "status": "beta",
     "visibility": "public",
@@ -824,7 +824,7 @@
     },
     "links": [
       {
-        "label": "Visit Managed IT",
+        "label": "Visit Local IT (HomeNet)",
         "href": "https://it.lanzar.me",
         "external": true
       },
@@ -845,8 +845,8 @@
       "Standalone operation at it.lanzar.me"
     ],
     "seo": {
-      "title": "LANZAR Managed IT Support",
-      "description": "Standalone Managed IT services and support plans at it.lanzar.me.",
+      "title": "Local IT Support (HomeNet Hudson)",
+      "description": "Standalone local IT services and support plans operated as HomeNet Hudson at it.lanzar.me.",
       "indexable": false,
       "jsonLdType": "ProfessionalService"
     },

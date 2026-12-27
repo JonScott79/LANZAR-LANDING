@@ -932,7 +932,7 @@ export function resolveWorldRoute(pathname: string, search: string = ''): WorldR
         title: product?.seo.title ?? 'Operations Center | Client Portal & Support — LANZAR',
         description:
           product?.seo.description ??
-          'Access the LANZAR Client Portal, guided 5-stage Support Tickets, and standalone Managed IT plans.',
+          'Access the LANZAR Client Portal, guided 5-stage Support Tickets, and standalone Local IT (HomeNet Hudson) plans.',
         canonicalUrl: 'https://lanzar.me/clients/',
         indexable: true,
         jsonLdType: 'WebPage',
@@ -1011,7 +1011,7 @@ export function resolveWorldRoute(pathname: string, search: string = ''): WorldR
         canonicalUrl: d.canonicalUrl,
         indexable: true,
         jsonLdType: 'ProfessionalService',
-        productName: 'LANZAR Managed IT Support Plans'
+        productName: 'Local IT Support Plans (HomeNet Hudson)'
       }
     };
   }

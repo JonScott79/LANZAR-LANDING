@@ -293,7 +293,7 @@ export function InteriorInformationPanel({
               </>
             ) : (
               <>
-                <strong>3D Model Pending Concept Approval:</strong> {currentDialogue}
+                <strong>Coming Soon:</strong> {currentDialogue}
               </>
             )}
           </div>

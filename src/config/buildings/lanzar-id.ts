@@ -63,7 +63,7 @@ export const LANZAR_ID_BUILDING: BuildingConfig = {
         accentColor: '#38bdf8',
         subtitle: 'CENTRAL AUTH INFRASTRUCTURE // OIDC',
         description:
-          'Centralized multi-tenant authentication authority connecting LANZAR apps and external developer applications with clear separation between Auth Server, My LANZAR, and Developer Console.',
+          'Centralized multi-tenant authentication authority connecting LANZAR apps and external developer applications with clear separation between Auth Server, My LANZAR, and Developer Gateway.',
         highlights: [
           'Live issuer: https://auth.lanzar.me',
           'Multi-tenant tenant_id isolation',

@@ -14,7 +14,7 @@
 */
 
 import { Suspense, lazy, useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { useLocation, useNavigate } from 'react-router-dom';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { getBuildingById } from '../config/buildings';
 import type { ExplorationLevel, InteriorActionKey } from '../config/buildings';
 import { getProductsByBuilding } from '../config/products';
@@ -674,6 +674,7 @@ export function HomePage() {
               <InteriorNavigation
                 objects={interiorObjects}
                 activeObjectId={activeObjectId}
+                facilityName={selectedBuilding.buildingName}
                 onSelectObject={handleSelectInteriorObject}
                 onHoverObject={setHoveredObjectId}
                 onExitInterior={handleExitInterior}
@@ -819,14 +820,15 @@ export function HomePage() {
                           {link.label} ↗
                         </a>
                       ) : (
-                        <a
+                        <Link
                           key={link.href}
                           className="telemetry-cta is-secondary"
                           style={{ width: 'auto', paddingInline: '16px' }}
-                          href={link.href}
+                          to={link.href}
+                          onClick={handleCloseBrief}
                         >
                           {link.label} →
-                        </a>
+                        </Link>
                       )
                     )}
                   </div>
