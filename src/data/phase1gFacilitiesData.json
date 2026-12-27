@@ -10,7 +10,7 @@
       "route": "/threadline/engine",
       "canonicalUrl": "https://lanzar.me/threadline/engine/",
       "seoTitle": "Timeline Engine & Parsers | Threadline — LANZAR",
-      "seoDescription": "Local-first Node.js/React and SQLite WAL + FTS5 communication timeline engine supporting SMS/MMS XML, WhatsApp, HTML, RFC 5322 Email/MBOX, and ZIP archives.",
+      "seoDescription": "Local-first Node.js/React and SQLite WAL + FTS5 communication timeline engine supporting 10 formats plus direct text paste: SMS/MMS XML, WhatsApp, Signal, Facebook Messenger, HTML, RFC 5322 Email/MBOX, PDF, Screenshot OCR, plaintext logs, and ZIP archives.",
       "heading": "Timeline Engine & Parsers",
       "lead": "Every exported communication source is normalized into a single chronological SQLite database running locally with WAL persistence and FTS5 full-text search.",
       "architecture": [
@@ -34,19 +34,39 @@
       "parsers": [
         {
           "format": "SMS Backup & Restore (.xml)",
-          "detail": "Correctly maps sent vs. received SMS direction and parses MMS text parts, media attachments, and recipient groups."
+          "detail": "Maps sent vs. received SMS direction and parses MMS text parts, media attachments, and recipient groups."
         },
         {
-          "format": "WhatsApp Exports (.txt)",
-          "detail": "Supports Android and iOS text exports with 12h/24h timestamps, multiline continuations, media annotations, and system-event filtering."
+          "format": "WhatsApp Exports (.txt / .zip)",
+          "detail": "Supports Android and iOS exports with 12h/24h timestamps, multiline continuations, media annotations, and system-event filtering."
+        },
+        {
+          "format": "Signal Exports (.txt / .json)",
+          "detail": "Normalizes Signal text and JSON conversation exports into unified chronological records."
+        },
+        {
+          "format": "Facebook Messenger (.json)",
+          "detail": "Parses exported Messenger JSON participant lists and message threads."
+        },
+        {
+          "format": "RFC 5322 Email & MBOX (.eml / .mbox)",
+          "detail": "Performs RFC 2047 MIME header decoding, multipart text/plain and text/html body extraction, and MBOX archive traversal."
         },
         {
           "format": "HTML Conversation Exports (.html)",
           "detail": "Parses exported HTML chat logs and tables into uniform message and conversation records."
         },
         {
-          "format": "RFC 5322 Email & MBOX (.eml / .mbox)",
-          "detail": "Performs RFC 2047 MIME header decoding, multipart text/plain and text/html body extraction, and MBOX archive traversal."
+          "format": "PDF Documents (.pdf)",
+          "detail": "Extracts text records from exported PDF communication files for chronological indexing."
+        },
+        {
+          "format": "Screenshots & Images — OCR (.png / .jpg / .webp)",
+          "detail": "Extracts readable message text from chat screenshots via optical character recognition."
+        },
+        {
+          "format": "Communication Logs & Direct Paste (.log / .txt)",
+          "detail": "Ingests structured plaintext logs and direct text/chat snippets pasted straight into the workspace."
         },
         {
           "format": "ZIP Container Archives (.zip)",
@@ -58,9 +78,9 @@
       "route": "/threadline/cases",
       "canonicalUrl": "https://lanzar.me/threadline/cases/",
       "seoTitle": "Portable .tl Case Files & Evidence Export | Threadline — LANZAR",
-      "seoDescription": "Self-contained portable .tl SQLite case files with SHA-256 checksum manifests, timeline range drag-selection, and tamper-evident PDF or JSON evidence exports.",
+      "seoDescription": "Self-contained portable .tl SQLite case files with SHA-256 checksum manifests, timeline range drag-selection, Bates-stamped trial exhibit PDFs, watermarked read-only PDFs, canonical JSON, and Discovery CSV transcripts.",
       "heading": "Portable .tl Case Files & Exports",
-      "lead": "Package an entire investigation into a single portable .tl SQLite file verified by SHA-256 checksums, inspect cross-conversation intervals, and export tamper-evident evidence reports.",
+      "lead": "Package an entire investigation into a single portable .tl SQLite file verified by SHA-256 checksums, inspect cross-conversation intervals, and export Bates-stamped trial exhibit PDFs, watermarked read-only PDFs, canonical JSON packages, or Discovery CSV transcripts.",
       "capabilities": [
         {
           "title": "Portable .tl Case Packages",
@@ -79,8 +99,12 @@
           "detail": "A dedicated cross-conversation chronological evidence lane shows all communications across multiple threads during any selected time window."
         },
         {
-          "title": "Tamper-Evident PDF & JSON Exports",
-          "detail": "Generate one-click PDF or JSON forensic exports directly from the temporal window complete with cryptographic hash manifests."
+          "title": "Courtroom PDF, JSON & CSV Exports",
+          "detail": "Generate Bates-stamped trial exhibit PDFs, watermarked read-only PDF copies, canonical JSON evidence packages with SHA-256 hash manifests, and Discovery CSV transcripts."
+        },
+        {
+          "title": "Strict Source-Evidence Preservation",
+          "detail": "Original message bodies and timestamps are fetched directly from SQLite without rewriting or database mutation during export, keeping source records distinct from analysis."
         }
       ]
     },
@@ -94,15 +118,19 @@
       "principles": [
         {
           "title": "Local-First Privacy",
-          "detail": "Sensitive conversation archives are normalized and indexed inside a local SQLite workspace designed around chain-of-custody and privacy."
+          "detail": "Sensitive conversation archives are normalized and indexed in SQLite with chain-of-custody and privacy at the core."
         },
         {
-          "title": "Ethical Software Positioning",
-          "detail": "Built to avoid opaque SaaS lock-in and mystery pricing, keeping your structured evidence portable inside open .tl case files."
+          "title": "No Opaque SaaS Lock-In",
+          "detail": "Avoid mystery pricing and platform lock-in by keeping structured investigations portable inside open .tl SQLite case files."
         },
         {
-          "title": "Verified v0.3.0 Engineering",
-          "detail": "Zero ESLint errors and 11 unified test suites passing across ingestion, continuity, range selection, and .tl case portability."
+          "title": "Built for Real Investigations",
+          "detail": "Designed for investigators, attorneys, journalists, and individuals working through high-volume message histories."
+        },
+        {
+          "title": "Transparent Beta Scope",
+          "detail": "Available now in active Beta (v0.3.0) at threadline.lanzar.me; no public subscription pricing sheet is published yet."
         }
       ],
       "note": "Threadline is currently in active Beta (v0.3.0). No public subscription pricing sheet is published yet."

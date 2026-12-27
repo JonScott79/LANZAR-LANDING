@@ -37,7 +37,7 @@ export const THREADLINE_BUILDING: BuildingConfig = {
   description:
     'Offline-first communication intelligence and forensic chat timeline engine (v0.3.0) powered by local SQLite WAL, FTS5 search, and portable .tl case files.',
   highlights: [
-    'SMS/MMS XML, WhatsApp, HTML, Email/MBOX & ZIP imports',
+    '10 import formats (SMS, WhatsApp, Signal, Email, PDF, OCR, ZIP) + paste',
     'Local-first SQLite WAL & FTS5 search',
     'Portable .tl case files with SHA-256 verification'
   ],
@@ -63,10 +63,10 @@ export const THREADLINE_BUILDING: BuildingConfig = {
         accentColor: '#38bdf8',
         subtitle: 'INGESTION & SQLITE CORE // v0.3.0',
         description:
-          'Local-first Node.js/React ingestion engine backed by SQLite WAL and FTS5 full-text search across five verified export formats with canonical counterparty continuity.',
+          'Local-first Node.js/React ingestion engine backed by SQLite WAL and FTS5 full-text search across ten verified export formats plus direct text paste with canonical counterparty continuity.',
         highlights: [
-          'SMS/MMS XML, WhatsApp, HTML, RFC 5322 Email/MBOX & ZIP',
-          '500MB upload cap & Zip-Slip path traversal defense',
+          'SMS/MMS, WhatsApp, Signal, Messenger, Email, HTML, PDF, OCR, Logs & ZIP',
+          'Direct text paste + 500MB upload cap & Zip-Slip path traversal defense',
           'SQLite WAL persistence + FTS5 search'
         ],
         cta: {
@@ -88,7 +88,7 @@ export const THREADLINE_BUILDING: BuildingConfig = {
         highlights: [
           'Self-contained .tl SQLite case packages',
           'SHA-256 checksum manifest & tamper checks',
-          'One-click PDF & JSON temporal evidence exports'
+          'Bates-stamped PDF, Watermarked PDF, JSON & CSV exports'
         ],
         cta: {
           label: 'Explore .tl Case Files',
@@ -108,7 +108,7 @@ export const THREADLINE_BUILDING: BuildingConfig = {
           'Built for investigators, attorneys, journalists, and power consumers seeking verifiable chronological clarity without opaque SaaS lock-in.',
         highlights: [
           'Local-first privacy & chain-of-custody focus',
-          '11 unified test suites passing (v0.3.0)',
+          'Portable .tl case files — zero SaaS lock-in',
           'Live app at threadline.lanzar.me'
         ],
         cta: {
@@ -118,25 +118,26 @@ export const THREADLINE_BUILDING: BuildingConfig = {
       },
       {
         id: 'pete-podium',
-        name: 'Pete’s Signal Station',
-        shortLabel: 'Pete Slot',
+        name: 'Pete — Communications & Intelligence',
+        shortLabel: 'Pete',
         category: 'character',
         position: [-1.25, 0, 0.9],
         cameraOffset: [1.3, 1.6, 2.05],
         accentColor: '#38bdf8',
-        subtitle: 'CHARACTER INTEGRATION SLOT // PENDING 3D CONCEPT',
+        subtitle: 'SYSTEMS ANALYST & GUIDE // COMING SOON',
         description:
-          'Reserved briefing station for Peter (Pete) — shearling leather aviator bomber jacket with LANZAR & Atom patches, sunglasses, rocket tie, and khaki trousers. His finalized 3D figurine awaits approval of the permanent 3D concept library.',
+          'Pete is Threadline’s systems analyst and field guide here on the Signal Deck. His full interactive character appearance is arriving soon — explore the Timeline Engine, .tl Case Files, and Launch Briefing in the meantime.',
         highlights: [
-          'Placement & hover/click interaction hooks active',
-          'Zero placeholder mannequin or portrait substitution',
-          'Systems analyst & test-pilot guide'
+          'Role: Systems Analyst & Test-Pilot Guide',
+          'Home: Threadline Communications Facility',
+          'Status: Arriving Soon'
         ],
         characterConceptReady: false,
+        comingSoonLabel: 'Pete — Communications & Intelligence · Coming Soon',
         dialogues: [
           'Every scattered chat log has a sequence. Normalize the inputs, verify the checksums, and let the timeline speak for itself.',
-          'Pete’s 3D character figurine is gated on the permanent 3D concept library (Pythos master style anchor first).',
-          'Inspect the Timeline Engine for v0.3.0 parsers or Case Files for portable SHA-256 verified .tl packages.'
+          'Welcome to the Signal Deck — I’ll be greeting visitors here in person soon. Explore Engine & Parsers for all 10 supported formats plus direct text paste.',
+          'Packaging an investigation? Open .tl Case Files to see SHA-256 tamper verification alongside Bates-stamped PDF, watermarked PDF, JSON, and CSV exports.'
         ],
         cta: {
           label: 'Next Note',
@@ -158,6 +159,7 @@ export const THREADLINE_BUILDING: BuildingConfig = {
           'Returns smoothly to Threadline exterior view',
           'Full planetary world always one click away'
         ],
+        hideFromDock: true,
         cta: {
           label: 'Exit to Exterior',
           action: 'exit-interior'

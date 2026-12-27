@@ -69,12 +69,12 @@ function FacilityNavStrip({
   onNavigate: (path: string) => void;
 }) {
   return (
-    <nav className="hq-pill-strip" aria-label={`${FACILITY_TITLE[facility]} Sections`}>
+    <nav className="hq-section-nav" aria-label={`${FACILITY_TITLE[facility]} Sections`}>
       {TABS_BY_FACILITY[facility].map((tab) => (
         <button
           key={tab.mode}
           type="button"
-          className={`hq-pill ${tab.mode === activeMode ? 'is-active' : ''}`}
+          className={`hq-section-tab ${tab.mode === activeMode ? 'is-active' : ''}`}
           aria-current={tab.mode === activeMode ? 'page' : undefined}
           onClick={() => onNavigate(tab.route)}
         >
@@ -188,10 +188,10 @@ export function FacilityReaderModal({
               ))}
             </div>
 
-            <section className="facility-brief-section" aria-label="Verified v0.3.0 Parsers">
+            <section className="facility-brief-section" aria-label="Supported v0.3.0 Parsers">
               <div className="facility-brief-head">
-                <h2>Verified Ingestion Formats (v0.3.0)</h2>
-                <span className="telemetry-status">5 FORMATS</span>
+                <h2>Supported Ingestion Formats (v0.3.0)</h2>
+                <span className="telemetry-status">{d.parsers.length} FORMATS + PASTE</span>
               </div>
               <div className="ws-card-grid">
                 {d.parsers.map((p) => (

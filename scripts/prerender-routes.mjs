@@ -1244,10 +1244,10 @@ ${d.controls.map((c) => `<article><h2>${escapeHtml(c.title)}</h2><p>${escapeHtml
 {
   const tl = phase1g.threadline;
   const tlNav = [
-    '<a href="/threadline">Signal Deck</a>',
-    '<a href="/threadline/engine">Engine &amp; Parsers</a>',
-    '<a href="/threadline/cases">.tl Case Files</a>',
-    '<a href="/threadline/launch">Launch</a>'
+    '<a href="/threadline/">Signal Deck</a>',
+    '<a href="/threadline/engine/">Engine &amp; Parsers</a>',
+    '<a href="/threadline/cases/">.tl Case Files</a>',
+    '<a href="/threadline/launch/">Launch</a>'
   ].join(' · ');
 
   // Enrich /threadline/index.html
@@ -1294,7 +1294,7 @@ ${tl.engine.parsers.map((p) => `<li><strong>${escapeHtml(p.format)}</strong> —
 <nav aria-label="LANZAR Ecosystem">${navHtml}</nav>
 <nav aria-label="Threadline Sections">${tlNav}</nav>
 ${d.architecture.map((a) => `<article><h2>${escapeHtml(a.title)}</h2><p>${escapeHtml(a.detail)}</p></article>`).join('\n')}
-<h2>Verified Ingestion Formats (v0.3.0)</h2>
+<h2>Supported Ingestion Formats (v0.3.0)</h2>
 ${d.parsers.map((p) => `<article><h3>${escapeHtml(p.format)}</h3><p>${escapeHtml(p.detail)}</p></article>`).join('\n')}
 <p><a href="${escapeHtml(tl.primaryAppUrl)}">Launch Threadline</a></p>
 </main>`;

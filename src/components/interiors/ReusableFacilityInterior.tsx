@@ -87,10 +87,10 @@ const FACILITY_THEMES: Record<ReusableFacilityId, FacilityTheme> = {
         title: 'TIMELINE ENGINE',
         subtitle: 'SQLITE WAL + FTS5 // v0.3.0',
         lines: [
-          'SMS/MMS XML • WhatsApp (.txt)',
-          'HTML Logs • Email/MBOX (.eml)',
-          'Zip-Slip Safe ZIP Archives',
-          'Canonical Counterparty Continuity'
+          'SMS/MMS • WhatsApp • Signal • Email',
+          'Messenger • HTML • PDF • OCR Images',
+          'Logs, Direct Paste & Zip-Slip Safe ZIP',
+          'SQLite WAL + FTS5 Continuity'
         ],
         accent: '#38bdf8'
       },
@@ -98,10 +98,10 @@ const FACILITY_THEMES: Record<ReusableFacilityId, FacilityTheme> = {
         title: 'PORTABLE .TL CASES',
         subtitle: 'SHA-256 TAMPER VERIFICATION',
         lines: [
-          'Self-Contained SQLite Packages',
-          'SELECT RANGE Timeline Drag',
-          'Cross-Thread Temporal Window',
-          'PDF & JSON Evidence Exports'
+          'Self-Contained .tl SQLite Packages',
+          'SHA-256 Manifest Verification',
+          'SELECT RANGE + Temporal Window',
+          'Bates PDF • Watermark • JSON • CSV'
         ],
         accent: '#14b8a6'
       },
@@ -109,9 +109,9 @@ const FACILITY_THEMES: Record<ReusableFacilityId, FacilityTheme> = {
         title: 'LAUNCH THREADLINE',
         subtitle: 'LOCAL-FIRST BETA WORKSPACE',
         lines: [
-          'Investigators • Legal • Press',
-          '11 Unified Test Suites Passing',
-          'Ethical Non-SaaS Positioning',
+          'Investigators • Attorneys • Press',
+          'Local-First SQLite Workspace',
+          'Portable .tl Files • No Lock-In',
           'https://threadline.lanzar.me'
         ],
         accent: '#f5c444'
@@ -691,6 +691,7 @@ export default function ReusableFacilityInterior({
         maxDistance={5.4}
         minPolarAngle={0.45}
         maxPolarAngle={Math.PI * 0.48}
+        onStart={() => tweenRef.current?.kill()}
       />
     </>
   );
