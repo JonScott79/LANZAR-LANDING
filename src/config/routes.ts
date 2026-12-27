@@ -173,9 +173,10 @@ export function resolveWorldRoute(pathname: string, search: string = ''): WorldR
         title: isRootAbout
           ? 'About LANZAR | The Future They Imagined'
           : `${chapter?.title ?? 'The Future They Imagined'} | About LANZAR`,
-        description:
-          chapter?.summary ??
-          'Explore all 10 chapters of The Future They Imagined inside LANZAR Headquarters.',
+        description: isRootAbout
+          ? 'Read all 10 chapters of The Future They Imagined — the story behind LANZAR, our Atomic Age vision, and the veteran-owned company building tomorrow.'
+          : chapter?.summary ??
+            'Explore all 10 chapters of The Future They Imagined inside LANZAR Headquarters.',
         canonicalUrl: isRootAbout
           ? 'https://lanzar.me/about/'
           : chapter?.canonicalUrl ?? 'https://lanzar.me/about/',

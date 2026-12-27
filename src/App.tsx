@@ -51,6 +51,7 @@ export function App() {
         <Route path="/web/meet-jon" element={<HomePage />} />
         <Route path="/web/consultation" element={<HomePage />} />
         <Route path="/id" element={<HomePage />} />
+        <Route path="/id/docs" element={<Navigate to="/id/documentation" replace />} />
         <Route path="/id/auth-server" element={<HomePage />} />
         <Route path="/id/developers" element={<HomePage />} />
         <Route path="/id/pricing" element={<HomePage />} />

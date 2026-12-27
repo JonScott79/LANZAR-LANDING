@@ -475,7 +475,8 @@ const chapterLinksHtml = storyChapters
 
 const aboutRootSeo = {
   title: 'About LANZAR | The Future They Imagined',
-  description: storyChapters[0].summary,
+  description:
+    'Read all 10 chapters of The Future They Imagined — the story behind LANZAR, our Atomic Age vision, and the veteran-owned company building tomorrow.',
   canonicalUrl: 'https://lanzar.me/about/',
   indexable: true,
   jsonLdType: 'CollectionPage',

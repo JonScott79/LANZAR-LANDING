@@ -5,11 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>404 — Lost in Orbit | LANZAR</title>
   <meta name="description" content="Error 404: Orbital coordinates missing. Mina is on it!" />
-  <link rel="icon" type="image/svg+xml" href="assets/svg/favicon.svg" />
+  <meta name="robots" content="noindex, follow" />
+  <link rel="icon" type="image/svg+xml" href="/assets/svg/favicon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/error-page.css" />
+  <link rel="stylesheet" href="/css/error-page.css" />
   <style>
     :root {
       --accent-theme: var(--theme-mina);
@@ -22,8 +23,8 @@
 
   <div class="error-viewport">
     <header class="error-header" role="banner">
-      <a href="index.html" class="brand-link" title="LANZAR Mothership">
-        <img src="assets/svg/logo.svg" alt="LANZAR" class="brand-logo" style="height: 38px;" />
+      <a href="/" class="brand-link" title="LANZAR Mothership">
+        <img src="/assets/svg/logo.svg" alt="LANZAR" class="brand-logo" style="height: 38px;" />
       </a>
       <div class="header-status-badge">
         <span class="pulse-red" aria-hidden="true"></span>
@@ -35,7 +36,7 @@
       <div class="character-podium">
         <div class="character-halo" style="background: radial-gradient(circle, var(--theme-mina) 0%, transparent 70%);"></div>
         <div class="character-art-wrapper">
-          <img src="assets/characters/Mina/mina-001.png" alt="Mina holding error sign" class="character-img" />
+          <img src="/assets/characters/Mina/mina-001.png" alt="Mina holding error sign" class="character-img" />
           <div class="sign-clamp-attachment" aria-hidden="true">
             <div class="clamp-bracket"></div>
             <div class="clamp-bracket"></div>
@@ -73,7 +74,7 @@
         </div>
 
         <div class="sign-actions">
-          <a href="index.html" class="btn-error-primary">
+          <a href="/" class="btn-error-primary">
             <span>🚀 Return to Mothership</span>
           </a>
           <a href="https://pythos.lanzar.me/" class="btn-error-pythos" title="Launch Pythos Socratic Math & Physics Tutor">
@@ -89,10 +90,10 @@
     <footer class="error-footer" role="contentinfo">
       <div>&copy; 2026 LANZAR. All rights reserved. • Three Minds. One Mission.</div>
       <ul class="error-footer-links">
-        <li><a href="index.html">Home</a></li>
+        <li><a href="/">Home</a></li>
         <li><a href="https://pythos.lanzar.me/">Pythos</a></li>
         <li><a href="https://ai.lanzar.me/">Lanzar AI</a></li>
-        <li><a href="errors.html">All Error Codes</a></li>
+        <li><a href="/errors.html">All Error Codes</a></li>
       </ul>
     </footer>
   </div>

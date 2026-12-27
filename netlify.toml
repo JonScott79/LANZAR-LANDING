@@ -2,10 +2,28 @@
   command = "npm run build"
   publish = "dist"
 
-# Canonical legacy URL redirects (Phase 1D HQ migration)
+# Canonical legacy URL redirects (Phase 1D–1H migration)
+[[redirects]]
+  from = "/index.html"
+  to = "/"
+  status = 301
+  force = true
+
 [[redirects]]
   from = "/about"
   to = "/about/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/web/capabilities"
+  to = "/services"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/id/docs"
+  to = "/id/documentation"
   status = 301
   force = true
 
@@ -71,3 +89,18 @@
     X-Content-Type-Options = "nosniff"
     X-XSS-Protection = "1; mode=block"
     Referrer-Policy = "strict-origin-when-cross-origin"
+
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/sitemap.xml"
+  [headers.values]
+    Cache-Control = "public, max-age=3600"
+
+[[headers]]
+  for = "/robots.txt"
+  [headers.values]
+    Cache-Control = "public, max-age=3600"

@@ -805,25 +805,25 @@
 
 @media (max-width: 520px) {
   .world-nav {
-    padding: 8px 10px;
-    gap: 4px;
+    padding: 8px 8px;
+    gap: 3px;
     flex-wrap: nowrap;
   }
 
   .hud-brand-logo {
-    height: 20px;
+    height: 18px;
   }
 
   .world-nav-actions {
-    gap: 4px;
+    gap: 3px;
     flex-wrap: nowrap;
   }
 
   .nav-pill-btn,
   .hud-replay-btn {
-    padding: 4px 6px;
-    font-size: 0.52rem;
-    letter-spacing: 0.04em;
+    padding: 4px 5px;
+    font-size: 0.5rem;
+    letter-spacing: 0.03em;
     gap: 3px;
   }
 }
