@@ -645,6 +645,10 @@
     right: 16px;
   }
 
+  .telemetry-panel-desktop .telemetry-panel {
+    max-height: calc(100dvh - 234px);
+  }
+
   .world-nav {
     padding: 14px 16px;
   }
@@ -1151,6 +1155,18 @@
   z-index: 5;
   padding-top: 84px;
   overflow-y: auto;
+}
+
+@media (min-width: 900px) {
+  .webgl-fallback {
+    padding-left: 36px;
+    padding-right: 386px;
+    padding-bottom: 120px;
+  }
+
+  .webgl-fallback-links {
+    max-width: 780px;
+  }
 }
 
 .telemetry-brief-btn {
