@@ -187,7 +187,7 @@ export const WEB_STUDIO_BUILDING: BuildingConfig = {
         shortLabel: 'Penny',
         category: 'character',
         position: [-1.25, 0, 0.85],
-        cameraOffset: [-0.3, 1.58, 1.95],
+        cameraOffset: [1.85, 1.65, -0.85],
         accentColor: '#f46b45',
         subtitle: 'WEB STUDIO AMBASSADOR // COMING SOON',
         description:
