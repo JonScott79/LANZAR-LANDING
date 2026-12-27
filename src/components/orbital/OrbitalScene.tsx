@@ -123,6 +123,7 @@ function SceneRig({
       orbitState.current.introReveal = 1;
       orbitState.current.rocketScale = 1;
       if (!focusedId) {
+        camera.up.set(0, 1, 0);
         camera.position.set(0, restY, restZ);
         if (controlsRef.current) {
           controlsRef.current.target.set(0, 0, 0);
@@ -139,6 +140,7 @@ function SceneRig({
     orbitState.current.theta = 0;
     orbitState.current.introReveal = 0;
     orbitState.current.rocketScale = 0.01;
+    camera.up.set(0, 1, 0);
     camera.position.set(0.85, restY + 1.45, restZ + 2.8);
 
     if (controlsRef.current) {
@@ -224,6 +226,7 @@ function SceneRig({
       controls: OrbitControlsImpl,
       endPos: THREE.Vector3,
       endTarget: THREE.Vector3,
+      endUp: THREE.Vector3,
       duration: number
     ) => {
       flyTweenRef.current?.kill();
@@ -236,6 +239,8 @@ function SceneRig({
 
       const startPos = camera.position.clone();
       const startTarget = controls.target.clone();
+      const startUp = camera.up.clone().normalize();
+      const targetUp = endUp.clone().normalize();
       const startRadius = Math.max(startPos.length(), 0.1);
       const endRadius = Math.max(endPos.length(), 0.1);
       const startDir = startPos.clone().normalize();
@@ -254,6 +259,21 @@ function SceneRig({
       const rotQuat = new THREE.Quaternion();
       const interpDir = new THREE.Vector3();
 
+      const upDot = THREE.MathUtils.clamp(startUp.dot(targetUp), -1, 1);
+      const upAngle = Math.acos(upDot);
+      const upAxis = new THREE.Vector3().crossVectors(startUp, targetUp);
+      if (upAxis.lengthSq() < 1e-6) {
+        upAxis.copy(
+          Math.abs(startUp.x) < 0.9
+            ? new THREE.Vector3(1, 0, 0).cross(startUp).normalize()
+            : new THREE.Vector3(0, 0, 1).cross(startUp).normalize()
+        );
+      } else {
+        upAxis.normalize();
+      }
+      const upQuat = new THREE.Quaternion();
+      const interpUp = new THREE.Vector3();
+
       const proxy = { p: 0 };
       flyTweenRef.current = gsap.to(proxy, {
         p: 1,
@@ -266,6 +286,10 @@ function SceneRig({
           const r =
             THREE.MathUtils.lerp(startRadius, endRadius, p) +
             Math.sin(p * Math.PI) * arcBoost;
+
+          upQuat.setFromAxisAngle(upAxis, upAngle * p);
+          interpUp.copy(startUp).applyQuaternion(upQuat).normalize();
+          camera.up.copy(interpUp);
 
           camera.position.copy(interpDir).multiplyScalar(r);
           controls.target.lerpVectors(startTarget, endTarget, p);
@@ -316,7 +340,7 @@ function SceneRig({
         const endPos = pWorld.clone().addScaledVector(camDir, focusDist - 2.02);
         const endTarget = pWorld.clone().addScaledVector(nWorld, 0.22);
 
-        startFly(controls, endPos, endTarget, 1.05);
+        startFly(controls, endPos, endTarget, nWorld, 1.05);
       };
 
       tryFly();
@@ -326,7 +350,7 @@ function SceneRig({
       if (controls) {
         const endPos = new THREE.Vector3(0, restY, restZ);
         const endTarget = new THREE.Vector3(0, 0, 0);
-        startFly(controls, endPos, endTarget, 0.95);
+        startFly(controls, endPos, endTarget, new THREE.Vector3(0, 1, 0), 0.95);
       }
     }
 
