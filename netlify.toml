@@ -7,16 +7,12 @@
 [build.environment]
   SECRETS_SCAN_OMIT_PATHS = "public/js/lanzar-id-mothership.js,dist/js/lanzar-id-mothership.js"
 
-# Canonical legacy URL redirects (Phase 1D–1H migration)
+# Canonical legacy URL redirects (Phase 1D–1H.1 migration)
+# Note: Netlify natively redirects /about -> /about/ (301) for dist/about/index.html;
+# an explicit force=true rule for /about matches /about/ and causes a 301 self-loop.
 [[redirects]]
   from = "/index.html"
   to = "/"
-  status = 301
-  force = true
-
-[[redirects]]
-  from = "/about"
-  to = "/about/"
   status = 301
   force = true
 

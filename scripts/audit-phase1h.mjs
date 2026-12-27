@@ -85,8 +85,8 @@ const redirect301s = redirects.filter((r) => r.status === 301);
 const redirectFromSet = new Set(redirect301s.map((r) => r.from.replace(/\/+$/, '') || '/'));
 const spaFallback = redirects.find((r) => r.from === '/*' && r.to === '/index.html' && r.status === 200);
 
-if (redirect301s.length < 12) {
-  errors.push(`[redirects] Expected at least 12 canonical 301 redirects, found ${redirect301s.length}`);
+if (redirect301s.length < 11) {
+  errors.push(`[redirects] Expected at least 11 canonical 301 redirects (plus Netlify native /about -> /about/), found ${redirect301s.length}`);
 }
 if (!spaFallback || spaFallback.force) {
   errors.push('[redirects] Missing non-forced SPA fallback (/* -> /index.html status=200 force=false)');
