@@ -71,7 +71,7 @@ function createTerminalTexture(): THREE.CanvasTexture {
   ctx.fillRect(0, 58, c.width, 4);
   ctx.font = '700 30px "Share Tech Mono", monospace';
   ctx.fillStyle = '#fbf7ee';
-  ctx.fillText('PYTHOS ORACLE v2.1  //  READY', 28, 39);
+  ctx.fillText('PYTHOS ORACLE v2.1.0  //  READY', 28, 39);
 
   // Plotted sine / damped harmonic curve
   ctx.strokeStyle = '#38bdf8';
@@ -252,50 +252,60 @@ export default function PythosLabInterior({
     return arr;
   }, []);
 
-  // Smooth interior camera glides toward active station
+  // Smooth interior camera glides toward active station (rAF guard ensures controls mount on deep links)
   useEffect(() => {
-    const controls = controlsRef.current;
-    if (!controls) return;
-    tweenRef.current?.kill();
+    let rafId = 0;
 
-    // Wide default landing view showing Pythos, Terminal, Equation Board, and Orrery together
-    const targetPos = new THREE.Vector3(0, 1.35, -0.8);
-    const camPos = new THREE.Vector3(0.5, 2.35, 5.2);
+    const startGlide = () => {
+      const controls = controlsRef.current;
+      if (!controls) {
+        rafId = window.requestAnimationFrame(startGlide);
+        return;
+      }
+      tweenRef.current?.kill();
 
-    if (activeObjectId) {
-      const obj = objects.find((o) => o.id === activeObjectId);
-      if (obj) {
-        targetPos.set(obj.position[0], Math.max(obj.position[1], 1.15), obj.position[2]);
-        camPos.set(
-          obj.position[0] + obj.cameraOffset[0],
-          Math.max(obj.position[1] + obj.cameraOffset[1], 1.55),
-          obj.position[2] + obj.cameraOffset[2]
-        );
-        // Clamp camera safely inside the geodesic dome walls
-        const horizLen = Math.hypot(camPos.x, camPos.z);
-        if (horizLen > 5.05) {
-          camPos.x = (camPos.x / horizLen) * 5.05;
-          camPos.z = (camPos.z / horizLen) * 5.05;
+      // Wide default landing view showing Pythos, Terminal, Equation Board, and Orrery together
+      const targetPos = new THREE.Vector3(0, 1.35, -0.8);
+      const camPos = new THREE.Vector3(0.5, 2.35, 5.2);
+
+      if (activeObjectId) {
+        const obj = objects.find((o) => o.id === activeObjectId);
+        if (obj) {
+          targetPos.set(obj.position[0], Math.max(obj.position[1], 1.15), obj.position[2]);
+          camPos.set(
+            obj.position[0] + obj.cameraOffset[0],
+            Math.max(obj.position[1] + obj.cameraOffset[1], 1.55),
+            obj.position[2] + obj.cameraOffset[2]
+          );
+          // Clamp camera safely inside the geodesic dome walls
+          const horizLen = Math.hypot(camPos.x, camPos.z);
+          if (horizLen > 5.05) {
+            camPos.x = (camPos.x / horizLen) * 5.05;
+            camPos.z = (camPos.z / horizLen) * 5.05;
+          }
         }
       }
-    }
 
-    const startCam = camera.position.clone();
-    const startTarget = controls.target.clone();
-    const proxy = { p: 0 };
+      const startCam = camera.position.clone();
+      const startTarget = controls.target.clone();
+      const proxy = { p: 0 };
 
-    tweenRef.current = gsap.to(proxy, {
-      p: 1,
-      duration: reducedMotion ? 0.01 : 0.85,
-      ease: 'power3.inOut',
-      onUpdate: () => {
-        camera.position.lerpVectors(startCam, camPos, proxy.p);
-        controls.target.lerpVectors(startTarget, targetPos, proxy.p);
-        controls.update();
-      }
-    });
+      tweenRef.current = gsap.to(proxy, {
+        p: 1,
+        duration: reducedMotion ? 0.01 : 0.85,
+        ease: 'power3.inOut',
+        onUpdate: () => {
+          camera.position.lerpVectors(startCam, camPos, proxy.p);
+          controls.target.lerpVectors(startTarget, targetPos, proxy.p);
+          controls.update();
+        }
+      });
+    };
+
+    startGlide();
 
     return () => {
+      window.cancelAnimationFrame(rafId);
       tweenRef.current?.kill();
     };
   }, [activeObjectId, camera, objects, reducedMotion]);

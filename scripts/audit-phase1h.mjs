@@ -67,8 +67,8 @@ const sitemapXml = fs.readFileSync(SITEMAP_PATH, 'utf8');
 const locs = [...sitemapXml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1].trim());
 const uniqueLocs = new Set(locs);
 
-if (locs.length !== 51 || uniqueLocs.size !== 51) {
-  errors.push(`[sitemap] Expected 51 unique <loc> entries, found ${locs.length} (${uniqueLocs.size} unique)`);
+if (locs.length !== 55 || uniqueLocs.size !== 55) {
+  errors.push(`[sitemap] Expected 55 unique <loc> entries, found ${locs.length} (${uniqueLocs.size} unique)`);
 }
 
 const validPathKeys = new Set();

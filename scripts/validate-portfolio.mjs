@@ -502,8 +502,8 @@ const sitemapPath = path.join(ROOT_DIR, 'public', 'sitemap.xml');
 if (fs.existsSync(sitemapPath)) {
   const sm = fs.readFileSync(sitemapPath, 'utf8');
   const locCount = (sm.match(/<loc>/g) ?? []).length;
-  if (locCount !== 51) {
-    errors.push(`[sitemap-count] Expected 51 canonical URLs in public/sitemap.xml, found ${locCount}`);
+  if (locCount !== 55) {
+    errors.push(`[sitemap-count] Expected 55 canonical URLs in public/sitemap.xml, found ${locCount}`);
   }
   for (const pat of FORBIDDEN_LEAK_PATTERNS) {
     if (pat.regex.test(sm)) {

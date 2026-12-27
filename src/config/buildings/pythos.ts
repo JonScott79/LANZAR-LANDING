@@ -62,15 +62,16 @@ export const PYTHOS_BUILDING: BuildingConfig = {
         accentColor: '#14b8a6',
         subtitle: 'MATHEMATICS & PHYSICS ORACLE',
         description:
-          'Pythos is your guide through algebra, calculus, and physics — built to explain the why behind every step.',
+          'Pythos is your guide through algebra, calculus, and physics — built to explain the why behind every step without paywalls or shortcuts.',
         highlights: [
           'Step-by-step guided tutoring',
-          '10 languages supported',
+          'Multilingual chat & voice input (10 locales; English UI)',
           'Built with zero paywalls'
         ],
         dialogues: [
           'Welcome to my laboratory. Have something interesting for me to calculate?',
-          'Every equation tells a story about how the universe moves. Try the Main Terminal to launch a live session!',
+          'Every equation tells a story about how the universe moves. Try the Main Terminal to inspect Study Hub, or click the Equation Board to see how I check my work.',
+          'Prefer to see forces and waves in motion? Step over to the brass orrery — the Physics Lab links to 17 live interactive Sim Lab models.',
           'We built Pythos on a strict $0 AI spend guardrail so students anywhere can learn math and physics with zero paywalls or ads.'
         ],
         cta: {
@@ -86,18 +87,17 @@ export const PYTHOS_BUILDING: BuildingConfig = {
         position: [0, 0, -2.55],
         cameraOffset: [0.65, 1.85, 4.75],
         accentColor: '#38bdf8',
-        subtitle: 'ORACLE v2.1 // LIVE GATEWAY',
+        subtitle: 'PYTHOS v2.1.0 // LIVE GATEWAY',
         description:
-          'Access the live Pythos web application directly from the observatory console. Check your work, plot equations, or explore the Sim Lab.',
+          'Step into the live Pythos v2.1.0 platform and Study Hub — built for algebra, calculus, and physics students seeking guided help with Worksheet Mode, SymPy CAS-verified drills, and an Adaptive Mastery Map.',
         highlights: [
-          'Instant equation palette & formatting',
-          'Check Work step verification',
-          'Direct link to pythos.lanzar.me'
+          'Study Hub: Worksheet Mode & Adaptive Mastery Map',
+          'SymPy CAS-Verified Drills (8 topics · 3 tiers)',
+          'Multilingual chat & voice input (10 locales; English UI)'
         ],
         cta: {
-          label: 'Launch Pythos App',
-          href: 'https://pythos.lanzar.me',
-          external: true
+          label: 'Open Terminal & Study Hub',
+          action: 'open-pythos-terminal'
         }
       },
       {
@@ -108,18 +108,17 @@ export const PYTHOS_BUILDING: BuildingConfig = {
         position: [-2.85, 1.35, -1.55],
         cameraOffset: [2.65, 0.35, 2.35],
         accentColor: '#f5c444',
-        subtitle: 'SYMBOLIC & ANALYTIC BOARD',
+        subtitle: 'SYMBOLIC & CAS VERIFICATION BOARD',
         description:
-          'From Euler’s identity to Maxwell’s equations, Pythos breaks down symbolic math and calculus into digestible, intuitive steps.',
+          'Inspect how Pythos pairs conversational tutoring with SymPy CAS and Math.js — checking multi-step derivations pairwise, tracking domain restrictions, and rendering accessible KaTeX and MathML.',
         highlights: [
-          'Algebra, trigonometry & calculus',
-          'Interactive equation input',
-          'Mistake diagnosis without shaming'
+          'SymPy CAS worker pool & Math.js verification',
+          'Conditional symbolic equivalence & domain checks',
+          '3-state delivery gate & pre-send formatting guard'
         ],
         cta: {
-          label: 'Launch Pythos App',
-          href: 'https://pythos.lanzar.me',
-          external: true
+          label: 'Inspect Equations & CAS',
+          action: 'open-pythos-equations'
         }
       },
       {
@@ -130,18 +129,17 @@ export const PYTHOS_BUILDING: BuildingConfig = {
         position: [2.7, 0, -1.25],
         cameraOffset: [-2.1, 1.65, 2.75],
         accentColor: '#f46b45',
-        subtitle: 'ORRERY & REFRACTOR STATION',
+        subtitle: 'ORRERY & 17-MODEL SIM LAB',
         description:
-          'Visual mechanics, orbital dynamics, and live simulations help learners see forces, waves, and motion instead of memorizing formulas.',
+          'Move beyond symbolic equations into live visual exploration. The Sim Lab hosts 17 interactive STEM simulations — 10 physics & mechanics, 1 thermodynamics, and 6 math & geometry — connected directly to the tutor.',
         highlights: [
-          'Interactive Physics Sim Lab',
-          'Orbital & classical mechanics',
-          'Clear visual intuition'
+          '10 Physics & Mechanics simulations',
+          '1 Thermodynamics (Ideal Gas Law) model',
+          '6 Math & Geometry interactive instruments'
         ],
         cta: {
-          label: 'Launch Pythos App',
-          href: 'https://pythos.lanzar.me',
-          external: true
+          label: 'Explore Physics Sim Lab',
+          action: 'open-pythos-physics'
         }
       },
       {
@@ -152,18 +150,17 @@ export const PYTHOS_BUILDING: BuildingConfig = {
         position: [2.05, 0, 1.65],
         cameraOffset: [-1.75, 1.85, 2.45],
         accentColor: '#f5c444',
-        subtitle: 'MISSION NOTES // $0 GUARDRAIL',
+        subtitle: 'MISSION NOTES // EDUCATION & $0 GUARDRAIL',
         description:
-          'Pythos was engineered by LANZAR to prove rigorous STEM education can be fast, reliable, and free for everyone — without subscription walls.',
+          'Discover why Pythos stays free for students via its $0 AI spend guardrail, explore institution-funded Pythos for Education classrooms, and read Field Note 007 — "Free Is Harder Than It Sounds."',
         highlights: [
-          'Proven $0 AI spend architecture',
-          'Independent Study Hub',
-          'Continuous public improvement'
+          'Pythos for Education classrooms (students never pay)',
+          'Server-enforced student privacy wall',
+          'Field Note 007: Free Is Harder Than It Sounds'
         ],
         cta: {
-          label: 'Launch Pythos App',
-          href: 'https://pythos.lanzar.me',
-          external: true
+          label: 'Open Research & Education',
+          action: 'open-pythos-research'
         }
       },
       {
@@ -181,6 +178,7 @@ export const PYTHOS_BUILDING: BuildingConfig = {
           'Returns to PYTHOS exterior view',
           'Full planetary view always one click away'
         ],
+        hideFromDock: true,
         cta: {
           label: 'Exit to Exterior',
           action: 'exit-interior'

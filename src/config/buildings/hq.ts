@@ -143,7 +143,7 @@ export const HQ_BUILDING: BuildingConfig = {
         shortLabel: 'Mina',
         category: 'character',
         position: [-1.65, 0, 0.7],
-        cameraOffset: [1.65, 1.65, 2.35],
+        cameraOffset: [-0.2, 1.58, 2.05],
         accentColor: '#f46b45',
         subtitle: 'LANZAR AMBASSADOR // COMING SOON',
         description:

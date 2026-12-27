@@ -136,6 +136,28 @@ export function InteriorInformationPanel({
             Open Terms of Service →
           </button>
         )}
+        {(action === 'open-pythos-terminal' ||
+          action === 'open-pythos-equations' ||
+          action === 'open-pythos-physics') && (
+          <a
+            className="telemetry-cta is-secondary"
+            href="https://pythos.lanzar.me"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Launch Pythos App ↗
+          </a>
+        )}
+        {action === 'open-pythos-research' && (
+          <a
+            className="telemetry-cta is-secondary"
+            href="https://pythos.lanzar.me/education/"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Pythos for Education ↗
+          </a>
+        )}
         {(action === 'open-web-brief' || action === 'open-web-meet-jon') && (
           <button
             type="button"

@@ -29,6 +29,7 @@ import { WorldNavigation } from '../components/world/WorldNavigation';
 import { AccessibleWorldDirectory } from '../components/world/AccessibleWorldDirectory';
 import { InWorldReader } from '../components/world/InWorldReader';
 import { HqReaderModal } from '../components/world/HqReaderModal';
+import { PythosReaderModal } from '../components/world/PythosReaderModal';
 import { WebStudioReaderModal } from '../components/world/WebStudioReaderModal';
 import { LanzarIdReaderModal } from '../components/world/LanzarIdReaderModal';
 import { FacilityReaderModal } from '../components/world/FacilityReaderModal';
@@ -279,6 +280,7 @@ export function HomePage() {
     if (
       routeMatch.retiredProduct ||
       routeMatch.hqReader ||
+      routeMatch.pythosReader ||
       routeMatch.webStudioReader ||
       routeMatch.lanzarIdReader ||
       routeMatch.facilityReader
@@ -398,6 +400,18 @@ export function HomePage() {
         case 'open-hq-terms':
           navigate('/terms');
           break;
+        case 'open-pythos-terminal':
+          navigate('/pythos/terminal');
+          break;
+        case 'open-pythos-equations':
+          navigate('/pythos/equations');
+          break;
+        case 'open-pythos-physics':
+          navigate('/pythos/physics-lab');
+          break;
+        case 'open-pythos-research':
+          navigate('/pythos/research');
+          break;
         case 'open-web-capabilities':
           navigate('/services');
           break;
@@ -485,6 +499,7 @@ export function HomePage() {
   );
 
   const handleCloseHqReader = useCallback(() => navigate('/hq'), [navigate]);
+  const handleClosePythosReader = useCallback(() => navigate('/pythos'), [navigate]);
   const handleCloseWebStudioReader = useCallback(() => navigate('/web'), [navigate]);
   const handleCloseLanzarIdReader = useCallback(() => navigate('/id'), [navigate]);
   const handleCloseFacilityReader = useCallback(() => {
@@ -510,6 +525,7 @@ export function HomePage() {
         directoryOpen ||
         briefBuildingId ||
         routeMatch.hqReader ||
+        routeMatch.pythosReader ||
         routeMatch.webStudioReader ||
         routeMatch.lanzarIdReader ||
         routeMatch.facilityReader
@@ -528,6 +544,7 @@ export function HomePage() {
     briefBuildingId,
     directoryOpen,
     routeMatch.hqReader,
+    routeMatch.pythosReader,
     routeMatch.webStudioReader,
     routeMatch.lanzarIdReader,
     routeMatch.facilityReader,
@@ -554,6 +571,7 @@ export function HomePage() {
 
   const hasReaderH1 = Boolean(
     routeMatch.hqReader ||
+      routeMatch.pythosReader ||
       routeMatch.webStudioReader ||
       routeMatch.lanzarIdReader ||
       routeMatch.facilityReader ||
@@ -697,6 +715,13 @@ export function HomePage() {
       <HqReaderModal
         reader={routeMatch.hqReader}
         onClose={handleCloseHqReader}
+        onNavigate={handleReaderNavigate}
+      />
+
+      {/* PYTHOS Observatory In-World Console Reader (Terminal, Equations, Physics Lab, Research) */}
+      <PythosReaderModal
+        reader={routeMatch.pythosReader}
+        onClose={handleClosePythosReader}
         onNavigate={handleReaderNavigate}
       />
 

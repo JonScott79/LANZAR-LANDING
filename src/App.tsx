@@ -32,6 +32,10 @@ export function App() {
       <Routes>
         <Route path="/" element={<HomePage />} />
         <Route path="/pythos" element={<HomePage />} />
+        <Route path="/pythos/terminal" element={<HomePage />} />
+        <Route path="/pythos/equations" element={<HomePage />} />
+        <Route path="/pythos/physics-lab" element={<HomePage />} />
+        <Route path="/pythos/research" element={<HomePage />} />
         <Route path="/hq" element={<HomePage />} />
         <Route path="/about" element={<Navigate to="/about/" replace />} />
         <Route path="/about/" element={<HomePage />} />

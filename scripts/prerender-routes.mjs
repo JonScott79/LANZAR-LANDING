@@ -27,6 +27,7 @@ const PRIVATE_REGISTRY_PATH = path.join(ROOT_DIR, 'src', 'config', 'products', '
 const STORY_PATH = path.join(ROOT_DIR, 'src', 'data', 'hqStoryChapters.json');
 const NOTES_PATH = path.join(ROOT_DIR, 'src', 'data', 'hqFieldNotes.json');
 const POLICIES_PATH = path.join(ROOT_DIR, 'src', 'data', 'hqPolicies.json');
+const PYTHOS_PATH = path.join(ROOT_DIR, 'src', 'data', 'pythosData.json');
 const WEB_STUDIO_PATH = path.join(ROOT_DIR, 'src', 'data', 'webStudioData.json');
 const LANZAR_ID_PATH = path.join(ROOT_DIR, 'src', 'data', 'lanzarIdData.json');
 const PHASE1G_PATH = path.join(ROOT_DIR, 'src', 'data', 'phase1gFacilitiesData.json');
@@ -399,6 +400,7 @@ const products = [...publicProducts, ...privateProducts];
 const storyChapters = JSON.parse(fs.readFileSync(STORY_PATH, 'utf8'));
 const fieldNotes = JSON.parse(fs.readFileSync(NOTES_PATH, 'utf8'));
 const policies = JSON.parse(fs.readFileSync(POLICIES_PATH, 'utf8'));
+const pythosData = JSON.parse(fs.readFileSync(PYTHOS_PATH, 'utf8'));
 const webStudio = JSON.parse(fs.readFileSync(WEB_STUDIO_PATH, 'utf8'));
 const lanzarId = JSON.parse(fs.readFileSync(LANZAR_ID_PATH, 'utf8'));
 const phase1g = JSON.parse(fs.readFileSync(PHASE1G_PATH, 'utf8'));
@@ -661,6 +663,146 @@ ${sectionsHtml}
       )
     )
   );
+}
+
+// 3F-B. Phase 1J-B — PYTHOS Observatory Routes (/pythos enriched + /pythos/terminal, /pythos/equations, /pythos/physics-lab, /pythos/research)
+{
+  const pythosNavHtml = [
+    '<a href="/pythos/">Observatory Deck</a>',
+    '<a href="/pythos/terminal/">Main Terminal &amp; Study Hub</a>',
+    '<a href="/pythos/equations/">Equations &amp; CAS</a>',
+    '<a href="/pythos/physics-lab/">Physics Sim Lab</a>',
+    '<a href="/pythos/research/">Research &amp; Education</a>'
+  ].join(' · ');
+
+  const pySeo = {
+    title: 'PYTHOS Observatory | Mathematics & Physics Engine — LANZAR',
+    description:
+      'Enter the PYTHOS Observatory inside LANZAR\'s Atomic Age world to explore mathematics and physics intelligence and launch pythos.lanzar.me.',
+    canonicalUrl: 'https://lanzar.me/pythos/',
+    indexable: true,
+    jsonLdType: 'SoftwareApplication',
+    productName: 'PYTHOS'
+  };
+  writeOutHtml(
+    path.join('pythos', 'index.html'),
+    renderRouteHtml(
+      template,
+      pySeo,
+      `<main class="prerendered-shell" data-prerendered="true">
+<h1>PYTHOS Observatory — Mathematics &amp; Physics Intelligence (${escapeHtml(pythosData.version)})</h1>
+<p>${escapeHtml(pythosData.terminal.lead)}</p>
+<nav aria-label="LANZAR Ecosystem">${navHtml}</nav>
+<nav aria-label="PYTHOS Observatory Sections">${pythosNavHtml}</nav>
+<p><a href="${escapeHtml(pythosData.appUrl)}">Launch Pythos App</a> · <a href="${escapeHtml(pythosData.educationUrl)}">Pythos for Education</a></p>
+</main>`
+    )
+  );
+
+  // /pythos/terminal
+  {
+    const d = pythosData.terminal;
+    const seo = {
+      title: d.seoTitle,
+      description: d.seoDescription,
+      canonicalUrl: d.canonicalUrl,
+      indexable: true,
+      jsonLdType: 'SoftwareApplication',
+      productName: 'Pythos Main Terminal & Study Hub'
+    };
+    const body = `<main class="prerendered-shell" data-prerendered="true">
+<h1>${escapeHtml(d.heading)}</h1>
+<p>${escapeHtml(d.lead)}</p>
+<nav aria-label="LANZAR Ecosystem">${navHtml}</nav>
+<nav aria-label="PYTHOS Observatory Sections">${pythosNavHtml}</nav>
+<h2>Study Hub</h2>
+${d.studyHub.map((s) => `<article><h3>${escapeHtml(s.title)}</h3><p>${escapeHtml(s.detail)}</p></article>`).join('\n')}
+<h2>SymPy CAS-Verified Drill Topics</h2>
+<ul>${d.drillTopics.map((t) => `<li>${escapeHtml(t)}</li>`).join('\n')}</ul>
+<h2>How to Start</h2>
+${d.howToStart.map((s) => `<article><h3>${escapeHtml(s.title)}</h3><p>${escapeHtml(s.detail)}</p></article>`).join('\n')}
+<p><a href="${escapeHtml(pythosData.appUrl)}">Launch Pythos App</a></p>
+</main>`;
+    emittedFiles.push(
+      writeOutHtml(path.join('pythos', 'terminal', 'index.html'), renderRouteHtml(template, seo, body))
+    );
+  }
+
+  // /pythos/equations
+  {
+    const d = pythosData.equations;
+    const seo = {
+      title: d.seoTitle,
+      description: d.seoDescription,
+      canonicalUrl: d.canonicalUrl,
+      indexable: true,
+      jsonLdType: 'SoftwareApplication',
+      productName: 'Pythos Equations & SymPy CAS'
+    };
+    const body = `<main class="prerendered-shell" data-prerendered="true">
+<h1>${escapeHtml(d.heading)}</h1>
+<p>${escapeHtml(d.lead)}</p>
+<nav aria-label="LANZAR Ecosystem">${navHtml}</nav>
+<nav aria-label="PYTHOS Observatory Sections">${pythosNavHtml}</nav>
+${d.capabilities.map((c) => `<article><h2>${escapeHtml(c.title)}</h2><p>${escapeHtml(c.detail)}</p></article>`).join('\n')}
+<h2>Subjects, Rendering &amp; Instruments</h2>
+<ul>${d.tools.map((t) => `<li>${escapeHtml(t)}</li>`).join('\n')}</ul>
+<p><a href="${escapeHtml(pythosData.appUrl)}">Solve in Pythos App</a></p>
+</main>`;
+    emittedFiles.push(
+      writeOutHtml(path.join('pythos', 'equations', 'index.html'), renderRouteHtml(template, seo, body))
+    );
+  }
+
+  // /pythos/physics-lab
+  {
+    const d = pythosData.physicsLab;
+    const seo = {
+      title: d.seoTitle,
+      description: d.seoDescription,
+      canonicalUrl: d.canonicalUrl,
+      indexable: true,
+      jsonLdType: 'SoftwareApplication',
+      productName: 'Pythos Physics Lab & Sim Lab'
+    };
+    const body = `<main class="prerendered-shell" data-prerendered="true">
+<h1>${escapeHtml(d.heading)}</h1>
+<p>${escapeHtml(d.lead)}</p>
+<p>${escapeHtml(d.distinctionNote)}</p>
+<nav aria-label="LANZAR Ecosystem">${navHtml}</nav>
+<nav aria-label="PYTHOS Observatory Sections">${pythosNavHtml}</nav>
+${d.categories.map((cat) => `<section><h2>${escapeHtml(cat.heading)}</h2><ul>${cat.models.map((m) => `<li><strong>${escapeHtml(m.title)}</strong> (${escapeHtml(m.badge)}) — ${escapeHtml(m.formula)}</li>`).join('\n')}</ul></section>`).join('\n')}
+<p><a href="${escapeHtml(pythosData.appUrl)}">Open Sim Lab in Pythos</a></p>
+</main>`;
+    emittedFiles.push(
+      writeOutHtml(path.join('pythos', 'physics-lab', 'index.html'), renderRouteHtml(template, seo, body))
+    );
+  }
+
+  // /pythos/research
+  {
+    const d = pythosData.research;
+    const seo = {
+      title: d.seoTitle,
+      description: d.seoDescription,
+      canonicalUrl: d.canonicalUrl,
+      indexable: true,
+      jsonLdType: 'WebPage',
+      productName: 'Pythos Research & Education'
+    };
+    const body = `<main class="prerendered-shell" data-prerendered="true">
+<h1>${escapeHtml(d.heading)}</h1>
+<p>${escapeHtml(d.lead)}</p>
+<nav aria-label="LANZAR Ecosystem">${navHtml}</nav>
+<nav aria-label="PYTHOS Observatory Sections">${pythosNavHtml}</nav>
+${d.missionPillars.map((p) => `<article><h2>${escapeHtml(p.title)}</h2><p>${escapeHtml(p.detail)}</p></article>`).join('\n')}
+<p>${escapeHtml(d.educationPricingSummary)}</p>
+<p><a href="${escapeHtml(pythosData.educationUrl)}">Visit Pythos for Education</a> · <a href="/blog/free-is-harder-than-it-sounds/">Read Field Note 007 — ${escapeHtml(d.fieldNote.title)}</a></p>
+</main>`;
+    emittedFiles.push(
+      writeOutHtml(path.join('pythos', 'research', 'index.html'), renderRouteHtml(template, seo, body))
+    );
+  }
 }
 
 // 3G. Phase 1E — Web Studio Routes (/web enriched + /services, /web/portfolio, /web/pricing, /web/brief, /web/meet-jon, /web/consultation)

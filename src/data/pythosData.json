@@ -1,0 +1,178 @@
+{
+  "version": "v2.1.0",
+  "appUrl": "https://pythos.lanzar.me",
+  "educationUrl": "https://pythos.lanzar.me/education/",
+  "fieldNoteRoute": "/blog/free-is-harder-than-it-sounds",
+  "terminal": {
+    "route": "/pythos/terminal",
+    "canonicalUrl": "https://lanzar.me/pythos/terminal/",
+    "seoTitle": "Pythos Main Terminal & Study Hub | PYTHOS Observatory — LANZAR",
+    "seoDescription": "Explore Pythos v2.1.0 — free AI mathematics and physics tutor with Study Hub (Worksheet Mode, SymPy CAS-Verified Drills, and Adaptive Mastery Map).",
+    "heading": "Main Terminal & Study Hub",
+    "lead": "Pythos v2.1.0 is LANZAR's free AI mathematics and physics tutor — built for students from algebra and trigonometry through calculus and classical physics, with zero paywalls and zero ads.",
+    "howToStart": [
+      {
+        "title": "Ask, Type, or Snap a Photo",
+        "detail": "Enter problems in plain text, use the built-in equation palette, dictate by voice, or attach a homework photo for step-by-step Socratic guidance."
+      },
+      {
+        "title": "Tutor Mode & Check Work",
+        "detail": "Choose progressive hints when you want guidance without spoilers, or submit multi-step work to check where an answer holds or diverges."
+      },
+      {
+        "title": "Multilingual Chat & Voice (10 Locales)",
+        "detail": "Quick-select chips configure chat placeholder and voice dictation across 10 locales (en, es, fr, de, ja, zh, ko, it, hi, pt), while the tutor detects and replies in your language. Interface chrome remains in English."
+      }
+    ],
+    "studyHub": [
+      {
+        "title": "Worksheet Mode",
+        "badge": "STUDY HUB",
+        "accent": "#38bdf8",
+        "detail": "Paste numbered homework sheets (1., 2., 3. or one problem per line), parse items into a checklist, audit answers with SymPy CAS, and copy a verified Markdown summary."
+      },
+      {
+        "title": "SymPy CAS-Verified Drills",
+        "badge": "8 TOPICS · 3 TIERS",
+        "accent": "#14b8a6",
+        "detail": "Practice across Easier, Medium, and Harder difficulties — or Auto-Target Weakest Skill — with answers checked directly by the SymPy computer algebra system."
+      },
+      {
+        "title": "Adaptive Mastery Map",
+        "badge": "PER-DOMAIN",
+        "accent": "#f5c444",
+        "detail": "Evidence-based mastery tracking isolated per mathematical domain, progressing from Novice to Developing, Competent, and Mastery."
+      }
+    ],
+    "drillTopics": [
+      "Rational Equations & Domain Traps",
+      "Radical Equations & Extraneous Roots",
+      "Quadratic Factoring & Roots",
+      "Linear Isolation & Sign Discipline",
+      "Calculus Derivatives",
+      "Definite Integrals",
+      "Rational Inequalities",
+      "Trig Exact Equations [0, 2π)"
+    ]
+  },
+  "equations": {
+    "route": "/pythos/equations",
+    "canonicalUrl": "https://lanzar.me/pythos/equations/",
+    "seoTitle": "Equations & SymPy CAS Verification | PYTHOS Observatory — LANZAR",
+    "seoDescription": "Inspect how Pythos verifies algebra, calculus, and trigonometry using SymPy CAS, Math.js, conditional symbolic equivalence, and a 3-state delivery gate.",
+    "heading": "Equations & Symbolic Verification",
+    "lead": "Standard language models often guess calculations. Pythos pairs conversational tutoring with deterministic computer algebra engines so derivations are checked mathematically before reaching the student.",
+    "capabilities": [
+      {
+        "title": "SymPy CAS & Math.js Verification",
+        "badge": "DETERMINISTIC",
+        "accent": "#f5c444",
+        "detail": "A persistent Python SymPy worker pool works alongside Math.js (plus an offline client fallback evaluator for graphing) to check symbolic simplifications, derivatives, integrals, and algebraic equations."
+      },
+      {
+        "title": "Conditional Symbolic Equivalence",
+        "badge": "DOMAIN-AWARE",
+        "accent": "#14b8a6",
+        "detail": "Multi-step derivations (A = B = C) are checked pairwise across adjacent steps while tracking denominator restrictions, removable singularities, and extraneous roots from even powers or radicals."
+      },
+      {
+        "title": "3-State Delivery Gate",
+        "badge": "HONEST BADGES",
+        "accent": "#38bdf8",
+        "detail": "Responses distinguish clearly between VERIFIED, PARTIALLY_VERIFIED, and WITHHELD outcomes so ungrounded intermediate steps are not presented as certified proofs."
+      },
+      {
+        "title": "Equation Palette & Pre-Send Guard",
+        "badge": "INPUT UX",
+        "accent": "#f46b45",
+        "detail": "Built-in formatting guard catches unbalanced brackets, trapped superscript operators, trig power mismatches, and incomplete LaTeX blocks before submission — with reversible Fix Formatting."
+      }
+    ],
+    "tools": [
+      "Algebra, Quadratics, Polynomials & Matrices",
+      "Limits, Derivatives, Integrals & Series",
+      "Trigonometry & Exact Equations",
+      "2D Function Grapher & Offline Fallback Evaluator",
+      "Unit Converter & Matrix Calculator",
+      "KaTeX + MathML (WCAG 2.2 Level AA)"
+    ]
+  },
+  "physicsLab": {
+    "route": "/pythos/physics-lab",
+    "canonicalUrl": "https://lanzar.me/pythos/physics-lab/",
+    "seoTitle": "Physics Lab & 17 Sim Lab Models | PYTHOS Observatory — LANZAR",
+    "seoDescription": "Explore Pythos's interactive Sim Lab featuring 17 live STEM models: 10 physics & mechanics, 1 thermodynamics, and 6 mathematics & geometry simulations.",
+    "heading": "Physics Lab & Interactive Sim Lab",
+    "lead": "Solving an equation gives you a number; adjusting a live simulation shows you why the system behaves that way. Pythos separates symbolic problem solving from its 17 interactive Sim Lab instruments — and connects each simulation directly back to the tutor.",
+    "distinctionNote": "When you open any Sim Lab model, you can manipulate physical parameters in real time and launch a guided tutor conversation anchored to the exact experiment on your screen.",
+    "categories": [
+      {
+        "id": "physics",
+        "heading": "Physics & Mechanics (10 Live Models)",
+        "accent": "#f46b45",
+        "models": [
+          { "title": "Classical Projectile Motion", "badge": "Kinematics", "formula": "v₀, θ, g → y(x)" },
+          { "title": "Newton's Second Law & Incline", "badge": "Dynamics", "formula": "F_net = m · a" },
+          { "title": "Hooke's Law & Oscillations", "badge": "Elasticity", "formula": "F = -kx, U = ½kx²" },
+          { "title": "Simple Harmonic Pendulum", "badge": "Periodic Motion", "formula": "T ≈ 2π√(L/g)" },
+          { "title": "Conservation of Energy", "badge": "Energy", "formula": "PE + KE = E_total" },
+          { "title": "Momentum & 1D Collisions", "badge": "Collisions", "formula": "m₁v₁ + m₂v₂ = p_total" },
+          { "title": "Wave Mechanics & Propagation", "badge": "Waves", "formula": "v = f · λ" },
+          { "title": "Snell's Law & Refraction", "badge": "Optics", "formula": "n₁·sin(θ₁) = n₂·sin(θ₂)" },
+          { "title": "Archimedes' Buoyancy & Upthrust", "badge": "Fluids", "formula": "F_b = ρ · V_sub · g" },
+          { "title": "Ohm's Law & DC Circuits", "badge": "Electricity", "formula": "V = I · R, P = V · I" }
+        ]
+      },
+      {
+        "id": "chemistry",
+        "heading": "Chemistry & Thermodynamics (1 Live Model)",
+        "accent": "#14b8a6",
+        "models": [
+          { "title": "Ideal Gas Law & Piston", "badge": "Thermodynamics", "formula": "PV = nRT" }
+        ]
+      },
+      {
+        "id": "math",
+        "heading": "Mathematics & Geometry (6 Live Models)",
+        "accent": "#38bdf8",
+        "models": [
+          { "title": "Pythagorean Right Triangle", "badge": "Geometry", "formula": "a² + b² = c²" },
+          { "title": "Circle & Sector Dynamics", "badge": "Geometry", "formula": "A = πr², s = rθ" },
+          { "title": "Pythagorean Unit Circle", "badge": "Trigonometry", "formula": "sin²θ + cos²θ = 1" },
+          { "title": "Differential Calculus & Tangents", "badge": "Calculus", "formula": "f'(x) = lim(Δy/Δx)" },
+          { "title": "Gaussian Normal Distribution", "badge": "Statistics", "formula": "Z = (X - μ) / σ" },
+          { "title": "Exponential Dynamics", "badge": "Algebra", "formula": "P(t) = P₀(1 + r)^t" }
+        ]
+      }
+    ]
+  },
+  "research": {
+    "route": "/pythos/research",
+    "canonicalUrl": "https://lanzar.me/pythos/research/",
+    "seoTitle": "Research, Mission & Pythos for Education | PYTHOS Observatory — LANZAR",
+    "seoDescription": "Learn why Pythos stays free for students via its $0 AI spending guardrail, read Field Note 007, and explore institution-funded Pythos for Education classrooms.",
+    "heading": "Mission, Research & Education",
+    "lead": "Pythos started with a straightforward goal: a student stuck on math or physics should be able to get trustworthy, step-by-step help without hitting a paywall or another family subscription.",
+    "missionPillars": [
+      {
+        "title": "Free for Students — Zero Paywalls",
+        "badge": "$0 GUARDRAIL",
+        "accent": "#f5c444",
+        "detail": "Ordinary Pythos tutoring, Study Hub, Worksheet Mode, CAS-Verified Drills, and personal Mastery Map run in a free-only mode with a strict $0 AI spending guardrail — stopping rather than quietly charging or locking students out."
+      },
+      {
+        "title": "Pythos for Education",
+        "badge": "CLASSROOMS",
+        "accent": "#14b8a6",
+        "detail": "Institution-funded, SymPy-verified math classrooms integrated directly inside Study Hub (My Classes & Teacher Hub) from elementary through graduate education. A server-enforced privacy wall separates classroom records from students' private chats, memory, and personal mastery."
+      }
+    ],
+    "educationPricingSummary": "Institutional billing is progressive and graduated per active classroom ($15/mo for 1–10, $13 for 11–25, $11 for 26–50, $9.50 for 51–100, and $8 for 101+). Unused authorized capacity and archived classrooms are not billed — and students never pay.",
+    "fieldNote": {
+      "kicker": "FIELD NOTES · TRANSMISSION 007",
+      "title": "Free Is Harder Than It Sounds",
+      "description": "Inside the engineering tradeoffs of keeping Pythos free for students, designing a $0 AI spending guardrail, combining deterministic math tools with AI, and planning sustainable education support.",
+      "route": "/blog/free-is-harder-than-it-sounds"
+    }
+  }
+}

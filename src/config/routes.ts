@@ -23,6 +23,8 @@ import { getStoryChapterBySlug } from '../data/hqStoryChapters';
 import { getFieldNoteBySlug } from '../data/hqFieldNotes';
 import { HQ_POLICIES } from '../data/hqPolicies';
 import type { HqReaderState } from '../components/world/HqReaderModal';
+import type { PythosReaderState } from '../components/world/PythosReaderModal';
+import { PYTHOS_DATA } from '../data/pythosData';
 import type { WebStudioReaderState } from '../components/world/WebStudioReaderModal';
 import { WEB_STUDIO_DATA } from '../data/webStudioData';
 import type { LanzarIdReaderState } from '../components/world/LanzarIdReaderModal';
@@ -55,6 +57,7 @@ export interface WorldRouteMatch {
   buildingId: string | null;
   initialStationId?: string | null;
   hqReader: HqReaderState | null;
+  pythosReader: PythosReaderState | null;
   webStudioReader: WebStudioReaderState | null;
   lanzarIdReader: LanzarIdReaderState | null;
   facilityReader: FacilityReaderState | null;
@@ -101,6 +104,7 @@ export function resolveWorldRoute(pathname: string, search: string = ''): WorldR
         level: 'exterior',
         buildingId: focusId,
         hqReader: null,
+      pythosReader: null,
         webStudioReader: null,
         lanzarIdReader: null,
         facilityReader: null,
@@ -114,12 +118,117 @@ export function resolveWorldRoute(pathname: string, search: string = ''): WorldR
       level: 'world',
       buildingId: null,
       hqReader: null,
+      pythosReader: null,
       webStudioReader: null,
       lanzarIdReader: null,
         facilityReader: null,
       product: null,
       retiredProduct: null,
       seo: WORLD_HOME_SEO
+    };
+  }
+
+  // =====================================
+  // Phase 1J-B — PYTHOS Observatory Routes
+  // =====================================
+
+  if (normalized === '/pythos/terminal') {
+    const d = PYTHOS_DATA.terminal;
+    return {
+      pathname: d.route,
+      level: 'interior',
+      buildingId: 'pythos',
+      initialStationId: 'main-terminal',
+      hqReader: null,
+      pythosReader: { mode: 'terminal' },
+      webStudioReader: null,
+      lanzarIdReader: null,
+      facilityReader: null,
+      product: null,
+      retiredProduct: null,
+      seo: {
+        title: d.seoTitle,
+        description: d.seoDescription,
+        canonicalUrl: d.canonicalUrl,
+        indexable: true,
+        jsonLdType: 'SoftwareApplication',
+        productName: 'Pythos Main Terminal & Study Hub'
+      }
+    };
+  }
+
+  if (normalized === '/pythos/equations') {
+    const d = PYTHOS_DATA.equations;
+    return {
+      pathname: d.route,
+      level: 'interior',
+      buildingId: 'pythos',
+      initialStationId: 'equation-display',
+      hqReader: null,
+      pythosReader: { mode: 'equations' },
+      webStudioReader: null,
+      lanzarIdReader: null,
+      facilityReader: null,
+      product: null,
+      retiredProduct: null,
+      seo: {
+        title: d.seoTitle,
+        description: d.seoDescription,
+        canonicalUrl: d.canonicalUrl,
+        indexable: true,
+        jsonLdType: 'SoftwareApplication',
+        productName: 'Pythos Equations & SymPy CAS'
+      }
+    };
+  }
+
+  if (normalized === '/pythos/physics-lab') {
+    const d = PYTHOS_DATA.physicsLab;
+    return {
+      pathname: d.route,
+      level: 'interior',
+      buildingId: 'pythos',
+      initialStationId: 'physics-station',
+      hqReader: null,
+      pythosReader: { mode: 'physics-lab' },
+      webStudioReader: null,
+      lanzarIdReader: null,
+      facilityReader: null,
+      product: null,
+      retiredProduct: null,
+      seo: {
+        title: d.seoTitle,
+        description: d.seoDescription,
+        canonicalUrl: d.canonicalUrl,
+        indexable: true,
+        jsonLdType: 'SoftwareApplication',
+        productName: 'Pythos Physics Lab & Sim Lab'
+      }
+    };
+  }
+
+  if (normalized === '/pythos/research') {
+    const d = PYTHOS_DATA.research;
+    return {
+      pathname: d.route,
+      level: 'interior',
+      buildingId: 'pythos',
+      initialStationId: 'research-desk',
+      hqReader: null,
+      pythosReader: { mode: 'research' },
+      webStudioReader: null,
+      lanzarIdReader: null,
+      facilityReader: null,
+      product: null,
+      retiredProduct: null,
+      seo: {
+        title: d.seoTitle,
+        description: d.seoDescription,
+        canonicalUrl: d.canonicalUrl,
+        indexable: true,
+        jsonLdType: 'WebPage',
+        productName: 'Pythos Research & Education'
+      }
     };
   }
 
@@ -135,6 +244,7 @@ export function resolveWorldRoute(pathname: string, search: string = ''): WorldR
       buildingId: 'hq',
       initialStationId: null,
       hqReader: null,
+      pythosReader: null,
       webStudioReader: null,
       lanzarIdReader: null,
         facilityReader: null,
@@ -164,6 +274,7 @@ export function resolveWorldRoute(pathname: string, search: string = ''): WorldR
       buildingId: 'hq',
       initialStationId: 'story-archive',
       hqReader: { mode: 'story', slug: activeSlug },
+      pythosReader: null,
       webStudioReader: null,
       lanzarIdReader: null,
         facilityReader: null,
@@ -194,6 +305,7 @@ export function resolveWorldRoute(pathname: string, search: string = ''): WorldR
       buildingId: 'hq',
       initialStationId: 'mission-log',
       hqReader: { mode: 'blog', slug: null },
+      pythosReader: null,
       webStudioReader: null,
       lanzarIdReader: null,
         facilityReader: null,
@@ -221,6 +333,7 @@ export function resolveWorldRoute(pathname: string, search: string = ''): WorldR
         buildingId: 'hq',
         initialStationId: 'mission-log',
         hqReader: { mode: 'blog', slug: note.slug },
+      pythosReader: null,
         webStudioReader: null,
         lanzarIdReader: null,
         facilityReader: null,
@@ -242,6 +355,7 @@ export function resolveWorldRoute(pathname: string, search: string = ''): WorldR
       buildingId: 'hq',
       initialStationId: 'mission-log',
       hqReader: { mode: 'blog', slug: null },
+      pythosReader: null,
       webStudioReader: null,
       lanzarIdReader: null,
         facilityReader: null,
@@ -264,6 +378,7 @@ export function resolveWorldRoute(pathname: string, search: string = ''): WorldR
       buildingId: 'hq',
       initialStationId: 'transmission-desk',
       hqReader: { mode: 'contact' },
+      pythosReader: null,
       webStudioReader: null,
       lanzarIdReader: null,
         facilityReader: null,
@@ -289,6 +404,7 @@ export function resolveWorldRoute(pathname: string, search: string = ''): WorldR
       buildingId: 'hq',
       initialStationId: 'compliance-terminal',
       hqReader: { mode: 'privacy' },
+      pythosReader: null,
       webStudioReader: null,
       lanzarIdReader: null,
         facilityReader: null,
@@ -313,6 +429,7 @@ export function resolveWorldRoute(pathname: string, search: string = ''): WorldR
       buildingId: 'hq',
       initialStationId: 'compliance-terminal',
       hqReader: { mode: 'terms' },
+      pythosReader: null,
       webStudioReader: null,
       lanzarIdReader: null,
         facilityReader: null,
@@ -341,6 +458,7 @@ export function resolveWorldRoute(pathname: string, search: string = ''): WorldR
       buildingId: 'web-studio',
       initialStationId: null,
       hqReader: null,
+      pythosReader: null,
       webStudioReader: null,
       lanzarIdReader: null,
         facilityReader: null,
@@ -367,6 +485,7 @@ export function resolveWorldRoute(pathname: string, search: string = ''): WorldR
       buildingId: 'web-studio',
       initialStationId: 'capabilities-wall',
       hqReader: null,
+      pythosReader: null,
       webStudioReader: { mode: 'capabilities' },
       lanzarIdReader: null,
         facilityReader: null,
@@ -391,6 +510,7 @@ export function resolveWorldRoute(pathname: string, search: string = ''): WorldR
       buildingId: 'web-studio',
       initialStationId: 'portfolio-gallery',
       hqReader: null,
+      pythosReader: null,
       webStudioReader: { mode: 'portfolio' },
       lanzarIdReader: null,
         facilityReader: null,
@@ -415,6 +535,7 @@ export function resolveWorldRoute(pathname: string, search: string = ''): WorldR
       buildingId: 'web-studio',
       initialStationId: 'pricing-console',
       hqReader: null,
+      pythosReader: null,
       webStudioReader: { mode: 'pricing' },
       lanzarIdReader: null,
         facilityReader: null,
@@ -439,6 +560,7 @@ export function resolveWorldRoute(pathname: string, search: string = ''): WorldR
       buildingId: 'web-studio',
       initialStationId: 'service-brief-desk',
       hqReader: null,
+      pythosReader: null,
       webStudioReader: { mode: 'brief' },
       lanzarIdReader: null,
         facilityReader: null,
@@ -463,6 +585,7 @@ export function resolveWorldRoute(pathname: string, search: string = ''): WorldR
       buildingId: 'web-studio',
       initialStationId: 'meet-jon-bench',
       hqReader: null,
+      pythosReader: null,
       webStudioReader: { mode: 'meet-jon' },
       lanzarIdReader: null,
         facilityReader: null,
@@ -487,6 +610,7 @@ export function resolveWorldRoute(pathname: string, search: string = ''): WorldR
       buildingId: 'web-studio',
       initialStationId: 'consultation-terminal',
       hqReader: null,
+      pythosReader: null,
       webStudioReader: { mode: 'consultation' },
       lanzarIdReader: null,
         facilityReader: null,
@@ -515,6 +639,7 @@ export function resolveWorldRoute(pathname: string, search: string = ''): WorldR
       buildingId: 'lanzar-id',
       initialStationId: null,
       hqReader: null,
+      pythosReader: null,
       webStudioReader: null,
       lanzarIdReader: null,
         facilityReader: null,
@@ -541,6 +666,7 @@ export function resolveWorldRoute(pathname: string, search: string = ''): WorldR
       buildingId: 'lanzar-id',
       initialStationId: 'auth-server-central',
       hqReader: null,
+      pythosReader: null,
       webStudioReader: null,
       lanzarIdReader: { mode: 'auth-server' },
       facilityReader: null,
@@ -565,6 +691,7 @@ export function resolveWorldRoute(pathname: string, search: string = ''): WorldR
       buildingId: 'lanzar-id',
       initialStationId: 'developer-gateway',
       hqReader: null,
+      pythosReader: null,
       webStudioReader: null,
       lanzarIdReader: { mode: 'developers' },
       facilityReader: null,
@@ -589,6 +716,7 @@ export function resolveWorldRoute(pathname: string, search: string = ''): WorldR
       buildingId: 'lanzar-id',
       initialStationId: 'identity-plans',
       hqReader: null,
+      pythosReader: null,
       webStudioReader: null,
       lanzarIdReader: { mode: 'pricing' },
       facilityReader: null,
@@ -613,6 +741,7 @@ export function resolveWorldRoute(pathname: string, search: string = ''): WorldR
       buildingId: 'lanzar-id',
       initialStationId: 'oidc-docs-terminal',
       hqReader: null,
+      pythosReader: null,
       webStudioReader: null,
       lanzarIdReader: { mode: 'documentation' },
       facilityReader: null,
@@ -637,6 +766,7 @@ export function resolveWorldRoute(pathname: string, search: string = ''): WorldR
       buildingId: 'lanzar-id',
       initialStationId: 'my-lanzar-portal',
       hqReader: null,
+      pythosReader: null,
       webStudioReader: null,
       lanzarIdReader: { mode: 'my-account' },
       facilityReader: null,
@@ -661,6 +791,7 @@ export function resolveWorldRoute(pathname: string, search: string = ''): WorldR
       buildingId: 'lanzar-id',
       initialStationId: 'security-trust-terminal',
       hqReader: null,
+      pythosReader: null,
       webStudioReader: null,
       lanzarIdReader: { mode: 'security' },
       facilityReader: null,
@@ -689,6 +820,7 @@ export function resolveWorldRoute(pathname: string, search: string = ''): WorldR
       buildingId: 'threadline',
       initialStationId: null,
       hqReader: null,
+      pythosReader: null,
       webStudioReader: null,
       lanzarIdReader: null,
       facilityReader: null,
@@ -715,6 +847,7 @@ export function resolveWorldRoute(pathname: string, search: string = ''): WorldR
       buildingId: 'threadline',
       initialStationId: 'threadline-engine',
       hqReader: null,
+      pythosReader: null,
       webStudioReader: null,
       lanzarIdReader: null,
       facilityReader: { facility: 'threadline', mode: 'engine' },
@@ -739,6 +872,7 @@ export function resolveWorldRoute(pathname: string, search: string = ''): WorldR
       buildingId: 'threadline',
       initialStationId: 'threadline-cases',
       hqReader: null,
+      pythosReader: null,
       webStudioReader: null,
       lanzarIdReader: null,
       facilityReader: { facility: 'threadline', mode: 'cases' },
@@ -763,6 +897,7 @@ export function resolveWorldRoute(pathname: string, search: string = ''): WorldR
       buildingId: 'threadline',
       initialStationId: 'threadline-launch',
       hqReader: null,
+      pythosReader: null,
       webStudioReader: null,
       lanzarIdReader: null,
       facilityReader: { facility: 'threadline', mode: 'launch' },
@@ -787,6 +922,7 @@ export function resolveWorldRoute(pathname: string, search: string = ''): WorldR
       buildingId: 'clients',
       initialStationId: null,
       hqReader: null,
+      pythosReader: null,
       webStudioReader: null,
       lanzarIdReader: null,
       facilityReader: null,
@@ -813,6 +949,7 @@ export function resolveWorldRoute(pathname: string, search: string = ''): WorldR
       buildingId: 'clients',
       initialStationId: 'clients-portal',
       hqReader: null,
+      pythosReader: null,
       webStudioReader: null,
       lanzarIdReader: null,
       facilityReader: { facility: 'clients', mode: 'portal' },
@@ -837,6 +974,7 @@ export function resolveWorldRoute(pathname: string, search: string = ''): WorldR
       buildingId: 'clients',
       initialStationId: 'clients-support',
       hqReader: null,
+      pythosReader: null,
       webStudioReader: null,
       lanzarIdReader: null,
       facilityReader: { facility: 'clients', mode: 'support' },
@@ -861,6 +999,7 @@ export function resolveWorldRoute(pathname: string, search: string = ''): WorldR
       buildingId: 'clients',
       initialStationId: 'clients-it-plans',
       hqReader: null,
+      pythosReader: null,
       webStudioReader: null,
       lanzarIdReader: null,
       facilityReader: { facility: 'clients', mode: 'it-plans' },
@@ -885,6 +1024,7 @@ export function resolveWorldRoute(pathname: string, search: string = ''): WorldR
       buildingId: 'labs',
       initialStationId: null,
       hqReader: null,
+      pythosReader: null,
       webStudioReader: null,
       lanzarIdReader: null,
       facilityReader: null,
@@ -911,6 +1051,7 @@ export function resolveWorldRoute(pathname: string, search: string = ''): WorldR
       buildingId: 'labs',
       initialStationId: 'labs-ai',
       hqReader: null,
+      pythosReader: null,
       webStudioReader: null,
       lanzarIdReader: null,
       facilityReader: { facility: 'labs', mode: 'ai' },
@@ -935,6 +1076,7 @@ export function resolveWorldRoute(pathname: string, search: string = ''): WorldR
       buildingId: 'labs',
       initialStationId: 'labs-thermopredict',
       hqReader: null,
+      pythosReader: null,
       webStudioReader: null,
       lanzarIdReader: null,
       facilityReader: { facility: 'labs', mode: 'thermopredict' },
@@ -959,6 +1101,7 @@ export function resolveWorldRoute(pathname: string, search: string = ''): WorldR
       buildingId: 'labs',
       initialStationId: 'labs-stir-my-coffee',
       hqReader: null,
+      pythosReader: null,
       webStudioReader: null,
       lanzarIdReader: null,
       facilityReader: { facility: 'labs', mode: 'stir-my-coffee' },
@@ -987,6 +1130,7 @@ export function resolveWorldRoute(pathname: string, search: string = ''): WorldR
         level: 'world',
         buildingId: null,
         hqReader: null,
+      pythosReader: null,
         webStudioReader: null,
         lanzarIdReader: null,
         facilityReader: null,
@@ -1020,6 +1164,7 @@ export function resolveWorldRoute(pathname: string, search: string = ''): WorldR
       level,
       buildingId: product.buildingId,
       hqReader: null,
+      pythosReader: null,
       webStudioReader: null,
       lanzarIdReader: null,
         facilityReader: null,
@@ -1041,6 +1186,7 @@ export function resolveWorldRoute(pathname: string, search: string = ''): WorldR
     level: 'world',
     buildingId: null,
     hqReader: null,
+    pythosReader: null,
     webStudioReader: null,
     lanzarIdReader: null,
         facilityReader: null,

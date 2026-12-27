@@ -24,6 +24,26 @@
     },
     "links": [
       {
+        "label": "Terminal & Study Hub",
+        "href": "/pythos/terminal",
+        "external": false
+      },
+      {
+        "label": "Equations & CAS",
+        "href": "/pythos/equations",
+        "external": false
+      },
+      {
+        "label": "Physics Sim Lab",
+        "href": "/pythos/physics-lab",
+        "external": false
+      },
+      {
+        "label": "Research & Education",
+        "href": "/pythos/research",
+        "external": false
+      },
+      {
         "label": "Launch PYTHOS",
         "href": "https://pythos.lanzar.me",
         "external": true
