@@ -76,6 +76,10 @@ for (const loc of locs) {
   if (!loc.startsWith('https://lanzar.me/')) {
     errors.push(`[sitemap-origin] Non-canonical origin in sitemap: ${loc}`);
   }
+  const u = new URL(loc);
+  if (u.pathname !== '/' && !u.pathname.endsWith('/')) {
+    errors.push(`[sitemap-trailing-slash] Non-root sitemap URL must end with "/": ${loc}`);
+  }
   validPathKeys.add(urlToPathKey(loc));
 }
 
@@ -256,6 +260,32 @@ const chunks = fs
     };
   })
   .sort((a, b) => b.rawKB - a.rawKB);
+
+// Zero-leak scan across client JS bundles
+const FORBIDDEN_JS_PATTERNS = [
+  { label: 'LANZAR ATOM', regex: /\blanzar atom\b/i },
+  { label: 'ATOM / Reach', regex: /atom\s*\/\s*reach/i },
+  { label: 'LANZAR Reach', regex: /\blanzar reach\b/i },
+  { label: 'LANZAR Resume', regex: /\blanzar resume\b/i },
+  { label: 'LANZAR Disk Cleanup', regex: /\blanzar disk cleanup\b/i },
+  { label: 'lanzar-disk-cleanup', regex: /lanzar-disk-cleanup/i },
+  { label: 'lanzar-resume', regex: /lanzar-resume/i },
+  { label: '/atom', regex: /\/atom(?=["'/\s?#]|$)/i }
+];
+for (const c of chunks) {
+  if (!c.file.endsWith('.js')) continue;
+  const content = fs.readFileSync(path.join(assetsDir, c.file), 'utf8');
+  for (const pat of FORBIDDEN_JS_PATTERNS) {
+    if (pat.regex.test(content)) {
+      errors.push(`[js-leak] dist/assets/${c.file} contains forbidden hidden term "${pat.label}"`);
+    }
+  }
+}
+
+// Also verify legacy script is gone
+if (fs.existsSync(path.join(DIST_DIR, 'js', 'lanzar-id-mothership.js'))) {
+  errors.push('[legacy-script] dist/js/lanzar-id-mothership.js must not exist');
+}
 
 // =====================================
 // Report

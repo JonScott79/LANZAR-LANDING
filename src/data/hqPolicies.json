@@ -2,7 +2,7 @@
   "privacy": {
     "id": "privacy",
     "route": "/privacy",
-    "canonicalUrl": "https://lanzar.me/privacy",
+    "canonicalUrl": "https://lanzar.me/privacy/",
     "title": "Privacy Policy (Draft)",
     "seoTitle": "Privacy Policy (Draft) | LANZAR Headquarters",
     "description": "Plain-language draft Privacy Policy describing how LANZAR handles analytics, LANZAR ID authentication, client portals, support tickets, payments, and opt-in emails.",
@@ -72,7 +72,7 @@
   "terms": {
     "id": "terms",
     "route": "/terms",
-    "canonicalUrl": "https://lanzar.me/terms",
+    "canonicalUrl": "https://lanzar.me/terms/",
     "title": "Terms of Service (Draft)",
     "seoTitle": "Terms of Service (Draft) | LANZAR Headquarters",
     "description": "Plain-language draft Terms of Service for the LANZAR mothership website, services, standalone applications, and pending commercial offerings.",

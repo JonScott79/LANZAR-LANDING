@@ -24,6 +24,8 @@ import { PlanetArchitecture } from './PlanetArchitecture';
 
 interface AtomicPlanetProps {
   reducedMotion: boolean;
+  isCompact?: boolean;
+  showLandmarks?: boolean;
   hoveredId: string | null;
   focusedId: string | null;
   onHoverLandmark: (id: string | null) => void;
@@ -145,6 +147,8 @@ const HALO_FRAGMENT = /* glsl */ `
 
 export function AtomicPlanet({
   reducedMotion,
+  isCompact = false,
+  showLandmarks = true,
   hoveredId,
   focusedId,
   onHoverLandmark,
@@ -158,7 +162,10 @@ export function AtomicPlanet({
   const cloudsRef = useRef<THREE.Group>(null);
   const spinAngleRef = useRef(-0.32);
 
-  const textures = useMemo(() => createPlanetTextures(), []);
+  const textures = useMemo(
+    () => createPlanetTextures(isCompact ? 'compact' : 'standard'),
+    [isCompact]
+  );
 
   useEffect(() => {
     return () => {
@@ -194,7 +201,7 @@ export function AtomicPlanet({
     <group ref={rootRef}>
       {/* Stylized topographic planet sphere */}
       <mesh receiveShadow castShadow rotation={[0, -Math.PI / 2, 0]}>
-        <sphereGeometry args={[PLANET_RADIUS, 64, 48]} />
+        <sphereGeometry args={[PLANET_RADIUS, isCompact ? 48 : 64, isCompact ? 36 : 48]} />
         <meshStandardMaterial
           map={textures.colorMap}
           bumpMap={textures.bumpMap}
@@ -206,16 +213,18 @@ export function AtomicPlanet({
       </mesh>
 
       {/* Interactive Atomic Age landmarks */}
-      <PlanetArchitecture
-        reducedMotion={reducedMotion}
-        hoveredId={hoveredId}
-        focusedId={focusedId}
-        onHoverLandmark={onHoverLandmark}
-        onSelectLandmark={onSelectLandmark}
-        onEnterInterior={onEnterInterior}
-        onClickCharacter={onClickCharacter}
-        landmarkGroupRefs={landmarkGroupRefs}
-      />
+      {showLandmarks && (
+        <PlanetArchitecture
+          reducedMotion={reducedMotion}
+          hoveredId={hoveredId}
+          focusedId={focusedId}
+          onHoverLandmark={onHoverLandmark}
+          onSelectLandmark={onSelectLandmark}
+          onEnterInterior={onEnterInterior}
+          onClickCharacter={onClickCharacter}
+          landmarkGroupRefs={landmarkGroupRefs}
+        />
+      )}
 
       {/* Drifting mid-century low-poly clouds */}
       <group ref={cloudsRef}>

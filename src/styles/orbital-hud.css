@@ -1817,3 +1817,23 @@
     display: none;
   }
 }
+
+/* =====================================
+   Phase 1H.2 Lightweight 3D Boot Backdrop
+   ===================================== */
+
+.orbital-boot-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  display: grid;
+  place-items: center;
+  background: radial-gradient(circle at 50% 48%, rgba(20, 184, 166, 0.14) 0%, #08101c 62%);
+  pointer-events: none;
+}
+
+.orbital-boot-svg {
+  width: min(76vw, 480px);
+  height: auto;
+  opacity: 0.9;
+}

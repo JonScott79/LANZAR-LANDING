@@ -35,7 +35,7 @@ export const ALL_BUILDINGS: BuildingConfig[] = [
   LANZAR_ID_BUILDING,
   CLIENTS_BUILDING,
   LABS_BUILDING,
-  ATOM_BUILDING
+  ...(import.meta.env.VITE_ENABLE_ATOM === 'true' ? [ATOM_BUILDING] : [])
 ];
 
 // Validate Product Registry references & zero-leak invariants during development

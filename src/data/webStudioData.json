@@ -5,7 +5,7 @@
   "intro": "Every business has a story worth telling. As a veteran-owned digital agency, we build memorable websites that help it stand out.",
   "capabilities": {
     "route": "/services",
-    "canonicalUrl": "https://lanzar.me/services",
+    "canonicalUrl": "https://lanzar.me/services/",
     "seoTitle": "Services & Capabilities | LANZAR Web Studio",
     "seoDescription": "Custom website design, web applications, brand identity (Custom Quote), hosting & ongoing support, and built-in technical SEO from LANZAR Web Studio.",
     "heading": "Mission Capabilities",
@@ -73,7 +73,7 @@
   },
   "portfolio": {
     "route": "/web/portfolio",
-    "canonicalUrl": "https://lanzar.me/web/portfolio",
+    "canonicalUrl": "https://lanzar.me/web/portfolio/",
     "seoTitle": "Active Missions & Portfolio | LANZAR Web Studio",
     "seoDescription": "Explore LANZAR's active builds and live deployments: LANZAR Mothership, Threadline, ThermoPredict (WPI collaboration), Stir My Coffee, and LANZAR IT.",
     "heading": "Active Missions",
@@ -138,7 +138,7 @@
   },
   "pricing": {
     "route": "/web/pricing",
-    "canonicalUrl": "https://lanzar.me/web/pricing",
+    "canonicalUrl": "https://lanzar.me/web/pricing/",
     "seoTitle": "Transparent Pricing | LANZAR Web Studio",
     "seoDescription": "Official flat-rate starting prices for LANZAR Web Studio: Landing Page ($500), Business Website ($1,200), Custom Solutions & Applications ($5,000), and Brand Identity (Custom Quote).",
     "heading": "Mission Pricing",
@@ -189,7 +189,7 @@
   },
   "serviceBrief": {
     "route": "/web/brief",
-    "canonicalUrl": "https://lanzar.me/web/brief",
+    "canonicalUrl": "https://lanzar.me/web/brief/",
     "seoTitle": "Custom Web Design & Development Brief | LANZAR Web Studio",
     "seoDescription": "Escape the SaaS trap: own your website code with custom architecture, design, clean development, optimization, and direct founder involvement.",
     "eyebrow": "SERVICE BRIEF // ESCAPE THE SAAS TRAP",
@@ -258,7 +258,7 @@
   },
   "meetJon": {
     "route": "/web/meet-jon",
-    "canonicalUrl": "https://lanzar.me/web/meet-jon",
+    "canonicalUrl": "https://lanzar.me/web/meet-jon/",
     "seoTitle": "Meet Jon | Founder — LANZAR Web Studio",
     "seoDescription": "Meet Jon Scott, veteran web designer, developer, and founder of LANZAR in Hudson, Massachusetts.",
     "heading": "Meet Jon",
@@ -277,7 +277,7 @@
   },
   "consultation": {
     "route": "/web/consultation",
-    "canonicalUrl": "https://lanzar.me/web/consultation",
+    "canonicalUrl": "https://lanzar.me/web/consultation/",
     "seoTitle": "Schedule a Consultation | LANZAR Web Studio",
     "seoDescription": "Book a free, no-obligation mission briefing with LANZAR Web Studio via Calendly, email jon@lanzar.me, or call (508) 571-8819.",
     "heading": "Ready for Launch",

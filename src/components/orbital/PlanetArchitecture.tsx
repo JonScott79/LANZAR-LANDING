@@ -1483,6 +1483,18 @@ export function PlanetArchitecture({
         />
       </SurfaceMount>
 
+      {/* Unlabelled decorative skyline silhouette preserving planet geometry when ATOM is gated */}
+      {import.meta.env.VITE_ENABLE_ATOM !== 'true' && (
+        <SurfaceMount
+          lat={LANDMARK_SITES.marketingComplex.lat}
+          lon={LANDMARK_SITES.marketingComplex.lon}
+          yaw={0.9}
+          scale={1.08}
+        >
+          <MarketingComplexModel active={false} />
+        </SurfaceMount>
+      )}
+
       <MonorailSystem reducedMotion={reducedMotion} />
       <HarborLife reducedMotion={reducedMotion} />
       <AeroSpeeder reducedMotion={reducedMotion} />

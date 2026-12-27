@@ -19,7 +19,7 @@
     "routing": {
       "internalRoute": "/pythos",
       "externalAppUrl": "https://pythos.lanzar.me",
-      "canonicalUrl": "https://lanzar.me/pythos",
+      "canonicalUrl": "https://lanzar.me/pythos/",
       "docsUrl": "https://pythos.lanzar.me/education/"
     },
     "links": [
@@ -72,7 +72,7 @@
     "routing": {
       "internalRoute": "/web",
       "externalAppUrl": null,
-      "canonicalUrl": "https://lanzar.me/web",
+      "canonicalUrl": "https://lanzar.me/web/",
       "docsUrl": null
     },
     "pricing": {
@@ -223,7 +223,7 @@
     "routing": {
       "internalRoute": "/hq",
       "externalAppUrl": null,
-      "canonicalUrl": "https://lanzar.me/hq",
+      "canonicalUrl": "https://lanzar.me/hq/",
       "docsUrl": null
     },
     "links": [
@@ -353,7 +353,7 @@
     "routing": {
       "internalRoute": "/id",
       "externalAppUrl": "https://auth.lanzar.me",
-      "canonicalUrl": "https://lanzar.me/id",
+      "canonicalUrl": "https://lanzar.me/id/",
       "docsUrl": "https://auth-api.lanzar.me/.well-known/openid-configuration"
     },
     "pricing": {
@@ -452,7 +452,7 @@
     "routing": {
       "internalRoute": "/threadline",
       "externalAppUrl": "https://threadline.lanzar.me",
-      "canonicalUrl": "https://lanzar.me/threadline",
+      "canonicalUrl": "https://lanzar.me/threadline/",
       "docsUrl": null
     },
     "links": [
@@ -510,7 +510,7 @@
     "routing": {
       "internalRoute": "/clients",
       "externalAppUrl": "https://portal.lanzar.me",
-      "canonicalUrl": "https://lanzar.me/clients",
+      "canonicalUrl": "https://lanzar.me/clients/",
       "docsUrl": null
     },
     "links": [
@@ -616,7 +616,7 @@
     "routing": {
       "internalRoute": "/labs",
       "externalAppUrl": "https://ai.lanzar.me",
-      "canonicalUrl": "https://lanzar.me/labs",
+      "canonicalUrl": "https://lanzar.me/labs/",
       "docsUrl": null
     },
     "links": [
@@ -834,131 +834,6 @@
       "featureFlag": null,
       "allowPublicNav": false,
       "allowDirectory": true,
-      "allowSitemap": false
-    }
-  },
-  {
-    "id": "lanzar-disk-cleanup",
-    "name": "LANZAR Disk Cleanup",
-    "tagline": "Free Windows Storage Recovery & Cache Utility (In Development).",
-    "description": "Free, non-monetized Windows storage recovery, cache purger, and large-file analyzer utility under development for future LANZAR Labs release once packaging, security, documentation, and distribution readiness are verified.",
-    "category": "software",
-    "status": "development",
-    "visibility": "hidden",
-    "buildingId": "labs",
-    "characterId": null,
-    "interiorType": "terminal-exhibit",
-    "branding": {
-      "accentColor": "#94a3b8",
-      "signageText": "",
-      "badgeLabel": "IN DEVELOPMENT",
-      "statusLabel": "DEVELOPMENT"
-    },
-    "routing": {
-      "internalRoute": null,
-      "externalAppUrl": null,
-      "canonicalUrl": null,
-      "docsUrl": null
-    },
-    "pricing": {
-      "billingOperational": false,
-      "billingNotice": "Free utility with no monetization. Remains hidden during development until packaging, security, documentation, and distribution readiness are verified.",
-      "tiers": [
-        {
-          "name": "LANZAR Disk Cleanup",
-          "price": "Free",
-          "summary": "Free Windows storage recovery and cache utility (no monetization)."
-        }
-      ]
-    },
-    "links": [],
-    "highlights": [],
-    "seo": {
-      "title": "",
-      "description": "",
-      "indexable": false,
-      "jsonLdType": "SoftwareApplication"
-    },
-    "launchControls": {
-      "featureFlag": null,
-      "allowPublicNav": false,
-      "allowDirectory": false,
-      "allowSitemap": false
-    }
-  },
-  {
-    "id": "atom",
-    "name": "LANZAR ATOM",
-    "tagline": "Internal Growth Engine (Gated).",
-    "description": "Unreleased growth and marketing automation system kept strictly hidden behind feature flag gating until explicit launch approval.",
-    "category": "platform",
-    "status": "development",
-    "visibility": "hidden",
-    "buildingId": "atom",
-    "characterId": null,
-    "interiorType": "reusable-facility",
-    "branding": {
-      "accentColor": "#f46b45",
-      "signageText": "",
-      "badgeLabel": "INTERNAL",
-      "statusLabel": "DEVELOPMENT"
-    },
-    "routing": {
-      "internalRoute": null,
-      "externalAppUrl": null,
-      "canonicalUrl": null,
-      "docsUrl": null
-    },
-    "links": [],
-    "highlights": [],
-    "seo": {
-      "title": "",
-      "description": "",
-      "indexable": false,
-      "jsonLdType": "SoftwareApplication"
-    },
-    "launchControls": {
-      "featureFlag": "ATOM_ENABLED",
-      "allowPublicNav": false,
-      "allowDirectory": false,
-      "allowSitemap": false
-    }
-  },
-  {
-    "id": "lanzar-resume",
-    "name": "LANZAR Resume",
-    "tagline": "Unlisted Concept Project.",
-    "description": "Planned concept kept unlisted and excluded from public navigation, directory, and search indexing.",
-    "category": "software",
-    "status": "planned",
-    "visibility": "hidden",
-    "buildingId": "labs",
-    "characterId": null,
-    "interiorType": "terminal-exhibit",
-    "branding": {
-      "accentColor": "#94a3b8",
-      "signageText": "",
-      "badgeLabel": "PLANNED",
-      "statusLabel": "PLANNED"
-    },
-    "routing": {
-      "internalRoute": null,
-      "externalAppUrl": null,
-      "canonicalUrl": null,
-      "docsUrl": null
-    },
-    "links": [],
-    "highlights": [],
-    "seo": {
-      "title": "",
-      "description": "",
-      "indexable": false,
-      "jsonLdType": "SoftwareApplication"
-    },
-    "launchControls": {
-      "featureFlag": null,
-      "allowPublicNav": false,
-      "allowDirectory": false,
       "allowSitemap": false
     }
   }

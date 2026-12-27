@@ -50,7 +50,7 @@ export const LANZAR_CHARACTERS: Record<CharacterId, CharacterProfile> = {
     role: 'Mathematics & Physics Oracle',
     assignedBuildingId: 'pythos',
     behavior: 'stationed',
-    portraitUrl: '/assets/characters/Pythos/pythos-headshot.jpg',
+    portraitUrl: '/assets/characters/Pythos/pythos-headshot.webp',
     referenceArtUrl: 'C:/Projects/lanzar/_images/characters/Pythos/pythos-headshot.jpg',
     signatureTraits: [
       'Cream classical toga with teal hem trim',
@@ -69,7 +69,7 @@ export const LANZAR_CHARACTERS: Record<CharacterId, CharacterProfile> = {
     role: 'Identity & Developer Concierge',
     assignedBuildingId: 'lanzar-id',
     behavior: 'stationed',
-    portraitUrl: '/assets/characters/stella/stella-headshot.png',
+    portraitUrl: '/assets/characters/stella/stella-headshot.webp',
     referenceArtUrl: 'C:/Projects/lanzar/_images/characters/stella/stella-blue-white-dots-bob.png',
     signatureTraits: [
       'Cobalt-blue white polka-dot 1950s dress',
@@ -88,7 +88,7 @@ export const LANZAR_CHARACTERS: Record<CharacterId, CharacterProfile> = {
     role: 'Creative Builder & UX Strategist',
     assignedBuildingId: 'web-studio',
     behavior: 'stationed',
-    portraitUrl: '/assets/characters/Penelope/penny-headshot.png',
+    portraitUrl: '/assets/characters/Penelope/penny-headshot.webp',
     referenceArtUrl: 'C:/Projects/lanzar/_images/characters/Penelope/penelope-penny-prototype.png',
     signatureTraits: [
       'Cream bow blouse with LANZAR patch',
@@ -106,7 +106,7 @@ export const LANZAR_CHARACTERS: Record<CharacterId, CharacterProfile> = {
     role: 'Systems Analyst & Test Pilot',
     assignedBuildingId: 'threadline',
     behavior: 'stationed',
-    portraitUrl: '/assets/characters/Peter/pete-headshot.png',
+    portraitUrl: '/assets/characters/Peter/pete-headshot.webp',
     referenceArtUrl: 'C:/Projects/lanzar/_images/characters/Peter/peter-pete-prototype.png',
     signatureTraits: [
       'Shearling leather aviator bomber jacket',
@@ -125,7 +125,7 @@ export const LANZAR_CHARACTERS: Record<CharacterId, CharacterProfile> = {
     role: 'LANZAR Ambassador & Marketing Representative',
     assignedBuildingId: 'hq',
     behavior: 'stationed',
-    portraitUrl: '/assets/characters/Mina/mina-headshot.png',
+    portraitUrl: '/assets/characters/Mina/mina-headshot.webp',
     referenceArtUrl: 'C:/Projects/lanzar/_images/characters/Mina/mina-001.png',
     signatureTraits: [
       'Red polka-dot hair bow',
@@ -144,7 +144,7 @@ export const LANZAR_CHARACTERS: Record<CharacterId, CharacterProfile> = {
     role: 'Labs & Roaming Field Engineer',
     assignedBuildingId: 'labs',
     behavior: 'roaming',
-    portraitUrl: '/assets/characters/Rusty/rusty-headshot.png',
+    portraitUrl: '/assets/characters/Rusty/rusty-headshot.webp',
     referenceArtUrl: 'C:/Projects/lanzar/_images/characters/Rusty/rusty-001.png',
     signatureTraits: [
       'Blue-and-cream LANZAR varsity jacket with Atom and rocket patches',

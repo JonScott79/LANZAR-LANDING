@@ -2,12 +2,8 @@
   command = "npm run build"
   publish = "dist"
 
-# Narrowly omit the legacy public client-side Firebase Web API key from Netlify's
-# enhanced secrets scanner (public client config, not a server secret; scanner stays ON).
-[build.environment]
-  SECRETS_SCAN_OMIT_PATHS = "public/js/lanzar-id-mothership.js,dist/js/lanzar-id-mothership.js"
-
-# Canonical legacy URL redirects (Phase 1D–1H.1 migration)
+# Canonical legacy URL redirects (Phase 1D–1H.2 migration)
+# All directory routes resolve directly to trailing-slash canonicals in 1 single 301 hop.
 # Note: Netlify natively redirects /about -> /about/ (301) for dist/about/index.html;
 # an explicit force=true rule for /about matches /about/ and causes a 301 self-loop.
 [[redirects]]
@@ -18,61 +14,61 @@
 
 [[redirects]]
   from = "/web/capabilities"
-  to = "/services"
+  to = "/services/"
   status = 301
   force = true
 
 [[redirects]]
   from = "/id/docs"
-  to = "/id/documentation"
+  to = "/id/documentation/"
   status = 301
   force = true
 
 [[redirects]]
   from = "/blog.html"
-  to = "/blog"
+  to = "/blog/"
   status = 301
   force = true
 
 [[redirects]]
   from = "/blog/philosophy.html"
-  to = "/blog/philosophy"
+  to = "/blog/philosophy/"
   status = 301
   force = true
 
 [[redirects]]
   from = "/blog/public-built.html"
-  to = "/blog/public-built"
+  to = "/blog/public-built/"
   status = 301
   force = true
 
 [[redirects]]
   from = "/blog/origin.html"
-  to = "/blog/origin"
+  to = "/blog/origin/"
   status = 301
   force = true
 
 [[redirects]]
   from = "/blog/digital-frontier.html"
-  to = "/blog/digital-frontier"
+  to = "/blog/digital-frontier/"
   status = 301
   force = true
 
 [[redirects]]
   from = "/blog/catting-code.html"
-  to = "/blog/catting-code"
+  to = "/blog/catting-code/"
   status = 301
   force = true
 
 [[redirects]]
   from = "/blog/ninety-nine-login.html"
-  to = "/blog/ninety-nine-login"
+  to = "/blog/ninety-nine-login/"
   status = 301
   force = true
 
 [[redirects]]
   from = "/blog/free-is-harder-than-it-sounds.html"
-  to = "/blog/free-is-harder-than-it-sounds"
+  to = "/blog/free-is-harder-than-it-sounds/"
   status = 301
   force = true
 

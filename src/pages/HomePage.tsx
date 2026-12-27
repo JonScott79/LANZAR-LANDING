@@ -13,7 +13,7 @@
     - Manage smooth doorway transition veil between Exterior and lazy Interiors
 */
 
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { Suspense, lazy, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { getBuildingById } from '../config/buildings';
 import type { ExplorationLevel, InteriorActionKey } from '../config/buildings';
@@ -24,7 +24,6 @@ import {
   WORLD_HOME_SEO
 } from '../config/routes';
 import { RouteMetadata } from '../seo/RouteMetadata';
-import { OrbitalScene } from '../components/orbital/OrbitalScene';
 import { OrbitalOverlay } from '../components/orbital/OrbitalOverlay';
 import { WorldNavigation } from '../components/world/WorldNavigation';
 import { AccessibleWorldDirectory } from '../components/world/AccessibleWorldDirectory';
@@ -33,10 +32,63 @@ import { HqReaderModal } from '../components/world/HqReaderModal';
 import { WebStudioReaderModal } from '../components/world/WebStudioReaderModal';
 import { LanzarIdReaderModal } from '../components/world/LanzarIdReaderModal';
 import { FacilityReaderModal } from '../components/world/FacilityReaderModal';
-import { InteriorScene } from '../components/interiors/InteriorScene';
 import { InteriorInformationPanel } from '../components/interiors/InteriorInformationPanel';
 import { InteriorNavigation } from '../components/interiors/InteriorNavigation';
 import type { ProjectedLandmarkMap } from '../components/orbital/types';
+
+// Lazy-load Three.js / R3F / GSAP 3D engines out of the initial entry bundle
+const OrbitalScene = lazy(() =>
+  import('../components/orbital/OrbitalScene').then((m) => ({
+    default: m.OrbitalScene
+  }))
+);
+const InteriorScene = lazy(() =>
+  import('../components/interiors/InteriorScene').then((m) => ({
+    default: m.InteriorScene
+  }))
+);
+
+function OrbitalBootBackdrop() {
+  return (
+    <div className="orbital-boot-backdrop" aria-hidden="true">
+      <svg
+        className="orbital-boot-svg"
+        viewBox="0 0 420 420"
+        fill="none"
+        xmlns="http://www.w3.org/2000/svg"
+      >
+        <defs>
+          <radialGradient id="bootPlanetGrad" cx="35%" cy="30%" r="72%">
+            <stop offset="0%" stopColor="#14b8a6" stopOpacity="0.65" />
+            <stop offset="65%" stopColor="#0c4f63" stopOpacity="0.52" />
+            <stop offset="100%" stopColor="#08101c" stopOpacity="0.1" />
+          </radialGradient>
+        </defs>
+        <ellipse
+          cx="210"
+          cy="210"
+          rx="178"
+          ry="64"
+          transform="rotate(-22 210 210)"
+          stroke="#38bdf8"
+          strokeWidth="1.8"
+          strokeOpacity="0.34"
+        />
+        <ellipse
+          cx="210"
+          cy="210"
+          rx="150"
+          ry="94"
+          transform="rotate(26 210 210)"
+          stroke="#f5c444"
+          strokeWidth="1.1"
+          strokeOpacity="0.2"
+        />
+        <circle cx="210" cy="210" r="88" fill="url(#bootPlanetGrad)" />
+      </svg>
+    </div>
+  );
+}
 
 // =====================================
 // Hooks
@@ -86,6 +138,49 @@ export function HomePage() {
   const [directoryOpen, setDirectoryOpen] = useState(false);
   const [briefBuildingId, setBriefBuildingId] = useState<string | null>(null);
   const [retiredDismissed, setRetiredDismissed] = useState(false);
+  // Defer heavy WebGL scene mount until after first HUD paint (or first interaction)
+  const [sceneReady, setSceneReady] = useState(
+    () => initialMatch.level !== 'world'
+  );
+
+  useEffect(() => {
+    if (sceneReady) return;
+    let cancelled = false;
+    let timeoutId = 0;
+    let idleId = 0;
+
+    const enableScene = () => {
+      if (!cancelled) setSceneReady(true);
+    };
+
+    const isCompact = typeof window !== 'undefined' && window.innerWidth < 900;
+    const rafId = requestAnimationFrame(() => {
+      const win = window as Window & {
+        requestIdleCallback?: (cb: () => void, opts?: { timeout: number }) => number;
+        cancelIdleCallback?: (id: number) => void;
+      };
+      if (win.requestIdleCallback) {
+        idleId = win.requestIdleCallback(enableScene, {
+          timeout: isCompact ? 350 : 180
+        });
+      } else {
+        timeoutId = window.setTimeout(enableScene, isCompact ? 240 : 100);
+      }
+    });
+
+    window.addEventListener('pointerdown', enableScene, { once: true, passive: true });
+    window.addEventListener('keydown', enableScene, { once: true });
+
+    return () => {
+      cancelled = true;
+      cancelAnimationFrame(rafId);
+      if (timeoutId) window.clearTimeout(timeoutId);
+      const win = window as Window & { cancelIdleCallback?: (id: number) => void };
+      if (idleId && win.cancelIdleCallback) win.cancelIdleCallback(idleId);
+      window.removeEventListener('pointerdown', enableScene);
+      window.removeEventListener('keydown', enableScene);
+    };
+  }, [sceneReady]);
 
   // Level 3 Interior state
   const [activeObjectId, setActiveObjectId] = useState<string>(
@@ -494,21 +589,27 @@ export function HomePage() {
 
       {level !== 'interior' ? (
         <>
-          <OrbitalScene
-            replayKey={replayKey}
-            reducedMotion={reducedMotion}
-            hoveredId={hoveredId}
-            focusedId={selectedId}
-            enteringInterior={enteringInterior}
-            onHoverLandmark={handleHoverBuilding}
-            onSelectLandmark={handleSelectBuilding}
-            onEnterInterior={handleEnterInterior}
-            onClickCharacter={handleClickCharacter}
-            onClearFocus={handleReturnToWorld}
-            onProjectUpdate={(map) => {
-              projectedRef.current = map;
-            }}
-          />
+          {sceneReady ? (
+            <Suspense fallback={<OrbitalBootBackdrop />}>
+              <OrbitalScene
+                replayKey={replayKey}
+                reducedMotion={reducedMotion}
+                hoveredId={hoveredId}
+                focusedId={selectedId}
+                enteringInterior={enteringInterior}
+                onHoverLandmark={handleHoverBuilding}
+                onSelectLandmark={handleSelectBuilding}
+                onEnterInterior={handleEnterInterior}
+                onClickCharacter={handleClickCharacter}
+                onClearFocus={handleReturnToWorld}
+                onProjectUpdate={(map) => {
+                  projectedRef.current = map;
+                }}
+              />
+            </Suspense>
+          ) : (
+            <OrbitalBootBackdrop />
+          )}
           <div className="orbital-vignette" aria-hidden="true" />
           <OrbitalOverlay
             level={level}
@@ -527,15 +628,17 @@ export function HomePage() {
         selectedBuilding &&
         activeInteriorObject && (
           <>
-            <InteriorScene
-              buildingId={selectedBuilding.id}
-              activeObjectId={activeObjectId}
-              hoveredObjectId={hoveredObjectId}
-              reducedMotion={reducedMotion}
-              onSelectObject={handleSelectInteriorObject}
-              onHoverObject={setHoveredObjectId}
-              onExitInterior={handleExitInterior}
-            />
+            <Suspense fallback={<OrbitalBootBackdrop />}>
+              <InteriorScene
+                buildingId={selectedBuilding.id}
+                activeObjectId={activeObjectId}
+                hoveredObjectId={hoveredObjectId}
+                reducedMotion={reducedMotion}
+                onSelectObject={handleSelectInteriorObject}
+                onHoverObject={setHoveredObjectId}
+                onExitInterior={handleExitInterior}
+              />
+            </Suspense>
 
             <div className="telemetry-panel-desktop">
               <InteriorInformationPanel

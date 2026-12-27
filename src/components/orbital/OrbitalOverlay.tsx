@@ -77,12 +77,16 @@ export function OrbitalOverlay({
         // Discovery-first: only reveal pins on hover unless the visitor toggles Labels on
         const shouldReveal = showPins && (showAllPins || hoveredId === b.id);
         if (!proj || !shouldReveal || proj.visibility <= 0.02) {
-          el.style.opacity = '0';
-          el.style.visibility = 'hidden';
-          el.style.pointerEvents = 'none';
-          el.tabIndex = -1;
+          if (el.dataset.hidden !== '1') {
+            el.style.opacity = '0';
+            el.style.visibility = 'hidden';
+            el.style.pointerEvents = 'none';
+            el.tabIndex = -1;
+            el.dataset.hidden = '1';
+          }
           return;
         }
+        el.dataset.hidden = '0';
         el.style.opacity = proj.visibility.toFixed(2);
         el.style.visibility = 'visible';
         el.style.pointerEvents = proj.frontFacing ? 'auto' : 'none';

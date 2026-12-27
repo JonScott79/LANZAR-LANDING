@@ -21,6 +21,7 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT_DIR = path.resolve(__dirname, '..');
 const DIST_DIR = path.join(ROOT_DIR, 'dist');
 const REGISTRY_PATH = path.join(ROOT_DIR, 'src', 'config', 'products', 'products.data.json');
+const PRIVATE_REGISTRY_PATH = path.join(ROOT_DIR, 'src', 'config', 'products', 'products.private.json');
 const BUILDINGS_DIR = path.join(ROOT_DIR, 'src', 'config', 'buildings');
 const CHARACTERS_PATH = path.join(ROOT_DIR, 'src', 'config', 'characters.ts');
 const APP_TSX_PATH = path.join(ROOT_DIR, 'src', 'App.tsx');
@@ -38,16 +39,19 @@ const FORBIDDEN_PUBLIC_URL_PATTERNS = [
   '/admin'
 ];
 
-const FORBIDDEN_LEAK_TERMS = [
-  'LANZAR ATOM',
-  'LANZAR Reach',
-  'LANZAR Resume',
-  'LANZAR Disk Cleanup',
-  '/atom',
-  'signInWithCustomToken',
-  'lanzar-95ae3',
-  'MF-LOGP',
-  'threadline.railway.internal'
+const FORBIDDEN_LEAK_PATTERNS = [
+  { label: 'LANZAR ATOM', regex: /\blanzar atom\b/i },
+  { label: 'ATOM / Reach', regex: /atom\s*\/\s*reach/i },
+  { label: 'LANZAR Reach', regex: /\blanzar reach\b/i },
+  { label: 'LANZAR Resume', regex: /\blanzar resume\b/i },
+  { label: 'LANZAR Disk Cleanup', regex: /\blanzar disk cleanup\b/i },
+  { label: 'lanzar-disk-cleanup', regex: /lanzar-disk-cleanup/i },
+  { label: 'lanzar-resume', regex: /lanzar-resume/i },
+  { label: '/atom', regex: /\/atom(?=["'/\s?#]|$)/i },
+  { label: 'signInWithCustomToken', regex: /signinwithcustomtoken/i },
+  { label: 'lanzar-95ae3', regex: /lanzar-95ae3/i },
+  { label: 'MF-LOGP', regex: /mf-logp/i },
+  { label: 'threadline.railway.internal', regex: /threadline\.railway\.internal/i }
 ];
 
 // =====================================
@@ -113,7 +117,11 @@ function isProductPublic(entry) {
 // Run Checks
 // =====================================
 
-const products = JSON.parse(fs.readFileSync(REGISTRY_PATH, 'utf8'));
+const rawPublicProducts = JSON.parse(fs.readFileSync(REGISTRY_PATH, 'utf8'));
+const rawPrivateProducts = fs.existsSync(PRIVATE_REGISTRY_PATH)
+  ? JSON.parse(fs.readFileSync(PRIVATE_REGISTRY_PATH, 'utf8'))
+  : [];
+const products = [...rawPublicProducts, ...rawPrivateProducts];
 const buildings = readBuildings();
 const characterIds = new Set(readCharacterIds());
 const appRoutes = readAppRoutes();
@@ -161,7 +169,7 @@ for (const p of products) {
         errors.push(`[dist-html] (${p.id}) Expected prerendered file missing: ${path.relative(ROOT_DIR, distFile)}`);
       } else {
         const html = fs.readFileSync(distFile, 'utf8');
-        const expectedCanonical = p.routing.canonicalUrl ?? `https://lanzar.me${route}`;
+        const expectedCanonical = p.routing.canonicalUrl ?? (route === '/' ? 'https://lanzar.me/' : `https://lanzar.me${route.endsWith('/') ? route : route + '/'}`);
         if (!html.includes(`rel="canonical" href="${expectedCanonical}"`)) {
           errors.push(`[canonical-mismatch] (${p.id}) ${path.relative(ROOT_DIR, distFile)} missing canonical "${expectedCanonical}"`);
         }
@@ -303,22 +311,22 @@ for (const hqExtra of ['about/index.html', 'blog/index.html', 'contact/index.htm
 
 // Verify Phase 1E Web Studio prerendered routes, official pricing, portfolio links, and Calendly
 const webStudioChecks = [
-  { file: 'services/index.html', canonical: 'https://lanzar.me/services', mustInclude: ['Custom Website Design', 'Custom Quote'] },
+  { file: 'services/index.html', canonical: 'https://lanzar.me/services/', mustInclude: ['Custom Website Design', 'Custom Quote'] },
   {
     file: 'web/portfolio/index.html',
-    canonical: 'https://lanzar.me/web/portfolio',
+    canonical: 'https://lanzar.me/web/portfolio/',
     mustInclude: ['lanzar.me', 'threadline.lanzar.me', 'predict.wpi.edu', 'stirmycoffee.com', 'it.lanzar.me']
   },
   {
     file: 'web/pricing/index.html',
-    canonical: 'https://lanzar.me/web/pricing',
+    canonical: 'https://lanzar.me/web/pricing/',
     mustInclude: ['$500', '$1,200', '$5,000', 'Custom Quote']
   },
-  { file: 'web/brief/index.html', canonical: 'https://lanzar.me/web/brief', mustInclude: ['SaaS Trap', 'Architecture'] },
-  { file: 'web/meet-jon/index.html', canonical: 'https://lanzar.me/web/meet-jon', mustInclude: ['Meet Jon'] },
+  { file: 'web/brief/index.html', canonical: 'https://lanzar.me/web/brief/', mustInclude: ['SaaS Trap', 'Architecture'] },
+  { file: 'web/meet-jon/index.html', canonical: 'https://lanzar.me/web/meet-jon/', mustInclude: ['Meet Jon'] },
   {
     file: 'web/consultation/index.html',
-    canonical: 'https://lanzar.me/web/consultation',
+    canonical: 'https://lanzar.me/web/consultation/',
     mustInclude: ['https://calendly.com/jonny-scott79/web-design-consultation', 'jon@lanzar.me', '(508) 571-8819']
   }
 ];
@@ -347,12 +355,12 @@ for (const chk of webStudioChecks) {
 const lanzarIdChecks = [
   {
     file: 'id/auth-server/index.html',
-    canonical: 'https://lanzar.me/id/auth-server',
+    canonical: 'https://lanzar.me/id/auth-server/',
     mustInclude: ['https://auth.lanzar.me', 'My LANZAR', 'Developer Console']
   },
   {
     file: 'id/developers/index.html',
-    canonical: 'https://lanzar.me/id/developers',
+    canonical: 'https://lanzar.me/id/developers/',
     mustInclude: [
       'https://auth-api.lanzar.me/.well-known/openid-configuration',
       'https://auth-api.lanzar.me/.well-known/jwks.json',
@@ -361,7 +369,7 @@ const lanzarIdChecks = [
   },
   {
     file: 'id/pricing/index.html',
-    canonical: 'https://lanzar.me/id/pricing',
+    canonical: 'https://lanzar.me/id/pricing/',
     mustInclude: [
       'PLANNED COMMERCIAL PRICING — LIVE BILLING PENDING ACTIVATION',
       '$0',
@@ -378,7 +386,7 @@ const lanzarIdChecks = [
   },
   {
     file: 'id/documentation/index.html',
-    canonical: 'https://lanzar.me/id/documentation',
+    canonical: 'https://lanzar.me/id/documentation/',
     mustInclude: [
       'https://auth-api.lanzar.me/.well-known/openid-configuration',
       'https://auth-api.lanzar.me/oauth/authorize',
@@ -391,12 +399,12 @@ const lanzarIdChecks = [
   },
   {
     file: 'id/my-account/index.html',
-    canonical: 'https://lanzar.me/id/my-account',
+    canonical: 'https://lanzar.me/id/my-account/',
     mustInclude: ['https://auth.lanzar.me/account', 'RFC 6238']
   },
   {
     file: 'id/security/index.html',
-    canonical: 'https://lanzar.me/id/security',
+    canonical: 'https://lanzar.me/id/security/',
     mustInclude: ['Transparency Notice', 'AES-256-GCM', 'RS256']
   }
 ];
@@ -425,47 +433,47 @@ for (const chk of lanzarIdChecks) {
 const phase1gChecks = [
   {
     file: 'threadline/engine/index.html',
-    canonical: 'https://lanzar.me/threadline/engine',
+    canonical: 'https://lanzar.me/threadline/engine/',
     mustInclude: ['SQLite', 'FTS5', 'WhatsApp', 'https://threadline.lanzar.me']
   },
   {
     file: 'threadline/cases/index.html',
-    canonical: 'https://lanzar.me/threadline/cases',
+    canonical: 'https://lanzar.me/threadline/cases/',
     mustInclude: ['.tl', 'SHA-256', 'PDF', 'JSON']
   },
   {
     file: 'threadline/launch/index.html',
-    canonical: 'https://lanzar.me/threadline/launch',
+    canonical: 'https://lanzar.me/threadline/launch/',
     mustInclude: ['v0.3.0', 'https://threadline.lanzar.me']
   },
   {
     file: 'clients/portal/index.html',
-    canonical: 'https://lanzar.me/clients/portal',
+    canonical: 'https://lanzar.me/clients/portal/',
     mustInclude: ['https://portal.lanzar.me', 'Equipment', 'LANZAR ID']
   },
   {
     file: 'support/index.html',
-    canonical: 'https://lanzar.me/support',
+    canonical: 'https://lanzar.me/support/',
     mustInclude: ['https://tickets.lanzar.me', 'Managed IT Support', 'Web Services', 'Threadline App Support']
   },
   {
     file: 'clients/it-plans/index.html',
-    canonical: 'https://lanzar.me/clients/it-plans',
+    canonical: 'https://lanzar.me/clients/it-plans/',
     mustInclude: ['$49/mo', '$250/mo', '$500/mo', '$150/hr', 'https://it.lanzar.me']
   },
   {
     file: 'labs/ai/index.html',
-    canonical: 'https://lanzar.me/labs/ai',
+    canonical: 'https://lanzar.me/labs/ai/',
     mustInclude: ['https://ai.lanzar.me', 'Penelope', 'Peter', 'Equation Solver', 'Diagram Studio']
   },
   {
     file: 'labs/thermopredict/index.html',
-    canonical: 'https://lanzar.me/labs/thermopredict',
+    canonical: 'https://lanzar.me/labs/thermopredict/',
     mustInclude: ['Worcester Polytechnic Institute', 'BUILDING', 'https://predict.wpi.edu']
   },
   {
     file: 'labs/stir-my-coffee/index.html',
-    canonical: 'https://lanzar.me/labs/stir-my-coffee',
+    canonical: 'https://lanzar.me/labs/stir-my-coffee/',
     mustInclude: ['19,000+', 'https://stirmycoffee.com', 'Patrol Map', 'April 2026']
   }
 ];
@@ -497,24 +505,32 @@ if (fs.existsSync(sitemapPath)) {
   if (locCount !== 51) {
     errors.push(`[sitemap-count] Expected 51 canonical URLs in public/sitemap.xml, found ${locCount}`);
   }
-  for (const term of FORBIDDEN_LEAK_TERMS) {
-    if (sm.toLowerCase().includes(term.toLowerCase())) {
-      errors.push(`[sitemap-leak] public/sitemap.xml contains forbidden term "${term}"`);
+  for (const pat of FORBIDDEN_LEAK_PATTERNS) {
+    if (pat.regex.test(sm)) {
+      errors.push(`[sitemap-leak] public/sitemap.xml contains forbidden term "${pat.label}"`);
     }
   }
 }
 
-// Full dist HTML zero-leak scan
+// Full dist HTML + client JS bundle zero-leak scan
 const htmlFiles = walkHtmlFiles(DIST_DIR);
+const jsAssetsDir = path.join(DIST_DIR, 'assets');
+const jsFiles = fs.existsSync(jsAssetsDir)
+  ? fs
+      .readdirSync(jsAssetsDir)
+      .filter((f) => f.endsWith('.js'))
+      .map((f) => path.join(jsAssetsDir, f))
+  : [];
+
 if (htmlFiles.length === 0) {
   warnings.push('[dist-missing] No HTML files found in dist/. Run npm run build first.');
 } else {
-  for (const file of htmlFiles) {
-    const html = fs.readFileSync(file, 'utf8');
-    const lower = html.toLowerCase();
-    for (const term of FORBIDDEN_LEAK_TERMS) {
-      if (lower.includes(term.toLowerCase())) {
-        errors.push(`[html-leak] ${path.relative(ROOT_DIR, file)} contains forbidden term "${term}"`);
+  for (const file of [...htmlFiles, ...jsFiles]) {
+    const content = fs.readFileSync(file, 'utf8');
+    for (const pat of FORBIDDEN_LEAK_PATTERNS) {
+      if (pat.regex.test(content)) {
+        const kind = file.endsWith('.js') ? 'js-leak' : 'html-leak';
+        errors.push(`[${kind}] ${path.relative(ROOT_DIR, file)} contains forbidden term "${pat.label}"`);
       }
     }
   }
@@ -567,6 +583,7 @@ console.log(`Registry entries : ${products.length} (${publicProducts.length} pub
 console.log(`Buildings        : ${buildings.size}`);
 console.log(`Characters       : ${characterIds.size}`);
 console.log(`HTML files scanned: ${htmlFiles.length}`);
+console.log(`JS bundles scanned: ${jsFiles.length}`);
 
 if (info.length > 0) {
   console.log('\nInfo:');

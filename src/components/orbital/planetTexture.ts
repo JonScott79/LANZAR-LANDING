@@ -151,9 +151,11 @@ function drawWrappedBlob(
 // Texture Generator
 // =====================================
 
-export function createPlanetTextures(): PlanetTextures {
-  const width = 2048;
-  const height = 1024;
+export function createPlanetTextures(quality: 'compact' | 'standard' = 'standard'): PlanetTextures {
+  const width = quality === 'compact' ? 1024 : 1536;
+  const height = quality === 'compact' ? 512 : 768;
+  const auxWidth = quality === 'compact' ? 512 : 768;
+  const auxHeight = quality === 'compact' ? 256 : 384;
 
   // Color Canvas
   const colorCanvas = document.createElement('canvas');
@@ -161,16 +163,16 @@ export function createPlanetTextures(): PlanetTextures {
   colorCanvas.height = height;
   const cCtx = colorCanvas.getContext('2d')!;
 
-  // Bump Canvas
+  // Bump Canvas (lower res — smooth stylized clay relief needs far fewer texels)
   const bumpCanvas = document.createElement('canvas');
-  bumpCanvas.width = width;
-  bumpCanvas.height = height;
+  bumpCanvas.width = auxWidth;
+  bumpCanvas.height = auxHeight;
   const bCtx = bumpCanvas.getContext('2d')!;
 
   // Roughness Canvas (dark = glossy water, light = matte clay land)
   const roughCanvas = document.createElement('canvas');
-  roughCanvas.width = width;
-  roughCanvas.height = height;
+  roughCanvas.width = auxWidth;
+  roughCanvas.height = auxHeight;
   const rCtx = roughCanvas.getContext('2d')!;
 
   // Deep teal / cerulean ocean gradient
@@ -185,15 +187,16 @@ export function createPlanetTextures(): PlanetTextures {
 
   // Subtle latitude ocean banding for stylized mid-century print charm
   cCtx.fillStyle = 'rgba(94, 234, 212, 0.08)';
-  for (let y = 80; y < height - 80; y += 64) {
-    cCtx.fillRect(0, y, width, 16);
+  const bandStep = quality === 'compact' ? 32 : 48;
+  for (let y = bandStep; y < height - bandStep; y += bandStep) {
+    cCtx.fillRect(0, y, width, quality === 'compact' ? 8 : 12);
   }
 
   // Base bump / roughness oceans
   bCtx.fillStyle = '#202020';
-  bCtx.fillRect(0, 0, width, height);
+  bCtx.fillRect(0, 0, auxWidth, auxHeight);
   rCtx.fillStyle = '#484848'; // Smooth reflective ocean (~0.28)
-  rCtx.fillRect(0, 0, width, height);
+  rCtx.fillRect(0, 0, auxWidth, auxHeight);
 
   // Shallow turquoise coastal halos
   CONTINENTS.forEach((patch, idx) => {
@@ -205,20 +208,20 @@ export function createPlanetTextures(): PlanetTextures {
   // Main landmasses
   CONTINENTS.forEach((patch, idx) => {
     drawWrappedBlob(cCtx, width, height, patch, 1.0, 1.0, idx + 1, patch.color);
-    drawWrappedBlob(bCtx, width, height, patch, 1.0, 1.0, idx + 1, '#9c9c9c');
-    drawWrappedBlob(rCtx, width, height, patch, 1.0, 1.0, idx + 1, '#d8d8d8'); // Matte clay (~0.85)
+    drawWrappedBlob(bCtx, auxWidth, auxHeight, patch, 1.0, 1.0, idx + 1, '#9c9c9c');
+    drawWrappedBlob(rCtx, auxWidth, auxHeight, patch, 1.0, 1.0, idx + 1, '#d8d8d8'); // Matte clay (~0.85)
   });
 
   // Mid-century topographic terrace plateaus
   CONTINENTS.forEach((patch, idx) => {
     if (!patch.plateauColor) return;
     drawWrappedBlob(cCtx, width, height, patch, 0.56, 0.54, idx + 11, patch.plateauColor);
-    drawWrappedBlob(bCtx, width, height, patch, 0.56, 0.54, idx + 11, '#dfdfdf');
+    drawWrappedBlob(bCtx, auxWidth, auxHeight, patch, 0.56, 0.54, idx + 11, '#dfdfdf');
   });
 
   // Subtle decorative transit / meridian line work on oceans
   cCtx.strokeStyle = 'rgba(251, 247, 238, 0.08)';
-  cCtx.lineWidth = 2;
+  cCtx.lineWidth = quality === 'compact' ? 1.5 : 2;
   for (let i = 1; i < 6; i++) {
     const y = (height / 6) * i;
     cCtx.beginPath();
@@ -229,7 +232,8 @@ export function createPlanetTextures(): PlanetTextures {
 
   // Light subtle print grain for tactile Atomic Age warmth
   cCtx.fillStyle = 'rgba(255, 250, 235, 0.03)';
-  for (let i = 0; i < 1400; i++) {
+  const grainCount = quality === 'compact' ? 280 : 420;
+  for (let i = 0; i < grainCount; i++) {
     const gx = (i * 197) % width;
     const gy = (i * 353) % height;
     const r = (i % 3) + 1;
@@ -238,7 +242,7 @@ export function createPlanetTextures(): PlanetTextures {
 
   const colorMap = new THREE.CanvasTexture(colorCanvas);
   colorMap.colorSpace = THREE.SRGBColorSpace;
-  colorMap.anisotropy = 4;
+  colorMap.anisotropy = quality === 'compact' ? 2 : 4;
   colorMap.wrapS = THREE.RepeatWrapping;
 
   const bumpMap = new THREE.CanvasTexture(bumpCanvas);

@@ -123,6 +123,9 @@ export function TelemetryPanel({
             className="telemetry-character-avatar"
             src={building.character.portraitUrl}
             alt={building.character.name}
+            width={44}
+            height={44}
+            decoding="async"
           />
           <div>
             <div className="telemetry-character-name">

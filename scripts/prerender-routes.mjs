@@ -23,6 +23,7 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT_DIR = path.resolve(__dirname, '..');
 const DIST_DIR = path.join(ROOT_DIR, 'dist');
 const REGISTRY_PATH = path.join(ROOT_DIR, 'src', 'config', 'products', 'products.data.json');
+const PRIVATE_REGISTRY_PATH = path.join(ROOT_DIR, 'src', 'config', 'products', 'products.private.json');
 const STORY_PATH = path.join(ROOT_DIR, 'src', 'data', 'hqStoryChapters.json');
 const NOTES_PATH = path.join(ROOT_DIR, 'src', 'data', 'hqFieldNotes.json');
 const POLICIES_PATH = path.join(ROOT_DIR, 'src', 'data', 'hqPolicies.json');
@@ -288,16 +289,21 @@ function renderBlocksHtml(blocks) {
     .join('\n');
 }
 
+function toTrailingSlashHref(href) {
+  if (!href || href === '/' || !href.startsWith('/') || href.includes('#') || href.includes('?')) return href;
+  return href.endsWith('/') ? href : `${href}/`;
+}
+
 function renderNavBar(directoryProducts) {
   return directoryProducts
     .filter((p) => p.routing.internalRoute)
-    .map((p) => `<a href="${escapeHtml(p.routing.internalRoute)}">${escapeHtml(p.name)}</a>`)
+    .map((p) => `<a href="${escapeHtml(toTrailingSlashHref(p.routing.internalRoute))}">${escapeHtml(p.name)}</a>`)
     .concat([
       '<a href="/about/">About LANZAR</a>',
-      '<a href="/blog">Field Notes</a>',
-      '<a href="/contact">Contact</a>',
-      '<a href="/privacy">Privacy (Draft)</a>',
-      '<a href="/terms">Terms (Draft)</a>'
+      '<a href="/blog/">Field Notes</a>',
+      '<a href="/contact/">Contact</a>',
+      '<a href="/privacy/">Privacy (Draft)</a>',
+      '<a href="/terms/">Terms (Draft)</a>'
     ])
     .join(' · ');
 }
@@ -385,7 +391,11 @@ function renderRouteHtml(template, seo, bodyHtml) {
 // 3. Execute Build Pipeline
 // =====================================
 
-const products = JSON.parse(fs.readFileSync(REGISTRY_PATH, 'utf8'));
+const publicProducts = JSON.parse(fs.readFileSync(REGISTRY_PATH, 'utf8'));
+const privateProducts = fs.existsSync(PRIVATE_REGISTRY_PATH)
+  ? JSON.parse(fs.readFileSync(PRIVATE_REGISTRY_PATH, 'utf8'))
+  : [];
+const products = [...publicProducts, ...privateProducts];
 const storyChapters = JSON.parse(fs.readFileSync(STORY_PATH, 'utf8'));
 const fieldNotes = JSON.parse(fs.readFileSync(NOTES_PATH, 'utf8'));
 const policies = JSON.parse(fs.readFileSync(POLICIES_PATH, 'utf8'));
@@ -535,7 +545,7 @@ const blogRootSeo = {
   title: 'LANZAR Field Notes | Mission Log (Transmissions 001–007)',
   description:
     'All seven LANZAR Field Notes essays on building software, AI guardrails, identity infrastructure, and optimistic engineering.',
-  canonicalUrl: 'https://lanzar.me/blog',
+  canonicalUrl: 'https://lanzar.me/blog/',
   indexable: true,
   jsonLdType: 'CollectionPage',
   productName: 'LANZAR Field Notes'
@@ -588,7 +598,7 @@ const contactSeo = {
   title: 'Contact LANZAR | Transmission Desk',
   description:
     'Contact Jon Scott directly at jon@lanzar.me or (508) 571-8819, or book a consultation briefing.',
-  canonicalUrl: 'https://lanzar.me/contact',
+  canonicalUrl: 'https://lanzar.me/contact/',
   indexable: true,
   jsonLdType: 'ContactPage',
   productName: 'Contact LANZAR'
@@ -670,7 +680,7 @@ const webStudioNavHtml = [
     title: 'LANZAR Web Studio | Websites Worth Remembering.',
     description:
       'Custom-engineered websites, web applications, and brand identities by LANZAR with transparent flat-rate pricing starting at $500.',
-    canonicalUrl: 'https://lanzar.me/web',
+    canonicalUrl: 'https://lanzar.me/web/',
     indexable: true,
     jsonLdType: 'ProfessionalService',
     productName: 'LANZAR Web Studio'
@@ -871,7 +881,7 @@ const lanzarIdNavHtml = [
     title: 'LANZAR ID | Multi-Tenant OIDC Authentication Server — LANZAR',
     description:
       'Developer-facing multi-tenant OIDC authentication infrastructure with PKCE S256, RS256 JWKS, TOTP MFA, and planned commercial tiers starting at $0/mo.',
-    canonicalUrl: 'https://lanzar.me/id',
+    canonicalUrl: 'https://lanzar.me/id/',
     indexable: true,
     jsonLdType: 'SoftwareApplication',
     productName: 'LANZAR ID'
@@ -1084,7 +1094,7 @@ ${d.controls.map((c) => `<article><h2>${escapeHtml(c.title)}</h2><p>${escapeHtml
         title: 'Threadline | Forensic Chat Timeline Engine — LANZAR',
         description:
           'Local-first communication intelligence platform (v0.3.0) with SQLite WAL, FTS5 search, and portable .tl case files.',
-        canonicalUrl: 'https://lanzar.me/threadline',
+        canonicalUrl: 'https://lanzar.me/threadline/',
         indexable: true,
         jsonLdType: 'SoftwareApplication',
         productName: 'Threadline'
@@ -1197,7 +1207,7 @@ ${d.principles.map((p) => `<article><h2>${escapeHtml(p.title)}</h2><p>${escapeHt
         title: 'Operations Center | Client Portal & Support — LANZAR',
         description:
           'Access the LANZAR Client Portal, guided 5-stage Support Tickets, and standalone Managed IT plans.',
-        canonicalUrl: 'https://lanzar.me/clients',
+        canonicalUrl: 'https://lanzar.me/clients/',
         indexable: true,
         jsonLdType: 'WebPage',
         productName: 'Operations Center'
@@ -1311,7 +1321,7 @@ ${d.plans.map((p) => `<article><h2>${escapeHtml(p.name)} — ${escapeHtml(p.pric
         title: 'LANZAR Labs | AI Workbench, Research & Prototypes — LANZAR',
         description:
           'Explore LANZAR Labs: LANZAR AI dual-persona workbench, ThermoPredict (WPI collaboration), and Stir My Coffee.',
-        canonicalUrl: 'https://lanzar.me/labs',
+        canonicalUrl: 'https://lanzar.me/labs/',
         indexable: true,
         jsonLdType: 'SoftwareApplication',
         productName: 'LANZAR Labs'
@@ -1413,31 +1423,71 @@ ${d.highlights.map((h) => `<article><h2>${escapeHtml(h.title)}</h2><p>${escapeHt
 }
 
 // =====================================
-// 4. Post-Emit Zero-Leak Audit
+// 4. Staging-Only Indexing Protection (dist/_headers)
+// =====================================
+// Emits X-Robots-Tag: noindex, nofollow ONLY on the isolated staging Netlify project.
+// Production (build-me-app / lanzar.me) and local builds NEVER receive noindex headers.
+
+const isStagingBuild =
+  process.env.SITE_ID === '0e8b26f0-de07-4698-adf7-d7f48b038daa' ||
+  process.env.SITE_NAME === 'lanzar-mothership-preview' ||
+  String(process.env.URL || '').includes('lanzar-mothership-preview') ||
+  String(process.env.DEPLOY_PRIME_URL || '').includes('lanzar-mothership-preview');
+
+if (isStagingBuild) {
+  fs.writeFileSync(
+    path.join(DIST_DIR, '_headers'),
+    '/*\n  X-Robots-Tag: noindex, nofollow\n',
+    'utf8'
+  );
+  console.log('[StagingGuard] Emitted staging-only dist/_headers (X-Robots-Tag: noindex, nofollow).');
+}
+
+// =====================================
+// 5. Post-Emit Zero-Leak Audit (HTML + Client JS Bundles)
 // =====================================
 
-const FORBIDDEN_TERMS = [
-  'LANZAR ATOM',
-  'LANZAR Reach',
-  'LANZAR Resume',
-  'LANZAR Disk Cleanup',
-  'signInWithCustomToken',
-  'lanzar-95ae3',
-  'MF-LOGP',
-  'threadline.railway.internal'
+const FORBIDDEN_PATTERNS = [
+  { label: 'LANZAR ATOM', regex: /\blanzar atom\b/i },
+  { label: 'ATOM / Reach', regex: /atom\s*\/\s*reach/i },
+  { label: 'LANZAR Reach', regex: /\blanzar reach\b/i },
+  { label: 'LANZAR Resume', regex: /\blanzar resume\b/i },
+  { label: 'LANZAR Disk Cleanup', regex: /\blanzar disk cleanup\b/i },
+  { label: 'lanzar-disk-cleanup', regex: /lanzar-disk-cleanup/i },
+  { label: 'lanzar-resume', regex: /lanzar-resume/i },
+  { label: '/atom', regex: /\/atom(?=["'/\s?#]|$)/i },
+  { label: 'signInWithCustomToken', regex: /signinwithcustomtoken/i },
+  { label: 'lanzar-95ae3', regex: /lanzar-95ae3/i },
+  { label: 'MF-LOGP', regex: /mf-logp/i },
+  { label: 'threadline.railway.internal', regex: /threadline\.railway\.internal/i }
 ];
 const leaks = [];
 for (const file of emittedFiles) {
   const html = fs.readFileSync(file, 'utf8');
-  for (const term of FORBIDDEN_TERMS) {
-    if (html.toLowerCase().includes(term.toLowerCase())) {
-      leaks.push(`${path.relative(DIST_DIR, file)} contains forbidden unreleased term "${term}"`);
+  for (const pat of FORBIDDEN_PATTERNS) {
+    if (pat.regex.test(html)) {
+      leaks.push(`${path.relative(DIST_DIR, file)} contains forbidden unreleased term "${pat.label}"`);
+    }
+  }
+}
+
+const jsAssetsDir = path.join(DIST_DIR, 'assets');
+let scannedJsCount = 0;
+if (fs.existsSync(jsAssetsDir)) {
+  for (const f of fs.readdirSync(jsAssetsDir)) {
+    if (!f.endsWith('.js')) continue;
+    scannedJsCount++;
+    const js = fs.readFileSync(path.join(jsAssetsDir, f), 'utf8');
+    for (const pat of FORBIDDEN_PATTERNS) {
+      if (pat.regex.test(js)) {
+        leaks.push(`assets/${f} (client JS bundle) contains forbidden unreleased term "${pat.label}"`);
+      }
     }
   }
 }
 
 if (leaks.length > 0) {
-  console.error('\n[LeakAudit] Build FAILED — hidden/development products leaked into public HTML:');
+  console.error('\n[LeakAudit] Build FAILED — hidden/development products leaked into public HTML or client JS:');
   for (const leak of leaks) {
     console.error(`  - ${leak}`);
   }
@@ -1445,5 +1495,5 @@ if (leaks.length > 0) {
 }
 
 console.log(
-  `[Prerender] Emitted ${emittedFiles.length} static SEO routes (incl. 10 story chapters, 7 Field Notes essays, Contact, Draft Privacy/Terms, 6 Web Studio, 6 LANZAR ID, and 9 Phase 1G facility sub-routes) & passed zero-leak audit.`
+  `[Prerender] Emitted ${emittedFiles.length} static SEO routes & scanned ${scannedJsCount} client JS bundles — zero leaks.`
 );

@@ -20,6 +20,7 @@ import * as THREE from 'three';
 
 interface StarfieldProps {
   reducedMotion: boolean;
+  isCompact?: boolean;
 }
 
 // =====================================
@@ -38,7 +39,7 @@ function seededRandom(seed: number): () => number {
 // Component
 // =====================================
 
-export function Starfield({ reducedMotion }: StarfieldProps) {
+export function Starfield({ reducedMotion, isCompact = false }: StarfieldProps) {
   const starGroupRef = useRef<THREE.Group>(null);
   const brightStarsMatRef = useRef<THREE.PointsMaterial>(null);
   const ringedMoonRef = useRef<THREE.Group>(null);
@@ -48,7 +49,7 @@ export function Starfield({ reducedMotion }: StarfieldProps) {
     const rand = seededRandom(19552075);
 
     // Distant crisp white/cool stars
-    const farCount = 950;
+    const farCount = isCompact ? 480 : 950;
     const farPos = new Float32Array(farCount * 3);
     for (let i = 0; i < farCount; i++) {
       const r = 24 + rand() * 38;
@@ -66,7 +67,7 @@ export function Starfield({ reducedMotion }: StarfieldProps) {
       new THREE.Color('#7dd3fc'),
       new THREE.Color('#ffb59e')
     ];
-    const brightCount = 190;
+    const brightCount = isCompact ? 105 : 190;
     const bPos = new Float32Array(brightCount * 3);
     const bCol = new Float32Array(brightCount * 3);
     for (let i = 0; i < brightCount; i++) {
@@ -102,7 +103,7 @@ export function Starfield({ reducedMotion }: StarfieldProps) {
       brightColors: bCol,
       glowTexture: gTex
     };
-  }, []);
+  }, [isCompact]);
 
   useFrame((state, delta) => {
     if (reducedMotion) return;

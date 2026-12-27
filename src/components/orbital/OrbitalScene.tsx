@@ -418,6 +418,23 @@ function SceneRig({
     }
   });
 
+  const [mountStage, setMountStage] = useState(1);
+
+  useEffect(() => {
+    let raf1 = 0;
+    let raf2 = 0;
+    raf1 = requestAnimationFrame(() => {
+      setMountStage(2);
+      raf2 = requestAnimationFrame(() => {
+        setMountStage(3);
+      });
+    });
+    return () => {
+      cancelAnimationFrame(raf1);
+      cancelAnimationFrame(raf2);
+    };
+  }, []);
+
   return (
     <>
       <color attach="background" args={['#08101c']} />
@@ -441,11 +458,13 @@ function SceneRig({
         color="#f46b45"
       />
 
-      <Starfield reducedMotion={reducedMotion} />
+      {mountStage >= 3 && <Starfield reducedMotion={reducedMotion} isCompact={isCompact} />}
 
       <group ref={worldParallaxRef}>
         <AtomicPlanet
           reducedMotion={reducedMotion}
+          isCompact={isCompact}
+          showLandmarks={mountStage >= 2}
           hoveredId={hoveredId}
           focusedId={focusedId}
           onHoverLandmark={onHoverLandmark}
@@ -455,8 +474,8 @@ function SceneRig({
           landmarkGroupRefs={landmarkGroupRefs}
           introState={introState}
         />
-        <OrbitalPath orbitState={orbitState} />
-        <OrbitalRocket reducedMotion={reducedMotion} orbitState={orbitState} />
+        {mountStage >= 2 && <OrbitalPath orbitState={orbitState} />}
+        {mountStage >= 3 && <OrbitalRocket reducedMotion={reducedMotion} orbitState={orbitState} />}
       </group>
 
       <OrbitControls
@@ -484,6 +503,11 @@ function SceneRig({
 export function OrbitalScene(props: OrbitalSceneProps) {
   const [contextLost, setContextLost] = useState(false);
   const [webglReady] = useState(() => isWebGLAvailable());
+  const isCompactViewport =
+    typeof window !== 'undefined' && window.innerWidth < 900;
+  const allowAntialias =
+    !isCompactViewport ||
+    (typeof window !== 'undefined' && (window.devicePixelRatio || 1) <= 1);
 
   if (!webglReady || contextLost) {
     return (
@@ -501,10 +525,10 @@ export function OrbitalScene(props: OrbitalSceneProps) {
     <WebGLErrorBoundary>
       <div className="orbital-canvas-shell">
         <Canvas
-          dpr={[1, 2]}
-          camera={{ position: [0, 1.05, 9.35], fov: 40, near: 0.1, far: 120 }}
+          dpr={isCompactViewport ? [1, 1.5] : [1, 2]}
+          camera={{ position: [0, 1.05, isCompactViewport ? 12.2 : 9.35], fov: 40, near: 0.1, far: 120 }}
           gl={{
-            antialias: true,
+            antialias: allowAntialias,
             powerPreference: 'high-performance',
             toneMapping: THREE.ACESFilmicToneMapping,
             toneMappingExposure: 1.06

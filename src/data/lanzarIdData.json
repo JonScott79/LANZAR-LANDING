@@ -5,7 +5,7 @@
   "intro": "Standards-compliant OpenID Connect (OIDC) and OAuth 2.0 + PKCE authentication powering the LANZAR ecosystem and external developer applications.",
   "authServer": {
     "route": "/id/auth-server",
-    "canonicalUrl": "https://lanzar.me/id/auth-server",
+    "canonicalUrl": "https://lanzar.me/id/auth-server/",
     "seoTitle": "Auth Server Central | LANZAR ID Complex",
     "seoDescription": "Centralized multi-tenant OpenID Connect (OIDC) authentication infrastructure at auth.lanzar.me and auth-api.lanzar.me with RS256 JWKS and PKCE S256.",
     "heading": "Auth Server Central",
@@ -50,7 +50,7 @@
   },
   "developers": {
     "route": "/id/developers",
-    "canonicalUrl": "https://lanzar.me/id/developers",
+    "canonicalUrl": "https://lanzar.me/id/developers/",
     "seoTitle": "Developer Gateway | LANZAR ID Complex",
     "seoDescription": "Integrate standard OIDC Authorization Code + PKCE S256 authentication into your applications using LANZAR ID's live discovery and JWKS endpoints.",
     "heading": "Developer Gateway",
@@ -103,7 +103,7 @@
   },
   "pricing": {
     "route": "/id/pricing",
-    "canonicalUrl": "https://lanzar.me/id/pricing",
+    "canonicalUrl": "https://lanzar.me/id/pricing/",
     "seoTitle": "Identity Plans & Planned Pricing | LANZAR ID Complex",
     "seoDescription": "Planned commercial subscription tiers for LANZAR ID: Developer ($0), Launch ($29.99), Growth ($99.99), Scale ($299.99), and Enterprise (Custom). Live billing pending activation.",
     "heading": "Identity Plans",
@@ -170,7 +170,7 @@
   },
   "documentation": {
     "route": "/id/documentation",
-    "canonicalUrl": "https://lanzar.me/id/documentation",
+    "canonicalUrl": "https://lanzar.me/id/documentation/",
     "seoTitle": "OIDC Documentation | LANZAR ID Complex",
     "seoDescription": "Live OpenID Connect discovery endpoints, supported grants, PKCE S256 flow, claims, and redirect security for LANZAR ID.",
     "heading": "OIDC Documentation",
@@ -217,7 +217,7 @@
   },
   "myAccount": {
     "route": "/id/my-account",
-    "canonicalUrl": "https://lanzar.me/id/my-account",
+    "canonicalUrl": "https://lanzar.me/id/my-account/",
     "seoTitle": "My LANZAR Account Hub | LANZAR ID Complex",
     "seoDescription": "Unified user account experience at auth.lanzar.me/account for profile, universal TOTP MFA, device sessions, connected apps, and Dispatch preferences.",
     "heading": "My LANZAR",
@@ -253,7 +253,7 @@
   },
   "security": {
     "route": "/id/security",
-    "canonicalUrl": "https://lanzar.me/id/security",
+    "canonicalUrl": "https://lanzar.me/id/security/",
     "seoTitle": "Security & Trust | LANZAR ID Complex",
     "seoDescription": "Verified authentication security controls powering LANZAR ID: PKCE S256, RS256 JWKS, AES-256-GCM TOTP storage, replay defense, and server-enforced session revocation.",
     "heading": "Security & Trust",

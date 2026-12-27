@@ -48,8 +48,7 @@
       rel="stylesheet"
     />
 
-    <!-- Google Analytics -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-CY8BM4YE8C"></script>
+    <!-- Google Analytics (deferred until post-load idle to protect FCP/LCP/TBT) -->
     <script>
       window.dataLayer = window.dataLayer || [];
       function gtag() {
@@ -57,6 +56,23 @@
       }
       gtag('js', new Date());
       gtag('config', 'G-CY8BM4YE8C');
+      (function () {
+        function loadGtag() {
+          if (document.getElementById('ga-gtag-script')) return;
+          var s = document.createElement('script');
+          s.id = 'ga-gtag-script';
+          s.async = true;
+          s.src = 'https://www.googletagmanager.com/gtag/js?id=G-CY8BM4YE8C';
+          document.head.appendChild(s);
+        }
+        window.addEventListener('load', function () {
+          if ('requestIdleCallback' in window) {
+            window.requestIdleCallback(loadGtag, { timeout: 3000 });
+          } else {
+            window.setTimeout(loadGtag, 1500);
+          }
+        }, { once: true });
+      })();
     </script>
   </head>
   <body>

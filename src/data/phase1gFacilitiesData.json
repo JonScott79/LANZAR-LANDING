@@ -8,7 +8,7 @@
     "primaryAppUrl": "https://threadline.lanzar.me",
     "engine": {
       "route": "/threadline/engine",
-      "canonicalUrl": "https://lanzar.me/threadline/engine",
+      "canonicalUrl": "https://lanzar.me/threadline/engine/",
       "seoTitle": "Timeline Engine & Parsers | Threadline — LANZAR",
       "seoDescription": "Local-first Node.js/React and SQLite WAL + FTS5 communication timeline engine supporting SMS/MMS XML, WhatsApp, HTML, RFC 5322 Email/MBOX, and ZIP archives.",
       "heading": "Timeline Engine & Parsers",
@@ -56,7 +56,7 @@
     },
     "cases": {
       "route": "/threadline/cases",
-      "canonicalUrl": "https://lanzar.me/threadline/cases",
+      "canonicalUrl": "https://lanzar.me/threadline/cases/",
       "seoTitle": "Portable .tl Case Files & Evidence Export | Threadline — LANZAR",
       "seoDescription": "Self-contained portable .tl SQLite case files with SHA-256 checksum manifests, timeline range drag-selection, and tamper-evident PDF or JSON evidence exports.",
       "heading": "Portable .tl Case Files & Exports",
@@ -86,7 +86,7 @@
     },
     "launch": {
       "route": "/threadline/launch",
-      "canonicalUrl": "https://lanzar.me/threadline/launch",
+      "canonicalUrl": "https://lanzar.me/threadline/launch/",
       "seoTitle": "Launch Threadline (Beta v0.3.0) | LANZAR",
       "seoDescription": "Launch Threadline v0.3.0 — local-first communication analysis built for investigators, attorneys, journalists, and power consumers.",
       "heading": "Launch Threadline",
@@ -121,7 +121,7 @@
     "itCalendlyUrl": "https://calendly.com/jonny-scott79/it-support-consultation",
     "portal": {
       "route": "/clients/portal",
-      "canonicalUrl": "https://lanzar.me/clients/portal",
+      "canonicalUrl": "https://lanzar.me/clients/portal/",
       "seoTitle": "Client Portal | Operations Center — LANZAR",
       "seoDescription": "Manage organization details, multi-location directories, equipment registries (Model, S/N, status), authorized users, billing, and connected apps in the LANZAR Client Portal.",
       "heading": "Client Portal",
@@ -156,7 +156,7 @@
     },
     "support": {
       "route": "/support",
-      "canonicalUrl": "https://lanzar.me/support",
+      "canonicalUrl": "https://lanzar.me/support/",
       "seoTitle": "Support Tickets | Operations Center — LANZAR",
       "seoDescription": "Guided 5-stage diagnostic ticket intake for Managed IT Support, Web Services, and Threadline App Support with location- and asset-filtered question trees.",
       "heading": "Guided Support Tickets",
@@ -205,7 +205,7 @@
     },
     "itPlans": {
       "route": "/clients/it-plans",
-      "canonicalUrl": "https://lanzar.me/clients/it-plans",
+      "canonicalUrl": "https://lanzar.me/clients/it-plans/",
       "seoTitle": "Managed IT Support Plans | Operations Center — LANZAR",
       "seoDescription": "Standalone Managed IT support plans for Boston to Worcester area homes and small businesses: $49/mo Homeowner, $250/mo Small Business, $500/mo Full Admin, and $150/hr one-time.",
       "heading": "Managed IT Support Plans",
@@ -246,7 +246,7 @@
     "intro": "Experimental workshop uniting the dual-persona LANZAR AI workbench, the ThermoPredict WPI chemical prediction collaboration, and Stir My Coffee™.",
     "ai": {
       "route": "/labs/ai",
-      "canonicalUrl": "https://lanzar.me/labs/ai",
+      "canonicalUrl": "https://lanzar.me/labs/ai/",
       "seoTitle": "LANZAR AI Workbench | LANZAR Labs",
       "seoDescription": "Dual-persona engineering AI workbench pairing Penny and Pete with 3-tier memory, adaptive technical depth, and 8 canonical engineering instruments.",
       "heading": "LANZAR AI",
@@ -295,7 +295,7 @@
     },
     "thermopredict": {
       "route": "/labs/thermopredict",
-      "canonicalUrl": "https://lanzar.me/labs/thermopredict",
+      "canonicalUrl": "https://lanzar.me/labs/thermopredict/",
       "seoTitle": "ThermoPredict (WPI Collaboration) | LANZAR Labs",
       "seoDescription": "ThermoPredict is an AI-powered chemical prediction platform currently building in collaboration with Worcester Polytechnic Institute (WPI).",
       "heading": "ThermoPredict",
@@ -306,7 +306,7 @@
     },
     "stirMyCoffee": {
       "route": "/labs/stir-my-coffee",
-      "canonicalUrl": "https://lanzar.me/labs/stir-my-coffee",
+      "canonicalUrl": "https://lanzar.me/labs/stir-my-coffee/",
       "seoTitle": "Stir My Coffee™ | LANZAR Labs",
       "seoDescription": "Community-powered coffee accountability platform built in Massachusetts tracking 19,000+ coffee shop locations nationwide.",
       "heading": "Stir My Coffee™",

@@ -145,7 +145,7 @@ export function resolveWorldRoute(pathname: string, search: string = ''): WorldR
         description:
           product?.seo.description ??
           'Enter LANZAR Headquarters to explore our 10-chapter story, 7 Field Notes essays, contact desk, and draft policies.',
-        canonicalUrl: 'https://lanzar.me/hq',
+        canonicalUrl: 'https://lanzar.me/hq/',
         indexable: true,
         jsonLdType: 'Organization',
         productName: 'LANZAR Headquarters'
@@ -203,7 +203,7 @@ export function resolveWorldRoute(pathname: string, search: string = ''): WorldR
         title: 'LANZAR Field Notes | Mission Log (Transmissions 001–007)',
         description:
           'All seven LANZAR Field Notes essays on building software, AI guardrails, identity infrastructure, and optimistic engineering.',
-        canonicalUrl: 'https://lanzar.me/blog',
+        canonicalUrl: 'https://lanzar.me/blog/',
         indexable: true,
         jsonLdType: 'CollectionPage',
         productName: 'LANZAR Field Notes'
@@ -250,7 +250,7 @@ export function resolveWorldRoute(pathname: string, search: string = ''): WorldR
       seo: {
         title: 'LANZAR Field Notes | Mission Log',
         description: 'Explore all seven LANZAR Field Notes essays.',
-        canonicalUrl: 'https://lanzar.me/blog',
+        canonicalUrl: 'https://lanzar.me/blog/',
         indexable: true,
         jsonLdType: 'CollectionPage'
       }
@@ -273,7 +273,7 @@ export function resolveWorldRoute(pathname: string, search: string = ''): WorldR
         title: 'Contact LANZAR | Transmission Desk',
         description:
           'Contact Jon Scott directly at jon@lanzar.me or (508) 571-8819, or book a consultation briefing.',
-        canonicalUrl: 'https://lanzar.me/contact',
+        canonicalUrl: 'https://lanzar.me/contact/',
         indexable: true,
         jsonLdType: 'ContactPage',
         productName: 'Contact LANZAR'
@@ -351,7 +351,7 @@ export function resolveWorldRoute(pathname: string, search: string = ''): WorldR
         description:
           product?.seo.description ??
           'Custom-engineered websites, web applications, and brand identities by LANZAR starting at $500.',
-        canonicalUrl: 'https://lanzar.me/web',
+        canonicalUrl: 'https://lanzar.me/web/',
         indexable: true,
         jsonLdType: 'ProfessionalService',
         productName: 'LANZAR Web Studio'
@@ -525,7 +525,7 @@ export function resolveWorldRoute(pathname: string, search: string = ''): WorldR
         description:
           product?.seo.description ??
           'Developer-facing multi-tenant OIDC authentication infrastructure with PKCE S256, RS256 JWKS, TOTP MFA, and planned commercial tiers starting at $0/mo.',
-        canonicalUrl: 'https://lanzar.me/id',
+        canonicalUrl: 'https://lanzar.me/id/',
         indexable: true,
         jsonLdType: 'SoftwareApplication',
         productName: 'LANZAR ID'
@@ -699,7 +699,7 @@ export function resolveWorldRoute(pathname: string, search: string = ''): WorldR
         description:
           product?.seo.description ??
           'Local-first communication intelligence platform (v0.3.0) with SQLite WAL, FTS5 search, and portable .tl case files.',
-        canonicalUrl: 'https://lanzar.me/threadline',
+        canonicalUrl: 'https://lanzar.me/threadline/',
         indexable: true,
         jsonLdType: 'SoftwareApplication',
         productName: 'Threadline'
@@ -797,7 +797,7 @@ export function resolveWorldRoute(pathname: string, search: string = ''): WorldR
         description:
           product?.seo.description ??
           'Access the LANZAR Client Portal, guided 5-stage Support Tickets, and standalone Managed IT plans.',
-        canonicalUrl: 'https://lanzar.me/clients',
+        canonicalUrl: 'https://lanzar.me/clients/',
         indexable: true,
         jsonLdType: 'WebPage',
         productName: 'Operations Center'
@@ -895,7 +895,7 @@ export function resolveWorldRoute(pathname: string, search: string = ''): WorldR
         description:
           product?.seo.description ??
           'Explore LANZAR Labs: LANZAR AI dual-persona workbench, ThermoPredict (WPI collaboration), and Stir My Coffee.',
-        canonicalUrl: 'https://lanzar.me/labs',
+        canonicalUrl: 'https://lanzar.me/labs/',
         indexable: true,
         jsonLdType: 'SoftwareApplication',
         productName: 'LANZAR Labs'

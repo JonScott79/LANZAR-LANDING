@@ -67,23 +67,23 @@ export function WebGLFallback({ message }: { message?: string }) {
         <circle cx="352" cy="108" r="10" fill="#f46b45" />
         <circle cx="352" cy="108" r="16" stroke="#f5c444" strokeWidth="1.5" strokeOpacity="0.7" />
       </svg>
-      <h1 className="webgl-fallback-title">LANZAR — LAUNCH BIGGER.</h1>
+      <h2 className="webgl-fallback-title">LANZAR — LAUNCH BIGGER.</h2>
       <p className="webgl-fallback-copy">
         {message ??
           'Interactive 3D view requires WebGL. You can still explore LANZAR destinations directly.'}
       </p>
       <nav className="webgl-fallback-links" aria-label="LANZAR Destinations">
         {products.map((p) => (
-          <a key={p.id} href={p.routing.internalRoute!}>
+          <a key={p.id} href={p.routing.internalRoute!.endsWith('/') ? p.routing.internalRoute! : `${p.routing.internalRoute!}/`}>
             {p.name}
           </a>
         ))}
-        <a href="/services">Services</a>
+        <a href="/services/">Services</a>
         <a href="/about/">About LANZAR</a>
-        <a href="/blog">Field Notes</a>
-        <a href="/contact">Contact</a>
-        <a href="/privacy">Privacy (Draft)</a>
-        <a href="/terms">Terms (Draft)</a>
+        <a href="/blog/">Field Notes</a>
+        <a href="/contact/">Contact</a>
+        <a href="/privacy/">Privacy (Draft)</a>
+        <a href="/terms/">Terms (Draft)</a>
       </nav>
     </div>
   );
