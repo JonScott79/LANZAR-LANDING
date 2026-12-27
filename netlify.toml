@@ -2,6 +2,11 @@
   command = "npm run build"
   publish = "dist"
 
+# Narrowly omit the legacy public client-side Firebase Web API key from Netlify's
+# enhanced secrets scanner (public client config, not a server secret; scanner stays ON).
+[build.environment]
+  SECRETS_SCAN_OMIT_PATHS = "public/js/lanzar-id-mothership.js,dist/js/lanzar-id-mothership.js"
+
 # Canonical legacy URL redirects (Phase 1D–1H migration)
 [[redirects]]
   from = "/index.html"
