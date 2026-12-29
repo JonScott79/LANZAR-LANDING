@@ -124,19 +124,18 @@ export const THREADLINE_BUILDING: BuildingConfig = {
         position: [-1.25, 0, 0.9],
         cameraOffset: [1.3, 1.6, 2.05],
         accentColor: '#38bdf8',
-        subtitle: 'SYSTEMS ANALYST & GUIDE // COMING SOON',
+        subtitle: 'SYSTEMS ANALYST & TEST PILOT',
         description:
-          'Pete is Threadline’s systems analyst and field guide here on the Signal Deck. His full interactive character appearance is arriving soon — explore the Timeline Engine, .tl Case Files, and Launch Briefing in the meantime.',
+          'Pete is Threadline’s systems analyst and field guide here on the Signal Deck — walking you through the Timeline Engine, .tl Case Files, and Launch Briefing.',
         highlights: [
           'Role: Systems Analyst & Test-Pilot Guide',
           'Home: Threadline Communications Facility',
-          'Status: Arriving Soon'
+          'Signature: Aviator Bomber Jacket & Rocket Tie'
         ],
-        characterConceptReady: false,
-        comingSoonLabel: 'Pete — Communications & Intelligence · Coming Soon',
+        characterConceptReady: true,
         dialogues: [
           'Every scattered chat log has a sequence. Normalize the inputs, verify the checksums, and let the timeline speak for itself.',
-          'Welcome to the Signal Deck — I’ll be greeting visitors here in person soon. Explore Engine & Parsers for all 10 supported formats plus direct text paste.',
+          'All telemetry channels nominal. Explore Engine & Parsers for all 10 supported formats plus direct text paste.',
           'Packaging an investigation? Open .tl Case Files to see SHA-256 tamper verification alongside Bates-stamped PDF, watermarked PDF, JSON, and CSV exports.'
         ],
         cta: {

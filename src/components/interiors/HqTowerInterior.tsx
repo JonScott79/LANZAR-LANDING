@@ -29,6 +29,7 @@ import { HQ_BUILDING } from '../../config/buildings/hq';
 import { InteractiveObject } from './InteractiveObject';
 import { BuildingSignage } from '../buildings/BuildingSignage';
 import { CharacterAnchorSlot } from '../buildings/CharacterAnchorSlot';
+import { preloadCharacter } from '../characters/LanzarCharacter';
 import {
   createPlasterTextures,
   createTerrazzoTextures,
@@ -280,6 +281,10 @@ export default function HqTowerInterior({
   const [skyTex, setSkyTex] = useState<THREE.Texture | null>(null);
 
   const objects = HQ_BUILDING.interior?.objects ?? [];
+
+  useEffect(() => {
+    preloadCharacter('mina', 'hero');
+  }, []);
 
   // Shared procedural PBR material sets
   const terrazzo = useMemo(() => createTerrazzoTextures(6, 5, '#1d3043'), []);
@@ -1069,7 +1074,7 @@ export default function HqTowerInterior({
               rotation={[0, 0.55, 0]}
               mode={isActive(obj.id) ? 'greet' : 'idle'}
               reducedMotion={reducedMotion}
-              conceptReady={false}
+              conceptReady={true}
               accentColor={obj.accentColor}
               onClick={() => onSelectObject(obj.id)}
               onHover={(h) => onHoverObject(h ? obj.id : null)}

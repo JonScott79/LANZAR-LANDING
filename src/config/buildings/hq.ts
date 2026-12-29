@@ -145,18 +145,17 @@ export const HQ_BUILDING: BuildingConfig = {
         position: [-1.85, 0, 0.95],
         cameraOffset: [1.55, 1.62, 2.15],
         accentColor: '#f46b45',
-        subtitle: 'LANZAR AMBASSADOR // COMING SOON',
+        subtitle: 'LANZAR AMBASSADOR & HOST',
         description:
-          'Mina is LANZAR’s company ambassador here on the Observation Deck. Her full interactive character appearance is arriving soon — in the meantime, feel free to explore every station in Headquarters.',
+          'Mina is LANZAR’s company ambassador here on the Observation Deck — welcoming visitors to our story, Field Notes, and direct contact desk.',
         highlights: [
           'Role: Company Ambassador & Host',
           'Home: LANZAR Headquarters',
-          'Status: Arriving Soon'
+          'Signature: Red Polka-Dot Bow & LANZAR Briefcase'
         ],
-        characterConceptReady: false,
-        comingSoonLabel: 'Mina — LANZAR Ambassador · Coming Soon',
+        characterConceptReady: true,
         dialogues: [
-          'Welcome to LANZAR Headquarters! I’m Mina — I’ll be greeting visitors here in person soon.',
+          'Welcome to LANZAR Headquarters! I’m Mina — let me show you the story behind everything we’re building.',
           'Start with the Story Archive to meet the vision and founder, or stop by Field Notes for engineering essays.',
           'Ready to talk about an idea? Head over to the Contact Desk to reach Jon directly.'
         ],

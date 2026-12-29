@@ -30,7 +30,7 @@ import { BuildingCharacter } from '../buildings/BuildingCharacter';
 // =====================================
 
 export type CharacterRenderTier = 'hero' | 'lod';
-export type CharacterMode = 'idle' | 'greet' | 'talk' | 'gesture';
+export type CharacterMode = 'idle' | 'greet' | 'talk' | 'gesture' | 'walk';
 
 export interface LanzarCharacterProps {
   characterId: CharacterId;
@@ -49,7 +49,8 @@ const MODE_TO_CLIP: Record<CharacterMode, CharacterClipName> = {
   idle: 'Idle',
   greet: 'Greet',
   talk: 'Talk',
-  gesture: 'Gesture'
+  gesture: 'Gesture',
+  walk: 'Walk'
 };
 
 function configureLocalMeshopt(loader: { setMeshoptDecoder?: (decoder: typeof MeshoptDecoder) => void }) {
@@ -96,7 +97,7 @@ class CharacterErrorBoundary extends Component<BoundaryProps, BoundaryState> {
   render() {
     if (this.state.hasError) {
       if (this.props.characterId === 'pythos') {
-        const legacyMode = this.props.mode === 'gesture' ? 'talk' : this.props.mode;
+        const legacyMode = this.props.mode === 'gesture' || this.props.mode === 'walk' ? 'talk' : this.props.mode;
         return (
           <BuildingCharacter
             variant="pythos"
@@ -314,7 +315,7 @@ export function LanzarCharacter({
 
   if (!asset.modelReady || !url) {
     if (characterId === 'pythos') {
-      const legacyMode = mode === 'gesture' ? 'talk' : mode;
+      const legacyMode = mode === 'gesture' || mode === 'walk' ? 'talk' : mode;
       return (
         <BuildingCharacter
           variant="pythos"

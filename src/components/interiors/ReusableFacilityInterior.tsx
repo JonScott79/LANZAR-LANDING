@@ -26,6 +26,7 @@ import type { BuildingConfig, InteriorObjectConfig } from '../../config/building
 import { InteractiveObject } from './InteractiveObject';
 import { BuildingSignage } from '../buildings/BuildingSignage';
 import { CharacterAnchorSlot } from '../buildings/CharacterAnchorSlot';
+import { preloadCharacter } from '../characters/LanzarCharacter';
 
 // =====================================
 // Types & Themes
@@ -307,6 +308,11 @@ export default function ReusableFacilityInterior({
   }, [theme]);
 
   useEffect(() => {
+    if (buildingId === 'threadline') preloadCharacter('pete', 'hero');
+    if (buildingId === 'labs') preloadCharacter('rusty', 'hero');
+  }, [buildingId]);
+
+  useEffect(() => {
     return () => {
       Object.values(textures).forEach((tex) => tex.dispose());
     };
@@ -548,7 +554,7 @@ export default function ReusableFacilityInterior({
                 characterId={characterId}
                 mode={active ? 'greet' : 'idle'}
                 reducedMotion={reducedMotion}
-                conceptReady={false}
+                conceptReady={true}
                 accentColor={obj.accentColor}
                 interactive={false}
               />

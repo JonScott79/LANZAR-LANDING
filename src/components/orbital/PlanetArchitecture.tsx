@@ -30,6 +30,7 @@ import { InteractiveBuilding } from '../buildings/InteractiveBuilding';
 import { BuildingSignage } from '../buildings/BuildingSignage';
 import { LanzarCharacter } from '../characters/LanzarCharacter';
 import { BuildingEntrance } from '../buildings/BuildingEntrance';
+import { LANZAR_CHARACTERS } from '../../config/characters';
 
 // =====================================
 // Props
@@ -200,6 +201,17 @@ function GoogieTowerModel({
           reducedMotion={reducedMotion}
           position={[0, 0.08, 0.25]}
           onEnter={onEnterInterior}
+        />
+      )}
+      {active && (
+        <LanzarCharacter
+          characterId="mina"
+          tier="lod"
+          mode={isFocused ? 'greet' : 'idle'}
+          reducedMotion={reducedMotion}
+          scale={0.2}
+          position={[0.19, 0.08, 0.26]}
+          rotation={[0, -0.25, 0]}
         />
       )}
     </group>
@@ -432,6 +444,17 @@ function RadarStationModel({
         position={[0, 0.08, 0.21]}
         onEnter={() => onEnterInterior?.()}
       />
+      {active && (
+        <LanzarCharacter
+          characterId="pete"
+          tier="lod"
+          mode={isFocused ? 'greet' : 'idle'}
+          reducedMotion={reducedMotion}
+          scale={0.2}
+          position={[0.18, 0.08, 0.22]}
+          rotation={[0, -0.25, 0]}
+        />
+      )}
     </group>
   );
 }
@@ -542,6 +565,17 @@ function LaunchFacilityModel({
         position={[0.06, 0.095, 0.26]}
         onEnter={() => onEnterInterior?.()}
       />
+      {active && (
+        <LanzarCharacter
+          characterId="stella"
+          tier="lod"
+          mode={isFocused ? 'greet' : 'idle'}
+          reducedMotion={reducedMotion}
+          scale={0.2}
+          position={[0.23, 0.095, 0.26]}
+          rotation={[0, -0.25, 0]}
+        />
+      )}
     </group>
   );
 }
@@ -605,6 +639,17 @@ function DesignStudioModel({
         position={[0, 0.088, 0.115]}
         onEnter={() => onEnterInterior?.()}
       />
+      {active && (
+        <LanzarCharacter
+          characterId="penny"
+          tier="lod"
+          mode={isFocused ? 'greet' : 'idle'}
+          reducedMotion={reducedMotion}
+          scale={0.2}
+          position={[0.18, 0.088, 0.16]}
+          rotation={[0, -0.25, 0]}
+        />
+      )}
     </group>
   );
 }
@@ -1245,6 +1290,83 @@ function MiniProp({ spec }: { spec: MiniBuildingSpec }) {
 }
 
 // =====================================
+// Roaming Field Engineer (Rusty LOD)
+// =====================================
+
+function RoamingRusty({ reducedMotion }: { reducedMotion: boolean }) {
+  const groupRef = useRef<THREE.Group>(null);
+  const progressRef = useRef(0);
+
+  const waypoints = useMemo(() => {
+    const raw = LANZAR_CHARACTERS.rusty.roamingWaypoints ?? [
+      { label: 'LANZAR Labs', lat: -8, lon: -40 },
+      { label: 'Monorail Bay', lat: 12, lon: 18 }
+    ];
+    return raw.map((w) => latLonToVector3(w.lat, w.lon, PLANET_RADIUS + 0.015).normalize());
+  }, []);
+
+  const upVec = useRef(new THREE.Vector3());
+  const nextVec = useRef(new THREE.Vector3());
+  const fwdVec = useRef(new THREE.Vector3());
+  const rightVec = useRef(new THREE.Vector3());
+  const basisMat = useRef(new THREE.Matrix4());
+  const quat = useRef(new THREE.Quaternion());
+  const pos = useRef(new THREE.Vector3());
+
+  useFrame((_, delta) => {
+    const g = groupRef.current;
+    if (!g || waypoints.length < 2) return;
+    if (!reducedMotion) {
+      progressRef.current = (progressRef.current + Math.min(delta, 0.05) * 0.045) % waypoints.length;
+    }
+    const idx = Math.floor(progressRef.current);
+    const nextIdx = (idx + 1) % waypoints.length;
+    const t = progressRef.current - idx;
+
+    // Smooth spherical lerp along planet surface
+    const a = waypoints[idx];
+    const b = waypoints[nextIdx];
+    const dot = THREE.MathUtils.clamp(a.dot(b), -1, 1);
+    const theta = Math.acos(dot);
+    if (theta < 0.001) {
+      upVec.current.copy(a);
+    } else {
+      const sinT = Math.sin(theta);
+      const wa = Math.sin((1 - t) * theta) / sinT;
+      const wb = Math.sin(t * theta) / sinT;
+      upVec.current.set(a.x * wa + b.x * wb, a.y * wa + b.y * wb, a.z * wa + b.z * wb).normalize();
+    }
+
+    pos.current.copy(upVec.current).multiplyScalar(PLANET_RADIUS + 0.015);
+    g.position.copy(pos.current);
+
+    nextVec.current.copy(b);
+    fwdVec.current.subVectors(nextVec.current, upVec.current.clone().multiplyScalar(nextVec.current.dot(upVec.current)));
+    if (fwdVec.current.lengthSq() < 1e-5) {
+      fwdVec.current.set(0, 0, 1);
+    } else {
+      fwdVec.current.normalize();
+    }
+    rightVec.current.crossVectors(upVec.current, fwdVec.current).normalize();
+    basisMat.current.makeBasis(rightVec.current, upVec.current, fwdVec.current);
+    quat.current.setFromRotationMatrix(basisMat.current);
+    g.quaternion.copy(quat.current);
+  });
+
+  return (
+    <group ref={groupRef}>
+      <LanzarCharacter
+        characterId="rusty"
+        tier="lod"
+        mode={reducedMotion ? 'idle' : 'walk'}
+        reducedMotion={reducedMotion}
+        scale={0.2}
+      />
+    </group>
+  );
+}
+
+// =====================================
 // Main Export
 // =====================================
 
@@ -1484,6 +1606,7 @@ export function PlanetArchitecture({
       <MonorailSystem reducedMotion={reducedMotion} />
       <HarborLife reducedMotion={reducedMotion} />
       <AeroSpeeder reducedMotion={reducedMotion} />
+      <RoamingRusty reducedMotion={reducedMotion} />
 
       {MINI_WORLD_PROPS.map((spec, idx) => (
         <MiniProp key={idx} spec={spec} />

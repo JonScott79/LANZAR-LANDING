@@ -132,19 +132,18 @@ export const LABS_BUILDING: BuildingConfig = {
         position: [-1.25, 0, 0.9],
         cameraOffset: [1.3, 1.6, 2.05],
         accentColor: '#f5c444',
-        subtitle: 'ROAMING FIELD ENGINEER // COMING SOON',
+        subtitle: 'LABS & ROAMING FIELD ENGINEER',
         description:
-          'Rusty is LANZAR Labs’ roaming field engineer — tuning monorail relays, wiring prototypes, and tinkering near the launchpad. His full interactive character appearance is arriving soon; explore LANZAR AI, ThermoPredict, and Stir My Coffee™ in the meantime.',
+          'Rusty is LANZAR Labs’ roaming field engineer — tuning monorail relays, wiring prototypes, tinkering near the launchpad, and hosting LANZAR AI, ThermoPredict, and Stir My Coffee™.',
         highlights: [
           'Role: Labs & Roaming Field Engineer',
           'Home: LANZAR Labs, Monorail & Launchpad',
-          'Status: Arriving Soon'
+          'Signature: Varsity Jacket, Rocket Pack & Controller'
         ],
-        characterConceptReady: false,
-        comingSoonLabel: 'Rusty — Research & Development · Coming Soon',
+        characterConceptReady: true,
         dialogues: [
           'Welcome to LANZAR Labs! Here is where prototypes earn their stripes before graduating into standalone apps.',
-          'I’m out tuning the monorail relays right now, so I’ll be greeting visitors at the tinker bench in person soon. Take LANZAR AI for a spin with Penny and Pete while you’re here!',
+          'Catch me roaming past the monorail bay and launchpad outside too — and take LANZAR AI for a spin with Penny and Pete while you’re here!',
           'Inspect the ThermoPredict bay to see our active WPI collaboration, or stop by the Coffee Lab to check out Stir My Coffee™.'
         ],
         cta: {

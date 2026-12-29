@@ -23,6 +23,7 @@ import { WEB_STUDIO_BUILDING } from '../../config/buildings/web-studio';
 import { InteractiveObject } from './InteractiveObject';
 import { BuildingSignage } from '../buildings/BuildingSignage';
 import { CharacterAnchorSlot } from '../buildings/CharacterAnchorSlot';
+import { preloadCharacter } from '../characters/LanzarCharacter';
 
 // =====================================
 // Props
@@ -188,6 +189,10 @@ export default function WebStudioInterior({
         '#f46b45'
       )
     };
+  }, []);
+
+  useEffect(() => {
+    preloadCharacter('penny', 'hero');
   }, []);
 
   useEffect(() => {
@@ -727,7 +732,7 @@ export default function WebStudioInterior({
             rotation={[0, 0.45, 0]}
             mode={isActive(obj.id) ? 'greet' : 'idle'}
             reducedMotion={reducedMotion}
-            conceptReady={false}
+            conceptReady={true}
             accentColor={obj.accentColor}
             onClick={() => onSelectObject(obj.id)}
             onHover={(h) => onHoverObject(h ? obj.id : null)}

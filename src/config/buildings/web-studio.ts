@@ -189,18 +189,17 @@ export const WEB_STUDIO_BUILDING: BuildingConfig = {
         position: [-1.25, 0, 0.85],
         cameraOffset: [1.85, 1.65, -0.85],
         accentColor: '#f46b45',
-        subtitle: 'WEB STUDIO AMBASSADOR // COMING SOON',
+        subtitle: 'CREATIVE BUILDER & UX STRATEGIST',
         description:
-          'Penny is LANZAR Web Studio’s ambassador here on the Design Floor. Her full interactive character appearance is arriving soon — explore every studio station in the meantime.',
+          'Penny is LANZAR Web Studio’s ambassador here on the Design Floor — guiding you from custom web capabilities and portfolio work to your project brief.',
         highlights: [
           'Role: Creative Builder & UX Strategist',
           'Home: LANZAR Web Studio',
-          'Status: Arriving Soon'
+          'Signature: Build · Test · Improve! Clipboard'
         ],
-        characterConceptReady: false,
-        comingSoonLabel: 'Penny — Web Studio Ambassador · Coming Soon',
+        characterConceptReady: true,
         dialogues: [
-          'Build · Test · Improve! Welcome to the Butterfly-Roof Design Studio — I’ll be greeting visitors here in person soon.',
+          'Build · Test · Improve! Welcome to the Butterfly-Roof Design Studio — ready to design a website people actually remember?',
           'Start at the Capabilities Wall to compare business websites and custom apps, or inspect real projects in Active Missions.',
           'Ready to outline an idea? Try the Project Brief Builder or jump straight to the Consultation Terminal.'
         ],

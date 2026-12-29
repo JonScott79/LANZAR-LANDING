@@ -187,18 +187,17 @@ export const LANZAR_ID_BUILDING: BuildingConfig = {
         position: [-1.25, 0, 0.85],
         cameraOffset: [1.85, 1.65, -0.85],
         accentColor: '#ef4444',
-        subtitle: 'LANZAR ID AMBASSADOR // COMING SOON',
+        subtitle: 'IDENTITY & DEVELOPER CONCIERGE',
         description:
-          'Stella is LANZAR ID’s identity and developer concierge here in the Identity Atrium. Her full interactive character appearance is arriving soon — explore Auth Server, OIDC documentation, My LANZAR, and Security in the meantime.',
+          'Stella is LANZAR ID’s identity and developer concierge here in the Identity Atrium — guiding you through Auth Server, OIDC documentation, My LANZAR, and Security.',
         highlights: [
           'Role: Identity & Developer Concierge',
           'Home: LANZAR ID Complex',
-          'Status: Arriving Soon'
+          'Signature: Polka-Dot Dress & STELLA Rocket Badge'
         ],
-        characterConceptReady: false,
-        comingSoonLabel: 'Stella — LANZAR ID Ambassador · Coming Soon',
+        characterConceptReady: true,
         dialogues: [
-          'Welcome to the LANZAR ID Complex! I’ll be greeting visitors and developers here in the Identity Atrium soon.',
+          'Welcome to the LANZAR ID Complex! Ready to wire secure multi-tenant authentication into your app?',
           'Explore Auth Server Central for our three-layer identity architecture, or inspect live OIDC discovery and JWKS metadata in OIDC Docs.',
           'Looking for personal security settings? Visit My LANZAR to see how profiles, TOTP MFA, and device sessions come together.'
         ],
