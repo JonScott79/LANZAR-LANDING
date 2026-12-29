@@ -1,8 +1,8 @@
 /*
     ReusableFacilityInterior.tsx
 
-    Parameterized Atomic Age 3D interior shell shared by Operations Center (/clients)
-    and LANZAR Labs (/labs). (Threadline graduated to ThreadlineInterior.tsx in Phase 2E-4.)
+    Parameterized Atomic Age 3D interior shell remaining for LANZAR Labs (/labs)
+    only. (Threadline graduated in Phase 2E-4; Operations Center graduated in Phase 2E-5.)
 
     Responsibilities
 
@@ -19,7 +19,6 @@ import { OrbitControls } from '@react-three/drei';
 import type { OrbitControls as OrbitControlsImpl } from 'three-stdlib';
 import gsap from 'gsap';
 import * as THREE from 'three';
-import { CLIENTS_BUILDING } from '../../config/buildings/clients';
 import { LABS_BUILDING } from '../../config/buildings/labs';
 import type { BuildingConfig, InteriorObjectConfig } from '../../config/buildings/types';
 import { InteractiveObject } from './InteractiveObject';
@@ -31,7 +30,7 @@ import { preloadCharacter } from '../characters/LanzarCharacter';
 // Types & Themes
 // =====================================
 
-export type ReusableFacilityId = 'clients' | 'labs';
+export type ReusableFacilityId = 'labs';
 
 interface ReusableFacilityInteriorProps {
   buildingId: ReusableFacilityId;
@@ -68,56 +67,6 @@ interface FacilityTheme {
 }
 
 const FACILITY_THEMES: Record<ReusableFacilityId, FacilityTheme> = {
-  clients: {
-    building: CLIENTS_BUILDING,
-    bg: '#061121',
-    floor: '#0b1b2f',
-    wall: '#102642',
-    ringInner: '#fbf7ee',
-    ringMid: '#38bdf8',
-    ringOuter: '#f5c444',
-    spoke: '#f5c444',
-    archPrimary: '#fbf7ee',
-    archAccent: '#38bdf8',
-    marquee: 'OPERATIONS CENTER',
-    marqueeAccent: '#38bdf8',
-    ornament: 'beacon',
-    screens: {
-      'clients-portal': {
-        title: 'CLIENT PORTAL',
-        subtitle: 'PORTAL.LANZAR.ME',
-        lines: [
-          'Account & Active Services',
-          'Multi-Location Directory',
-          'Equipment (Model, S/N, Status)',
-          'Users • Stripe Billing • Apps'
-        ],
-        accent: '#38bdf8'
-      },
-      'clients-support': {
-        title: 'SUPPORT TICKETS',
-        subtitle: '5-STAGE DIAGNOSTIC INTAKE',
-        lines: [
-          'Managed IT Support Scope',
-          'Web Services & DNS Scope',
-          'Threadline App Support Scope',
-          'Asset-Filtered Question Trees'
-        ],
-        accent: '#14b8a6'
-      },
-      'clients-it-plans': {
-        title: 'LOCAL IT (HOMENET)',
-        subtitle: 'STANDALONE // IT.LANZAR.ME',
-        lines: [
-          'Homeowner Plan       $49/mo',
-          'Small Business Plan  $250/mo',
-          'Full Admin Plan      $500/mo',
-          'One-Time Support     $150/hr'
-        ],
-        accent: '#f5c444'
-      }
-    }
-  },
   labs: {
     building: LABS_BUILDING,
     bg: '#08121b',

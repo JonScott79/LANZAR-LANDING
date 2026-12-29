@@ -57,8 +57,8 @@ export const CLIENTS_BUILDING: BuildingConfig = {
         name: 'Client Portal Board',
         shortLabel: 'Portal',
         category: 'station',
-        position: [-2.25, 0, -1.9],
-        cameraOffset: [1.85, 1.72, 2.55],
+        position: [-2.65, 0, -2.05],
+        cameraOffset: [1.35, 1.56, 2.35],
         accentColor: '#38bdf8',
         subtitle: 'PORTAL.LANZAR.ME // ORGANIZATION HUB',
         description:
@@ -78,8 +78,8 @@ export const CLIENTS_BUILDING: BuildingConfig = {
         name: 'Support Ticket Desk',
         shortLabel: 'Support',
         category: 'terminal',
-        position: [0, 0, -2.5],
-        cameraOffset: [0.35, 1.82, 3.8],
+        position: [0, 0, -2.35],
+        cameraOffset: [0.0, 1.62, 2.75],
         accentColor: '#14b8a6',
         subtitle: 'TICKETS.LANZAR.ME // 5-STAGE INTAKE',
         description:
@@ -99,8 +99,8 @@ export const CLIENTS_BUILDING: BuildingConfig = {
         name: 'Local IT Support (HomeNet Hudson)',
         shortLabel: 'Local IT',
         category: 'pricing',
-        position: [2.25, 0, -1.9],
-        cameraOffset: [-1.85, 1.72, 2.5],
+        position: [2.95, 0, -1.75],
+        cameraOffset: [-1.45, 1.56, 2.35],
         accentColor: '#f5c444',
         subtitle: 'HOMENET HUDSON // IT.LANZAR.ME',
         description:
@@ -120,8 +120,8 @@ export const CLIENTS_BUILDING: BuildingConfig = {
         name: 'Operations Airlock Exit',
         shortLabel: 'Exit',
         category: 'exit',
-        position: [0, 0, 1.85],
-        cameraOffset: [0.4, 1.6, -2.35],
+        position: [-3.55, 0, 2.55],
+        cameraOffset: [1.65, 1.55, -1.85],
         accentColor: '#38bdf8',
         subtitle: 'RETURN TO COMPLEX EXTERIOR',
         description:
