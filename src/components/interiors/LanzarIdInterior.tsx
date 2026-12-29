@@ -981,10 +981,12 @@ export default function LanzarIdInterior({
                 emissiveIntensity={isActive(obj.id) ? 1.8 : 0.78}
               />
             </mesh>
-            <AtomicBulletPlanter position={[0.92, 0, 0.25]} scale={0.92} />
           </InteractiveObject>
         );
       })()}
+
+      {/* Standing ceramic bullet planter in right rear concourse corner (clear of lounge chair) */}
+      <AtomicBulletPlanter position={[4.35, 0, -1.65]} scale={0.92} />
 
       {/* 6. Security & Trust Terminal + Cobalt Concierge Lounge */}
       {(() => {
