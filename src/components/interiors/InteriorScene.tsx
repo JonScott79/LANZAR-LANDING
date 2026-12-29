@@ -26,7 +26,7 @@ const WebStudioInterior = lazy(() => import('./WebStudioInterior'));
 const LanzarIdInterior = lazy(() => import('./LanzarIdInterior'));
 const ThreadlineInterior = lazy(() => import('./ThreadlineInterior'));
 const OperationsCenterInterior = lazy(() => import('./OperationsCenterInterior'));
-const ReusableFacilityInterior = lazy(() => import('./ReusableFacilityInterior'));
+const LabsHangarInterior = lazy(() => import('./LabsHangarInterior'));
 
 // =====================================
 // Props
@@ -100,11 +100,9 @@ export function InteriorScene({
         ? [0.35, 2.28, 5.15]
         : buildingId === 'lanzar-id' || buildingId === 'threadline'
           ? [0.35, 2.28, 5.25]
-          : buildingId === 'clients'
+          : buildingId === 'clients' || buildingId === 'labs'
             ? [0.3, 2.32, 5.25]
-            : buildingId === 'labs'
-              ? [0.15, 2.05, 3.6]
-              : [0.4, 2.55, 5.15];
+            : [0.4, 2.55, 5.15];
 
   return (
     <WebGLErrorBoundary>
@@ -197,8 +195,7 @@ export function InteriorScene({
               />
             )}
             {buildingId === 'labs' && (
-              <ReusableFacilityInterior
-                buildingId={buildingId}
+              <LabsHangarInterior
                 activeObjectId={activeObjectId}
                 hoveredObjectId={hoveredObjectId}
                 reducedMotion={reducedMotion}
