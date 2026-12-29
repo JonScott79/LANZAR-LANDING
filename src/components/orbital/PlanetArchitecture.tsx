@@ -28,7 +28,7 @@ import {
 } from '../../config/buildings';
 import { InteractiveBuilding } from '../buildings/InteractiveBuilding';
 import { BuildingSignage } from '../buildings/BuildingSignage';
-import { BuildingCharacter } from '../buildings/BuildingCharacter';
+import { LanzarCharacter } from '../characters/LanzarCharacter';
 import { BuildingEntrance } from '../buildings/BuildingEntrance';
 
 // =====================================
@@ -320,8 +320,9 @@ function GeodesicObservatoryModel({
           />
 
           {/* Pythos himself standing on the plaza greeting visitors! */}
-          <BuildingCharacter
-            variant="pythos"
+          <LanzarCharacter
+            characterId="pythos"
+            tier="lod"
             mode={active ? 'greet' : 'idle'}
             reducedMotion={reducedMotion}
             scale={0.21}

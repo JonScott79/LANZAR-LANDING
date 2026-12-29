@@ -19,7 +19,7 @@ import gsap from 'gsap';
 import * as THREE from 'three';
 import { PYTHOS_BUILDING } from '../../config/buildings/pythos';
 import { InteractiveObject } from './InteractiveObject';
-import { BuildingCharacter } from '../buildings/BuildingCharacter';
+import { LanzarCharacter, preloadCharacter } from '../characters/LanzarCharacter';
 import { BuildingSignage } from '../buildings/BuildingSignage';
 
 // =====================================
@@ -227,6 +227,10 @@ export default function PythosLabInterior({
   const equationTex = useMemo(() => createEquationTexture(), []);
 
   useEffect(() => {
+    preloadCharacter('pythos', 'hero');
+  }, []);
+
+  useEffect(() => {
     return () => {
       terminalTex.dispose();
       equationTex.dispose();
@@ -409,8 +413,9 @@ export default function PythosLabInterior({
         onSelect={onSelectObject}
         onHover={onHoverObject}
       >
-        <BuildingCharacter
-          variant="pythos"
+        <LanzarCharacter
+          characterId="pythos"
+          tier="hero"
           mode={isObjActive(pythosObj.id) ? 'talk' : 'greet'}
           reducedMotion={reducedMotion}
           scale={1.38}

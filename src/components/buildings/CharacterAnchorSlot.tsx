@@ -15,6 +15,8 @@ import { useRef } from 'react';
 import { useFrame, type ThreeEvent } from '@react-three/fiber';
 import * as THREE from 'three';
 import type { CharacterId } from '../../config/characters';
+import { getCharacterAsset } from '../../config/characterAssets';
+import { LanzarCharacter } from '../characters/LanzarCharacter';
 
 // =====================================
 // Props
@@ -40,6 +42,7 @@ interface CharacterAnchorSlotProps {
 // =====================================
 
 export function CharacterAnchorSlot({
+  characterId,
   mode,
   reducedMotion,
   conceptReady,
@@ -51,6 +54,8 @@ export function CharacterAnchorSlot({
   onHover,
   children
 }: CharacterAnchorSlotProps) {
+  const asset = getCharacterAsset(characterId);
+  const showModel = (conceptReady && Boolean(children)) || (asset.conceptApproved && asset.modelReady);
   const ringRef = useRef<THREE.Mesh>(null);
   const pulseRef = useRef<THREE.Mesh>(null);
 
@@ -117,8 +122,17 @@ export function CharacterAnchorSlot({
         />
       </mesh>
 
-      {conceptReady && children ? (
-        children
+      {showModel ? (
+        children ?? (
+          <LanzarCharacter
+            characterId={characterId}
+            tier="hero"
+            mode={mode}
+            reducedMotion={reducedMotion}
+            scale={asset.interiorScale}
+            interactive={false}
+          />
+        )
       ) : (
         /* Reserved holographic anchor ring while 3D concept render is pending */
         <group>
