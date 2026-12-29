@@ -1,21 +1,27 @@
 /*
     HqTowerInterior.tsx
 
-    Lazy-loaded bespoke 3D Googie Space Tower Observation Deck inside LANZAR HQ.
+    Phase 2B Benchmark — Googie Sky-Lobby & Observation Mezzanine inside LANZAR HQ.
 
     Responsibilities
 
-    - Render circular mid-century Observation Deck, curved panoramic glass viewport,
-      ribbed Googie ceiling dome, suspended golden starburst chandelier, and terrazzo floor
-    - Render all 6 interactive stations driven by src/config/buildings/hq.ts
-    - Mount Mina's CharacterAnchorSlot (conceptReady=false, zero placeholder figurine)
-    - Smoothly glide the interior camera to inspect any selected station
-    - Dispose generated CanvasTextures cleanly on unmount
+    - Render an expansive elliptical mid-century terrazzo lobby surrounded by an
+      Atomic Age city skyline cyclorama (replacing the empty black star void)
+    - Build architectural depth: curved oiled-walnut acoustic slat gallery wall
+      (InstancedMesh), 3 backlit museum murals from curated LANZAR artwork, raised
+      Observation Mezzanine with glass balustrade & Googie boomerang fins,
+      coffered saucer dome, and 12-arm Atomic Starburst Chandelier
+    - Populate hospitality furnishings (sculpted lounge chairs, coffee table,
+      milk-glass globe lamp, and ceramic bullet planters)
+    - Preserve all 6 interactive stations driven by src/config/buildings/hq.ts
+      and Mina's CharacterAnchorSlot (conceptReady=false)
+    - Open on a wide architectural establishing shot before station zoom clicks
+    - Dispose all generated CanvasTextures and loaded WebP textures cleanly on unmount
 */
 
-import { useEffect, useMemo, useRef } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { useFrame, useThree } from '@react-three/fiber';
-import { OrbitControls } from '@react-three/drei';
+import { Environment, Lightformer, OrbitControls } from '@react-three/drei';
 import type { OrbitControls as OrbitControlsImpl } from 'three-stdlib';
 import gsap from 'gsap';
 import * as THREE from 'three';
@@ -23,9 +29,20 @@ import { HQ_BUILDING } from '../../config/buildings/hq';
 import { InteractiveObject } from './InteractiveObject';
 import { BuildingSignage } from '../buildings/BuildingSignage';
 import { CharacterAnchorSlot } from '../buildings/CharacterAnchorSlot';
+import {
+  createPlasterTextures,
+  createTerrazzoTextures,
+  createWalnutTextures
+} from './shared/atomicMaterials';
+import { GalleryLightboxFrame } from './shared/GalleryLightboxFrame';
+import {
+  AtomicBulletPlanter,
+  MidCenturyArmchair,
+  MidCenturyCoffeeTable
+} from './shared/AtomicFurniture';
 
 // =====================================
-// Props
+// Props & Constants
 // =====================================
 
 interface HqTowerInteriorProps {
@@ -36,6 +53,9 @@ interface HqTowerInteriorProps {
   onHoverObject: (id: string | null) => void;
   onExitInterior: () => void;
 }
+
+const ESTABLISHING_CAM = new THREE.Vector3(0.35, 2.25, 5.85);
+const ESTABLISHING_TARGET = new THREE.Vector3(0, 1.45, -1.4);
 
 // =====================================
 // Procedural Screen CanvasTextures
@@ -52,10 +72,10 @@ function createScreenTexture(
   c.height = 460;
   const ctx = c.getContext('2d')!;
 
-  ctx.fillStyle = '#07111e';
+  ctx.fillStyle = '#091525';
   ctx.fillRect(0, 0, c.width, c.height);
 
-  ctx.strokeStyle = 'rgba(245, 196, 68, 0.16)';
+  ctx.strokeStyle = 'rgba(245, 196, 68, 0.14)';
   ctx.lineWidth = 1;
   for (let x = 0; x < c.width; x += 48) {
     ctx.beginPath();
@@ -70,23 +90,23 @@ function createScreenTexture(
     ctx.stroke();
   }
 
-  ctx.fillStyle = '#0e2238';
-  ctx.fillRect(0, 0, c.width, 72);
+  ctx.fillStyle = '#102640';
+  ctx.fillRect(0, 0, c.width, 74);
   ctx.fillStyle = accent;
-  ctx.fillRect(0, 68, c.width, 5);
+  ctx.fillRect(0, 70, c.width, 5);
 
   ctx.font = '700 32px "Share Tech Mono", monospace';
   ctx.fillStyle = '#fbf7ee';
-  ctx.fillText(title, 30, 46);
+  ctx.fillText(title, 30, 47);
 
   ctx.font = '700 22px "Share Tech Mono", monospace';
   ctx.fillStyle = accent;
-  ctx.fillText(subtitle, 30, 124);
+  ctx.fillText(subtitle, 30, 126);
 
   ctx.font = '500 26px "Space Grotesk", sans-serif';
-  ctx.fillStyle = '#e2e8f0';
+  ctx.fillStyle = '#eae4d8';
   lines.forEach((line, i) => {
-    ctx.fillText(line, 34, 184 + i * 52);
+    ctx.fillText(line, 34, 186 + i * 52);
   });
 
   ctx.strokeStyle = accent;
@@ -95,7 +115,92 @@ function createScreenTexture(
 
   const tex = new THREE.CanvasTexture(c);
   tex.colorSpace = THREE.SRGBColorSpace;
+  tex.anisotropy = 4;
   return tex;
+}
+
+// =====================================
+// Instanced Walnut Acoustic Slats (1 Draw Call)
+// =====================================
+
+function AcousticSlatWall({
+  walnutMap,
+  walnutRoughness
+}: {
+  walnutMap: THREE.CanvasTexture;
+  walnutRoughness: THREE.CanvasTexture;
+}) {
+  const slatCount = 46;
+  const meshRef = useRef<THREE.InstancedMesh>(null);
+
+  useEffect(() => {
+    const mesh = meshRef.current;
+    if (!mesh) return;
+    const dummy = new THREE.Object3D();
+
+    for (let i = 0; i < slatCount; i++) {
+      // Sweep behind left Story Gallery wall & rear mezzanine heritage core
+      const t = i / (slatCount - 1);
+      const ang = THREE.MathUtils.lerp(-1.42, 0.92, t);
+      const rx = 5.42;
+      const rz = 4.48;
+      const x = Math.sin(ang) * rx;
+      const z = -Math.cos(ang) * rz;
+
+      dummy.position.set(x, 1.9, z);
+      dummy.rotation.set(0, -ang, 0);
+      dummy.scale.set(1, 1, 1);
+      dummy.updateMatrix();
+      mesh.setMatrixAt(i, dummy.matrix);
+    }
+    mesh.instanceMatrix.needsUpdate = true;
+  }, []);
+
+  return (
+    <instancedMesh ref={meshRef} args={[undefined, undefined, slatCount]}>
+      <boxGeometry args={[0.078, 3.68, 0.14]} />
+      <meshStandardMaterial
+        map={walnutMap}
+        roughnessMap={walnutRoughness}
+        roughness={0.58}
+        metalness={0.06}
+      />
+    </instancedMesh>
+  );
+}
+
+// =====================================
+// Instanced Radial Ceiling Ribs (1 Draw Call)
+// =====================================
+
+function CeilingRibs() {
+  const ribCount = 12;
+  const meshRef = useRef<THREE.InstancedMesh>(null);
+
+  useEffect(() => {
+    const mesh = meshRef.current;
+    if (!mesh) return;
+    const dummy = new THREE.Object3D();
+
+    for (let i = 0; i < ribCount; i++) {
+      const a = (i / ribCount) * Math.PI * 2;
+      const r = 3.65;
+      dummy.position.set(Math.sin(a) * r, 4.16, Math.cos(a) * r * 0.85);
+      dummy.rotation.set(0, a, 0);
+      dummy.rotateX(Math.PI / 2 - 0.18);
+      dummy.scale.set(1, 1, 1);
+      dummy.updateMatrix();
+      mesh.setMatrixAt(i, dummy.matrix);
+    }
+    mesh.instanceMatrix.needsUpdate = true;
+  }, []);
+
+  return (
+    <instancedMesh ref={meshRef} args={[undefined, undefined, ribCount]}>
+      <boxGeometry args={[0.14, 3.4, 0.16]} />
+      <meshStandardMaterial color="#f2eadb" roughness={0.44} metalness={0.14} />
+    </instancedMesh>
+  );
 }
 
 // =====================================
@@ -115,10 +220,52 @@ export default function HqTowerInterior({
   const chandelierRef = useRef<THREE.Group>(null);
   const reelLeftRef = useRef<THREE.Mesh>(null);
   const reelRightRef = useRef<THREE.Mesh>(null);
+  const vuBarRef = useRef<THREE.Mesh>(null);
   const tweenRef = useRef<gsap.core.Tween | null>(null);
+  const isInitialMountRef = useRef(true);
+  const [skyTex, setSkyTex] = useState<THREE.Texture | null>(null);
 
   const objects = HQ_BUILDING.interior?.objects ?? [];
 
+  // Shared procedural PBR material sets
+  const terrazzo = useMemo(() => createTerrazzoTextures(6, 5, '#1d3043'), []);
+  const walnut = useMemo(() => createWalnutTextures(2, 2), []);
+  const plaster = useMemo(() => createPlasterTextures(4, 2), []);
+
+  useEffect(() => {
+    return () => {
+      terrazzo.dispose();
+      walnut.dispose();
+      plaster.dispose();
+    };
+  }, [terrazzo, walnut, plaster]);
+
+  // Load exterior Atomic City skyline cyclorama WebP non-blockingly
+  useEffect(() => {
+    let active = true;
+    let loaded: THREE.Texture | null = null;
+    const loader = new THREE.TextureLoader();
+
+    loader.load('/assets/textures/hq/hq-skyline-panorama.webp', (tex) => {
+      if (!active) {
+        tex.dispose();
+        return;
+      }
+      tex.colorSpace = THREE.SRGBColorSpace;
+      tex.wrapS = THREE.RepeatWrapping;
+      tex.wrapT = THREE.ClampToEdgeWrapping;
+      tex.anisotropy = 4;
+      loaded = tex;
+      setSkyTex(tex);
+    });
+
+    return () => {
+      active = false;
+      if (loaded) loaded.dispose();
+    };
+  }, []);
+
+  // Station screen CanvasTextures
   const textures = useMemo(() => {
     return {
       story: createScreenTexture(
@@ -178,24 +325,43 @@ export default function HqTowerInterior({
   }, [textures]);
 
   const starPositions = useMemo(() => {
-    const arr = new Float32Array(180 * 3);
-    for (let i = 0; i < 180; i++) {
+    const arr = new Float32Array(200 * 3);
+    for (let i = 0; i < 200; i++) {
       const theta = Math.random() * Math.PI * 2;
-      const phi = Math.random() * Math.PI * 0.45 + 0.1;
-      const r = 10 + Math.random() * 8;
+      const phi = Math.random() * Math.PI * 0.28 + 0.05;
+      const r = 13.5 + Math.random() * 6;
       arr[i * 3] = Math.sin(phi) * Math.cos(theta) * r;
-      arr[i * 3 + 1] = Math.cos(phi) * r * 0.7 + 0.5;
+      arr[i * 3 + 1] = 4.2 + Math.cos(phi) * r * 0.55;
       arr[i * 3 + 2] = Math.sin(phi) * Math.sin(theta) * r;
     }
     return arr;
   }, []);
 
-  // Smooth camera glide when switching stations (rAF guard ensures controls are ready on deep links)
+  // Establishing shot on /hq/ arrival; smooth glide on subsequent station selection or non-default deep links
   useEffect(() => {
+    let rafId = 0;
+
+    if (isInitialMountRef.current) {
+      isInitialMountRef.current = false;
+      if (!activeObjectId || activeObjectId === 'story-archive') {
+        const setWide = () => {
+          const controls = controlsRef.current;
+          if (!controls) {
+            rafId = window.requestAnimationFrame(setWide);
+            return;
+          }
+          camera.position.copy(ESTABLISHING_CAM);
+          controls.target.copy(ESTABLISHING_TARGET);
+          controls.update();
+        };
+        setWide();
+        return () => window.cancelAnimationFrame(rafId);
+      }
+    }
+
     const obj = objects.find((o) => o.id === activeObjectId);
     if (!obj) return;
 
-    let rafId = 0;
     const startGlide = () => {
       const controls = controlsRef.current;
       if (!controls) {
@@ -203,7 +369,7 @@ export default function HqTowerInterior({
         return;
       }
 
-      const target = new THREE.Vector3(obj.position[0], obj.position[1] + 0.85, obj.position[2]);
+      const target = new THREE.Vector3(obj.position[0], obj.position[1] + 1.02, obj.position[2]);
       const endPos = new THREE.Vector3(
         obj.position[0] + obj.cameraOffset[0],
         obj.position[1] + obj.cameraOffset[1],
@@ -235,37 +401,79 @@ export default function HqTowerInterior({
     };
   }, [activeObjectId, camera, objects, reducedMotion]);
 
-  useFrame((_, delta) => {
+  useFrame((state, delta) => {
     if (reducedMotion) return;
     const dt = Math.min(delta, 0.05);
     if (chandelierRef.current) {
-      chandelierRef.current.rotation.y += dt * 0.22;
+      chandelierRef.current.rotation.y += dt * 0.16;
     }
-    if (reelLeftRef.current) reelLeftRef.current.rotation.z -= dt * 1.4;
-    if (reelRightRef.current) reelRightRef.current.rotation.z -= dt * 1.4;
+    if (reelLeftRef.current) reelLeftRef.current.rotation.z -= dt * 1.35;
+    if (reelRightRef.current) reelRightRef.current.rotation.z -= dt * 1.35;
+    if (vuBarRef.current) {
+      vuBarRef.current.scale.x = 0.65 + Math.abs(Math.sin(state.clock.elapsedTime * 5.2)) * 0.55;
+    }
   });
 
   const isActive = (id: string) => activeObjectId === id || hoveredObjectId === id;
-
   const getObj = (id: string) => objects.find((o) => o.id === id);
 
   return (
     <>
-      <color attach="background" args={['#07101c']} />
+      <color attach="background" args={['#091729']} />
+      <fog attach="fog" args={['#0c1e34', 11.5, 24]} />
 
-      {/* Warm mid-century key + cool panoramic twilight fill */}
-      <ambientLight intensity={0.48} color="#fde6c4" />
-      <hemisphereLight args={['#7dd3fc', '#241c17', 0.55]} />
-      <pointLight position={[0, 3.3, 0]} intensity={3.2} distance={14} decay={1.6} color="#ffebb8" />
-      <directionalLight position={[-4, 4, 5]} intensity={1.1} color="#fff2d6" />
-      <directionalLight position={[4, 2, -5]} intensity={0.85} color="#38bdf8" />
+      {/* Lightweight procedural studio reflections for brass, glass & terrazzo */}
+      <Environment resolution={128} frames={1}>
+        <Lightformer
+          form="ring"
+          intensity={1.6}
+          color="#ffe6b0"
+          position={[0, 6, 0]}
+          rotation={[Math.PI / 2, 0, 0]}
+          scale={10}
+        />
+        <Lightformer
+          form="rect"
+          intensity={1.1}
+          color="#7dd3fc"
+          position={[8, 2, -4]}
+          rotation={[0, -Math.PI / 2, 0]}
+          scale={[10, 4, 1]}
+        />
+        <Lightformer
+          form="rect"
+          intensity={0.9}
+          color="#f4a27b"
+          position={[-8, 2, 2]}
+          rotation={[0, Math.PI / 2, 0]}
+          scale={[8, 4, 1]}
+        />
+      </Environment>
 
-      {/* Outer starry skyline visible through panoramic Googie glass */}
+      {/* Warm Googie hospitality lighting + twilight sky fill */}
+      <ambientLight intensity={0.44} color="#fdebd0" />
+      <hemisphereLight args={['#8bd4f7', '#2b1e16', 0.68]} />
+      <pointLight position={[0, 3.65, 0.2]} intensity={4.0} distance={16} decay={1.5} color="#ffecc4" />
+      <pointLight position={[-3.3, 2.35, -1.5]} intensity={1.8} distance={7.5} decay={2} color="#ffd99a" />
+      <pointLight position={[3.1, 2.1, -0.5]} intensity={1.4} distance={7.0} decay={2} color="#ffbe92" />
+      <directionalLight position={[-5, 5.5, 6]} intensity={1.25} color="#fff1d6" />
+      <directionalLight position={[5, 2.5, -6]} intensity={0.95} color="#60b8f0" />
+
+      {/* Exterior Atomic Age City Skyline Cyclorama (eliminates empty black void) */}
+      <mesh position={[0, 1.35, 0]} rotation={[0, -0.65, 0]}>
+        <cylinderGeometry args={[13.8, 13.8, 9.6, 56, 1, true]} />
+        <meshBasicMaterial
+          color={skyTex ? '#d4dcef' : '#0f233b'}
+          map={skyTex ?? undefined}
+          side={THREE.BackSide}
+          fog={false}
+        />
+      </mesh>
       <points>
         <bufferGeometry>
           <bufferAttribute
             attach="attributes-position"
-            count={180}
+            count={200}
             array={starPositions}
             itemSize={3}
           />
@@ -273,95 +481,271 @@ export default function HqTowerInterior({
         <pointsMaterial color="#fbf7ee" size={0.09} sizeAttenuation />
       </points>
 
-      {/* Mid-century slate-navy terrazzo floor with inlaid cream, gold & coral orbital rings */}
-      <mesh position={[0, -0.05, 0]} receiveShadow>
-        <cylinderGeometry args={[4.45, 4.65, 0.12, 48]} />
-        <meshStandardMaterial color="#182b3f" roughness={0.52} metalness={0.14} />
-      </mesh>
-      <mesh position={[0, 0.012, 0]} rotation={[Math.PI / 2, 0, 0]}>
-        <torusGeometry args={[2.1, 0.05, 8, 64]} />
-        <meshStandardMaterial color="#e6dcc8" roughness={0.42} metalness={0.15} />
-      </mesh>
-      <mesh position={[0, 0.015, 0]} rotation={[Math.PI / 2, 0, 0]}>
-        <torusGeometry args={[2.95, 0.028, 8, 64]} />
-        <meshStandardMaterial color="#f5c444" metalness={0.62} roughness={0.28} />
-      </mesh>
-      <mesh position={[0, 0.015, 0]} rotation={[Math.PI / 2, 0, 0]}>
-        <torusGeometry args={[3.95, 0.055, 8, 64]} />
-        <meshStandardMaterial color="#f46b45" roughness={0.42} />
-      </mesh>
+      {/* === ELLIPTICAL TERRAZZO SKY-LOBBY FLOOR === */}
+      <group scale={[1.18, 1, 0.96]}>
+        <mesh position={[0, -0.07, 0]}>
+          <cylinderGeometry args={[5.55, 5.8, 0.14, 56]} />
+          <meshStandardMaterial
+            map={terrazzo.map}
+            bumpMap={terrazzo.bumpMap}
+            bumpScale={0.015}
+            roughness={0.34}
+            metalness={0.18}
+          />
+        </mesh>
+        {/* Outer coral & brass lobby border */}
+        <mesh position={[0, 0.01, 0]} rotation={[Math.PI / 2, 0, 0]}>
+          <torusGeometry args={[5.15, 0.06, 8, 64]} />
+          <meshStandardMaterial color="#d96342" roughness={0.38} />
+        </mesh>
+        <mesh position={[0, 0.012, 0]} rotation={[Math.PI / 2, 0, 0]}>
+          <torusGeometry args={[4.15, 0.03, 8, 64]} />
+          <meshStandardMaterial color="#e0bd65" metalness={0.78} roughness={0.24} />
+        </mesh>
+        {/* Perimeter low plaster & walnut kneewall */}
+        <mesh position={[0, 0.42, 0]}>
+          <cylinderGeometry args={[5.48, 5.48, 0.84, 56, 1, true]} />
+          <meshStandardMaterial
+            map={plaster.map}
+            color="#e7dec9"
+            roughness={0.7}
+            side={THREE.BackSide}
+          />
+        </mesh>
+        {/* Brushed brass sill coping */}
+        <mesh position={[0, 0.85, 0]} rotation={[Math.PI / 2, 0, 0]}>
+          <torusGeometry args={[5.45, 0.075, 10, 64]} />
+          <meshStandardMaterial color="#d8b25c" metalness={0.76} roughness={0.25} />
+        </mesh>
+        {/* Floor-to-ceiling tinted panoramic glass ring */}
+        <mesh position={[0, 2.48, 0]}>
+          <cylinderGeometry args={[5.44, 5.44, 3.25, 56, 1, true]} />
+          <meshStandardMaterial
+            color="#7dd3fc"
+            transparent
+            opacity={0.07}
+            roughness={0.08}
+            metalness={0.45}
+            side={THREE.BackSide}
+            depthWrite={false}
+          />
+        </mesh>
+      </group>
 
-      {/* Low perimeter mid-century parapet wall & panoramic glass ring */}
-      <mesh position={[0, 0.42, 0]}>
-        <cylinderGeometry args={[4.38, 4.38, 0.84, 48, 1, true]} />
-        <meshStandardMaterial color="#102133" roughness={0.5} metalness={0.25} side={THREE.BackSide} />
-      </mesh>
-      <mesh position={[0, 0.86, 0]} rotation={[Math.PI / 2, 0, 0]}>
-        <torusGeometry args={[4.36, 0.08, 10, 56]} />
-        <meshStandardMaterial color="#f5c444" metalness={0.55} roughness={0.3} />
-      </mesh>
-      <mesh position={[0, 2.05, 0]}>
-        <cylinderGeometry args={[4.36, 4.36, 2.38, 48, 1, true]} />
-        <meshStandardMaterial
-          color="#38bdf8"
-          transparent
-          opacity={0.09}
-          roughness={0.1}
-          metalness={0.35}
-          side={THREE.BackSide}
-          depthWrite={false}
-        />
-      </mesh>
+      {/* Recessed Welcome Foyer Medallion at lobby center */}
+      <group position={[0, 0.008, 0.65]}>
+        <mesh rotation={[-Math.PI / 2, 0, 0]}>
+          <circleGeometry args={[1.65, 48]} />
+          <meshStandardMaterial color="#12263b" roughness={0.36} metalness={0.25} />
+        </mesh>
+        <mesh rotation={[Math.PI / 2, 0, 0]}>
+          <torusGeometry args={[1.65, 0.036, 8, 48]} />
+          <meshStandardMaterial color="#e0bd65" metalness={0.8} roughness={0.22} />
+        </mesh>
+        <mesh rotation={[Math.PI / 2, 0, 0]}>
+          <torusGeometry args={[1.1, 0.02, 8, 48]} />
+          <meshStandardMaterial color="#d96342" roughness={0.42} />
+        </mesh>
+      </group>
 
-      {/* Sweeping Googie curved structural ribs framing the panoramic view */}
-      {[0, 1, 2, 3, 4, 5, 6, 7].map((i) => {
-        const angle = (i / 8) * Math.PI * 2;
-        return (
-          <group key={i} rotation={[0, angle, 0]}>
-            <mesh position={[4.12, 2.15, 0]} rotation={[0, 0, 0.24]}>
-              <boxGeometry args={[0.14, 2.95, 0.22]} />
-              <meshStandardMaterial color="#fbf7ee" roughness={0.42} metalness={0.18} />
-            </mesh>
-            <mesh position={[2.8, 3.65, 0]} rotation={[0, 0, 1.05]}>
-              <boxGeometry args={[0.12, 2.95, 0.18]} />
-              <meshStandardMaterial color="#fbf7ee" roughness={0.42} metalness={0.18} />
-            </mesh>
-            <mesh position={[4.02, 1.4, 0]} rotation={[0, 0, 0.24]}>
-              <boxGeometry args={[0.04, 1.25, 0.06]} />
-              <meshStandardMaterial color="#f46b45" roughness={0.45} />
-            </mesh>
-          </group>
-        );
-      })}
-
-      {/* Saucer ceiling cap + suspended golden Atomic starburst chandelier */}
-      <mesh position={[0, 4.25, 0]}>
-        <cylinderGeometry args={[1.65, 2.9, 0.26, 32]} />
-        <meshStandardMaterial color="#162c44" roughness={0.45} metalness={0.3} />
+      {/* Curved Acoustic Backing Wall behind Story Archive & Rear Mezzanine */}
+      <mesh position={[0, 1.9, 0]} rotation={[0, Math.PI * 0.68, 0]}>
+        <cylinderGeometry args={[5.52, 5.52, 3.75, 36, 1, true, 0, Math.PI * 0.85]} />
+        <meshStandardMaterial color="#101f30" roughness={0.82} side={THREE.BackSide} />
       </mesh>
-      <group ref={chandelierRef} position={[0, 3.45, 0]}>
-        <mesh>
-          <sphereGeometry args={[0.2, 16, 16]} />
+      <AcousticSlatWall walnutMap={walnut.map} walnutRoughness={walnut.roughnessMap} />
+
+      {/* 3 Backlit Architectural Story Murals (from curated public/assets/city/) */}
+      <GalleryLightboxFrame
+        imageUrl="/assets/textures/hq/hq-mural-sky-horizon.webp"
+        caption="The Vision — Optimistic Horizons"
+        width={1.75}
+        height={0.98}
+        position={[-5.18, 2.02, -0.65]}
+        rotation={[0, 1.38, 0]}
+        accentColor="#38bdf8"
+      />
+      <GalleryLightboxFrame
+        imageUrl="/assets/textures/hq/hq-mural-hq-building.webp"
+        caption="LANZAR Headquarters — Googie Tower"
+        width={2.05}
+        height={1.15}
+        position={[-3.72, 2.05, -2.92]}
+        rotation={[0, 0.72, 0]}
+        accentColor="#f5c444"
+      />
+      <GalleryLightboxFrame
+        imageUrl="/assets/textures/hq/hq-mural-city-boulevard.webp"
+        caption="The Future They Imagined"
+        width={1.95}
+        height={1.08}
+        position={[3.88, 2.05, -2.72]}
+        rotation={[0, -0.78, 0]}
+        accentColor="#f46b45"
+      />
+
+      {/* === RAISED REAR OBSERVATION MEZZANINE (y = 2.45) === */}
+      <group>
+        {/* Cantilevered curved slab */}
+        <mesh position={[0, 2.38, -3.95]}>
+          <boxGeometry args={[6.0, 0.24, 1.65]} />
+          <meshStandardMaterial map={plaster.map} color="#efe7d6" roughness={0.48} />
+        </mesh>
+        {/* Warm walnut soffit under-panel */}
+        <mesh position={[0, 2.24, -3.92]}>
+          <boxGeometry args={[5.85, 0.06, 1.52]} />
+          <meshStandardMaterial
+            map={walnut.map}
+            roughnessMap={walnut.roughnessMap}
+            roughness={0.55}
+          />
+        </mesh>
+        {/* Warm golden under-mezzanine LED cove strip */}
+        <mesh position={[0, 2.23, -3.22]}>
+          <boxGeometry args={[5.6, 0.045, 0.06]} />
           <meshStandardMaterial
             color="#fef08a"
             emissive="#f5c444"
-            emissiveIntensity={2.0}
-            roughness={0.2}
+            emissiveIntensity={1.65}
           />
         </mesh>
-        {[0, 1, 2, 3, 4, 5].map((i) => {
-          const a = (i / 6) * Math.PI * 2;
+        {/* Mezzanine glass balustrade & brushed brass handrail */}
+        <mesh position={[0, 2.86, -3.16]}>
+          <boxGeometry args={[5.9, 0.68, 0.05]} />
+          <meshStandardMaterial
+            color="#7dd3fc"
+            transparent
+            opacity={0.22}
+            roughness={0.1}
+            metalness={0.4}
+          />
+        </mesh>
+        <mesh position={[0, 3.22, -3.16]}>
+          <boxGeometry args={[6.0, 0.065, 0.095]} />
+          <meshStandardMaterial color="#e0bd65" metalness={0.82} roughness={0.22} />
+        </mesh>
+
+        {/* Twin Googie Boomerang Support Fins */}
+        {[-2.45, 2.45].map((x) => (
+          <group key={x} position={[x, 1.18, -3.55]}>
+            <mesh rotation={[0.16, 0, x < 0 ? 0.14 : -0.14]}>
+              <boxGeometry args={[0.24, 2.45, 0.48]} />
+              <meshStandardMaterial color="#efe7d6" roughness={0.42} metalness={0.12} />
+            </mesh>
+            <mesh position={[0, 0, 0.24]} rotation={[0.16, 0, x < 0 ? 0.14 : -0.14]}>
+              <boxGeometry args={[0.06, 2.25, 0.05]} />
+              <meshStandardMaterial color="#d96342" roughness={0.38} />
+            </mesh>
+          </group>
+        ))}
+
+        {/* Flanking glowing architectural brass stair-accent columns */}
+        {[-3.08, 3.08].map((x) => (
+          <mesh key={x} position={[x, 1.25, -4.25]}>
+            <cylinderGeometry args={[0.11, 0.11, 2.5, 16]} />
+            <meshStandardMaterial color="#d8b25c" metalness={0.78} roughness={0.24} />
+          </mesh>
+        ))}
+
+        {/* Dimensional Atomic Rocket Heritage Emblem on upper rear heritage wall */}
+        <group position={[0, 3.38, -4.35]}>
+          <mesh rotation={[0, 0, 0]}>
+            <torusGeometry args={[0.42, 0.025, 10, 42]} />
+            <meshStandardMaterial color="#e0bd65" metalness={0.82} roughness={0.2} />
+          </mesh>
+          <mesh rotation={[0.55, 0.5, -0.5]}>
+            <torusGeometry args={[0.36, 0.018, 8, 36]} />
+            <meshStandardMaterial color="#38bdf8" emissive="#38bdf8" emissiveIntensity={0.6} />
+          </mesh>
+          <mesh rotation={[0, 0, -0.35]}>
+            <coneGeometry args={[0.11, 0.46, 12]} />
+            <meshStandardMaterial color="#f46b45" metalness={0.3} roughness={0.32} />
+          </mesh>
+          <mesh position={[0, -0.02, 0.05]}>
+            <sphereGeometry args={[0.075, 12, 12]} />
+            <meshStandardMaterial
+              color="#fff4d6"
+              emissive="#f5c444"
+              emissiveIntensity={1.5}
+            />
+          </mesh>
+        </group>
+
+        {/* Illuminated fascia marquee — positioned cleanly below HUD breadcrumb bar */}
+        <BuildingSignage
+          text="LANZAR HEADQUARTERS"
+          accentColor="#f5c444"
+          active
+          position={[0, 2.48, -3.1]}
+          width={2.45}
+          height={0.42}
+          showStanchions={false}
+        />
+      </group>
+
+      {/* Outward-Canted Googie Curtain-Wall Mullions (right & front panoramic bays) */}
+      {[1.18, 1.72, 2.26, 2.8, 3.34, 3.88, 4.42].map((angle, i) => (
+        <group key={i} rotation={[0, angle, 0]}>
+          <mesh position={[6.15, 2.28, 0]} rotation={[0, 0, 0.16]}>
+            <boxGeometry args={[0.15, 3.5, 0.2]} />
+            <meshStandardMaterial color="#efe7d6" roughness={0.42} metalness={0.14} />
+          </mesh>
+          <mesh position={[6.05, 1.65, 0]} rotation={[0, 0, 0.16]}>
+            <boxGeometry args={[0.045, 1.55, 0.06]} />
+            <meshStandardMaterial color="#d96342" roughness={0.4} />
+          </mesh>
+        </group>
+      ))}
+
+      {/* === COFFERED SAUCER CEILING DOME & 12-ARM ATOMIC STARBURST CHANDELIER === */}
+      <CeilingRibs />
+      <group scale={[1.18, 1, 0.96]}>
+        <mesh position={[0, 4.35, 0]} rotation={[Math.PI / 2, 0, 0]}>
+          <torusGeometry args={[5.1, 0.14, 10, 56]} />
+          <meshStandardMaterial color="#162c44" roughness={0.42} metalness={0.35} />
+        </mesh>
+        <mesh position={[0, 4.38, 0]} rotation={[Math.PI / 2, 0, 0]}>
+          <torusGeometry args={[2.95, 0.075, 10, 48]} />
+          <meshStandardMaterial
+            color="#fef08a"
+            emissive="#f5c444"
+            emissiveIntensity={1.25}
+          />
+        </mesh>
+      </group>
+      <mesh position={[0, 4.55, 0]}>
+        <cylinderGeometry args={[2.1, 3.35, 0.34, 36]} />
+        <meshStandardMaterial color="#10243a" roughness={0.46} metalness={0.3} />
+      </mesh>
+      <group ref={chandelierRef} position={[0, 3.72, 0.1]}>
+        <mesh position={[0, 0.55, 0]}>
+          <cylinderGeometry args={[0.025, 0.025, 0.85, 8]} />
+          <meshStandardMaterial color="#d8b25c" metalness={0.82} roughness={0.22} />
+        </mesh>
+        <mesh>
+          <sphereGeometry args={[0.22, 18, 18]} />
+          <meshStandardMaterial
+            color="#fff6d6"
+            emissive="#f5c444"
+            emissiveIntensity={1.85}
+            roughness={0.18}
+          />
+        </mesh>
+        {[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11].map((i) => {
+          const a = (i / 12) * Math.PI * 2;
+          const len = i % 2 === 0 ? 0.92 : 0.62;
+          const tilt = i % 2 === 0 ? Math.PI / 2 : Math.PI / 2.45;
           return (
-            <group key={i} rotation={[0, a, Math.PI / 2]}>
-              <mesh position={[0, 0.42, 0]}>
-                <cylinderGeometry args={[0.012, 0.02, 0.78, 8]} />
-                <meshStandardMaterial color="#f5c444" metalness={0.7} roughness={0.25} />
+            <group key={i} rotation={[0, a, tilt]}>
+              <mesh position={[0, len / 2, 0]}>
+                <cylinderGeometry args={[0.011, 0.02, len, 8]} />
+                <meshStandardMaterial color="#e0bd65" metalness={0.84} roughness={0.2} />
               </mesh>
-              <mesh position={[0, 0.82, 0]}>
-                <sphereGeometry args={[0.055, 10, 10]} />
+              <mesh position={[0, len + 0.02, 0]}>
+                <sphereGeometry args={[i % 2 === 0 ? 0.056 : 0.042, 10, 10]} />
                 <meshStandardMaterial
                   color="#fff3d1"
-                  emissive="#f46b45"
+                  emissive={i % 2 === 0 ? '#f46b45' : '#f5c444'}
                   emissiveIntensity={1.9}
                 />
               </mesh>
@@ -370,17 +754,18 @@ export default function HqTowerInterior({
         })}
       </group>
 
-      {/* Physical illuminated marquee overhead */}
-      <BuildingSignage
-        text="LANZAR HEADQUARTERS"
-        accentColor="#f5c444"
-        active
-        position={[0, 2.85, -3.55]}
-        width={2.6}
-        height={0.5}
-      />
+      {/* === HOSPITALITY LOUNGE & BOTANICAL PLANTERS === */}
+      <MidCenturyArmchair position={[4.15, 0, -0.35]} rotation={[0, -1.95, 0]} upholstery="#d96342" />
+      <MidCenturyArmchair position={[3.9, 0, 0.78]} rotation={[0, -2.55, 0]} upholstery="#1d8f8e" />
+      <MidCenturyCoffeeTable position={[3.22, 0, 0.18]} includeLamp />
 
-      {/* 1. Story Archive Console */}
+      <AtomicBulletPlanter position={[-4.55, 0, -0.2]} scale={1.08} />
+      <AtomicBulletPlanter position={[4.65, 0, -1.85]} scale={1.0} />
+      <AtomicBulletPlanter position={[-2.25, 0, 3.05]} scale={0.95} />
+
+      {/* === 6 BESPOKE INTERACTIVE STATIONS === */}
+
+      {/* 1. Story Archive Console (walnut & brass archival credenza under murals) */}
       {(() => {
         const obj = getObj('story-archive');
         if (!obj) return null;
@@ -388,41 +773,53 @@ export default function HqTowerInterior({
           <InteractiveObject
             id={obj.id}
             position={obj.position}
-            rotation={[0, 0.58, 0]}
+            rotation={[0, 0.62, 0]}
             active={isActive(obj.id)}
             accentColor={obj.accentColor}
+            hitRadius={0.92}
+            hitCenterY={0.95}
             reducedMotion={reducedMotion}
             onSelect={() => onSelectObject(obj.id)}
             onHover={(h) => onHoverObject(h ? obj.id : null)}
           >
-            <mesh position={[0, 0.46, 0]}>
-              <boxGeometry args={[1.38, 0.92, 0.62]} />
-              <meshStandardMaterial color="#162c44" roughness={0.45} metalness={0.3} />
+            <mesh position={[0, 0.44, 0]}>
+              <boxGeometry args={[1.65, 0.88, 0.66]} />
+              <meshStandardMaterial
+                map={walnut.map}
+                roughnessMap={walnut.roughnessMap}
+                roughness={0.5}
+              />
             </mesh>
-            <mesh position={[0, 0.95, 0]}>
-              <boxGeometry args={[1.48, 0.08, 0.72]} />
-              <meshStandardMaterial color="#fbf7ee" roughness={0.4} />
+            <mesh position={[0, 0.91, 0]}>
+              <boxGeometry args={[1.76, 0.08, 0.76]} />
+              <meshStandardMaterial color="#f5f0e6" roughness={0.34} />
             </mesh>
-            <mesh position={[0, 1.38, -0.08]} rotation={[-0.12, 0, 0]}>
-              <boxGeometry args={[1.36, 0.84, 0.1]} />
-              <meshStandardMaterial color="#102133" roughness={0.38} metalness={0.35} />
+            {/* Brass archival drawer fronts */}
+            {[-0.54, -0.18, 0.18, 0.54].map((x) => (
+              <group key={x} position={[x, 0.46, 0.34]}>
+                <mesh>
+                  <boxGeometry args={[0.28, 0.24, 0.04]} />
+                  <meshStandardMaterial color="#162c44" roughness={0.42} metalness={0.3} />
+                </mesh>
+                <mesh position={[0, 0, 0.028]}>
+                  <boxGeometry args={[0.16, 0.032, 0.02]} />
+                  <meshStandardMaterial color="#e0bd65" metalness={0.82} roughness={0.22} />
+                </mesh>
+              </group>
+            ))}
+            <mesh position={[0, 1.38, -0.08]} rotation={[-0.1, 0, 0]}>
+              <boxGeometry args={[1.44, 0.88, 0.1]} />
+              <meshStandardMaterial color="#0e2236" roughness={0.34} metalness={0.4} />
             </mesh>
-            <mesh position={[0, 1.38, -0.025]} rotation={[-0.12, 0, 0]}>
-              <planeGeometry args={[1.24, 0.72]} />
+            <mesh position={[0, 1.38, -0.022]} rotation={[-0.1, 0, 0]}>
+              <planeGeometry args={[1.32, 0.76]} />
               <meshBasicMaterial map={textures.story} />
             </mesh>
-            {/* Archive cassette shelf pods */}
-            {[-0.45, -0.15, 0.15, 0.45].map((x) => (
-              <mesh key={x} position={[x, 0.55, 0.32]}>
-                <boxGeometry args={[0.22, 0.16, 0.06]} />
-                <meshStandardMaterial color="#f5c444" metalness={0.45} roughness={0.3} />
-              </mesh>
-            ))}
           </InteractiveObject>
         );
       })()}
 
-      {/* 2. Mission Log Broadcast Desk */}
+      {/* 2. Grand Reception & Field Notes Broadcast Desk */}
       {(() => {
         const obj = getObj('mission-log');
         if (!obj) return null;
@@ -433,45 +830,65 @@ export default function HqTowerInterior({
             rotation={[0, 0, 0]}
             active={isActive(obj.id)}
             accentColor={obj.accentColor}
+            hitRadius={1.15}
+            hitCenterY={0.95}
             reducedMotion={reducedMotion}
             onSelect={() => onSelectObject(obj.id)}
             onHover={(h) => onHoverObject(h ? obj.id : null)}
           >
-            {/* Curved broadcast console desk */}
-            <mesh position={[0, 0.44, 0]}>
-              <boxGeometry args={[1.95, 0.88, 0.74]} />
-              <meshStandardMaterial color="#fbf7ee" roughness={0.45} />
+            {/* Sculpted walnut reception desk base with brass toe-kick */}
+            <mesh position={[0, 0.08, 0]}>
+              <boxGeometry args={[2.35, 0.16, 0.88]} />
+              <meshStandardMaterial color="#d8b25c" metalness={0.8} roughness={0.24} />
             </mesh>
-            <mesh position={[0, 0.88, 0]}>
-              <boxGeometry args={[2.06, 0.07, 0.82]} />
-              <meshStandardMaterial color="#162c44" metalness={0.4} roughness={0.32} />
+            <mesh position={[0, 0.5, 0]}>
+              <boxGeometry args={[2.46, 0.72, 0.92]} />
+              <meshStandardMaterial
+                map={walnut.map}
+                roughnessMap={walnut.roughnessMap}
+                roughness={0.5}
+              />
+            </mesh>
+            {/* Cream marble cantilevered countertop */}
+            <mesh position={[0, 0.9, 0.05]}>
+              <boxGeometry args={[2.68, 0.09, 1.06]} />
+              <meshStandardMaterial color="#f5f0e6" roughness={0.28} metalness={0.12} />
+            </mesh>
+            {/* Glowing front VU meter strip */}
+            <mesh position={[0, 0.58, 0.47]}>
+              <boxGeometry args={[1.4, 0.08, 0.025]} />
+              <meshStandardMaterial color="#0b1826" roughness={0.4} />
+            </mesh>
+            <mesh ref={vuBarRef} position={[0, 0.58, 0.486]}>
+              <boxGeometry args={[0.85, 0.04, 0.015]} />
+              <meshStandardMaterial color="#38bdf8" emissive="#38bdf8" emissiveIntensity={1.6} />
             </mesh>
             {/* Main transmission screen */}
-            <mesh position={[0, 1.36, -0.16]}>
-              <boxGeometry args={[1.55, 0.92, 0.1]} />
-              <meshStandardMaterial color="#102133" roughness={0.35} />
+            <mesh position={[0, 1.44, -0.2]}>
+              <boxGeometry args={[1.68, 0.98, 0.1]} />
+              <meshStandardMaterial color="#0e2236" roughness={0.32} metalness={0.42} />
             </mesh>
-            <mesh position={[0, 1.36, -0.105]}>
-              <planeGeometry args={[1.42, 0.8]} />
+            <mesh position={[0, 1.44, -0.145]}>
+              <planeGeometry args={[1.56, 0.86]} />
               <meshBasicMaterial map={textures.blog} />
             </mesh>
-            {/* Spinning reel-to-reel tape deck */}
-            <mesh ref={reelLeftRef} position={[-0.66, 0.98, 0.24]} rotation={[Math.PI / 2, 0, 0]}>
-              <cylinderGeometry args={[0.14, 0.14, 0.05, 16]} />
-              <meshStandardMaterial color="#38bdf8" metalness={0.5} roughness={0.3} />
+            {/* Dual spinning reel-to-reel tape decks */}
+            <mesh ref={reelLeftRef} position={[-0.86, 1.02, 0.25]} rotation={[Math.PI / 2, 0, 0]}>
+              <cylinderGeometry args={[0.15, 0.15, 0.05, 18]} />
+              <meshStandardMaterial color="#38bdf8" metalness={0.62} roughness={0.24} />
             </mesh>
-            <mesh ref={reelRightRef} position={[-0.3, 0.98, 0.24]} rotation={[Math.PI / 2, 0, 0]}>
-              <cylinderGeometry args={[0.14, 0.14, 0.05, 16]} />
-              <meshStandardMaterial color="#f5c444" metalness={0.5} roughness={0.3} />
+            <mesh ref={reelRightRef} position={[-0.48, 1.02, 0.25]} rotation={[Math.PI / 2, 0, 0]}>
+              <cylinderGeometry args={[0.15, 0.15, 0.05, 18]} />
+              <meshStandardMaterial color="#f5c444" metalness={0.65} roughness={0.24} />
             </mesh>
-            {/* Brass broadcast microphone */}
-            <mesh position={[0.62, 1.05, 0.2]}>
-              <cylinderGeometry args={[0.015, 0.02, 0.28, 8]} />
-              <meshStandardMaterial color="#f5c444" metalness={0.7} roughness={0.22} />
+            {/* Articulated brass broadcast mic */}
+            <mesh position={[0.78, 1.1, 0.22]}>
+              <cylinderGeometry args={[0.016, 0.022, 0.34, 8]} />
+              <meshStandardMaterial color="#e0bd65" metalness={0.82} roughness={0.2} />
             </mesh>
-            <mesh position={[0.62, 1.21, 0.2]}>
-              <sphereGeometry args={[0.055, 12, 12]} />
-              <meshStandardMaterial color="#f46b45" emissive="#f46b45" emissiveIntensity={0.6} />
+            <mesh position={[0.78, 1.3, 0.22]}>
+              <sphereGeometry args={[0.06, 12, 12]} />
+              <meshStandardMaterial color="#f46b45" emissive="#f46b45" emissiveIntensity={0.8} />
             </mesh>
           </InteractiveObject>
         );
@@ -485,43 +902,45 @@ export default function HqTowerInterior({
           <InteractiveObject
             id={obj.id}
             position={obj.position}
-            rotation={[0, -0.62, 0]}
+            rotation={[0, -0.68, 0]}
             active={isActive(obj.id)}
             accentColor={obj.accentColor}
+            hitRadius={0.92}
+            hitCenterY={0.95}
             reducedMotion={reducedMotion}
             onSelect={() => onSelectObject(obj.id)}
             onHover={(h) => onHoverObject(h ? obj.id : null)}
           >
             <mesh position={[0, 0.44, 0]}>
-              <boxGeometry args={[1.32, 0.88, 0.6]} />
-              <meshStandardMaterial color="#162c44" roughness={0.44} />
+              <boxGeometry args={[1.48, 0.88, 0.64]} />
+              <meshStandardMaterial color="#162c44" roughness={0.4} metalness={0.28} />
             </mesh>
             <mesh position={[0, 0.9, 0]}>
-              <boxGeometry args={[1.42, 0.07, 0.68]} />
-              <meshStandardMaterial color="#f46b45" roughness={0.38} />
+              <boxGeometry args={[1.58, 0.075, 0.72]} />
+              <meshStandardMaterial color="#d96342" roughness={0.34} />
             </mesh>
-            <mesh position={[0, 1.34, -0.08]} rotation={[-0.1, 0, 0]}>
-              <boxGeometry args={[1.28, 0.8, 0.09]} />
-              <meshStandardMaterial color="#102133" />
+            <mesh position={[0, 1.38, -0.08]} rotation={[-0.09, 0, 0]}>
+              <boxGeometry args={[1.38, 0.84, 0.1]} />
+              <meshStandardMaterial color="#0e2236" metalness={0.4} roughness={0.32} />
             </mesh>
-            <mesh position={[0, 1.34, -0.03]} rotation={[-0.1, 0, 0]}>
-              <planeGeometry args={[1.18, 0.68]} />
+            <mesh position={[0, 1.38, -0.025]} rotation={[-0.09, 0, 0]}>
+              <planeGeometry args={[1.26, 0.72]} />
               <meshBasicMaterial map={textures.contact} />
             </mesh>
-            {/* Beacon handset */}
-            <mesh position={[0.42, 1.0, 0.16]}>
-              <cylinderGeometry args={[0.04, 0.055, 0.14, 12]} />
+            {/* Glowing beacon handset */}
+            <mesh position={[0.48, 1.02, 0.18]}>
+              <cylinderGeometry args={[0.042, 0.06, 0.16, 12]} />
               <meshStandardMaterial
                 color="#fef08a"
                 emissive="#f46b45"
-                emissiveIntensity={1.6}
+                emissiveIntensity={1.65}
               />
             </mesh>
           </InteractiveObject>
         );
       })()}
 
-      {/* 4. Compliance Terminal */}
+      {/* 4. Compliance Terminal (frosted glass & brass plinth) */}
       {(() => {
         const obj = getObj('compliance-terminal');
         if (!obj) return null;
@@ -529,49 +948,65 @@ export default function HqTowerInterior({
           <InteractiveObject
             id={obj.id}
             position={obj.position}
-            rotation={[0, -2.15, 0]}
+            rotation={[0, -2.18, 0]}
             active={isActive(obj.id)}
             accentColor={obj.accentColor}
+            hitRadius={0.82}
+            hitCenterY={0.95}
             reducedMotion={reducedMotion}
             onSelect={() => onSelectObject(obj.id)}
             onHover={(h) => onHoverObject(h ? obj.id : null)}
           >
             <mesh position={[0, 0.56, 0]}>
-              <boxGeometry args={[0.96, 1.12, 0.44]} />
-              <meshStandardMaterial color="#fbf7ee" roughness={0.44} />
+              <boxGeometry args={[1.06, 1.12, 0.46]} />
+              <meshStandardMaterial color="#f5f0e6" roughness={0.36} metalness={0.14} />
             </mesh>
-            <mesh position={[0, 1.34, 0]}>
-              <boxGeometry args={[1.08, 0.72, 0.12]} />
-              <meshStandardMaterial color="#102133" roughness={0.35} />
+            <mesh position={[0, 0.56, 0.24]}>
+              <boxGeometry args={[0.88, 0.9, 0.02]} />
+              <meshStandardMaterial color="#d8b25c" metalness={0.76} roughness={0.28} />
             </mesh>
-            <mesh position={[0, 1.34, 0.066]}>
-              <planeGeometry args={[0.96, 0.6]} />
+            <mesh position={[0, 1.38, 0]}>
+              <boxGeometry args={[1.18, 0.78, 0.12]} />
+              <meshStandardMaterial color="#0e2236" roughness={0.32} metalness={0.42} />
+            </mesh>
+            <mesh position={[0, 1.38, 0.066]}>
+              <planeGeometry args={[1.06, 0.66]} />
               <meshBasicMaterial map={textures.compliance} />
             </mesh>
           </InteractiveObject>
         );
       })()}
 
-      {/* 5. Mina's Ambassador Podium — CharacterAnchorSlot (conceptReady=false) */}
+      {/* 5. Mina's Stepped Ambassador Welcome Dais — CharacterAnchorSlot (conceptReady=false) */}
       {(() => {
         const obj = getObj('mina-podium');
         if (!obj) return null;
         return (
-          <CharacterAnchorSlot
-            characterId="mina"
-            position={obj.position}
-            rotation={[0, 0.45, 0]}
-            mode={isActive(obj.id) ? 'greet' : 'idle'}
-            reducedMotion={reducedMotion}
-            conceptReady={false}
-            accentColor={obj.accentColor}
-            onClick={() => onSelectObject(obj.id)}
-            onHover={(h) => onHoverObject(h ? obj.id : null)}
-          />
+          <group position={obj.position}>
+            <mesh position={[0, 0.055, 0]}>
+              <cylinderGeometry args={[0.88, 0.95, 0.11, 32]} />
+              <meshStandardMaterial color="#efe7d6" roughness={0.42} />
+            </mesh>
+            <mesh position={[0, 0.112, 0]} rotation={[Math.PI / 2, 0, 0]}>
+              <torusGeometry args={[0.88, 0.02, 8, 40]} />
+              <meshStandardMaterial color="#e0bd65" metalness={0.8} roughness={0.22} />
+            </mesh>
+            <CharacterAnchorSlot
+              characterId="mina"
+              position={[0, 0.11, 0]}
+              rotation={[0, 0.55, 0]}
+              mode={isActive(obj.id) ? 'greet' : 'idle'}
+              reducedMotion={reducedMotion}
+              conceptReady={false}
+              accentColor={obj.accentColor}
+              onClick={() => onSelectObject(obj.id)}
+              onHover={(h) => onHoverObject(h ? obj.id : null)}
+            />
+          </group>
         );
       })()}
 
-      {/* 6. Sky-Lift Airlock Exit */}
+      {/* 6. Sculpted Brass & Glass Googie Sky-Lift Airlock Exit */}
       {(() => {
         const obj = getObj('hq-exit');
         if (!obj) return null;
@@ -579,32 +1014,40 @@ export default function HqTowerInterior({
           <InteractiveObject
             id={obj.id}
             position={obj.position}
-            rotation={[0, 2.25, 0]}
+            rotation={[0, 2.18, 0]}
             active={isActive(obj.id)}
             accentColor={obj.accentColor}
+            hitRadius={0.9}
+            hitCenterY={1.0}
             reducedMotion={reducedMotion}
             onSelect={onExitInterior}
             onHover={(h) => onHoverObject(h ? obj.id : null)}
           >
-            <mesh position={[0, 0.96, 0]}>
-              <boxGeometry args={[1.22, 1.92, 0.28]} />
-              <meshStandardMaterial color="#162c44" roughness={0.42} metalness={0.35} />
+            <mesh position={[0, 1.05, 0]}>
+              <boxGeometry args={[1.48, 2.1, 0.34]} />
+              <meshStandardMaterial color="#162c44" roughness={0.38} metalness={0.42} />
             </mesh>
-            <mesh position={[0, 0.92, 0.145]}>
-              <boxGeometry args={[0.88, 1.62, 0.04]} />
+            <mesh position={[0, 1.0, 0.175]}>
+              <boxGeometry args={[0.98, 1.72, 0.04]} />
               <meshStandardMaterial
                 color="#f46b45"
                 emissive="#f46b45"
-                emissiveIntensity={isActive(obj.id) ? 1.8 : 0.7}
-                roughness={0.28}
+                emissiveIntensity={isActive(obj.id) ? 1.85 : 0.72}
+                roughness={0.26}
               />
             </mesh>
-            <mesh position={[0, 1.86, 0.16]}>
-              <boxGeometry args={[1.05, 0.1, 0.08]} />
+            {/* Brass elevator door mullion */}
+            <mesh position={[0, 1.0, 0.2]}>
+              <boxGeometry args={[0.04, 1.72, 0.03]} />
+              <meshStandardMaterial color="#e0bd65" metalness={0.82} roughness={0.22} />
+            </mesh>
+            {/* Floor indicator transom header */}
+            <mesh position={[0, 1.98, 0.2]}>
+              <boxGeometry args={[1.22, 0.14, 0.1]} />
               <meshStandardMaterial
                 color="#f5c444"
                 emissive="#f5c444"
-                emissiveIntensity={1.2}
+                emissiveIntensity={1.25}
               />
             </mesh>
           </InteractiveObject>
@@ -613,14 +1056,14 @@ export default function HqTowerInterior({
 
       <OrbitControls
         ref={controlsRef}
-        target={[0, 0.95, -0.55]}
+        target={[0, 1.45, -1.4]}
         enablePan={false}
         enableDamping
         dampingFactor={0.06}
-        minDistance={2.0}
-        maxDistance={3.85}
-        minPolarAngle={Math.PI * 0.2}
-        maxPolarAngle={Math.PI * 0.56}
+        minDistance={2.2}
+        maxDistance={6.9}
+        minPolarAngle={Math.PI * 0.16}
+        maxPolarAngle={Math.PI * 0.52}
         onStart={() => tweenRef.current?.kill()}
       />
     </>

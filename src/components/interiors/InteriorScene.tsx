@@ -93,7 +93,7 @@ export function InteriorScene({
 
   const initialCameraPos: [number, number, number] =
     buildingId === 'hq'
-      ? [0.2, 2.05, 3.65]
+      ? [0.35, 2.25, 5.85]
       : buildingId === 'web-studio' ||
           buildingId === 'lanzar-id' ||
           buildingId === 'threadline' ||
