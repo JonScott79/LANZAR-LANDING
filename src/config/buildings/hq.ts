@@ -80,7 +80,7 @@ export const HQ_BUILDING: BuildingConfig = {
         shortLabel: 'Field Notes',
         category: 'broadcast',
         position: [0, 0, -2.85],
-        cameraOffset: [0.45, 1.78, 4.15],
+        cameraOffset: [0.45, 1.72, 4.45],
         accentColor: '#38bdf8',
         subtitle: 'ESSAYS & TRANSMISSIONS // 001–007',
         description:

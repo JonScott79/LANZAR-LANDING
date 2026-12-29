@@ -111,18 +111,14 @@ export function GalleryLightboxFrame({
         <meshStandardMaterial color="#d8b25c" metalness={0.76} roughness={0.28} />
       </mesh>
 
-      {/* Softly backlit artwork surface */}
+      {/* Softly backlit museum artwork surface (key forces shader recompile on async WebP load) */}
       <mesh position={[0, 0, 0.052]}>
         <planeGeometry args={[width, height]} />
-        <meshStandardMaterial
-          color={artTex ? '#ffffff' : '#13263a'}
-          map={artTex ?? undefined}
-          emissive={artTex ? '#fff8ea' : '#0b1c2e'}
-          emissiveMap={artTex ?? undefined}
-          emissiveIntensity={artTex ? 0.56 : 0.2}
-          roughness={0.42}
-          metalness={0.04}
-        />
+        {artTex ? (
+          <meshBasicMaterial key="art-loaded" map={artTex} color="#fbf5ea" toneMapped={false} />
+        ) : (
+          <meshStandardMaterial key="art-loading" color="#13263a" roughness={0.5} />
+        )}
       </mesh>
 
       {/* Overhead brass gallery picture-light bar */}

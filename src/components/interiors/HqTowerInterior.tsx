@@ -130,7 +130,7 @@ function AcousticSlatWall({
   walnutMap: THREE.CanvasTexture;
   walnutRoughness: THREE.CanvasTexture;
 }) {
-  const slatCount = 46;
+  const slatCount = 24;
   const meshRef = useRef<THREE.InstancedMesh>(null);
 
   useEffect(() => {
@@ -139,9 +139,9 @@ function AcousticSlatWall({
     const dummy = new THREE.Object3D();
 
     for (let i = 0; i < slatCount; i++) {
-      // Sweep behind left Story Gallery wall & rear mezzanine heritage core
+      // Strictly frame the LEFT Story Gallery wing — keep center-rear & right windows wide open to the skyline!
       const t = i / (slatCount - 1);
-      const ang = THREE.MathUtils.lerp(-1.42, 0.92, t);
+      const ang = THREE.MathUtils.lerp(-1.52, -0.58, t);
       const rx = 5.42;
       const rz = 4.48;
       const x = Math.sin(ang) * rx;
@@ -184,10 +184,10 @@ function CeilingRibs() {
 
     for (let i = 0; i < ribCount; i++) {
       const a = (i / ribCount) * Math.PI * 2;
-      const r = 3.65;
-      dummy.position.set(Math.sin(a) * r, 4.16, Math.cos(a) * r * 0.85);
+      const r = 3.8;
+      dummy.position.set(Math.sin(a) * r, 4.48, Math.cos(a) * r * 0.85);
       dummy.rotation.set(0, a, 0);
-      dummy.rotateX(Math.PI / 2 - 0.18);
+      dummy.rotateX(Math.PI / 2 - 0.12);
       dummy.scale.set(1, 1, 1);
       dummy.updateMatrix();
       mesh.setMatrixAt(i, dummy.matrix);
@@ -197,7 +197,7 @@ function CeilingRibs() {
 
   return (
     <instancedMesh ref={meshRef} args={[undefined, undefined, ribCount]}>
-      <boxGeometry args={[0.14, 3.4, 0.16]} />
+      <boxGeometry args={[0.14, 3.1, 0.12]} />
       <meshStandardMaterial color="#f2eadb" roughness={0.44} metalness={0.14} />
     </instancedMesh>
   );
@@ -459,15 +459,21 @@ export default function HqTowerInterior({
       <directionalLight position={[-5, 5.5, 6]} intensity={1.25} color="#fff1d6" />
       <directionalLight position={[5, 2.5, -6]} intensity={0.95} color="#60b8f0" />
 
-      {/* Exterior Atomic Age City Skyline Cyclorama (eliminates empty black void) */}
-      <mesh position={[0, 1.35, 0]} rotation={[0, -0.65, 0]}>
-        <cylinderGeometry args={[13.8, 13.8, 9.6, 56, 1, true]} />
-        <meshBasicMaterial
-          color={skyTex ? '#d4dcef' : '#0f233b'}
-          map={skyTex ?? undefined}
-          side={THREE.BackSide}
-          fog={false}
-        />
+      {/* Exterior Atomic Age City Skyline Cyclorama (key guarantees instant shader compile on WebP load) */}
+      <mesh position={[0, 1.55, 0]} rotation={[0, -0.58, 0]}>
+        <cylinderGeometry args={[12.8, 12.8, 8.6, 56, 1, true]} />
+        {skyTex ? (
+          <meshBasicMaterial
+            key="sky-loaded"
+            map={skyTex}
+            color="#e6eefc"
+            side={THREE.BackSide}
+            fog={false}
+            toneMapped={false}
+          />
+        ) : (
+          <meshBasicMaterial key="sky-loading" color="#0f233b" side={THREE.BackSide} fog={false} />
+        )}
       </mesh>
       <points>
         <bufferGeometry>
@@ -548,9 +554,9 @@ export default function HqTowerInterior({
         </mesh>
       </group>
 
-      {/* Curved Acoustic Backing Wall behind Story Archive & Rear Mezzanine */}
-      <mesh position={[0, 1.9, 0]} rotation={[0, Math.PI * 0.68, 0]}>
-        <cylinderGeometry args={[5.52, 5.52, 3.75, 36, 1, true, 0, Math.PI * 0.85]} />
+      {/* Curved Acoustic Backing Wall strictly behind LEFT Story Gallery wing (center-rear & right stay open!) */}
+      <mesh position={[0, 1.9, 0]} rotation={[0, Math.PI * 0.72, 0]} scale={[1.18, 1, 0.96]}>
+        <cylinderGeometry args={[4.75, 4.75, 3.75, 24, 1, true, 0, Math.PI * 0.34]} />
         <meshStandardMaterial color="#101f30" roughness={0.82} side={THREE.BackSide} />
       </mesh>
       <AcousticSlatWall walnutMap={walnut.map} walnutRoughness={walnut.roughnessMap} />
@@ -559,30 +565,45 @@ export default function HqTowerInterior({
       <GalleryLightboxFrame
         imageUrl="/assets/textures/hq/hq-mural-sky-horizon.webp"
         caption="The Vision — Optimistic Horizons"
-        width={1.75}
-        height={0.98}
-        position={[-5.18, 2.02, -0.65]}
+        width={1.65}
+        height={0.93}
+        position={[-5.18, 2.08, -0.38]}
         rotation={[0, 1.38, 0]}
         accentColor="#38bdf8"
       />
       <GalleryLightboxFrame
         imageUrl="/assets/textures/hq/hq-mural-hq-building.webp"
         caption="LANZAR Headquarters — Googie Tower"
-        width={2.05}
-        height={1.15}
-        position={[-3.72, 2.05, -2.92]}
-        rotation={[0, 0.72, 0]}
+        width={1.82}
+        height={1.02}
+        position={[-4.24, 2.1, -2.35]}
+        rotation={[0, 0.94, 0]}
         accentColor="#f5c444"
       />
-      <GalleryLightboxFrame
-        imageUrl="/assets/textures/hq/hq-mural-city-boulevard.webp"
-        caption="The Future They Imagined"
-        width={1.95}
-        height={1.08}
-        position={[3.88, 2.05, -2.72]}
-        rotation={[0, -0.78, 0]}
-        accentColor="#f46b45"
-      />
+      {/* Right freestanding walnut exhibition pylon framing the Boulevard mural */}
+      <group position={[4.55, 0, -2.45]} rotation={[0, -0.94, 0]}>
+        <mesh position={[0, 1.15, -0.06]}>
+          <boxGeometry args={[2.18, 2.3, 0.14]} />
+          <meshStandardMaterial
+            map={walnut.map}
+            roughnessMap={walnut.roughnessMap}
+            roughness={0.54}
+          />
+        </mesh>
+        <mesh position={[0, 0.08, -0.06]}>
+          <boxGeometry args={[2.28, 0.16, 0.24]} />
+          <meshStandardMaterial color="#d8b25c" metalness={0.78} roughness={0.25} />
+        </mesh>
+        <GalleryLightboxFrame
+          imageUrl="/assets/textures/hq/hq-mural-city-boulevard.webp"
+          caption="The Future They Imagined"
+          width={1.86}
+          height={1.05}
+          position={[0, 1.72, 0.03]}
+          rotation={[0, 0, 0]}
+          accentColor="#f46b45"
+        />
+      </group>
 
       {/* === RAISED REAR OBSERVATION MEZZANINE (y = 2.45) === */}
       <group>
@@ -872,15 +893,28 @@ export default function HqTowerInterior({
               <planeGeometry args={[1.56, 0.86]} />
               <meshBasicMaterial map={textures.blog} />
             </mesh>
-            {/* Dual spinning reel-to-reel tape decks */}
-            <mesh ref={reelLeftRef} position={[-0.86, 1.02, 0.25]} rotation={[Math.PI / 2, 0, 0]}>
-              <cylinderGeometry args={[0.15, 0.15, 0.05, 18]} />
-              <meshStandardMaterial color="#38bdf8" metalness={0.62} roughness={0.24} />
-            </mesh>
-            <mesh ref={reelRightRef} position={[-0.48, 1.02, 0.25]} rotation={[Math.PI / 2, 0, 0]}>
-              <cylinderGeometry args={[0.15, 0.15, 0.05, 18]} />
-              <meshStandardMaterial color="#f5c444" metalness={0.65} roughness={0.24} />
-            </mesh>
+            {/* Dual spinning reel-to-reel tape decks mounted cleanly above countertop */}
+            <group position={[-0.68, 1.1, 0.25]}>
+              <mesh position={[0, -0.05, -0.05]}>
+                <boxGeometry args={[0.72, 0.24, 0.14]} />
+                <meshStandardMaterial color="#1c2f42" metalness={0.55} roughness={0.34} />
+              </mesh>
+              <mesh ref={reelLeftRef} position={[-0.19, 0.04, 0.04]} rotation={[Math.PI / 2, 0, 0]}>
+                <cylinderGeometry args={[0.14, 0.14, 0.045, 18]} />
+                <meshStandardMaterial color="#38bdf8" metalness={0.62} roughness={0.24} />
+              </mesh>
+              <mesh ref={reelRightRef} position={[0.19, 0.04, 0.04]} rotation={[Math.PI / 2, 0, 0]}>
+                <cylinderGeometry args={[0.14, 0.14, 0.045, 18]} />
+                <meshStandardMaterial color="#f5c444" metalness={0.65} roughness={0.24} />
+              </mesh>
+              {/* Hub spindles */}
+              {[-0.19, 0.19].map((rx) => (
+                <mesh key={rx} position={[rx, 0.04, 0.068]} rotation={[Math.PI / 2, 0, 0]}>
+                  <cylinderGeometry args={[0.036, 0.036, 0.02, 12]} />
+                  <meshStandardMaterial color="#e6dcc8" metalness={0.7} roughness={0.25} />
+                </mesh>
+              ))}
+            </group>
             {/* Articulated brass broadcast mic */}
             <mesh position={[0.78, 1.1, 0.22]}>
               <cylinderGeometry args={[0.016, 0.022, 0.34, 8]} />
