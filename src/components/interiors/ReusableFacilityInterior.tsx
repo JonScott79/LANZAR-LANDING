@@ -1,15 +1,15 @@
 /*
     ReusableFacilityInterior.tsx
 
-    Parameterized Atomic Age 3D interior shell shared by Threadline Communications
-    Facility (/threadline), Operations Center (/clients), and LANZAR Labs (/labs).
+    Parameterized Atomic Age 3D interior shell shared by Operations Center (/clients)
+    and LANZAR Labs (/labs). (Threadline graduated to ThreadlineInterior.tsx in Phase 2E-4.)
 
     Responsibilities
 
     - Render themed floors, vaulted mid-century ribs, overhead golden oculus,
       pre-tuned marquee signage, and compact rotating centerpieces (elevated above sightlines)
     - Render console desks with procedural CanvasTextures disposed cleanly on unmount
-    - Mount CharacterAnchorSlot (live Blender 3D hero characters) for Pete & Rusty only — zero Stella
+    - Mount CharacterAnchorSlot (live Blender 3D hero character) for Rusty only — zero Stella
     - Smoothly glide camera on station switches with rAF OrbitControls readiness guard
 */
 
@@ -19,7 +19,6 @@ import { OrbitControls } from '@react-three/drei';
 import type { OrbitControls as OrbitControlsImpl } from 'three-stdlib';
 import gsap from 'gsap';
 import * as THREE from 'three';
-import { THREADLINE_BUILDING } from '../../config/buildings/threadline';
 import { CLIENTS_BUILDING } from '../../config/buildings/clients';
 import { LABS_BUILDING } from '../../config/buildings/labs';
 import type { BuildingConfig, InteriorObjectConfig } from '../../config/buildings/types';
@@ -32,7 +31,7 @@ import { preloadCharacter } from '../characters/LanzarCharacter';
 // Types & Themes
 // =====================================
 
-export type ReusableFacilityId = 'threadline' | 'clients' | 'labs';
+export type ReusableFacilityId = 'clients' | 'labs';
 
 interface ReusableFacilityInteriorProps {
   buildingId: ReusableFacilityId;
@@ -69,56 +68,6 @@ interface FacilityTheme {
 }
 
 const FACILITY_THEMES: Record<ReusableFacilityId, FacilityTheme> = {
-  threadline: {
-    building: THREADLINE_BUILDING,
-    bg: '#050f1e',
-    floor: '#0c1a2c',
-    wall: '#0f233b',
-    ringInner: '#fbf7ee',
-    ringMid: '#38bdf8',
-    ringOuter: '#14b8a6',
-    spoke: '#f5c444',
-    archPrimary: '#e2e8f0',
-    archAccent: '#38bdf8',
-    marquee: 'THREADLINE COMMS',
-    marqueeAccent: '#38bdf8',
-    ornament: 'radar',
-    screens: {
-      'threadline-engine': {
-        title: 'TIMELINE ENGINE',
-        subtitle: 'SQLITE WAL + FTS5 // v0.3.0',
-        lines: [
-          'SMS/MMS • WhatsApp • Signal • Email',
-          'Messenger • HTML • PDF • OCR Images',
-          'Logs, Direct Paste & Zip-Slip Safe ZIP',
-          'SQLite WAL + FTS5 Continuity'
-        ],
-        accent: '#38bdf8'
-      },
-      'threadline-cases': {
-        title: 'PORTABLE .TL CASES',
-        subtitle: 'SHA-256 TAMPER VERIFICATION',
-        lines: [
-          'Self-Contained .tl SQLite Packages',
-          'SHA-256 Manifest Verification',
-          'SELECT RANGE + Temporal Window',
-          'Bates PDF • Watermark • JSON • CSV'
-        ],
-        accent: '#14b8a6'
-      },
-      'threadline-launch': {
-        title: 'LAUNCH THREADLINE',
-        subtitle: 'LOCAL-FIRST BETA WORKSPACE',
-        lines: [
-          'Investigators • Attorneys • Press',
-          'Local-First SQLite Workspace',
-          'Portable .tl Files • No Lock-In',
-          'https://threadline.lanzar.me'
-        ],
-        accent: '#f5c444'
-      }
-    }
-  },
   clients: {
     building: CLIENTS_BUILDING,
     bg: '#061121',
@@ -308,7 +257,6 @@ export default function ReusableFacilityInterior({
   }, [theme]);
 
   useEffect(() => {
-    if (buildingId === 'threadline') preloadCharacter('pete', 'hero');
     if (buildingId === 'labs') preloadCharacter('rusty', 'hero');
   }, [buildingId]);
 

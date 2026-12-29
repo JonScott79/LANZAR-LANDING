@@ -58,8 +58,8 @@ export const THREADLINE_BUILDING: BuildingConfig = {
         name: 'Timeline Engine & Parsers',
         shortLabel: 'Engine',
         category: 'terminal',
-        position: [-2.25, 0, -1.95],
-        cameraOffset: [1.85, 1.72, 2.55],
+        position: [-2.55, 0, -1.95],
+        cameraOffset: [1.95, 1.65, 2.45],
         accentColor: '#38bdf8',
         subtitle: 'INGESTION & SQLITE CORE // v0.3.0',
         description:
@@ -80,7 +80,7 @@ export const THREADLINE_BUILDING: BuildingConfig = {
         shortLabel: 'Case Files',
         category: 'archive',
         position: [0, 0, -2.5],
-        cameraOffset: [0.35, 1.82, 3.8],
+        cameraOffset: [0.35, 1.85, 3.35],
         accentColor: '#14b8a6',
         subtitle: 'PORTABLE .TL PACKAGES // SHA-256 MANIFEST',
         description:
@@ -100,8 +100,8 @@ export const THREADLINE_BUILDING: BuildingConfig = {
         name: 'Threadline Launch Terminal',
         shortLabel: 'Launch',
         category: 'display',
-        position: [2.25, 0, -1.9],
-        cameraOffset: [-1.85, 1.72, 2.5],
+        position: [2.55, 0, -1.9],
+        cameraOffset: [-1.95, 1.65, 2.45],
         accentColor: '#f5c444',
         subtitle: 'LOCAL-FIRST WORKSPACE // BETA',
         description:
@@ -121,8 +121,8 @@ export const THREADLINE_BUILDING: BuildingConfig = {
         name: 'Pete — Communications & Intelligence',
         shortLabel: 'Pete',
         category: 'character',
-        position: [-1.25, 0, 0.9],
-        cameraOffset: [1.3, 1.48, 2.05],
+        position: [-1.35, 0, 0.95],
+        cameraOffset: [1.35, 1.48, 2.05],
         accentColor: '#38bdf8',
         subtitle: 'SYSTEMS ANALYST & TEST PILOT',
         description:
@@ -148,8 +148,8 @@ export const THREADLINE_BUILDING: BuildingConfig = {
         name: 'Signal Airlock Exit',
         shortLabel: 'Exit',
         category: 'exit',
-        position: [1.75, 0, 1.65],
-        cameraOffset: [-1.6, 1.55, -2.0],
+        position: [-3.85, 0, 2.85],
+        cameraOffset: [1.95, 1.55, -1.85],
         accentColor: '#38bdf8',
         subtitle: 'RETURN TO FACILITY EXTERIOR',
         description:
