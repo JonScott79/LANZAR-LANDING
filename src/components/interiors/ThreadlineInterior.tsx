@@ -674,23 +674,37 @@ export default function ThreadlineInterior({
         />
       ))}
 
-      {/* Centered 3D Sculpted Parabolic Radar Signal Dish Relief */}
-      <group position={[0, 1.88, -4.48]}>
-        <mesh rotation={[Math.PI / 2, 0, 0]}>
-          <torusGeometry args={[1.28, 0.06, 12, 48]} />
+      {/* Centered 3D Sculpted Concave Parabolic Radar Signal Dish Relief */}
+      <group position={[0, 1.66, -4.5]}>
+        <mesh position={[0, 0, 0.175]}>
+          <torusGeometry args={[0.97, 0.048, 12, 48]} />
           <meshStandardMaterial color="#e0bd65" metalness={0.84} roughness={0.22} />
         </mesh>
-        <mesh position={[0, 0, -0.18]} rotation={[Math.PI / 2, 0, 0]}>
-          <sphereGeometry args={[1.24, 32, 16, 0, Math.PI * 2, 0, Math.PI * 0.44]} />
-          <meshStandardMaterial color="#e8e0d0" roughness={0.36} metalness={0.25} side={THREE.DoubleSide} />
+        <mesh position={[0, 0, 0.24]} rotation={[-Math.PI / 2, 0, 0]} scale={[1, 0.26, 1]}>
+          <sphereGeometry args={[1.0, 36, 16, 0, Math.PI * 2, 0, Math.PI * 0.42]} />
+          <meshStandardMaterial color="#1b2f45" roughness={0.38} metalness={0.42} side={THREE.DoubleSide} />
         </mesh>
-        <mesh position={[0, 0, 0.04]}>
-          <torusGeometry args={[0.92, 0.028, 10, 40]} />
+        <mesh position={[0, 0, 0.09]}>
+          <torusGeometry args={[0.64, 0.022, 10, 40]} />
           <meshStandardMaterial color="#38bdf8" emissive="#38bdf8" emissiveIntensity={1.15} />
         </mesh>
-        <mesh position={[0, 0, 0.2]} rotation={[Math.PI / 2, 0, 0]}>
-          <cylinderGeometry args={[0.04, 0.08, 0.36, 14]} />
+        {/* Crosshair brass feed struts */}
+        <mesh position={[0, 0, 0.14]}>
+          <boxGeometry args={[1.88, 0.018, 0.018]} />
+          <meshStandardMaterial color="#e0bd65" metalness={0.84} roughness={0.22} />
+        </mesh>
+        <mesh position={[0, 0, 0.14]}>
+          <boxGeometry args={[0.018, 1.88, 0.018]} />
+          <meshStandardMaterial color="#e0bd65" metalness={0.84} roughness={0.22} />
+        </mesh>
+        {/* Central brass feed horn & glowing cyan tip */}
+        <mesh position={[0, 0, 0.11]} rotation={[Math.PI / 2, 0, 0]}>
+          <cylinderGeometry args={[0.032, 0.07, 0.22, 14]} />
           <meshStandardMaterial color="#e0bd65" metalness={0.86} roughness={0.2} />
+        </mesh>
+        <mesh position={[0, 0, 0.23]}>
+          <sphereGeometry args={[0.045, 14, 14]} />
+          <meshStandardMaterial color="#38bdf8" emissive="#38bdf8" emissiveIntensity={1.35} />
         </mesh>
       </group>
 
@@ -699,7 +713,7 @@ export default function ThreadlineInterior({
         text="THREADLINE SIGNAL DECK"
         accentColor="#38bdf8"
         active
-        position={[0, 2.74, -4.22]}
+        position={[0, 2.96, -4.22]}
         width={2.65}
         height={0.46}
         showStanchions={false}
@@ -837,6 +851,15 @@ export default function ThreadlineInterior({
                 <mesh rotation={[-Math.PI / 2, 0, 0]}>
                   <circleGeometry args={[0.12, 24]} />
                   <meshPhysicalMaterial color="#d4f3ff" transparent opacity={0.42} roughness={0.08} />
+                </mesh>
+                {/* Brass ferrule + diagonal walnut handle */}
+                <mesh position={[0.128, 0, 0.096]} rotation={[0, -0.6435, -Math.PI / 2]}>
+                  <cylinderGeometry args={[0.018, 0.022, 0.05, 10]} />
+                  <meshStandardMaterial color="#e0bd65" metalness={0.86} roughness={0.2} />
+                </mesh>
+                <mesh position={[0.2, 0, 0.15]} rotation={[0, -0.6435, -Math.PI / 2]}>
+                  <cylinderGeometry args={[0.02, 0.026, 0.18, 10]} />
+                  <meshStandardMaterial map={walnut.map} roughnessMap={walnut.roughnessMap} roughness={0.5} />
                 </mesh>
               </group>
               {/* Stacked stamped case folders */}
