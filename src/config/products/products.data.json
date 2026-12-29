@@ -132,11 +132,6 @@
         "external": false
       },
       {
-        "label": "Visit Web Showcase",
-        "href": "https://web.lanzar.me",
-        "external": true
-      },
-      {
         "label": "Schedule Free Briefing",
         "href": "https://calendly.com/jonny-scott79/web-design-consultation",
         "external": true
@@ -178,8 +173,8 @@
       "statusLabel": "AVAILABLE"
     },
     "routing": {
-      "internalRoute": null,
-      "externalAppUrl": "https://web.lanzar.me",
+      "internalRoute": "/services",
+      "externalAppUrl": null,
       "canonicalUrl": null,
       "docsUrl": null
     },
@@ -195,14 +190,9 @@
     },
     "links": [
       {
-        "label": "Explore Web & Brand Studio",
-        "href": "https://web.lanzar.me",
-        "external": true
-      },
-      {
-        "label": "Schedule Free Briefing",
-        "href": "https://calendly.com/jonny-scott79/web-design-consultation",
-        "external": true
+        "label": "View Official Pricing",
+        "href": "/web/pricing",
+        "external": false
       }
     ],
     "highlights": [
@@ -319,7 +309,7 @@
       "statusLabel": "LIVE"
     },
     "routing": {
-      "internalRoute": null,
+      "internalRoute": "/contact",
       "externalAppUrl": null,
       "canonicalUrl": null,
       "docsUrl": null
@@ -462,7 +452,7 @@
     "visibility": "public",
     "buildingId": "threadline",
     "characterId": "pete",
-    "interiorType": "reusable-facility",
+    "interiorType": "bespoke",
     "branding": {
       "accentColor": "#38bdf8",
       "signageText": "THREADLINE",
@@ -520,7 +510,7 @@
     "visibility": "public",
     "buildingId": "clients",
     "characterId": null,
-    "interiorType": "reusable-facility",
+    "interiorType": "bespoke",
     "branding": {
       "accentColor": "#38bdf8",
       "signageText": "PORTAL",
@@ -586,7 +576,7 @@
       "statusLabel": "LIVE"
     },
     "routing": {
-      "internalRoute": null,
+      "internalRoute": "/support",
       "externalAppUrl": "https://tickets.lanzar.me",
       "canonicalUrl": null,
       "docsUrl": null
@@ -626,7 +616,7 @@
     "visibility": "public",
     "buildingId": "labs",
     "characterId": "rusty",
-    "interiorType": "reusable-facility",
+    "interiorType": "bespoke",
     "branding": {
       "accentColor": "#f5c444",
       "signageText": "LABS",
@@ -697,7 +687,7 @@
       "statusLabel": "BUILDING"
     },
     "routing": {
-      "internalRoute": null,
+      "internalRoute": "/labs/thermopredict",
       "externalAppUrl": "https://predict.wpi.edu",
       "canonicalUrl": null,
       "docsUrl": null
@@ -744,7 +734,7 @@
       "statusLabel": "LIVE"
     },
     "routing": {
-      "internalRoute": null,
+      "internalRoute": "/labs/stir-my-coffee",
       "externalAppUrl": "https://stirmycoffee.com",
       "canonicalUrl": null,
       "docsUrl": null
@@ -792,7 +782,7 @@
       "statusLabel": "LIVE"
     },
     "routing": {
-      "internalRoute": null,
+      "internalRoute": "/clients/it-plans",
       "externalAppUrl": "https://it.lanzar.me",
       "canonicalUrl": null,
       "docsUrl": "https://it.lanzar.me/tech-pricing.html"

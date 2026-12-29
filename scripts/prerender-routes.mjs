@@ -297,7 +297,7 @@ function toTrailingSlashHref(href) {
 
 function renderNavBar(directoryProducts) {
   return directoryProducts
-    .filter((p) => p.routing.internalRoute)
+    .filter((p) => p.launchControls?.allowPublicNav && p.routing.internalRoute)
     .map((p) => `<a href="${escapeHtml(toTrailingSlashHref(p.routing.internalRoute))}">${escapeHtml(p.name)}</a>`)
     .concat([
       '<a href="/about/">About LANZAR</a>',

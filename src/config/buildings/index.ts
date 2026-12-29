@@ -77,6 +77,6 @@ export function getBuildingById(id: string | null): BuildingConfig | null {
   return ALL_BUILDINGS.find((b) => b.id === id && isBuildingEnabled(b)) ?? null;
 }
 
-export function isLegacyStaticHref(href: string): boolean {
-  return href.startsWith('/about') || href.startsWith('/blog');
+export function isLegacyStaticHref(_href: string): boolean {
+  return false;
 }

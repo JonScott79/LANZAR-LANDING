@@ -11,11 +11,7 @@
 */
 
 import { Link } from 'react-router-dom';
-import {
-  isLegacyStaticHref,
-  type BuildingConfig,
-  type ExplorationLevel
-} from '../../config/buildings';
+import type { BuildingConfig, ExplorationLevel } from '../../config/buildings';
 import { getProductsByBuilding } from '../../config/products';
 
 // =====================================
@@ -81,16 +77,6 @@ export function TelemetryPanel({
         </a>
       );
     }
-    if (isLegacyStaticHref(href)) {
-      return (
-        <a
-          className={`telemetry-cta ${isExterior && building.hasInterior ? 'is-secondary' : 'is-primary'}`}
-          href={href}
-        >
-          {label} →
-        </a>
-      );
-    }
     return (
       <Link
         className={`telemetry-cta ${isExterior && building.hasInterior ? 'is-secondary' : 'is-primary'}`}
@@ -151,30 +137,45 @@ export function TelemetryPanel({
           <span className="telemetry-section-label">INSIDE THIS FACILITY</span>
           <div className="telemetry-product-list">
             {facilityProducts.map((product) => {
-              const targetHref = product.routing.externalAppUrl ?? product.routing.internalRoute ?? '#';
-              const isExternal = Boolean(product.routing.externalAppUrl);
-              return isExternal ? (
-                <a
+              const internalRoute = product.routing.internalRoute;
+              const externalUrl = product.routing.externalAppUrl;
+              if (internalRoute) {
+                return (
+                  <Link
+                    key={product.id}
+                    className="telemetry-product-chip"
+                    style={{ '--chip-accent': product.branding.accentColor } as React.CSSProperties}
+                    to={internalRoute}
+                  >
+                    <span>{product.name}</span>
+                    <span className="telemetry-product-status">{product.branding.statusLabel}</span>
+                  </Link>
+                );
+              }
+              if (externalUrl) {
+                return (
+                  <a
+                    key={product.id}
+                    className="telemetry-product-chip"
+                    style={{ '--chip-accent': product.branding.accentColor } as React.CSSProperties}
+                    href={externalUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    <span>{product.name}</span>
+                    <span className="telemetry-product-status">{product.branding.statusLabel}</span>
+                  </a>
+                );
+              }
+              return (
+                <span
                   key={product.id}
                   className="telemetry-product-chip"
                   style={{ '--chip-accent': product.branding.accentColor } as React.CSSProperties}
-                  href={targetHref}
-                  target="_blank"
-                  rel="noopener noreferrer"
                 >
                   <span>{product.name}</span>
                   <span className="telemetry-product-status">{product.branding.statusLabel}</span>
-                </a>
-              ) : (
-                <Link
-                  key={product.id}
-                  className="telemetry-product-chip"
-                  style={{ '--chip-accent': product.branding.accentColor } as React.CSSProperties}
-                  to={targetHref}
-                >
-                  <span>{product.name}</span>
-                  <span className="telemetry-product-status">{product.branding.statusLabel}</span>
-                </Link>
+                </span>
               );
             })}
           </div>

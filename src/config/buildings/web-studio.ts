@@ -47,8 +47,8 @@ export const WEB_STUDIO_BUILDING: BuildingConfig = {
   enterLabel: 'Enter Web Studio →',
   character: LANZAR_CHARACTERS.penny,
   primaryAction: {
-    label: 'Explore Web Studio',
-    href: '/web',
+    label: 'View Services & Pricing',
+    href: '/services',
     external: false
   },
   interior: {
