@@ -61,6 +61,60 @@ const ESTABLISHING_TARGET = new THREE.Vector3(0, 1.45, -1.4);
 // Procedural Screen CanvasTextures
 // =====================================
 
+function createMinimalConsoleTexture(label: string, accent: string): THREE.CanvasTexture {
+  const c = document.createElement('canvas');
+  c.width = 768;
+  c.height = 460;
+  const ctx = c.getContext('2d')!;
+
+  ctx.fillStyle = '#091525';
+  ctx.fillRect(0, 0, c.width, c.height);
+
+  ctx.strokeStyle = 'rgba(245, 196, 68, 0.14)';
+  ctx.lineWidth = 1;
+  for (let x = 0; x < c.width; x += 48) {
+    ctx.beginPath();
+    ctx.moveTo(x, 0);
+    ctx.lineTo(x, c.height);
+    ctx.stroke();
+  }
+  for (let y = 0; y < c.height; y += 48) {
+    ctx.beginPath();
+    ctx.moveTo(0, y);
+    ctx.lineTo(c.width, y);
+    ctx.stroke();
+  }
+
+  // Crisp double accent border
+  ctx.strokeStyle = accent;
+  ctx.lineWidth = 6;
+  ctx.strokeRect(18, 18, c.width - 36, c.height - 36);
+  ctx.globalAlpha = 0.35;
+  ctx.lineWidth = 2;
+  ctx.strokeRect(32, 32, c.width - 64, c.height - 64);
+  ctx.globalAlpha = 1;
+
+  // Centered display title + glowing accent rule
+  ctx.font = '700 84px "Share Tech Mono", monospace';
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  ctx.fillStyle = '#fbf7ee';
+  ctx.fillText(label, c.width / 2, c.height / 2 - 14);
+
+  const ruleW = Math.min(c.width - 180, Math.max(220, label.length * 46));
+  ctx.save();
+  ctx.shadowColor = accent;
+  ctx.shadowBlur = 18;
+  ctx.fillStyle = accent;
+  ctx.fillRect((c.width - ruleW) / 2, c.height / 2 + 52, ruleW, 6);
+  ctx.restore();
+
+  const tex = new THREE.CanvasTexture(c);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  tex.anisotropy = 4;
+  return tex;
+}
+
 function createScreenTexture(
   title: string,
   subtitle: string,
@@ -268,28 +322,8 @@ export default function HqTowerInterior({
   // Station screen CanvasTextures
   const textures = useMemo(() => {
     return {
-      story: createScreenTexture(
-        'STORY ARCHIVE',
-        'THE FUTURE THEY IMAGINED',
-        [
-          '01–03   The Vision',
-          '04–06   The Philosophy',
-          '07–08   The Evolution',
-          '09–10   Founder & Invitation'
-        ],
-        '#f5c444'
-      ),
-      blog: createScreenTexture(
-        'FIELD NOTES',
-        'ESSAYS & TRANSMISSIONS',
-        [
-          'Engineering & Craft (3 Essays)',
-          'Philosophy & Vision (4 Essays)',
-          'Inside Pythos, Code & Identity',
-          'Select Desk to Read Archive'
-        ],
-        '#38bdf8'
-      ),
+      story: createMinimalConsoleTexture('STORY', '#f5c444'),
+      blog: createMinimalConsoleTexture('FIELD NOTES', '#38bdf8'),
       contact: createScreenTexture(
         'CONTACT DESK',
         'HUMAN IN THE LOOP // HUDSON, MA',
@@ -1003,11 +1037,11 @@ export default function HqTowerInterior({
               <boxGeometry args={[0.88, 0.9, 0.02]} />
               <meshStandardMaterial color="#d8b25c" metalness={0.76} roughness={0.28} />
             </mesh>
-            <mesh position={[0, 1.38, 0]}>
+            <mesh position={[0, 1.51, 0]}>
               <boxGeometry args={[1.18, 0.78, 0.12]} />
               <meshStandardMaterial color="#0e2236" roughness={0.32} metalness={0.42} />
             </mesh>
-            <mesh position={[0, 1.38, 0.066]}>
+            <mesh position={[0, 1.51, 0.066]}>
               <planeGeometry args={[1.06, 0.66]} />
               <meshBasicMaterial map={textures.compliance} />
             </mesh>
