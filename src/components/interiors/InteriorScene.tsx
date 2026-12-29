@@ -96,12 +96,13 @@ export function InteriorScene({
       ? [0.35, 2.25, 5.85]
       : buildingId === 'web-studio'
         ? [0.35, 2.28, 5.15]
-        : buildingId === 'lanzar-id' ||
-            buildingId === 'threadline' ||
-            buildingId === 'clients' ||
-            buildingId === 'labs'
-          ? [0.15, 2.05, 3.6]
-          : [0.4, 2.55, 5.15];
+        : buildingId === 'lanzar-id'
+          ? [0.35, 2.28, 5.25]
+          : buildingId === 'threadline' ||
+              buildingId === 'clients' ||
+              buildingId === 'labs'
+            ? [0.15, 2.05, 3.6]
+            : [0.4, 2.55, 5.15];
 
   return (
     <WebGLErrorBoundary>
