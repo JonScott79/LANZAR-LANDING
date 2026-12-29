@@ -9,7 +9,7 @@
     - Render themed floors, vaulted mid-century ribs, overhead golden oculus,
       pre-tuned marquee signage, and compact rotating centerpieces (elevated above sightlines)
     - Render console desks with procedural CanvasTextures disposed cleanly on unmount
-    - Mount CharacterAnchorSlot (conceptReady=false) for Pete & Rusty only — zero Stella
+    - Mount CharacterAnchorSlot (live Blender 3D hero characters) for Pete & Rusty only — zero Stella
     - Smoothly glide camera on station switches with rAF OrbitControls readiness guard
 */
 
@@ -344,7 +344,11 @@ export default function ReusableFacilityInterior({
         return;
       }
 
-      const target = new THREE.Vector3(obj.position[0], obj.position[1] + 1.08, obj.position[2]);
+      const target = new THREE.Vector3(
+        obj.position[0],
+        obj.position[1] + (obj.category === 'character' ? 0.88 : 1.08),
+        obj.position[2]
+      );
       const endPos = new THREE.Vector3(
         obj.position[0] + obj.cameraOffset[0],
         obj.position[1] + obj.cameraOffset[1],
@@ -538,12 +542,13 @@ export default function ReusableFacilityInterior({
         const yaw = getStationYaw(obj);
 
         if (obj.category === 'character' && characterId) {
+          const charYaw = Math.atan2(obj.cameraOffset[0], obj.cameraOffset[2]);
           return (
             <InteractiveObject
               key={obj.id}
               id={obj.id}
               position={obj.position}
-              rotation={[0, yaw, 0]}
+              rotation={[0, charYaw, 0]}
               accentColor={obj.accentColor}
               active={active}
               reducedMotion={reducedMotion}

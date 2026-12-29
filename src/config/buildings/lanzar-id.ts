@@ -185,7 +185,7 @@ export const LANZAR_ID_BUILDING: BuildingConfig = {
         shortLabel: 'Stella',
         category: 'character',
         position: [-1.25, 0, 0.85],
-        cameraOffset: [1.85, 1.65, -0.85],
+        cameraOffset: [1.35, 1.48, 2.05],
         accentColor: '#ef4444',
         subtitle: 'IDENTITY & DEVELOPER CONCIERGE',
         description:

@@ -9,7 +9,7 @@
       vaulted arches, overhead golden oculus ring, radiating floor conduits, and a
       suspended rotating holographic Identity Core
     - Render all 8 interactive stations driven by src/config/buildings/lanzar-id.ts
-    - Mount Stella's exclusive CharacterAnchorSlot (conceptReady=false, zero portrait/mannequin)
+    - Mount Stella's exclusive CharacterAnchorSlot (live Blender 3D hero character)
     - Smoothly glide camera on station changes with rAF controls-readiness guard
     - Dispose procedural CanvasTextures cleanly on unmount
 */
@@ -680,7 +680,7 @@ export default function LanzarIdInterior({
         );
       })()}
 
-      {/* 7. Stella's Ambassador Station — CharacterAnchorSlot (conceptReady=false) */}
+      {/* 7. Stella's Ambassador Station — live 3D CharacterAnchorSlot */}
       {(() => {
         const obj = getObj('stella-podium');
         if (!obj) return null;
@@ -688,7 +688,7 @@ export default function LanzarIdInterior({
           <CharacterAnchorSlot
             characterId="stella"
             position={obj.position}
-            rotation={[0, 0.45, 0]}
+            rotation={[0, 0.55, 0]}
             mode={isActive(obj.id) ? 'greet' : 'idle'}
             reducedMotion={reducedMotion}
             conceptReady={true}

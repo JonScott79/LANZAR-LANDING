@@ -130,7 +130,7 @@ export const LABS_BUILDING: BuildingConfig = {
         shortLabel: 'Rusty',
         category: 'character',
         position: [-1.25, 0, 0.9],
-        cameraOffset: [1.3, 1.6, 2.05],
+        cameraOffset: [1.3, 1.48, 2.05],
         accentColor: '#f5c444',
         subtitle: 'LABS & ROAMING FIELD ENGINEER',
         description:

@@ -187,7 +187,7 @@ export const WEB_STUDIO_BUILDING: BuildingConfig = {
         shortLabel: 'Penny',
         category: 'character',
         position: [-1.25, 0, 0.85],
-        cameraOffset: [1.85, 1.65, -0.85],
+        cameraOffset: [1.35, 1.48, 2.05],
         accentColor: '#f46b45',
         subtitle: 'CREATIVE BUILDER & UX STRATEGIST',
         description:

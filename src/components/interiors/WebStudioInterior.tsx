@@ -8,7 +8,7 @@
     - Render sweeping mid-century butterfly roof with central skylight clerestory,
       panoramic glass walls, twilight starfield, dark slate blueprint floor, and saucer pendants
     - Render all 8 interactive studio stations driven by src/config/buildings/web-studio.ts
-    - Mount Penny's CharacterAnchorSlot (conceptReady=false, zero placeholder figurine)
+    - Mount Penny's CharacterAnchorSlot (live Blender 3D hero character)
     - Smoothly glide camera on station selection while keeping it inside the glass walls
     - Dispose generated procedural CanvasTextures cleanly on unmount
 */
@@ -721,7 +721,7 @@ export default function WebStudioInterior({
         );
       })()}
 
-      {/* 7. Penny's Creative Station — CharacterAnchorSlot (conceptReady=false) */}
+      {/* 7. Penny's Creative Station — live 3D CharacterAnchorSlot */}
       {(() => {
         const obj = getObj('penny-podium');
         if (!obj) return null;
@@ -729,7 +729,7 @@ export default function WebStudioInterior({
           <CharacterAnchorSlot
             characterId="penny"
             position={obj.position}
-            rotation={[0, 0.45, 0]}
+            rotation={[0, 0.55, 0]}
             mode={isActive(obj.id) ? 'greet' : 'idle'}
             reducedMotion={reducedMotion}
             conceptReady={true}

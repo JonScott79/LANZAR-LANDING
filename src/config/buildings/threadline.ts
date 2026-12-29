@@ -122,7 +122,7 @@ export const THREADLINE_BUILDING: BuildingConfig = {
         shortLabel: 'Pete',
         category: 'character',
         position: [-1.25, 0, 0.9],
-        cameraOffset: [1.3, 1.6, 2.05],
+        cameraOffset: [1.3, 1.48, 2.05],
         accentColor: '#38bdf8',
         subtitle: 'SYSTEMS ANALYST & TEST PILOT',
         description:
