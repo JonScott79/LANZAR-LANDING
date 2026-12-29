@@ -94,13 +94,14 @@ export function InteriorScene({
   const initialCameraPos: [number, number, number] =
     buildingId === 'hq'
       ? [0.35, 2.25, 5.85]
-      : buildingId === 'web-studio' ||
-          buildingId === 'lanzar-id' ||
-          buildingId === 'threadline' ||
-          buildingId === 'clients' ||
-          buildingId === 'labs'
-        ? [0.15, 2.05, 3.6]
-        : [0.4, 2.55, 5.15];
+      : buildingId === 'web-studio'
+        ? [0.35, 2.28, 5.15]
+        : buildingId === 'lanzar-id' ||
+            buildingId === 'threadline' ||
+            buildingId === 'clients' ||
+            buildingId === 'labs'
+          ? [0.15, 2.05, 3.6]
+          : [0.4, 2.55, 5.15];
 
   return (
     <WebGLErrorBoundary>
