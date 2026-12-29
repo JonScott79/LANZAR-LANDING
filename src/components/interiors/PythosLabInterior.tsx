@@ -835,8 +835,8 @@ export default function PythosLabInterior({
         </group>
         {/* Twin brushed-brass display support struts */}
         {[-0.72, 0.72].map((x) => (
-          <mesh key={x} position={[x, 1.24, -0.18]} rotation={[0.12, 0, 0]}>
-            <cylinderGeometry args={[0.032, 0.042, 0.56, 10]} />
+          <mesh key={x} position={[x, 1.16, -0.26]} rotation={[0.08, 0, 0]}>
+            <cylinderGeometry args={[0.032, 0.042, 0.42, 10]} />
             <meshStandardMaterial color="#e0bd65" metalness={0.82} roughness={0.24} />
           </mesh>
         ))}
@@ -1098,8 +1098,8 @@ export default function PythosLabInterior({
 
           {/* Paired mid-century armchair & bullet planter in study nook */}
           <MidCenturyArmchair
-            position={[-0.12, 0, 0.92]}
-            rotation={[0, Math.PI - 0.18, 0]}
+            position={[-1.08, 0, 0.35]}
+            rotation={[0, 1.15, 0]}
             upholstery="#1e6f78"
           />
           <AtomicBulletPlanter position={[1.22, 0, -0.35]} scale={0.95} />

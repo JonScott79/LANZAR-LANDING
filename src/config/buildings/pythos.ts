@@ -106,7 +106,7 @@ export const PYTHOS_BUILDING: BuildingConfig = {
         shortLabel: 'Equations',
         category: 'display',
         position: [-2.85, 1.35, -1.55],
-        cameraOffset: [2.65, 0.35, 2.35],
+        cameraOffset: [2.05, 0.25, 1.85],
         accentColor: '#f5c444',
         subtitle: 'SYMBOLIC & CAS VERIFICATION BOARD',
         description:

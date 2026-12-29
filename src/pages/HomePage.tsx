@@ -370,6 +370,7 @@ export function HomePage() {
 
   const handleSelectInteriorObject = useCallback((id: string) => {
     setActiveObjectId(id);
+    setHoveredObjectId(null);
     if (
       id === 'pythos-character' ||
       id === 'mina-podium' ||
