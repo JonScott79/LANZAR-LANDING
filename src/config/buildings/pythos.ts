@@ -58,7 +58,7 @@ export const PYTHOS_BUILDING: BuildingConfig = {
         shortLabel: 'Pythos',
         category: 'character',
         position: [-1.55, 0, 0.45],
-        cameraOffset: [1.15, 1.65, 4.1],
+        cameraOffset: [1.35, 1.52, 2.25],
         accentColor: '#14b8a6',
         subtitle: 'MATHEMATICS & PHYSICS ORACLE',
         description:
@@ -168,8 +168,8 @@ export const PYTHOS_BUILDING: BuildingConfig = {
         name: 'Observatory Airlock',
         shortLabel: 'Exit',
         category: 'exit',
-        position: [-2.55, 0, 2.25],
-        cameraOffset: [2.15, 1.55, -2.05],
+        position: [-3.85, 0, 2.95],
+        cameraOffset: [2.1, 1.55, -1.85],
         accentColor: '#f46b45',
         subtitle: 'RETURN TO EXTERIOR PLAZA',
         description:
