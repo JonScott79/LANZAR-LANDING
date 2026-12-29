@@ -122,7 +122,7 @@ export const HQ_BUILDING: BuildingConfig = {
         shortLabel: 'Policies',
         category: 'compliance',
         position: [2.95, 0, 1.85],
-        cameraOffset: [-2.2, 1.68, 1.85],
+        cameraOffset: [-2.05, 1.65, -1.45],
         accentColor: '#14b8a6',
         subtitle: 'PRIVACY & TERMS // PLAIN-LANGUAGE POLICIES',
         description:

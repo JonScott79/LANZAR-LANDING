@@ -407,8 +407,8 @@ export default function HqTowerInterior({
     if (chandelierRef.current) {
       chandelierRef.current.rotation.y += dt * 0.16;
     }
-    if (reelLeftRef.current) reelLeftRef.current.rotation.z -= dt * 1.35;
-    if (reelRightRef.current) reelRightRef.current.rotation.z -= dt * 1.35;
+    if (reelLeftRef.current) reelLeftRef.current.rotation.y -= dt * 1.35;
+    if (reelRightRef.current) reelRightRef.current.rotation.y -= dt * 1.35;
     if (vuBarRef.current) {
       vuBarRef.current.scale.x = 0.65 + Math.abs(Math.sin(state.clock.elapsedTime * 5.2)) * 0.55;
     }
@@ -554,9 +554,9 @@ export default function HqTowerInterior({
         </mesh>
       </group>
 
-      {/* Curved Acoustic Backing Wall strictly behind LEFT Story Gallery wing (center-rear & right stay open!) */}
-      <mesh position={[0, 1.9, 0]} rotation={[0, Math.PI * 0.72, 0]} scale={[1.18, 1, 0.96]}>
-        <cylinderGeometry args={[4.75, 4.75, 3.75, 24, 1, true, 0, Math.PI * 0.34]} />
+      {/* Curved Acoustic Backing Wall strictly behind LEFT Story Gallery wing (exact theta 3.70..4.66; center-rear & right stay 100% open!) */}
+      <mesh position={[0, 1.9, 0]} scale={[1.18, 1, 0.96]}>
+        <cylinderGeometry args={[4.76, 4.76, 3.75, 24, 1, true, 3.7, 0.96]} />
         <meshStandardMaterial color="#101f30" roughness={0.82} side={THREE.BackSide} />
       </mesh>
       <AcousticSlatWall walnutMap={walnut.map} walnutRoughness={walnut.roughnessMap} />
@@ -893,20 +893,24 @@ export default function HqTowerInterior({
               <planeGeometry args={[1.56, 0.86]} />
               <meshBasicMaterial map={textures.blog} />
             </mesh>
-            {/* Dual spinning reel-to-reel tape decks mounted cleanly above countertop */}
+            {/* Dual spinning reel-to-reel tape decks mounted cleanly facing viewer */}
             <group position={[-0.68, 1.1, 0.25]}>
               <mesh position={[0, -0.05, -0.05]}>
                 <boxGeometry args={[0.72, 0.24, 0.14]} />
                 <meshStandardMaterial color="#1c2f42" metalness={0.55} roughness={0.34} />
               </mesh>
-              <mesh ref={reelLeftRef} position={[-0.19, 0.04, 0.04]} rotation={[Math.PI / 2, 0, 0]}>
-                <cylinderGeometry args={[0.14, 0.14, 0.045, 18]} />
-                <meshStandardMaterial color="#38bdf8" metalness={0.62} roughness={0.24} />
-              </mesh>
-              <mesh ref={reelRightRef} position={[0.19, 0.04, 0.04]} rotation={[Math.PI / 2, 0, 0]}>
-                <cylinderGeometry args={[0.14, 0.14, 0.045, 18]} />
-                <meshStandardMaterial color="#f5c444" metalness={0.65} roughness={0.24} />
-              </mesh>
+              <group position={[-0.19, 0.04, 0.04]} rotation={[Math.PI / 2, 0, 0]}>
+                <mesh ref={reelLeftRef}>
+                  <cylinderGeometry args={[0.14, 0.14, 0.045, 18]} />
+                  <meshStandardMaterial color="#38bdf8" metalness={0.62} roughness={0.24} />
+                </mesh>
+              </group>
+              <group position={[0.19, 0.04, 0.04]} rotation={[Math.PI / 2, 0, 0]}>
+                <mesh ref={reelRightRef}>
+                  <cylinderGeometry args={[0.14, 0.14, 0.045, 18]} />
+                  <meshStandardMaterial color="#f5c444" metalness={0.65} roughness={0.24} />
+                </mesh>
+              </group>
               {/* Hub spindles */}
               {[-0.19, 0.19].map((rx) => (
                 <mesh key={rx} position={[rx, 0.04, 0.068]} rotation={[Math.PI / 2, 0, 0]}>
