@@ -14,6 +14,7 @@ import { createRoot } from 'react-dom/client';
 import './styles/tokens.css';
 import './styles/global.css';
 import './styles/orbital-hud.css';
+import './styles/p2-concepts.css';
 import { App } from './App';
 import { Analytics } from './utils/analytics';
 

@@ -192,8 +192,23 @@ export function OrbitalOverlay({
         />
       </div>
 
-      {/* Bottom Explorer Dock (Desktop bar / Mobile stacked console deck) */}
-      <div className="explorer-dock-shell">
+      {/* Bottom Explorer Dock (Desktop bar / Mobile compact strip) */}
+      <div className="explorer-dock-shell is-world-compact">
+        {/* Mobile Docked Brief Card (ONLY renders on intentional building selection!) */}
+        {activeBuilding && (
+          <div className="telemetry-panel-mobile">
+            <TelemetryPanel
+              building={activeBuilding}
+              level={level}
+              onApproach={onSelectBuilding}
+              onEnterInterior={onEnterInterior}
+              onOpenBrief={onOpenBrief}
+              onReturnToWorld={onReturnToWorld}
+              compactMobile
+            />
+          </div>
+        )}
+
         <nav className="landmark-dock" aria-label="Planetary Landmarks">
           {visibleBuildings.map((b) => {
             const isSelected = activeId === b.id;
@@ -216,18 +231,6 @@ export function OrbitalOverlay({
             );
           })}
         </nav>
-
-        {/* Mobile Docked Telemetry Card */}
-        <div className="telemetry-panel-mobile">
-          <TelemetryPanel
-            building={activeBuilding}
-            level={level}
-            onApproach={onSelectBuilding}
-            onEnterInterior={onEnterInterior}
-            onOpenBrief={onOpenBrief}
-            onReturnToWorld={onReturnToWorld}
-          />
-        </div>
 
         <footer className="hud-bottombar">
           <div className="hud-cue">

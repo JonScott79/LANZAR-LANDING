@@ -115,14 +115,14 @@ export function InteractiveBuilding({
   });
 
   const handlePointerOver = (e: ThreeEvent<PointerEvent>) => {
-    if (!enabled || isFocused) return;
+    if (!enabled || isFocused || e.pointerType === 'touch') return;
     e.stopPropagation();
     document.body.style.cursor = 'pointer';
     onHover(config.id);
   };
 
   const handlePointerOut = (e: ThreeEvent<PointerEvent>) => {
-    if (!enabled || isFocused) return;
+    if (!enabled || isFocused || e.pointerType === 'touch') return;
     e.stopPropagation();
     document.body.style.cursor = '';
     onHover(null);
@@ -136,7 +136,7 @@ export function InteractiveBuilding({
   };
 
   const handleBodyPointerOver = (e: ThreeEvent<PointerEvent>) => {
-    if (!enabled) return;
+    if (!enabled || e.pointerType === 'touch') return;
     e.stopPropagation();
     if (isFocused) {
       if (config.hasInterior) {
@@ -149,7 +149,7 @@ export function InteractiveBuilding({
   };
 
   const handleBodyPointerOut = (e: ThreeEvent<PointerEvent>) => {
-    if (!enabled) return;
+    if (!enabled || e.pointerType === 'touch') return;
     e.stopPropagation();
     document.body.style.cursor = '';
     if (!isFocused) {

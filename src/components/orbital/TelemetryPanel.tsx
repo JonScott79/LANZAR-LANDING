@@ -26,6 +26,7 @@ interface TelemetryPanelProps {
   onOpenBrief?: (buildingId: string) => void;
   onReturnToWorld: () => void;
   panelRef?: React.RefObject<HTMLElement>;
+  compactMobile?: boolean;
 }
 
 // =====================================
@@ -39,7 +40,8 @@ export function TelemetryPanel({
   onEnterInterior,
   onOpenBrief,
   onReturnToWorld,
-  panelRef
+  panelRef,
+  compactMobile = false
 }: TelemetryPanelProps) {
   if (!building) {
     return (
@@ -86,6 +88,83 @@ export function TelemetryPanel({
       </Link>
     );
   };
+
+  if (compactMobile) {
+    return (
+      <aside
+        ref={panelRef}
+        className="telemetry-panel telemetry-panel-compact"
+        style={accentStyle}
+        aria-live="polite"
+        aria-label={`${building.buildingName} Brief`}
+      >
+        <div className="telemetry-strip">
+          <span className="telemetry-kicker">{building.buildingName.toUpperCase()}</span>
+          <div style={{ display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
+            <span className="telemetry-status">{building.status}</span>
+            <button
+              type="button"
+              className="telemetry-dismiss-btn"
+              onClick={onReturnToWorld}
+              aria-label={`Dismiss ${building.buildingName} panel`}
+            >
+              ×
+            </button>
+          </div>
+        </div>
+        <h2 className="telemetry-title">{building.name}</h2>
+        <p className="telemetry-tagline">{building.tagline}</p>
+
+        {building.character && (
+          <div className="telemetry-character-card">
+            <img
+              className="telemetry-character-avatar"
+              src={building.character.portraitUrl}
+              alt={building.character.name}
+              width={34}
+              height={34}
+              decoding="async"
+            />
+            <div>
+              <div className="telemetry-character-name">
+                {building.character.name} • <span>{building.character.role}</span>
+              </div>
+            </div>
+          </div>
+        )}
+
+        <div className="telemetry-actions">
+          {!isExterior && (
+            <button
+              type="button"
+              className="telemetry-cta is-primary"
+              onClick={() => onApproach(building.id)}
+            >
+              Approach →
+            </button>
+          )}
+          {isExterior && building.hasInterior && (
+            <button
+              type="button"
+              className="telemetry-cta is-primary"
+              onClick={() => onEnterInterior(building.id)}
+            >
+              {building.enterLabel ?? 'Enter →'}
+            </button>
+          )}
+          {onOpenBrief && (
+            <button
+              type="button"
+              className="telemetry-cta is-secondary telemetry-brief-btn"
+              onClick={() => onOpenBrief(building.id)}
+            >
+              Brief
+            </button>
+          )}
+        </div>
+      </aside>
+    );
+  }
 
   return (
     <aside
