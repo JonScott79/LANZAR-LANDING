@@ -124,8 +124,8 @@ const ATMOSPHERE_FRAGMENT = /* glsl */ `
     vec3 teal = vec3(0.14, 0.82, 0.92);
     vec3 gold = vec3(0.96, 0.77, 0.34);
     float warmFactor = smoothstep(-0.2, 0.85, vNormal.x * 0.65 + vNormal.y * 0.55);
-    vec3 color = mix(teal, gold, warmFactor * 0.28);
-    gl_FragColor = vec4(color, glow * 0.48);
+    vec3 color = mix(teal, gold, warmFactor * 0.34);
+    gl_FragColor = vec4(color, glow * 0.54);
   }
 `;
 
@@ -137,7 +137,7 @@ const HALO_FRAGMENT = /* glsl */ `
     float rim = max(dot(normalize(-vNormal), normalize(vViewDir)), 0.0);
     float glow = pow(rim, 4.2);
     vec3 teal = vec3(0.12, 0.76, 0.88);
-    gl_FragColor = vec4(teal, glow * 0.34);
+    gl_FragColor = vec4(teal, glow * 0.40);
   }
 `;
 
@@ -171,6 +171,7 @@ export function AtomicPlanet({
     return () => {
       textures.colorMap.dispose();
       textures.bumpMap.dispose();
+      textures.roughnessMap.dispose();
     };
   }, [textures]);
 
@@ -212,10 +213,13 @@ export function AtomicPlanet({
         }}
       >
         <sphereGeometry args={[PLANET_RADIUS, isCompact ? 48 : 64, isCompact ? 36 : 48]} />
-        <meshLambertMaterial
+        <meshStandardMaterial
           map={textures.colorMap}
           bumpMap={textures.bumpMap}
-          bumpScale={0.04}
+          bumpScale={0.048}
+          roughnessMap={textures.roughnessMap}
+          roughness={0.95}
+          metalness={0.06}
         />
       </mesh>
 

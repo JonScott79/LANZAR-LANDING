@@ -29,6 +29,7 @@ export interface ContinentPatch {
 export interface PlanetTextures {
   colorMap: THREE.CanvasTexture;
   bumpMap: THREE.CanvasTexture;
+  roughnessMap: THREE.CanvasTexture;
 }
 
 // =====================================
@@ -45,16 +46,16 @@ const CONTINENTS: ContinentPatch[] = [
   { lat: 22, lon: 2, rx: 32, ry: 22, angle: 0.2, color: '#f3e3c3', plateauColor: '#eab458' },
 
   // Northwestern Observatory Highland (PYTHOS)
-  { lat: 46, lon: -64, rx: 30, ry: 18, angle: -0.25, color: '#e68c5c', plateauColor: '#f5cfa0' },
+  { lat: 46, lon: -76, rx: 30, ry: 18, angle: -0.25, color: '#e68c5c', plateauColor: '#f5cfa0' },
 
   // Western Creative Coast (Web Studio)
-  { lat: -8, lon: -48, rx: 28, ry: 18, angle: 0.32, color: '#82a77f', plateauColor: '#c4d49e' },
+  { lat: -10, lon: -56, rx: 28, ry: 18, angle: 0.32, color: '#82a77f', plateauColor: '#c4d49e' },
 
   // Eastern Launch Peninsula (LANZAR ID Complex — across the teal harbor bay)
-  { lat: -6, lon: 68, rx: 28, ry: 20, angle: -0.15, color: '#f4e5c8', plateauColor: '#e9895b' },
+  { lat: -6, lon: 74, rx: 28, ry: 20, angle: -0.15, color: '#f4e5c8', plateauColor: '#e9895b' },
 
   // Southern Operations Continent (Clients & Portal)
-  { lat: -36, lon: 16, rx: 34, ry: 18, angle: 0.12, color: '#e48556', plateauColor: '#f4c878' },
+  { lat: -40, lon: 20, rx: 34, ry: 18, angle: 0.12, color: '#e48556', plateauColor: '#f4c878' },
 
   // Far-East Communications Ridge (Threadline)
   { lat: 22, lon: 138, rx: 36, ry: 22, angle: 0.18, color: '#e78b59', plateauColor: '#f5d493' },
@@ -78,16 +79,16 @@ const CONTINENTS: ContinentPatch[] = [
  */
 export const LANDMARK_SITES = {
   googieTower: { lat: 26, lon: 4 },
-  observatory: { lat: 48, lon: -66 },
+  observatory: { lat: 46, lon: -78 },
   radarStation: { lat: 26, lon: 134 },
-  launchFacility: { lat: -4, lon: 68 },
-  designStudio: { lat: -6, lon: -46 },
-  operationsCenter: { lat: -38, lon: 18 },
+  launchFacility: { lat: -6, lon: 74 },
+  designStudio: { lat: -10, lon: -56 },
+  operationsCenter: { lat: -42, lon: 22 },
   labsFacility: { lat: -14, lon: -132 },
   marketingComplex: { lat: -28, lon: 168 },
   backObservatory: { lat: 46, lon: 176 },
   monorailStart: { lat: 18, lon: 8 },
-  monorailEnd: { lat: 4, lon: 56 }
+  monorailEnd: { lat: 2, lon: 60 }
 } as const;
 
 // =====================================
@@ -175,13 +176,19 @@ export function createPlanetTextures(quality: 'compact' | 'standard' = 'standard
   bumpCanvas.height = auxHeight;
   const bCtx = bumpCanvas.getContext('2d')!;
 
+  // Roughness Canvas (subtle sunlit ocean sheen, warm matte clay continents)
+  const roughCanvas = document.createElement('canvas');
+  roughCanvas.width = auxWidth;
+  roughCanvas.height = auxHeight;
+  const rCtx = roughCanvas.getContext('2d')!;
+
   // Deep teal / cerulean ocean gradient
   const oceanGrad = cCtx.createLinearGradient(0, 0, 0, height);
-  oceanGrad.addColorStop(0, '#0f5e73');
-  oceanGrad.addColorStop(0.22, '#0c7c8e');
-  oceanGrad.addColorStop(0.5, '#1298a6');
-  oceanGrad.addColorStop(0.78, '#0c7c8e');
-  oceanGrad.addColorStop(1, '#0f5e73');
+  oceanGrad.addColorStop(0, '#0a4f66');
+  oceanGrad.addColorStop(0.22, '#0d7a90');
+  oceanGrad.addColorStop(0.5, '#16a1b0');
+  oceanGrad.addColorStop(0.78, '#0d7a90');
+  oceanGrad.addColorStop(1, '#0a4f66');
   cCtx.fillStyle = oceanGrad;
   cCtx.fillRect(0, 0, width, height);
 
@@ -192,9 +199,11 @@ export function createPlanetTextures(quality: 'compact' | 'standard' = 'standard
     cCtx.fillRect(0, y, width, quality === 'compact' ? 8 : 12);
   }
 
-  // Base bump ocean
+  // Base bump & roughness ocean
   bCtx.fillStyle = '#202020';
   bCtx.fillRect(0, 0, auxWidth, auxHeight);
+  rCtx.fillStyle = '#424242';
+  rCtx.fillRect(0, 0, auxWidth, auxHeight);
 
   // Shallow turquoise coastal halos
   CONTINENTS.forEach((patch, idx) => {
@@ -207,6 +216,7 @@ export function createPlanetTextures(quality: 'compact' | 'standard' = 'standard
   CONTINENTS.forEach((patch, idx) => {
     drawWrappedBlob(cCtx, width, height, patch, 1.0, 1.0, idx + 1, patch.color);
     drawWrappedBlob(bCtx, auxWidth, auxHeight, patch, 1.0, 1.0, idx + 1, '#9c9c9c');
+    drawWrappedBlob(rCtx, auxWidth, auxHeight, patch, 1.0, 1.0, idx + 1, '#dcdcdc');
   });
 
   // Mid-century topographic terrace plateaus
@@ -214,6 +224,7 @@ export function createPlanetTextures(quality: 'compact' | 'standard' = 'standard
     if (!patch.plateauColor) return;
     drawWrappedBlob(cCtx, width, height, patch, 0.56, 0.54, idx + 11, patch.plateauColor);
     drawWrappedBlob(bCtx, auxWidth, auxHeight, patch, 0.56, 0.54, idx + 11, '#dfdfdf');
+    drawWrappedBlob(rCtx, auxWidth, auxHeight, patch, 0.56, 0.54, idx + 11, '#ececec');
   });
 
   // Subtle decorative transit / meridian line work on oceans
@@ -245,5 +256,8 @@ export function createPlanetTextures(quality: 'compact' | 'standard' = 'standard
   const bumpMap = new THREE.CanvasTexture(bumpCanvas);
   bumpMap.wrapS = THREE.RepeatWrapping;
 
-  return { colorMap, bumpMap };
+  const roughnessMap = new THREE.CanvasTexture(roughCanvas);
+  roughnessMap.wrapS = THREE.RepeatWrapping;
+
+  return { colorMap, bumpMap, roughnessMap };
 }

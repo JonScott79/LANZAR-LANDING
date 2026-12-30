@@ -463,22 +463,22 @@ function SceneRig({
     <>
       <color attach="background" args={['#08101c']} />
 
-      <ambientLight intensity={0.28} color="#dbeafe" />
-      <hemisphereLight args={['#a5d8ff', '#162436', 0.6]} />
+      <ambientLight intensity={0.34} color="#dbeafe" />
+      <hemisphereLight args={['#b8e3ff', '#1b2c40', 0.68]} />
       <directionalLight
         position={[7, 5.5, 6.5]}
-        intensity={2.15}
+        intensity={2.25}
         color="#fff2d6"
         castShadow={false}
       />
       <directionalLight
         position={[-6.5, -2.5, -5.5]}
-        intensity={0.95}
+        intensity={1.05}
         color="#38bdf8"
       />
       <directionalLight
         position={[0, -5, 4]}
-        intensity={0.35}
+        intensity={0.42}
         color="#f46b45"
       />
 

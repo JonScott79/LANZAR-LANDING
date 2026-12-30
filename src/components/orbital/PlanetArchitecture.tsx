@@ -209,7 +209,7 @@ function GoogieTowerModel({
           tier="lod"
           mode={isFocused ? 'greet' : 'idle'}
           reducedMotion={reducedMotion}
-          scale={0.2}
+          scale={0.24}
           position={[0.19, 0.08, 0.26]}
           rotation={[0, -0.25, 0]}
         />
@@ -337,7 +337,7 @@ function GeodesicObservatoryModel({
             tier="lod"
             mode={active ? 'greet' : 'idle'}
             reducedMotion={reducedMotion}
-            scale={0.21}
+            scale={0.25}
             position={[0.22, 0.078, 0.24]}
             rotation={[0, -0.25, 0]}
             interactive={isFocused}
@@ -450,7 +450,7 @@ function RadarStationModel({
           tier="lod"
           mode={isFocused ? 'greet' : 'idle'}
           reducedMotion={reducedMotion}
-          scale={0.2}
+          scale={0.24}
           position={[0.18, 0.08, 0.22]}
           rotation={[0, -0.25, 0]}
         />
@@ -571,7 +571,7 @@ function LaunchFacilityModel({
           tier="lod"
           mode={isFocused ? 'greet' : 'idle'}
           reducedMotion={reducedMotion}
-          scale={0.2}
+          scale={0.24}
           position={[0.23, 0.095, 0.26]}
           rotation={[0, -0.25, 0]}
         />
@@ -645,7 +645,7 @@ function DesignStudioModel({
           tier="lod"
           mode={isFocused ? 'greet' : 'idle'}
           reducedMotion={reducedMotion}
-          scale={0.2}
+          scale={0.24}
           position={[0.18, 0.088, 0.16]}
           rotation={[0, -0.25, 0]}
         />
@@ -713,7 +713,7 @@ function OperationsCenterModel({
           tier="lod"
           mode={isFocused ? 'greet' : 'idle'}
           reducedMotion={reducedMotion}
-          scale={0.2}
+          scale={0.24}
           position={[0.22, 0.06, 0.21]}
           rotation={[0, -0.25, 0]}
         />
@@ -1371,7 +1371,7 @@ function RoamingRusty({ reducedMotion }: { reducedMotion: boolean }) {
         tier="lod"
         mode={reducedMotion ? 'idle' : 'walk'}
         reducedMotion={reducedMotion}
-        scale={0.2}
+        scale={0.24}
       />
     </group>
   );

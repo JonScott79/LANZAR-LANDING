@@ -97,9 +97,10 @@ export function WorldNavigation({
           type="button"
           className={`nav-pill-btn ${directoryOpen ? 'is-accent' : ''}`}
           aria-pressed={directoryOpen}
+          aria-label="Open Projects and World Directory"
           onClick={onToggleDirectory}
         >
-          Directory
+          Projects
         </button>
 
         {level === 'world' && (

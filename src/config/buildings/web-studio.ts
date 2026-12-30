@@ -26,8 +26,8 @@ export const WEB_STUDIO_BUILDING: BuildingConfig = {
   shortLabel: 'WEB STUDIO',
   signageText: 'WEB STUDIO',
   worldPosition: {
-    lat: -6,
-    lon: -46,
+    lat: -10,
+    lon: -56,
     yaw: -0.25,
     scale: 1.12,
     beaconHeight: 0.58

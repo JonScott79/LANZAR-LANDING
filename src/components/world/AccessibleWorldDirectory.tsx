@@ -41,13 +41,13 @@ export function AccessibleWorldDirectory({
   const content = (
     <section
       className={isOpen ? 'world-directory-sheet' : 'sr-only'}
-      aria-label="LANZAR World Directory"
+      aria-label="LANZAR Projects and World Directory"
       role={isOpen ? 'dialog' : undefined}
       aria-modal={isOpen ? true : undefined}
     >
       <div className="world-directory-header">
         <div>
-          <span className="in-world-reader-eyebrow">LANZAR WORLD ATLAS // ACCESSIBLE DIRECTORY</span>
+          <span className="in-world-reader-eyebrow">LANZAR PROJECTS // ACCESSIBLE WORLD DIRECTORY</span>
           <h2 className="world-directory-title">LANZAR — Launch Bigger.</h2>
           <p className="world-directory-lead">
             Veteran-owned technology company building bespoke websites, engineered software, AI tools, and digital infrastructure. Explore every visible facility below without requiring 3D interaction.
@@ -58,7 +58,7 @@ export function AccessibleWorldDirectory({
             type="button"
             className="nav-pill-btn"
             onClick={onClose}
-            aria-label="Close directory"
+            aria-label="Close projects directory"
           >
             ✕ Close
           </button>

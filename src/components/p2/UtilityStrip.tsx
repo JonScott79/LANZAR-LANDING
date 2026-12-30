@@ -36,6 +36,7 @@ export function UtilityStrip({ onOpenProjects }: UtilityStripProps) {
         <span className="p2-it-beacon-dot" aria-hidden="true" />
         <span className="p2-it-beacon-main">Need IT Help Now?</span>
         <span className="p2-it-beacon-scope">Boston–Worcester In-Person · Remote Support</span>
+        <span className="p2-it-beacon-scope-short">Boston–Worcester · Remote</span>
         <span className="p2-it-beacon-arrow" aria-hidden="true">↗</span>
       </a>
 

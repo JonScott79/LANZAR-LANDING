@@ -1,80 +1,12 @@
 /*
     p2-concepts.css
 
-    Local P2 Item 10 homepage concept styles (A: World + Utility,
-    B: Split Deck, C: Skyline Stage) plus P0 Item 5 mobile portrait
-    and landscape brief-card layout improvements.
+    Production-grade styles for Concept A (World + Utility Strip) and
+    P0 Item 5 mobile portrait/landscape brief cards.
 */
 
 /* =====================================
-   Local Concept Preview Switcher Bar
-===================================== */
-
-.p2-switcher-bar {
-  position: fixed;
-  bottom: 64px;
-  left: 50%;
-  transform: translateX(-50%);
-  z-index: 48;
-  display: flex;
-  align-items: center;
-  gap: 4px;
-  padding: 4px 6px;
-  border-radius: 999px;
-  background: rgba(6, 14, 24, 0.88);
-  border: 1px solid rgba(245, 196, 68, 0.42);
-  backdrop-filter: blur(12px);
-  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.48);
-  pointer-events: auto;
-  max-width: calc(100vw - 20px);
-  overflow-x: auto;
-}
-
-.p2-switcher-badge {
-  font-family: var(--font-mono);
-  font-size: 0.56rem;
-  font-weight: 700;
-  letter-spacing: 0.12em;
-  color: #f5c444;
-  padding: 0 8px 0 6px;
-  white-space: nowrap;
-}
-
-.p2-switcher-pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  border: 1px solid transparent;
-  background: transparent;
-  color: #cbd5e1;
-  font-family: var(--font-mono);
-  font-size: 0.62rem;
-  letter-spacing: 0.05em;
-  padding: 5px 10px;
-  border-radius: 999px;
-  cursor: pointer;
-  white-space: nowrap;
-  transition: background 0.16s ease, color 0.16s ease, border-color 0.16s ease;
-}
-
-.p2-switcher-pill:hover {
-  color: #f8fafc;
-  background: rgba(56, 189, 248, 0.14);
-}
-
-.p2-switcher-pill.is-active {
-  background: rgba(20, 184, 166, 0.22);
-  border-color: rgba(20, 184, 166, 0.68);
-  color: #fff;
-}
-
-.p2-switcher-key {
-  font-weight: 700;
-  color: #f5c444;
-}
-
-/* =====================================
-   Concept A — High-Visibility Utility Strip
+   Utility Strip (High-Visibility IT Help & Quick Nav)
 ===================================== */
 
 .p2-utility-strip {
@@ -88,10 +20,10 @@
   gap: 8px;
   padding: 5px 8px;
   border-radius: 999px;
-  background: rgba(9, 20, 34, 0.84);
-  border: 1px solid rgba(56, 189, 248, 0.3);
+  background: rgba(9, 20, 34, 0.86);
+  border: 1px solid rgba(56, 189, 248, 0.34);
   backdrop-filter: blur(14px);
-  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.42);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.44);
   max-width: calc(100vw - 24px);
   pointer-events: auto;
 }
@@ -110,7 +42,7 @@
   font-weight: 700;
   letter-spacing: 0.01em;
   white-space: nowrap;
-  box-shadow: 0 0 18px rgba(245, 196, 68, 0.32);
+  box-shadow: 0 0 18px rgba(245, 196, 68, 0.34);
   transition: transform 0.16s ease, filter 0.16s ease;
 }
 
@@ -119,21 +51,46 @@
   filter: brightness(1.06);
 }
 
+.p2-it-beacon:focus-visible {
+  outline: 2px solid #fef08a;
+  outline-offset: 2px;
+}
+
 .p2-it-beacon-dot {
   width: 7px;
   height: 7px;
   border-radius: 50%;
   background: #0b1420;
-  opacity: 0.75;
+  opacity: 0.78;
+  flex-shrink: 0;
+}
+
+.p2-it-beacon-main {
+  white-space: nowrap;
 }
 
 .p2-it-beacon-scope {
   font-family: var(--font-mono);
   font-size: 0.56rem;
   font-weight: 600;
-  opacity: 0.86;
-  padding-left: 6px;
+  opacity: 0.88;
+  padding-left: 7px;
   border-left: 1px solid rgba(11, 20, 32, 0.3);
+  white-space: nowrap;
+}
+
+.p2-it-beacon-scope-short {
+  display: none;
+  font-family: var(--font-mono);
+  font-size: 0.54rem;
+  font-weight: 600;
+  opacity: 0.88;
+  line-height: 1.1;
+  white-space: nowrap;
+}
+
+.p2-it-beacon-arrow {
+  flex-shrink: 0;
 }
 
 .p2-utility-links {
@@ -147,8 +104,8 @@
   align-items: center;
   padding: 6px 10px;
   border-radius: 999px;
-  border: 1px solid rgba(148, 163, 184, 0.25);
-  background: rgba(15, 31, 50, 0.72);
+  border: 1px solid rgba(148, 163, 184, 0.28);
+  background: rgba(15, 31, 50, 0.76);
   color: #e2e8f0;
   text-decoration: none;
   font-family: var(--font-mono);
@@ -162,479 +119,21 @@
 
 .p2-utility-chip:hover {
   border-color: #38bdf8;
-  background: rgba(56, 189, 248, 0.14);
+  background: rgba(56, 189, 248, 0.16);
+}
+
+.p2-utility-chip:focus-visible {
+  outline: 2px solid #38bdf8;
+  outline-offset: 2px;
 }
 
 .p2-utility-chip.is-projects {
-  border-color: rgba(20, 184, 166, 0.5);
+  border-color: rgba(20, 184, 166, 0.55);
   color: #5eead4;
 }
 
-/* =====================================
-   Concept B — Split Command Deck
-===================================== */
-
-.p2-split-shell {
-  position: fixed;
-  inset: 0;
-  padding-top: 62px;
-  padding-bottom: 52px;
-  display: grid;
-  grid-template-columns: minmax(0, 1.25fr) minmax(360px, 0.95fr);
-  background: radial-gradient(circle at 28% 45%, #102a42 0%, #07101c 68%);
-  z-index: 12;
-  overflow: hidden;
-}
-
-.p2-split-planet {
-  position: relative;
-  width: 100%;
-  height: 100%;
-  min-height: 260px;
-  overflow: hidden;
-}
-
-.p2-split-fallback {
-  width: 100%;
-  height: 100%;
-  background: radial-gradient(circle at 50% 50%, rgba(20, 184, 166, 0.25), transparent 60%);
-}
-
-.p2-split-planet .orbital-canvas-shell {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  z-index: 1;
-}
-
-.p2-split-planet-overlay {
-  position: absolute;
-  left: 18px;
-  right: 18px;
-  bottom: 62px;
-  z-index: 15;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  pointer-events: none;
-}
-
-.p2-planet-kicker {
-  font-family: var(--font-mono);
-  font-size: 0.62rem;
-  letter-spacing: 0.12em;
-  color: #7dd3fc;
-  background: rgba(6, 14, 24, 0.72);
-  padding: 6px 10px;
-  border-radius: 999px;
-  border: 1px solid rgba(56, 189, 248, 0.28);
-}
-
-.p2-expand-world-btn {
-  pointer-events: auto;
-  border: 1px solid rgba(20, 184, 166, 0.65);
-  background: rgba(10, 26, 40, 0.88);
-  color: #5eead4;
-  font-family: var(--font-mono);
-  font-size: 0.66rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  padding: 7px 14px;
-  border-radius: 999px;
-  cursor: pointer;
-}
-
-.p2-expand-world-btn:hover {
-  background: rgba(20, 184, 166, 0.2);
-}
-
-.p2-split-deck {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  padding: 20px 24px 68px;
-  overflow-y: auto;
-  border-left: 1px solid rgba(56, 189, 248, 0.22);
-  background: linear-gradient(180deg, rgba(10, 22, 36, 0.94) 0%, rgba(6, 14, 24, 0.97) 100%);
-}
-
-.p2-eyebrow {
-  font-family: var(--font-mono);
-  font-size: 0.64rem;
-  letter-spacing: 0.14em;
-  color: #38bdf8;
-  margin: 0;
-  text-transform: uppercase;
-}
-
-.p2-deck-title {
-  margin: 4px 0 6px;
-  font-size: clamp(1.45rem, 2.2vw, 2rem);
-  line-height: 1.08;
-  color: #f8fafc;
-}
-
-.p2-deck-lead {
-  margin: 0;
-  font-size: 0.88rem;
-  line-height: 1.45;
-  color: #cbd5e1;
-}
-
-.p2-card {
-  padding: 14px 16px;
-  border-radius: 14px;
-  background: rgba(15, 31, 50, 0.78);
-  border: 1px solid rgba(148, 163, 184, 0.24);
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-}
-
-.p2-card.is-it-urgent {
-  border-color: rgba(245, 196, 68, 0.58);
-  background: linear-gradient(145deg, rgba(42, 32, 16, 0.55), rgba(14, 28, 44, 0.86));
-}
-
-.p2-card.is-web {
-  border-color: rgba(244, 107, 69, 0.45);
-}
-
-.p2-card-top {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-}
-
-.p2-card-tag {
-  font-family: var(--font-mono);
-  font-size: 0.58rem;
-  font-weight: 700;
-  letter-spacing: 0.12em;
-  padding: 2px 7px;
-  border-radius: 4px;
-}
-
-.p2-card-tag.is-amber {
-  background: rgba(245, 196, 68, 0.2);
-  color: #fde047;
-}
-
-.p2-card-tag.is-coral {
-  background: rgba(244, 107, 69, 0.2);
-  color: #fdba74;
-}
-
-.p2-card-tag.is-teal {
-  background: rgba(20, 184, 166, 0.2);
-  color: #5eead4;
-}
-
-.p2-card-status {
-  font-family: var(--font-mono);
-  font-size: 0.58rem;
-  color: #94a3b8;
-  letter-spacing: 0.08em;
-}
-
-.p2-card h3 {
-  margin: 0;
-  font-size: 1.08rem;
-  color: #f8fafc;
-}
-
-.p2-card p {
-  margin: 0;
-  font-size: 0.82rem;
-  line-height: 1.42;
-  color: #cbd5e1;
-}
-
-.p2-card-meta {
-  font-family: var(--font-mono);
-  font-size: 0.66rem !important;
-  color: #94a3b8 !important;
-}
-
-.p2-card-actions {
-  display: flex;
-  gap: 8px;
-  flex-wrap: wrap;
-  margin-top: 4px;
-}
-
-.p2-cta {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  padding: 8px 14px;
-  border-radius: 8px;
-  text-decoration: none;
-  font-family: var(--font-sans);
-  font-size: 0.78rem;
-  font-weight: 700;
-  border: 1px solid transparent;
-  cursor: pointer;
-  white-space: nowrap;
-  transition: transform 0.14s ease, filter 0.14s ease;
-}
-
-.p2-cta:hover {
-  transform: translateY(-1px);
-  filter: brightness(1.06);
-}
-
-.p2-cta.is-amber {
-  background: linear-gradient(135deg, #f5c444 0%, #f46b45 100%);
-  color: #0b1420;
-}
-
-.p2-cta.is-coral {
-  background: #f46b45;
-  color: #0b1420;
-}
-
-.p2-cta.is-teal {
-  background: #14b8a6;
-  color: #06131c;
-}
-
-.p2-cta.is-ghost {
-  background: transparent;
-  border-color: rgba(148, 163, 184, 0.4);
-  color: #e2e8f0;
-}
-
-.p2-cta.is-lg {
-  padding: 11px 20px;
-  font-size: 0.86rem;
-}
-
-.p2-projects-block {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-
-.p2-projects-head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-}
-
-.p2-inline-link {
-  background: none;
-  border: none;
-  padding: 0;
-  color: #5eead4;
-  font-family: var(--font-mono);
-  font-size: 0.66rem;
-  letter-spacing: 0.06em;
-  text-decoration: none;
-  cursor: pointer;
-}
-
-.p2-inline-link:hover {
-  text-decoration: underline;
-}
-
-.p2-project-chips {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-}
-
-.p2-project-chip {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 5px 10px 5px 6px;
-  border-radius: 999px;
-  background: rgba(15, 31, 50, 0.8);
-  border: 1px solid rgba(56, 189, 248, 0.25);
-  color: #f1f5f9;
-  text-decoration: none;
-  font-size: 0.72rem;
-}
-
-.p2-project-chip:hover {
-  border-color: #38bdf8;
-}
-
-.p2-mini-avatar {
-  width: 22px;
-  height: 22px;
-  border-radius: 50%;
-  object-fit: cover;
-}
-
-.p2-chip-badge {
-  font-family: var(--font-mono);
-  font-size: 0.54rem;
-  color: #7dd3fc;
-  opacity: 0.85;
-}
-
-/* =====================================
-   Concept C — Illustrated Skyline Stage
-===================================== */
-
-.p2-skyline-stage {
-  position: fixed;
-  inset: 0;
-  z-index: 12;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  overflow-y: auto;
-  padding: 78px 20px 118px;
-}
-
-.p2-skyline-backdrop {
-  position: fixed;
-  inset: 0;
-  z-index: 0;
-}
-
-.p2-skyline-img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center bottom;
-}
-
-.p2-skyline-scrim {
-  position: absolute;
-  inset: 0;
-  background:
-    radial-gradient(circle at 50% 35%, rgba(8, 22, 38, 0.58) 0%, rgba(5, 11, 20, 0.9) 78%),
-    linear-gradient(180deg, rgba(6, 14, 24, 0.82) 0%, rgba(6, 14, 24, 0.45) 48%, rgba(6, 14, 24, 0.94) 100%);
-}
-
-.p2-skyline-content {
-  position: relative;
-  z-index: 2;
-  width: min(1040px, 100%);
-  display: flex;
-  flex-direction: column;
-  gap: 20px;
-  align-items: center;
-  text-align: center;
-  margin: auto;
-}
-
-.p2-skyline-title {
-  margin: 6px 0 8px;
-  font-size: clamp(2.4rem, 5.4vw, 4.2rem);
-  line-height: 0.98;
-  color: #f8fafc;
-  letter-spacing: -0.02em;
-  text-shadow: 0 8px 34px rgba(0, 0, 0, 0.55);
-}
-
-.p2-skyline-lead {
-  max-width: 600px;
-  margin: 0 auto 14px;
-  font-size: 0.98rem;
-  line-height: 1.5;
-  color: #e2e8f0;
-}
-
-.p2-skyline-cta-row {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 10px;
-}
-
-.p2-skyline-scope {
-  margin: 10px 0 0;
-  font-family: var(--font-mono);
-  font-size: 0.66rem;
-  color: #fde68a;
-}
-
-.p2-cast-strip {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 10px;
-}
-
-.p2-cast-card {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 4px;
-  padding: 10px 12px;
-  border-radius: 14px;
-  background: rgba(10, 22, 36, 0.82);
-  border: 1px solid rgba(148, 163, 184, 0.28);
-  border-top: 2px solid var(--cast-accent, #14b8a6);
-  backdrop-filter: blur(10px);
-  color: #f8fafc;
-  cursor: pointer;
-  min-width: 92px;
-  transition: transform 0.16s ease, border-color 0.16s ease;
-}
-
-.p2-cast-card:hover {
-  transform: translateY(-3px);
-  border-color: var(--cast-accent, #14b8a6);
-}
-
-.p2-cast-avatar {
-  width: 52px;
-  height: 52px;
-  border-radius: 50%;
-  object-fit: cover;
-  border: 2px solid var(--cast-accent, #14b8a6);
-}
-
-.p2-cast-name {
-  font-size: 0.78rem;
-  font-weight: 700;
-}
-
-.p2-cast-home {
-  font-family: var(--font-mono);
-  font-size: 0.54rem;
-  color: #94a3b8;
-  letter-spacing: 0.08em;
-}
-
-.p2-pillars-grid {
-  width: 100%;
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 12px;
-  text-align: left;
-}
-
-.p2-pillar-card {
-  padding: 14px 16px;
-  border-radius: 14px;
-  background: rgba(9, 20, 34, 0.84);
-  border: 1px solid rgba(56, 189, 248, 0.24);
-  backdrop-filter: blur(12px);
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-}
-
-.p2-pillar-card h3 {
-  margin: 0;
-  font-size: 1rem;
-  color: #f8fafc;
-}
-
-.p2-pillar-card p {
-  margin: 0;
-  font-size: 0.78rem;
-  line-height: 1.42;
+.p2-utility-chip.is-quiet {
+  border-color: rgba(148, 163, 184, 0.22);
   color: #cbd5e1;
 }
 
@@ -705,7 +204,7 @@
 ===================================== */
 
 @media (max-width: 899px) {
-  /* Full-screen interactive 3D planet on mobile portrait & landscape (fixes 46dvh cutoff!) */
+  /* Full-screen interactive 3D planet on mobile portrait & landscape */
   .orbital-canvas-shell,
   .orbital-vignette {
     height: 100dvh;
@@ -714,28 +213,44 @@
 
   .p2-utility-strip {
     top: 48px;
-    padding: 4px 6px;
-    gap: 5px;
-    border-radius: 12px;
+    padding: 5px 8px;
+    gap: 6px;
+    border-radius: 14px;
     flex-wrap: wrap;
     justify-content: center;
+    width: min(370px, calc(100vw - 16px));
   }
 
   .p2-it-beacon {
-    font-size: 0.66rem;
-    padding: 5px 9px;
+    font-size: 0.68rem;
+    padding: 5px 11px;
+    gap: 6px;
+    flex-wrap: wrap;
+    justify-content: center;
+    text-align: center;
+    line-height: 1.15;
   }
 
   .p2-it-beacon-scope {
     display: none;
   }
 
-  .p2-utility-chip {
-    font-size: 0.56rem;
-    padding: 4px 8px;
+  .p2-it-beacon-scope-short {
+    display: block;
+    flex-basis: 100%;
+    order: 4;
+    padding-left: 0;
+    margin-top: 1px;
+    font-size: 0.52rem;
+    letter-spacing: 0.03em;
   }
 
-  /* P0 Item 5 fix: World view dock hugs bottom so planet fills ~85% of viewport!
+  .p2-utility-chip {
+    font-size: 0.56rem;
+    padding: 4px 9px;
+  }
+
+  /* World view dock hugs bottom so planet fills ~85% of viewport!
      No backdrop-filter on shell so landscape position:fixed brief card anchors to viewport. */
   .explorer-dock-shell.is-world-compact {
     top: auto;
@@ -767,53 +282,9 @@
     border-radius: 8px;
     padding: 4px 8px;
   }
-
-  .p2-switcher-bar {
-    top: 118px;
-    bottom: auto;
-    left: 50%;
-    transform: translateX(-50%);
-    padding: 3px 5px;
-  }
-
-  .p2-switcher-text {
-    display: none;
-  }
-
-  .p2-switcher-pill {
-    padding: 4px 10px;
-  }
-
-  /* Concept B mobile stack */
-  .p2-split-shell {
-    grid-template-columns: 1fr;
-    grid-template-rows: 240px 1fr;
-    overflow-y: auto;
-    padding-bottom: 58px;
-  }
-
-  .p2-split-planet-overlay {
-    bottom: 10px;
-  }
-
-  .p2-split-deck {
-    border-left: none;
-    border-top: 1px solid rgba(56, 189, 248, 0.25);
-    padding: 14px 14px 68px;
-  }
-
-  /* Concept C mobile stack */
-  .p2-skyline-stage {
-    padding: 72px 14px 72px;
-    align-items: flex-start;
-  }
-
-  .p2-pillars-grid {
-    grid-template-columns: 1fr;
-  }
 }
 
-/* Mobile Landscape — Slim Single Strip + Floating Compact Brief Card! */
+/* Mobile Landscape — Slim Single Strip + Floating Compact Brief Card */
 @media (max-height: 520px) and (max-width: 960px) {
   .orbital-canvas-shell,
   .orbital-vignette {
@@ -830,11 +301,22 @@
   }
 
   .p2-utility-strip {
-    top: 44px;
+    top: 42px;
     padding: 3px 6px;
+    gap: 5px;
+    border-radius: 999px;
+    width: auto;
+    flex-wrap: nowrap;
   }
 
-  .p2-it-beacon-scope {
+  .p2-it-beacon {
+    font-size: 0.64rem;
+    padding: 4px 10px;
+    flex-wrap: nowrap;
+  }
+
+  .p2-it-beacon-scope,
+  .p2-it-beacon-scope-short {
     display: none;
   }
 
@@ -873,33 +355,5 @@
     max-height: calc(100dvh - 116px);
     overflow-y: auto;
     z-index: 46;
-  }
-
-  .p2-switcher-bar {
-    top: auto;
-    bottom: 52px;
-    left: 10px;
-    transform: none;
-  }
-
-  .p2-split-shell {
-    grid-template-columns: 1.05fr 1fr;
-    grid-template-rows: 1fr;
-    padding-top: 44px;
-    padding-bottom: 48px;
-  }
-
-  .p2-split-deck {
-    padding: 10px 12px 24px;
-  }
-}
-
-/* Keep Concept A switcher cleanly clear of bottombar on desktop */
-@media (min-width: 900px) and (min-height: 521px) {
-  .p2-switcher-bar {
-    top: 66px;
-    left: 24px;
-    bottom: auto;
-    transform: none;
   }
 }

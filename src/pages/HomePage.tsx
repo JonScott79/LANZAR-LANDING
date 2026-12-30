@@ -35,13 +35,7 @@ import { LanzarIdReaderModal } from '../components/world/LanzarIdReaderModal';
 import { FacilityReaderModal } from '../components/world/FacilityReaderModal';
 import { InteriorInformationPanel } from '../components/interiors/InteriorInformationPanel';
 import { InteriorNavigation } from '../components/interiors/InteriorNavigation';
-import {
-  ConceptSwitcherBar,
-  type HomepageConceptId
-} from '../components/p2/ConceptSwitcherBar';
 import { UtilityStrip } from '../components/p2/UtilityStrip';
-import { ConceptSplitDeck } from '../components/p2/ConceptSplitDeck';
-import { ConceptSkylineStage } from '../components/p2/ConceptSkylineStage';
 import type { ProjectedLandmarkMap } from '../components/orbital/types';
 
 // Lazy-load Three.js / R3F / GSAP 3D engines out of the initial entry bundle
@@ -141,10 +135,6 @@ export function HomePage() {
   const [inspectedId, setInspectedId] = useState<string | null>(
     initialMatch.buildingId ?? null
   );
-  const [concept, setConcept] = useState<HomepageConceptId>(() => {
-    const param = new URLSearchParams(location.search).get('concept');
-    return param === 'b' || param === 'c' ? param : 'a';
-  });
   const [enteringInterior, setEnteringInterior] = useState(false);
   const [veilActive, setVeilActive] = useState(false);
   const [directoryOpen, setDirectoryOpen] = useState(false);
@@ -321,18 +311,6 @@ export function HomePage() {
       pushUrlForState('exterior', id);
     },
     [pushUrlForState]
-  );
-
-  const handleSelectConcept = useCallback(
-    (next: HomepageConceptId) => {
-      setConcept(next);
-      if (next === 'a') {
-        navigate('/');
-      } else {
-        navigate(`/?concept=${next}`);
-      }
-    },
-    [navigate]
   );
 
   const handleReturnToWorld = useCallback(() => {
@@ -631,74 +609,46 @@ export function HomePage() {
         }}
       />
 
-      {level === 'world' && (
-        <ConceptSwitcherBar concept={concept} onSelect={handleSelectConcept} />
-      )}
-
       {level !== 'interior' ? (
-        level === 'world' && concept === 'b' ? (
-          <ConceptSplitDeck
-            replayKey={replayKey}
-            reducedMotion={reducedMotion}
+        <>
+          {level === 'world' && (
+            <UtilityStrip onOpenProjects={() => setDirectoryOpen(true)} />
+          )}
+          {sceneReady ? (
+            <Suspense fallback={<OrbitalBootBackdrop />}>
+              <OrbitalScene
+                replayKey={replayKey}
+                reducedMotion={reducedMotion}
+                hoveredId={hoveredId}
+                focusedId={selectedId}
+                enteringInterior={enteringInterior}
+                onHoverLandmark={handleHoverBuilding}
+                onSelectLandmark={handleSelectBuilding}
+                onEnterInterior={handleEnterInterior}
+                onClickCharacter={handleClickCharacter}
+                onClearFocus={handleReturnToWorld}
+                onProjectUpdate={(map) => {
+                  projectedRef.current = map;
+                }}
+              />
+            </Suspense>
+          ) : (
+            <OrbitalBootBackdrop />
+          )}
+          <div className="orbital-vignette" aria-hidden="true" />
+          <OrbitalOverlay
+            level={level}
+            activeBuilding={activeBuilding}
             hoveredId={hoveredId}
             focusedId={selectedId}
-            enteringInterior={enteringInterior}
-            onHoverLandmark={handleHoverBuilding}
-            onSelectLandmark={handleSelectBuilding}
+            onHoverBuilding={handleHoverBuilding}
+            onSelectBuilding={handleSelectBuilding}
             onEnterInterior={handleEnterInterior}
-            onClickCharacter={handleClickCharacter}
-            onClearFocus={handleReturnToWorld}
-            onExpandWorld={() => handleSelectConcept('a')}
-            onOpenProjects={() => setDirectoryOpen(true)}
+            onOpenBrief={(id) => setBriefBuildingId(id)}
+            onReturnToWorld={handleReturnToWorld}
             projectedRef={projectedRef}
           />
-        ) : level === 'world' && concept === 'c' ? (
-          <ConceptSkylineStage
-            onLaunchWorld={() => handleSelectConcept('a')}
-            onSelectBuilding={handleSelectBuilding}
-            onOpenProjects={() => setDirectoryOpen(true)}
-          />
-        ) : (
-          <>
-            {level === 'world' && (
-              <UtilityStrip onOpenProjects={() => setDirectoryOpen(true)} />
-            )}
-            {sceneReady ? (
-              <Suspense fallback={<OrbitalBootBackdrop />}>
-                <OrbitalScene
-                  replayKey={replayKey}
-                  reducedMotion={reducedMotion}
-                  hoveredId={hoveredId}
-                  focusedId={selectedId}
-                  enteringInterior={enteringInterior}
-                  onHoverLandmark={handleHoverBuilding}
-                  onSelectLandmark={handleSelectBuilding}
-                  onEnterInterior={handleEnterInterior}
-                  onClickCharacter={handleClickCharacter}
-                  onClearFocus={handleReturnToWorld}
-                  onProjectUpdate={(map) => {
-                    projectedRef.current = map;
-                  }}
-                />
-              </Suspense>
-            ) : (
-              <OrbitalBootBackdrop />
-            )}
-            <div className="orbital-vignette" aria-hidden="true" />
-            <OrbitalOverlay
-              level={level}
-              activeBuilding={activeBuilding}
-              hoveredId={hoveredId}
-              focusedId={selectedId}
-              onHoverBuilding={handleHoverBuilding}
-              onSelectBuilding={handleSelectBuilding}
-              onEnterInterior={handleEnterInterior}
-              onOpenBrief={(id) => setBriefBuildingId(id)}
-              onReturnToWorld={handleReturnToWorld}
-              projectedRef={projectedRef}
-            />
-          </>
-        )
+        </>
       ) : (
         selectedBuilding &&
         activeInteriorObject && (

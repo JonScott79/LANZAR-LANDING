@@ -149,11 +149,11 @@ export const LANZAR_CHARACTERS: Record<CharacterId, CharacterProfile> = {
     exteriorGreeting:
       'Hey! Just tuning the monorail relays and testing a new prototype — come check out what’s running in Labs!',
     roamingWaypoints: [
-      { label: 'LANZAR Labs', lat: -8, lon: -40 },
+      { label: 'Web Studio Coast', lat: -16, lon: -44 },
       { label: 'Monorail Bay', lat: 12, lon: 18 },
-      { label: 'Launch Complex', lat: -6, lon: 50 },
-      { label: 'Observatory Terrace', lat: 38, lon: -28 },
-      { label: 'Operations Plaza', lat: -20, lon: 18 }
+      { label: 'Launch Complex', lat: -4, lon: 62 },
+      { label: 'Observatory Terrace', lat: 36, lon: -64 },
+      { label: 'Operations Plaza', lat: -30, lon: 18 }
     ]
   }
 };

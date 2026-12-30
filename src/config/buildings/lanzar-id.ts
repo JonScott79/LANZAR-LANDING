@@ -25,8 +25,8 @@ export const LANZAR_ID_BUILDING: BuildingConfig = {
   shortLabel: 'LANZAR ID',
   signageText: 'LANZAR ID',
   worldPosition: {
-    lat: -4,
-    lon: 68,
+    lat: -6,
+    lon: 74,
     yaw: 0.35,
     scale: 1.1,
     beaconHeight: 0.7
