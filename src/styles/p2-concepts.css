@@ -203,6 +203,34 @@
    Responsive Breakpoints — Portrait & Landscape
 ===================================== */
 
+/* Tablet & Medium Desktop — keep Utility Strip mathematically clear of right-side telemetry panel */
+@media (min-width: 900px) and (max-width: 1419px) {
+  .p2-utility-strip {
+    top: 68px;
+    left: 16px;
+    transform: none;
+    max-width: calc(100vw - 304px);
+    flex-wrap: wrap;
+    border-radius: 16px;
+    gap: 6px;
+    padding: 4px 7px;
+  }
+
+  .p2-it-beacon {
+    font-size: 0.7rem;
+    padding: 5px 10px;
+  }
+
+  .p2-it-beacon-scope {
+    font-size: 0.52rem;
+  }
+
+  .p2-utility-chip {
+    font-size: 0.58rem;
+    padding: 5px 8px;
+  }
+}
+
 @media (max-width: 899px) {
   /* Full-screen interactive 3D planet on mobile portrait & landscape */
   .orbital-canvas-shell,
