@@ -57,8 +57,8 @@ const STANDARD_SOCKETS = [
 export const CHARACTER_ASSETS: Record<CharacterId, CharacterAssetConfig> = {
   pythos: {
     id: 'pythos',
-    glbUrl: '/assets/models/characters/pythos-hero.glb',
-    lodUrl: '/assets/models/characters/pythos-lod.glb',
+    glbUrl: '/assets/models/characters/pythos-hero.glb?v=2',
+    lodUrl: '/assets/models/characters/pythos-lod.glb?v=2',
     interiorScale: 1.38,
     exteriorScale: 0.21,
     yOffset: 0,
@@ -71,8 +71,8 @@ export const CHARACTER_ASSETS: Record<CharacterId, CharacterAssetConfig> = {
   },
   mina: {
     id: 'mina',
-    glbUrl: '/assets/models/characters/mina-hero.glb',
-    lodUrl: '/assets/models/characters/mina-lod.glb',
+    glbUrl: '/assets/models/characters/mina-hero.glb?v=2',
+    lodUrl: '/assets/models/characters/mina-lod.glb?v=2',
     interiorScale: 1.32,
     exteriorScale: 0.2,
     yOffset: 0,
@@ -85,8 +85,8 @@ export const CHARACTER_ASSETS: Record<CharacterId, CharacterAssetConfig> = {
   },
   stella: {
     id: 'stella',
-    glbUrl: '/assets/models/characters/stella-hero.glb',
-    lodUrl: '/assets/models/characters/stella-lod.glb',
+    glbUrl: '/assets/models/characters/stella-hero.glb?v=2',
+    lodUrl: '/assets/models/characters/stella-lod.glb?v=2',
     interiorScale: 1.32,
     exteriorScale: 0.2,
     yOffset: 0,
@@ -99,8 +99,8 @@ export const CHARACTER_ASSETS: Record<CharacterId, CharacterAssetConfig> = {
   },
   penny: {
     id: 'penny',
-    glbUrl: '/assets/models/characters/penny-hero.glb',
-    lodUrl: '/assets/models/characters/penny-lod.glb',
+    glbUrl: '/assets/models/characters/penny-hero.glb?v=2',
+    lodUrl: '/assets/models/characters/penny-lod.glb?v=2',
     interiorScale: 1.32,
     exteriorScale: 0.2,
     yOffset: 0,
@@ -113,8 +113,8 @@ export const CHARACTER_ASSETS: Record<CharacterId, CharacterAssetConfig> = {
   },
   pete: {
     id: 'pete',
-    glbUrl: '/assets/models/characters/pete-hero.glb',
-    lodUrl: '/assets/models/characters/pete-lod.glb',
+    glbUrl: '/assets/models/characters/pete-hero.glb?v=2',
+    lodUrl: '/assets/models/characters/pete-lod.glb?v=2',
     interiorScale: 1.36,
     exteriorScale: 0.2,
     yOffset: 0,
@@ -127,8 +127,8 @@ export const CHARACTER_ASSETS: Record<CharacterId, CharacterAssetConfig> = {
   },
   rusty: {
     id: 'rusty',
-    glbUrl: '/assets/models/characters/rusty-hero.glb',
-    lodUrl: '/assets/models/characters/rusty-lod.glb',
+    glbUrl: '/assets/models/characters/rusty-hero.glb?v=2',
+    lodUrl: '/assets/models/characters/rusty-lod.glb?v=2',
     interiorScale: 1.3,
     exteriorScale: 0.2,
     yOffset: 0,
