@@ -32,6 +32,7 @@ interface InteractiveBuildingProps {
   reducedMotion: boolean;
   onHover: (id: string | null) => void;
   onSelect: (id: string) => void;
+  onEnterInterior?: (id: string) => void;
   registerRef: (id: string, group: THREE.Group | null) => void;
   children: React.ReactNode;
 }
@@ -47,6 +48,7 @@ export function InteractiveBuilding({
   reducedMotion,
   onHover,
   onSelect,
+  onEnterInterior,
   registerRef,
   children
 }: InteractiveBuildingProps) {
@@ -133,13 +135,54 @@ export function InteractiveBuilding({
     onSelect(config.id);
   };
 
+  const handleBodyPointerOver = (e: ThreeEvent<PointerEvent>) => {
+    if (!enabled) return;
+    e.stopPropagation();
+    if (isFocused) {
+      if (config.hasInterior) {
+        document.body.style.cursor = 'pointer';
+      }
+      return;
+    }
+    document.body.style.cursor = 'pointer';
+    onHover(config.id);
+  };
+
+  const handleBodyPointerOut = (e: ThreeEvent<PointerEvent>) => {
+    if (!enabled) return;
+    e.stopPropagation();
+    document.body.style.cursor = '';
+    if (!isFocused) {
+      onHover(null);
+    }
+  };
+
+  const handleBodyClick = (e: ThreeEvent<MouseEvent>) => {
+    if (!enabled) return;
+    e.stopPropagation();
+    if (e.delta > 6) return;
+    if (isFocused) {
+      if (config.hasInterior && onEnterInterior) {
+        onEnterInterior(config.id);
+      }
+      return;
+    }
+    onSelect(config.id);
+  };
+
   return (
     <group
       position={position}
       quaternion={quaternion}
       ref={(el) => registerRef(config.id, el)}
     >
-      <group ref={scaleGroupRef} scale={baseScale}>
+      <group
+        ref={scaleGroupRef}
+        scale={baseScale}
+        onPointerOver={handleBodyPointerOver}
+        onPointerOut={handleBodyPointerOut}
+        onClick={handleBodyClick}
+      >
         {/* In WORLD view, provide a generous hit sphere; in EXTERIOR view, let door/character receive clicks */}
         {enabled && !isFocused && (
           <mesh

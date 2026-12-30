@@ -1570,6 +1570,7 @@ export function PlanetArchitecture({
             reducedMotion={reducedMotion}
             onHover={onHoverLandmark}
             onSelect={onSelectLandmark}
+            onEnterInterior={onEnterInterior}
             registerRef={registerRef}
           >
             {renderBuilding(config, isHovered || isFocused, isFocused)}

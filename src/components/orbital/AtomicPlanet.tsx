@@ -198,8 +198,19 @@ export function AtomicPlanet({
 
   return (
     <group ref={rootRef}>
-      {/* Stylized topographic planet sphere */}
-      <mesh rotation={[0, -Math.PI / 2, 0]}>
+      {/* Stylized topographic planet sphere (blocks raycasts to far-hemisphere landmarks) */}
+      <mesh
+        rotation={[0, -Math.PI / 2, 0]}
+        onPointerOver={(e) => {
+          e.stopPropagation();
+        }}
+        onPointerOut={(e) => {
+          e.stopPropagation();
+        }}
+        onClick={(e) => {
+          e.stopPropagation();
+        }}
+      >
         <sphereGeometry args={[PLANET_RADIUS, isCompact ? 48 : 64, isCompact ? 36 : 48]} />
         <meshLambertMaterial
           map={textures.colorMap}
