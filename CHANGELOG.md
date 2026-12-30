@@ -3,6 +3,22 @@
 All notable changes to LANZAR Mothership (`lanzar.me`) are documented in this file.
 Format follows Semantic Versioning (`Major.Minor.Patch`).
 
+## [2.1.0] — 2026-12-30
+
+### Added
+- High-visibility homepage **Utility Strip** (`UtilityStrip.tsx`) featuring **`Need IT Help Now?`** (`https://it.lanzar.me`) with explicit **Boston–Worcester In-Person · Remote Support** distinction (plus compact **`Boston–Worcester · Remote`** sub-line on mobile portrait), `Web Studio`, `PROJECTS`, and `Client Portal ↗`.
+- Compact dismissible mobile brief cards for both portrait (`390×844`) and landscape (`844×390`) viewports, keeping the full `100dvh` 3D planet visible and clear of unintended facility panels on fresh load.
+- Procedural ocean roughness sheen map (`roughnessMap`) in `planetTexture.ts` and `meshStandardMaterial` planet shading in `AtomicPlanet.tsx`.
+
+### Changed
+- Widened planetary building distribution across `pythos`, `web-studio`, `lanzar-id`, and `clients` (`58.3°` minimum great-circle separation across all 7 visible landmarks) with updated `roamingWaypoints` for Rusty.
+- Enriched Fresnel atmospheric rim glow and diorama lighting balance in `OrbitalScene.tsx`.
+- Enlarged exterior character LOD scales (~20%) so all six v2 characters read clearly on approach (`pythos` `0.25`, others `0.24`).
+- Upgraded `BuildingSignage.tsx` to aspect-matched `1024px` wide-sans high-contrast lettering (`Space Grotesk` `900`, `anisotropy = 8`), enlarged and skyward-tilted all planetary marquees, and enabled clean front-facing station callout labels by default (desktop + compact mobile, hover-only leader beam, safe-band clipping).
+- Renamed top-navigation `Directory` control to **`Projects`** (`LANZAR PROJECTS // ACCESSIBLE WORLD DIRECTORY`).
+- Left-aligned and constrained `.p2-utility-strip` on `900px–1419px` viewports to eliminate overlap with the upper-right telemetry panel.
+- Bumped `package.json` version from `2.0.1` to `2.1.0`.
+
 ## [2.0.1] — 2026-12-30
 
 ### Added
