@@ -42,7 +42,7 @@ export function UtilityStrip({ onOpenProjects }: UtilityStripProps) {
 
       <div className="p2-utility-links">
         <Link className="p2-utility-chip is-auth" to="/id/pricing">
-          LANZAR ID (Free Auth)
+          LANZAR ID
         </Link>
         <a
           className="p2-utility-chip is-auth-cta"
@@ -50,7 +50,7 @@ export function UtilityStrip({ onOpenProjects }: UtilityStripProps) {
           target="_blank"
           rel="noopener noreferrer"
         >
-          Create Auth Server ↗
+          Free Auth ↗
         </a>
         <Link className="p2-utility-chip" to="/web">
           Web Studio

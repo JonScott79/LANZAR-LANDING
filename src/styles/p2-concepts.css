@@ -261,8 +261,35 @@
    Responsive Breakpoints — Portrait & Landscape
 ===================================== */
 
-/* Tablet & Medium Desktop — keep Utility Strip mathematically clear of right-side telemetry panel */
-@media (min-width: 900px) and (max-width: 1419px) {
+/* Desktop & Tablet — keep Utility Strip mathematically clear of right-side telemetry panel */
+@media (min-width: 1200px) and (max-width: 1599px) {
+  .p2-utility-strip {
+    top: 68px;
+    left: 20px;
+    transform: none;
+    max-width: calc(100vw - 386px);
+    flex-wrap: wrap;
+    border-radius: 16px;
+    gap: 6px;
+    padding: 5px 8px;
+  }
+
+  .p2-it-beacon {
+    font-size: 0.72rem;
+    padding: 5px 11px;
+  }
+
+  .p2-it-beacon-scope {
+    font-size: 0.54rem;
+  }
+
+  .p2-utility-chip {
+    font-size: 0.6rem;
+    padding: 5px 9px;
+  }
+}
+
+@media (min-width: 900px) and (max-width: 1199px) {
   .p2-utility-strip {
     top: 68px;
     left: 16px;
@@ -315,8 +342,8 @@
 
   .p2-utility-strip {
     top: 48px;
-    padding: 5px 8px;
-    gap: 6px;
+    padding: 4px 6px;
+    gap: 4px;
     border-radius: 14px;
     flex-wrap: wrap;
     justify-content: center;
@@ -413,7 +440,19 @@
     gap: 5px;
     border-radius: 999px;
     width: auto;
+    max-width: calc(100vw - 16px);
     flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .p2-utility-strip::-webkit-scrollbar {
+    display: none;
+  }
+
+  .p2-utility-chip {
+    font-size: 0.54rem;
+    padding: 3px 7px;
   }
 
   .p2-it-beacon {

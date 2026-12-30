@@ -357,7 +357,7 @@ export default function LanzarIdInterior({
       ),
       pricing: createIdentityScreenTexture(
         'IDENTITY PLANS',
-        'PLANNED COMMERCIAL PRICING',
+        'LIVE COMMERCIAL PRICING',
         [
           'Developer $0     • 3 apps  / 1k MAU',
           'Launch $29.99    • 10 apps / 10k MAU',

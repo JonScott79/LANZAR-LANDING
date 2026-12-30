@@ -68,8 +68,8 @@
     "canonicalUrl": "https://lanzar.me/terms/",
     "title": "Terms of Service",
     "seoTitle": "Terms of Service | LANZAR Headquarters",
-    "description": "Plain-language Terms of Service for the LANZAR mothership website, services, standalone applications, and pending commercial offerings.",
-    "lastUpdatedLabel": "Last Updated: December 26, 2026",
+    "description": "Plain-language Terms of Service for the LANZAR mothership website, services, standalone applications, and commercial offerings.",
+    "lastUpdatedLabel": "Last Updated: December 30, 2026",
     "sections": [
       {
         "heading": "1. Scope of These Terms",
@@ -80,7 +80,7 @@
       {
         "heading": "2. Services & Pricing Transparency",
         "paragraphs": [
-          "Public starting prices displayed on lanzar.me are estimates or published starting tiers unless confirmed in a written proposal or active subscription checkout. Commercial paid subscriptions for LANZAR ID are currently listed as planned pricing and are not yet activated for live Stripe checkout."
+          "Public starting prices displayed on lanzar.me are estimates or published starting tiers unless confirmed in a written proposal or active subscription checkout. Commercial subscriptions for LANZAR ID are billed monthly through Stripe Checkout and may be managed or canceled anytime via the self-service Stripe Customer Portal inside the LANZAR ID Developer Console."
         ]
       },
       {

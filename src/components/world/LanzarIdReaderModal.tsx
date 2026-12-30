@@ -4,7 +4,7 @@
     In-world Atomic Age reader for all six LANZAR ID Complex stations:
     - Auth Server Central (/id/auth-server)
     - Developer Gateway (/id/developers)
-    - Identity Plans / Planned Pricing (/id/pricing)
+    - Identity Plans / Live Commercial Pricing (/id/pricing)
     - OIDC Documentation (/id/documentation)
     - My LANZAR Account Hub (/id/my-account)
     - Security & Trust (/id/security)
@@ -225,7 +225,7 @@ export function LanzarIdReaderModal({
                 style={{ '--ws-accent': '#f5c444' } as React.CSSProperties}
               >
                 <span className="ws-status-pill">PLANNED</span>
-                <h2 className="ws-card-title">Upcoming Self-Service &amp; Billing</h2>
+                <h2 className="ws-card-title">Upcoming Carrier &amp; Domain Tools</h2>
                 <ul className="id-plan-specs">
                   {data.statusBreakdown.planned.map((item) => (
                     <li key={item}>{item}</li>
@@ -297,7 +297,7 @@ export function LanzarIdReaderModal({
               style={{ width: 'auto', paddingInline: '18px' }}
               onClick={() => onNavigate('/id/pricing')}
             >
-              Review Planned Tiers →
+              View Live Plans →
             </button>
           </div>
         </div>

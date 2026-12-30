@@ -371,7 +371,7 @@ const lanzarIdChecks = [
     file: 'id/pricing/index.html',
     canonical: 'https://lanzar.me/id/pricing/',
     mustInclude: [
-      'PLANNED COMMERCIAL PRICING — LIVE BILLING PENDING ACTIVATION',
+      'LIVE COMMERCIAL BILLING — SELF-SERVICE SIGNUP &amp; STRIPE CHECKOUT ACTIVE',
       '$0',
       '$29.99',
       '$99.99',

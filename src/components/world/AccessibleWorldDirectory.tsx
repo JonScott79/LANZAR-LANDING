@@ -136,7 +136,7 @@ export function AccessibleWorldDirectory({
       <nav className="world-directory-footer" aria-label="Company Archive Links">
         <Link to="/services/" onClick={onClose}>Web Services</Link>
         <Link to="/web/pricing/" onClick={onClose}>Web Pricing</Link>
-        <Link to="/id/pricing/" onClick={onClose}>ID Pricing (Planned)</Link>
+        <Link to="/id/pricing/" onClick={onClose}>LANZAR ID Pricing</Link>
         <Link to="/id/documentation/" onClick={onClose}>OIDC Docs</Link>
         <Link to="/support/" onClick={onClose}>Support Tickets</Link>
         <Link to="/labs/ai/" onClick={onClose}>LANZAR AI</Link>

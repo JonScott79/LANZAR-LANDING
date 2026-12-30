@@ -3,6 +3,17 @@
 All notable changes to LANZAR Mothership (`lanzar.me`) are documented in this file.
 Format follows Semantic Versioning (`Major.Minor.Patch`).
 
+## [2.2.0] — 2026-12-30
+
+### Added
+- **LANZAR ID live commercial launch (`9ec4f53`):** Approved HYBRID (`A1` 60-second 3-step launchpad + `A2` security shield & interactive MAU cost gauge, zero raw code box) panel (`LanzarIdHybridPanel.tsx`) integrated across `/id/auth-server/` and `/id/pricing/`.
+- Live self-service Stripe Checkout & Customer Portal signup links (`https://auth.lanzar.me/?view=account&mode=signup&plan=<tier>`) across pricing cards and the homepage Utility Strip (`LANZAR ID`, `Free Auth ↗`).
+
+### Changed
+- Updated remaining planned-billing copy across `LanzarIdInterior.tsx` (3D Identity Plans screen), `LanzarIdReaderModal.tsx` (`/id/developers/`), `AccessibleWorldDirectory.tsx`, `routes.ts` SEO/JSON-LD metadata, and `hqPolicies.json` (`/terms/` Section 2, Last Updated December 30, 2026) to reflect live Stripe commercial billing (keeping SMS carrier MFA accurately flagged as pending carrier activation).
+- Tightened Utility Strip chips and widened responsive left-alignment rules (`900px–1599px` + scrollable slim mobile landscape) so all viewports keep clear spacing from the telemetry panel and top nav.
+- Bumped `package.json` version from `2.1.0` to `2.2.0`.
+
 ## [2.1.0] — 2026-12-30
 
 ### Added

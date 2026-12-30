@@ -649,7 +649,7 @@ export function resolveWorldRoute(pathname: string, search: string = ''): WorldR
         title: product?.seo.title ?? 'LANZAR ID | Multi-Tenant OIDC Authentication Server — LANZAR',
         description:
           product?.seo.description ??
-          'Developer-facing multi-tenant OIDC authentication infrastructure with PKCE S256, RS256 JWKS, TOTP MFA, and planned commercial tiers starting at $0/mo.',
+          'Developer-facing multi-tenant OIDC authentication infrastructure with PKCE S256, RS256 JWKS, TOTP MFA, self-service Developer Console, and live commercial tiers starting at $0/mo.',
         canonicalUrl: 'https://lanzar.me/id/',
         indexable: true,
         jsonLdType: 'SoftwareApplication',
@@ -728,7 +728,7 @@ export function resolveWorldRoute(pathname: string, search: string = ''): WorldR
         canonicalUrl: d.canonicalUrl,
         indexable: true,
         jsonLdType: 'SoftwareApplication',
-        productName: 'LANZAR ID Planned Pricing'
+        productName: 'LANZAR ID Commercial Pricing'
       }
     };
   }
