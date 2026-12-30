@@ -298,7 +298,7 @@ function MolecularLattice({ reducedMotion }: { reducedMotion: boolean }) {
   });
 
   return (
-    <group ref={clusterRef} position={[0, 0.18, 0.04]}>
+    <group ref={clusterRef} position={[0, 0.42, 0.04]}>
       {bondTransforms.map((b, i) => (
         <mesh key={i} position={b.mid} quaternion={b.quat}>
           <cylinderGeometry args={[0.016, 0.016, b.len, 8]} />
@@ -908,7 +908,7 @@ export default function LabsHangarInterior({
               <meshBasicMaterial map={textures.coffee} toneMapped={false} />
             </mesh>
             {/* 1950s Chrome-and-coral lever espresso machine */}
-            <group position={[-0.46, 0.98, 0.16]}>
+            <group position={[-0.56, 0.98, 0.2]} scale={0.82}>
               <mesh position={[0, 0.13, 0]}>
                 <boxGeometry args={[0.3, 0.26, 0.22]} />
                 <meshStandardMaterial color="#cbd5e1" metalness={0.84} roughness={0.22} />
@@ -933,7 +933,7 @@ export default function LabsHangarInterior({
                 <cylinderGeometry args={[0.056, 0.044, 0.095, 16]} />
                 <meshStandardMaterial color="#f5efe2" roughness={0.28} />
               </mesh>
-              <mesh position={[0, 0.106, 0]}>
+              <mesh position={[0, 0.106, 0]} rotation={[-Math.PI / 2, 0, 0]}>
                 <circleGeometry args={[0.048, 16]} />
                 <meshStandardMaterial color="#3c2214" roughness={0.4} />
               </mesh>

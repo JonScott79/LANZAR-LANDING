@@ -648,7 +648,7 @@ export default function WebStudioInterior({
         caption="MISSION ARCHITECTURE"
         width={1.22}
         height={1.22}
-        position={[-3.82, 2.02, -4.46]}
+        position={[-3.82, 2.02, -4.38]}
         rotation={[0, 0, 0]}
         accentColor="#f5c444"
       />
@@ -657,7 +657,7 @@ export default function WebStudioInterior({
         caption="CUSTOM ENGINEERING"
         width={1.22}
         height={1.22}
-        position={[3.82, 2.02, -4.46]}
+        position={[3.82, 2.02, -4.38]}
         rotation={[0, 0, 0]}
         accentColor="#14b8a6"
       />
