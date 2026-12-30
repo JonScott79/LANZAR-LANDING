@@ -7,10 +7,12 @@
 
     - Map the parabolic arch gateway landmark to /clients, portal.lanzar.me,
       tickets.lanzar.me, and standalone it.lanzar.me plans
-    - Intentionally omit Stella (Stella belongs exclusively to LANZAR ID)
-    - Define all 4 interactive Mission Control stations
+    - Host Stella as LANZAR's Primary Ambassador & Client Concierge
+      (shared with LANZAR ID Complex)
+    - Define all 5 interactive Operations Center stations
 */
 
+import { LANZAR_CHARACTERS } from '../characters';
 import type { BuildingConfig } from './types';
 
 // =====================================
@@ -33,6 +35,7 @@ export const CLIENTS_BUILDING: BuildingConfig = {
   },
   accentColor: '#38bdf8',
   status: 'OPERATIONS',
+  character: LANZAR_CHARACTERS.stella,
   tagline: 'Client Portal, Guided Support & Local IT Access.',
   description:
     'Dedicated operations hub for the Customer Portal (locations, equipment registries, authorized users, Stripe billing) and guided 5-stage Support Tickets, with quick access to standalone Boston-to-Worcester local IT support (HomeNet Hudson at it.lanzar.me).',
@@ -113,6 +116,33 @@ export const CLIENTS_BUILDING: BuildingConfig = {
         cta: {
           label: 'View Local IT Plans',
           action: 'open-clients-it-plans'
+        }
+      },
+      {
+        id: 'clients-stella',
+        name: 'Stella — LANZAR Primary Ambassador',
+        shortLabel: 'Stella',
+        category: 'character',
+        position: [1.45, 0, 0.75],
+        cameraOffset: [-1.25, 1.48, 2.1],
+        accentColor: '#ef4444',
+        subtitle: 'PRIMARY AMBASSADOR // CLIENT RELATIONS',
+        description:
+          'Stella is LANZAR’s primary ambassador and client-relations concierge — welcoming you to the Operations Center and guiding you across the Client Portal, 5-stage Support Tickets, and standalone HomeNet Hudson local IT support.',
+        highlights: [
+          'Role: Primary Ambassador & Client Concierge',
+          'Locations: Operations Center & LANZAR ID',
+          'Signature: Polka-Dot Dress & STELLA Rocket Badge'
+        ],
+        characterConceptReady: true,
+        dialogues: [
+          'Welcome to the Operations Center! I’m Stella — your guide to everything client support and account access at LANZAR.',
+          'Head to the Client Portal Board to manage organization locations, equipment registries, authorized users, and billing.',
+          'Need hands-on help? Start a guided 5-stage ticket at the Support Desk, or visit the alcove for standalone HomeNet Hudson local IT plans.'
+        ],
+        cta: {
+          label: 'Next Note',
+          action: 'next-dialogue'
         }
       },
       {

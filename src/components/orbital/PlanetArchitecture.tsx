@@ -707,6 +707,17 @@ function OperationsCenterModel({
         position={[0, 0.08, 0.23]}
         onEnter={() => onEnterInterior?.()}
       />
+      {active && (
+        <LanzarCharacter
+          characterId="stella"
+          tier="lod"
+          mode={isFocused ? 'greet' : 'idle'}
+          reducedMotion={reducedMotion}
+          scale={0.2}
+          position={[0.22, 0.06, 0.21]}
+          rotation={[0, -0.25, 0]}
+        />
+      )}
     </group>
   );
 }

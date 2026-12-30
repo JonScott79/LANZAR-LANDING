@@ -509,7 +509,7 @@
     "status": "available",
     "visibility": "public",
     "buildingId": "clients",
-    "characterId": null,
+    "characterId": "stella",
     "interiorType": "bespoke",
     "branding": {
       "accentColor": "#38bdf8",
@@ -567,7 +567,7 @@
     "status": "available",
     "visibility": "public",
     "buildingId": "clients",
-    "characterId": null,
+    "characterId": "stella",
     "interiorType": "terminal-exhibit",
     "branding": {
       "accentColor": "#14b8a6",

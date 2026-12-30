@@ -17,8 +17,8 @@
       and backlit 5-Stage Intake & Operations Directory Board
     - Architecturally separate HomeNet Hudson (it.lanzar.me) via a mid-century walnut
       and brass slat divider screen
-    - Preserve all 4 interactive stations driven by src/config/buildings/clients.ts
-      with NO character model (Stella belongs exclusively to LANZAR ID)
+    - Preserve all 5 interactive stations driven by src/config/buildings/clients.ts,
+      including Stella's warm-marble & brass primary ambassador concierge dais
     - Open on a wide architectural establishing shot before station zoom clicks
     - Dispose all generated CanvasTextures and loaded WebP textures cleanly on unmount
 */
@@ -32,6 +32,8 @@ import * as THREE from 'three';
 import { CLIENTS_BUILDING } from '../../config/buildings/clients';
 import { InteractiveObject } from './InteractiveObject';
 import { BuildingSignage } from '../buildings/BuildingSignage';
+import { CharacterAnchorSlot } from '../buildings/CharacterAnchorSlot';
+import { preloadCharacter } from '../characters/LanzarCharacter';
 import {
   createPlasterTextures,
   createTerrazzoTextures,
@@ -391,6 +393,11 @@ export default function OperationsCenterInterior({
     };
   }, [terrazzo, walnut, plaster, intakeBoardTex, alcoveHeaderTex, textures]);
 
+  // Preload Stella's hero GLB non-blockingly for instant hospitality greeting
+  useEffect(() => {
+    preloadCharacter('stella', 'hero');
+  }, []);
+
   // Wide establishing arrival shot on /clients/; smooth glide on clicks or deep links
   useEffect(() => {
     let rafId = 0;
@@ -423,7 +430,11 @@ export default function OperationsCenterInterior({
         return;
       }
 
-      const target = new THREE.Vector3(obj.position[0], 1.02, obj.position[2]);
+      const target = new THREE.Vector3(
+        obj.position[0],
+        obj.id === 'clients-stella' ? 1.12 : 1.02,
+        obj.position[2]
+      );
       const endPos = new THREE.Vector3(
         THREE.MathUtils.clamp(obj.position[0] + obj.cameraOffset[0], -4.65, 4.65),
         obj.position[1] + obj.cameraOffset[1],
@@ -911,7 +922,40 @@ export default function OperationsCenterInterior({
         );
       })()}
 
-      {/* 4. Cream-Plaster & Walnut Parabolic Airlock Exit */}
+      {/* 4. Stella's Stepped Marble & Brass Primary Ambassador Dais */}
+      {(() => {
+        const obj = getObj('clients-stella');
+        if (!obj) return null;
+        return (
+          <group position={obj.position}>
+            <mesh position={[0, 0.055, 0]}>
+              <cylinderGeometry args={[0.78, 0.85, 0.11, 36]} />
+              <meshStandardMaterial color="#f5efe2" roughness={0.38} metalness={0.08} />
+            </mesh>
+            <mesh position={[0, 0.112, 0]} rotation={[Math.PI / 2, 0, 0]}>
+              <torusGeometry args={[0.78, 0.02, 10, 44]} />
+              <meshStandardMaterial color="#e0bd65" metalness={0.84} roughness={0.22} />
+            </mesh>
+            <mesh position={[0, 0.114, 0]} rotation={[Math.PI / 2, 0, 0]}>
+              <torusGeometry args={[0.6, 0.014, 8, 36]} />
+              <meshStandardMaterial color="#ef4444" emissive="#ef4444" emissiveIntensity={1.0} />
+            </mesh>
+            <CharacterAnchorSlot
+              characterId="stella"
+              position={[0, 0.11, 0]}
+              rotation={[0, -0.45, 0]}
+              mode={isActive(obj.id) ? 'greet' : 'idle'}
+              reducedMotion={reducedMotion}
+              conceptReady={true}
+              accentColor={obj.accentColor}
+              onClick={() => onSelectObject(obj.id)}
+              onHover={(h) => onHoverObject(h ? obj.id : null)}
+            />
+          </group>
+        );
+      })()}
+
+      {/* 5. Cream-Plaster & Walnut Parabolic Airlock Exit */}
       {(() => {
         const obj = getObj('clients-exit');
         if (!obj) return null;

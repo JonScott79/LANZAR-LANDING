@@ -6,7 +6,7 @@
     Responsibilities
 
     - Map the cobalt/cream/red/gold Identity Complex landmark to /id
-    - Attach Stella exclusively as Identity & Developer Concierge
+    - Attach Stella as Primary Ambassador & Identity Concierge (shared with Operations Center)
     - Define all 8 interactive Identity Atrium stations
 */
 

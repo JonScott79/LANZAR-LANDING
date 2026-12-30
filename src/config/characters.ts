@@ -64,7 +64,7 @@ export const LANZAR_CHARACTERS: Record<CharacterId, CharacterProfile> = {
     id: 'stella',
     name: 'Stella',
     displayName: 'Stella',
-    role: 'Identity & Developer Concierge',
+    role: 'Primary Ambassador & Client Concierge',
     assignedBuildingId: 'lanzar-id',
     behavior: 'stationed',
     portraitUrl: '/assets/characters/stella/stella-headshot.webp',
