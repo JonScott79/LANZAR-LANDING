@@ -123,8 +123,8 @@ export const CLIENTS_BUILDING: BuildingConfig = {
         name: 'Stella — LANZAR Primary Ambassador',
         shortLabel: 'Stella',
         category: 'character',
-        position: [1.45, 0, 0.75],
-        cameraOffset: [-1.25, 1.48, 2.1],
+        position: [1.05, 0, 0.78],
+        cameraOffset: [-1.15, 1.48, 2.05],
         accentColor: '#ef4444',
         subtitle: 'PRIMARY AMBASSADOR // CLIENT RELATIONS',
         description:
