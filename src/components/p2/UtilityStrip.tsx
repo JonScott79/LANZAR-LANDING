@@ -41,6 +41,17 @@ export function UtilityStrip({ onOpenProjects }: UtilityStripProps) {
       </a>
 
       <div className="p2-utility-links">
+        <Link className="p2-utility-chip is-auth" to="/id/pricing">
+          LANZAR ID (Free Auth)
+        </Link>
+        <a
+          className="p2-utility-chip is-auth-cta"
+          href="https://auth.lanzar.me/?view=account&mode=signup&plan=developer"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Create Auth Server ↗
+        </a>
         <Link className="p2-utility-chip" to="/web">
           Web Studio
         </Link>

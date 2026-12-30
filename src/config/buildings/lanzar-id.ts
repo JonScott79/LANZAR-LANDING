@@ -31,22 +31,22 @@ export const LANZAR_ID_BUILDING: BuildingConfig = {
     scale: 1.1,
     beaconHeight: 0.7
   },
-  accentColor: '#38bdf8',
-  status: 'OIDC + PKCE • COMMERCIAL PREP',
+  accentColor: '#22d3ee',
+  status: 'OIDC + PKCE • LIVE',
   tagline: 'Multi-Tenant Authentication Infrastructure.',
   description:
-    'Standards-compliant OpenID Connect authentication service for external developers and LANZAR apps. Step inside the Identity Atrium to explore Auth Server, developer resources, planned commercial pricing (live billing pending activation), live OIDC docs, My LANZAR, and verified security controls.',
+    'Standards-compliant OpenID Connect authentication service for external developers and LANZAR apps. Step inside the Identity Atrium to explore Auth Server, self-service developer onboarding, live commercial pricing ($0 to start), OIDC docs, My LANZAR, and verified security controls.',
   highlights: [
     'Multi-tenant OIDC & live RS256 JWKS endpoint',
     'Enforced PKCE S256 & server-enforced session revocation',
-    'Universal RFC 6238 TOTP MFA & My LANZAR account hub'
+    'Universal RFC 6238 TOTP MFA & self-service Developer Console'
   ],
   hasInterior: true,
   enterLabel: 'Enter ID Complex →',
   character: LANZAR_CHARACTERS.stella,
   primaryAction: {
-    label: 'Open LANZAR ID',
-    href: 'https://auth.lanzar.me',
+    label: 'Create Free Auth Server',
+    href: 'https://auth.lanzar.me/?view=account&mode=signup&plan=developer',
     external: true
   },
   interior: {
@@ -103,13 +103,13 @@ export const LANZAR_ID_BUILDING: BuildingConfig = {
         position: [2.55, 0, -1.85],
         cameraOffset: [-1.95, 1.65, 2.45],
         accentColor: '#f5c444',
-        subtitle: 'PLANNED COMMERCIAL PRICING // PENDING BILLING',
+        subtitle: 'LIVE COMMERCIAL PRICING // START FREE',
         description:
-          'Planned five-tier commercial pricing matrix (Developer $0 through Enterprise Custom). Live subscription billing and paid checkout are pending activation.',
+          'Five-tier commercial pricing matrix (Developer $0/mo through Enterprise Custom) with live self-service Stripe Checkout and Customer Portal billing.',
         highlights: [
           'Developer $0 · Launch $29.99 · Growth $99.99',
           'Scale $299.99 · Enterprise Custom',
-          'Live billing not yet activated'
+          'No credit card required to start free'
         ],
         cta: {
           label: 'View Identity Plans',

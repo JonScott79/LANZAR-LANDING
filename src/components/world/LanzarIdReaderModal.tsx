@@ -15,6 +15,7 @@
 */
 
 import { InWorldReader } from './InWorldReader';
+import { LanzarIdHybridPanel } from './LanzarIdHybridPanel';
 import { LANZAR_ID_DATA } from '../../data/lanzarIdData';
 
 // =====================================
@@ -98,8 +99,8 @@ export function LanzarIdReaderModal({
       dialogLabel: `${LANZAR_ID_DATA.developers.heading} — LANZAR ID Complex`
     },
     pricing: {
-      eyebrow: 'LANZAR ID // PLANNED SUBSCRIPTION TIERS',
-      accentColor: '#f5c444',
+      eyebrow: 'LANZAR ID // LIVE COMMERCIAL PRICING',
+      accentColor: '#22d3ee',
       dialogLabel: `${LANZAR_ID_DATA.pricing.heading} — LANZAR ID Complex`
     },
     documentation: {
@@ -129,6 +130,8 @@ export function LanzarIdReaderModal({
           <IdNavStrip activeMode="auth-server" onNavigate={onNavigate} />
           <h1 className="hq-reader-h1">{data.heading}</h1>
           <p className="in-world-reader-copy">{data.lead}</p>
+
+          <LanzarIdHybridPanel />
 
           <div className="ws-card-grid">
             {data.pillars.map((pillar) => (
@@ -309,10 +312,12 @@ export function LanzarIdReaderModal({
           <h1 className="hq-reader-h1">{data.heading}</h1>
           <p className="in-world-reader-copy">{data.intro}</p>
 
-          <div className="id-billing-banner" role="note">
+          <div className="id-billing-banner is-live" role="note">
             <strong>{data.billingBanner}</strong>
             <p>{data.billingNote}</p>
           </div>
+
+          <LanzarIdHybridPanel />
 
           <div className="ws-card-grid">
             {data.tiers
@@ -323,7 +328,7 @@ export function LanzarIdReaderModal({
                   className="ws-card ws-pricing-card"
                   style={{ '--ws-accent': tier.accent } as React.CSSProperties}
                 >
-                  <span className="ws-status-pill">PLANNED TIER</span>
+                  <span className="ws-status-pill">LIVE PLAN</span>
                   <h2 className="ws-card-title">{tier.name}</h2>
                   <div className="ws-price-hero">
                     {tier.price}
@@ -335,6 +340,14 @@ export function LanzarIdReaderModal({
                     <li>{tier.smsMfa}</li>
                     <li>{tier.customDomain}</li>
                   </ul>
+                  <a
+                    className="ws-card-btn"
+                    href={`https://auth.lanzar.me/?view=account&mode=signup&plan=${tier.id}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    {tier.id === 'developer' ? 'Start Free →' : `Choose ${tier.name} →`}
+                  </a>
                 </article>
               ))}
           </div>
@@ -349,7 +362,7 @@ export function LanzarIdReaderModal({
               >
                 <div className="id-enterprise-head">
                   <div>
-                    <span className="ws-status-pill">PLANNED TIER // HIGH VOLUME</span>
+                    <span className="ws-status-pill">CUSTOM TIER // HIGH VOLUME</span>
                     <h2 className="ws-card-title">{tier.name}</h2>
                   </div>
                   <div className="ws-price-hero">{tier.price}</div>
@@ -360,6 +373,12 @@ export function LanzarIdReaderModal({
                   <li>{tier.smsMfa}</li>
                   <li>{tier.customDomain}</li>
                 </ul>
+                <a
+                  className="ws-card-btn"
+                  href="mailto:jon@lanzar.me?subject=LANZAR%20ID%20Enterprise"
+                >
+                  Contact Sales →
+                </a>
               </article>
             ))}
 
@@ -367,9 +386,11 @@ export function LanzarIdReaderModal({
             <a
               className="telemetry-cta is-primary"
               style={{ width: 'auto', paddingInline: '18px' }}
-              href="mailto:jon@lanzar.me?subject=LANZAR%20ID%20Early%20Access"
+              href="https://auth.lanzar.me/?view=account&mode=signup&plan=developer"
+              target="_blank"
+              rel="noopener noreferrer"
             >
-              Ask Jon About Early Onboarding →
+              Create Free Auth Account ↗
             </a>
             <button
               type="button"

@@ -132,6 +132,29 @@
   color: #5eead4;
 }
 
+.p2-utility-chip.is-auth {
+  border-color: rgba(34, 211, 238, 0.62);
+  background: rgba(34, 211, 238, 0.14);
+  color: #67e8f9;
+}
+
+.p2-utility-chip.is-auth:hover {
+  background: rgba(34, 211, 238, 0.24);
+}
+
+.p2-utility-chip.is-auth-cta {
+  border-color: #22d3ee;
+  background: #22d3ee;
+  color: #08101a;
+  font-weight: 700;
+}
+
+.p2-utility-chip.is-auth-cta:hover {
+  background: #67e8f9;
+  border-color: #67e8f9;
+  color: #08101a;
+}
+
 .p2-utility-chip.is-quiet {
   border-color: rgba(148, 163, 184, 0.22);
   color: #cbd5e1;
@@ -322,6 +345,11 @@
     margin-top: 1px;
     font-size: 0.52rem;
     letter-spacing: 0.03em;
+  }
+
+  .p2-utility-links {
+    flex-wrap: wrap;
+    justify-content: center;
   }
 
   .p2-utility-chip {

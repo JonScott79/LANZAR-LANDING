@@ -40,9 +40,9 @@
         "role": "The user-facing unified account hub for managing personal profile, TOTP MFA, active device sessions, and optional Dispatch updates."
       },
       {
-        "layer": "Developer Gateway & Onboarding",
-        "destination": "auth-api.lanzar.me (OIDC Discovery) · Early Onboarding",
-        "role": "Live OIDC discovery and JWKS metadata for external application integration today, with self-service client console and commercial subscription billing planned."
+        "layer": "Developer Console & Billing",
+        "destination": "auth.lanzar.me/?view=account&mode=signup&plan=developer",
+        "role": "Self-service multi-tenant Developer Console for creating organizations, registering OAuth clients, inspecting audit logs, and managing live Stripe subscriptions."
       }
     ],
     "primaryAppUrl": "https://auth.lanzar.me",
@@ -55,18 +55,18 @@
     "seoDescription": "Integrate standard OIDC Authorization Code + PKCE S256 authentication into your applications using LANZAR ID's live discovery and JWKS endpoints.",
     "heading": "Developer Gateway",
     "lead": "Integrate standard OpenID Connect authentication using any OIDC-compatible client library — no proprietary lock-in required.",
-    "statusNote": "Commercial self-service subscription billing is pending activation. The live OIDC discovery and JWKS endpoints are online for inspection; contact Jon directly for early OAuth client registration.",
+    "statusNote": "LANZAR ID self-service Developer Console and live Stripe subscription billing are now operational. Create a free Developer account in under 60 seconds, register OAuth clients with exact redirect URIs, and upgrade anytime.",
     "statusBreakdown": {
       "operational": [
+        "Self-service Developer Console for org/tenant creation, OAuth clients & audit logs",
+        "Live Stripe subscription billing (Developer $0 through Scale $299.99/mo + Customer Portal)",
         "Live OIDC Discovery metadata at auth-api.lanzar.me/.well-known/openid-configuration",
         "Public RS256 JWKS signing keys at auth-api.lanzar.me/.well-known/jwks.json",
-        "Authorization Code + PKCE S256 and refresh_token grant flows",
-        "Direct founder onboarding for early OAuth client registration via jon@lanzar.me"
+        "Authorization Code + PKCE S256 and refresh_token rotation with replay revocation"
       ],
       "planned": [
-        "Self-service Developer Console for automated client & redirect URI management",
-        "Automated commercial subscription billing (Developer through Enterprise tiers)",
-        "Per-plan live SMS carrier MFA and custom domain provisioning"
+        "Per-plan live SMS carrier MFA delivery (carrier activation pending)",
+        "Automated custom domain provisioning UI"
       ]
     },
     "steps": [
@@ -117,12 +117,12 @@
   "pricing": {
     "route": "/id/pricing",
     "canonicalUrl": "https://lanzar.me/id/pricing/",
-    "seoTitle": "Identity Plans & Planned Pricing | LANZAR ID Complex",
-    "seoDescription": "Planned commercial subscription tiers for LANZAR ID: Developer ($0), Launch ($29.99), Growth ($99.99), Scale ($299.99), and Enterprise (Custom). Live billing pending activation.",
+    "seoTitle": "Identity Plans & Pricing | LANZAR ID Complex",
+    "seoDescription": "Live multi-tenant OIDC pricing for LANZAR ID: Developer ($0/mo), Launch ($29.99/mo), Growth ($99.99/mo), Scale ($299.99/mo), and Enterprise (Custom).",
     "heading": "Identity Plans",
-    "intro": "Planned multi-tenant subscription tiers structured for independent developers, growing products, and large-scale organizations.",
-    "billingBanner": "PLANNED COMMERCIAL PRICING — LIVE BILLING PENDING ACTIVATION",
-    "billingNote": "These planned commercial prices are published for evaluation only. Paid checkout and live subscription billing are not currently active.",
+    "intro": "Flat, predictable multi-tenant subscription tiers for independent developers, growing SaaS apps, and high-volume organizations.",
+    "billingBanner": "LIVE COMMERCIAL BILLING — SELF-SERVICE SIGNUP & STRIPE CHECKOUT ACTIVE",
+    "billingNote": "Start free on Developer ($0/mo) with no credit card required. Upgrade or manage invoices anytime via Stripe Checkout and the self-service Customer Portal inside the Developer Console. (Live SMS carrier MFA delivery remains pending carrier activation.)",
     "tiers": [
       {
         "id": "developer",
@@ -233,12 +233,12 @@
       "live": [
         "OIDC Discovery JSON (/.well-known/openid-configuration) & RSA JWKS keys (/.well-known/jwks.json)",
         "Authorization Code + PKCE S256 (/oauth/authorize, /oauth/token) & /oauth/userinfo endpoints",
-        "RS256 asymmetric token signing & standard 15-claim identity payload"
+        "RS256 asymmetric token signing & standard 15-claim identity payload",
+        "Self-service Developer Console, multi-tenant orgs & live Stripe commercial billing"
       ],
       "planned": [
-        "Self-service external client provisioning & dashboard",
-        "Commercial subscription billing & usage tier enforcement",
-        "Live SMS carrier MFA delivery"
+        "Live SMS carrier MFA delivery (carrier activation pending)",
+        "Automated custom domain provisioning UI"
       ]
     }
   },

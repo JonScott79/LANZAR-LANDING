@@ -355,10 +355,10 @@
     "characterId": "stella",
     "interiorType": "bespoke",
     "branding": {
-      "accentColor": "#38bdf8",
+      "accentColor": "#22d3ee",
       "signageText": "LANZAR ID",
       "badgeLabel": "AUTH SERVER",
-      "statusLabel": "OIDC READY"
+      "statusLabel": "LIVE"
     },
     "routing": {
       "internalRoute": "/id",
@@ -367,8 +367,7 @@
       "docsUrl": "https://auth-api.lanzar.me/.well-known/openid-configuration"
     },
     "pricing": {
-      "billingOperational": false,
-      "billingNotice": "Planned commercial pricing shown for evaluation. Live paid Stripe subscription checkout is pending final billing activation.",
+      "billingOperational": true,
       "tiers": [
         {
           "name": "Developer",
@@ -399,7 +398,12 @@
     },
     "links": [
       {
-        "label": "Planned Identity Pricing",
+        "label": "Create Free Auth Server",
+        "href": "https://auth.lanzar.me/?view=account&mode=signup&plan=developer",
+        "external": true
+      },
+      {
+        "label": "Identity Pricing & Plans",
         "href": "/id/pricing",
         "external": false
       },
@@ -431,7 +435,7 @@
     ],
     "seo": {
       "title": "LANZAR ID | Multi-Tenant OIDC Authentication Server — LANZAR",
-      "description": "Developer-facing multi-tenant OIDC authentication infrastructure with PKCE S256, RS256 JWKS, TOTP MFA, and planned commercial tiers starting at $0/mo.",
+      "description": "Developer-facing multi-tenant OIDC authentication infrastructure with PKCE S256, RS256 JWKS, TOTP MFA, self-service Developer Console, and commercial tiers starting at $0/mo.",
       "indexable": true,
       "jsonLdType": "SoftwareApplication"
     },
