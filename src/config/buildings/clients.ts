@@ -32,7 +32,7 @@ export const CLIENTS_BUILDING: BuildingConfig = {
     beaconHeight: 0.54
   },
   accentColor: '#38bdf8',
-  status: 'MISSION CONTROL',
+  status: 'OPERATIONS',
   tagline: 'Client Portal, Guided Support & Local IT Access.',
   description:
     'Dedicated operations hub for the Customer Portal (locations, equipment registries, authorized users, Stripe billing) and guided 5-stage Support Tickets, with quick access to standalone Boston-to-Worcester local IT support (HomeNet Hudson at it.lanzar.me).',
@@ -49,7 +49,7 @@ export const CLIENTS_BUILDING: BuildingConfig = {
     external: true
   },
   interior: {
-    roomTitle: 'MISSION CONTROL',
+    roomTitle: 'OPERATIONS HALL',
     roomSubtitle: 'OPERATIONS CENTER // PORTAL, SUPPORT & LOCAL IT',
     objects: [
       {

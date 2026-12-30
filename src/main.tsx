@@ -15,10 +15,13 @@ import './styles/tokens.css';
 import './styles/global.css';
 import './styles/orbital-hud.css';
 import { App } from './App';
+import { Analytics } from './utils/analytics';
 
 // =====================================
 // Bootstrap
 // =====================================
+
+Analytics.init();
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>

@@ -72,11 +72,11 @@
   status = 301
   force = true
 
-# SPA fallback for client routes
+# Real HTTP 404 for unknown routes (all 55 canonical routes are statically prerendered in dist/)
 [[redirects]]
   from = "/*"
-  to = "/index.html"
-  status = 200
+  to = "/404.html"
+  status = 404
   force = false
 
 [[headers]]

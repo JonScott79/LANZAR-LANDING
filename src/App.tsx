@@ -19,8 +19,24 @@
       /labs/*) directly into their reusable immersive interiors
 */
 
-import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
+import { useEffect } from 'react';
+import { BrowserRouter, Navigate, Route, Routes, useLocation } from 'react-router-dom';
 import { HomePage } from './pages/HomePage';
+import { Analytics } from './utils/analytics';
+
+// =====================================
+// Analytics Route Tracker
+// =====================================
+
+function AnalyticsRouteTracker() {
+  const location = useLocation();
+
+  useEffect(() => {
+    Analytics.trackPageView(location.pathname + location.search);
+  }, [location.pathname, location.search]);
+
+  return null;
+}
 
 // =====================================
 // Application Root
@@ -29,6 +45,7 @@ import { HomePage } from './pages/HomePage';
 export function App() {
   return (
     <BrowserRouter>
+      <AnalyticsRouteTracker />
       <Routes>
         <Route path="/" element={<HomePage />} />
         <Route path="/pythos" element={<HomePage />} />

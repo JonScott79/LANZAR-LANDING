@@ -251,7 +251,7 @@ export function resolveWorldRoute(pathname: string, search: string = ''): WorldR
       product,
       retiredProduct: null,
       seo: {
-        title: product?.seo.title ?? 'LANZAR Headquarters | Googie Space Tower',
+        title: product?.seo.title ?? 'LANZAR Headquarters | Story, Field Notes & Mission',
         description:
           product?.seo.description ??
           'Enter LANZAR Headquarters to explore our 10-chapter story, 7 Field Notes essays, contact desk, and company policies.',

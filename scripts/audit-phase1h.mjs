@@ -87,13 +87,13 @@ const netlifyToml = fs.readFileSync(NETLIFY_TOML_PATH, 'utf8');
 const redirects = parseNetlifyRedirects(netlifyToml);
 const redirect301s = redirects.filter((r) => r.status === 301);
 const redirectFromSet = new Set(redirect301s.map((r) => r.from.replace(/\/+$/, '') || '/'));
-const spaFallback = redirects.find((r) => r.from === '/*' && r.to === '/index.html' && r.status === 200);
+const notFoundFallback = redirects.find((r) => r.from === '/*' && r.to === '/404.html' && r.status === 404);
 
 if (redirect301s.length < 11) {
   errors.push(`[redirects] Expected at least 11 canonical 301 redirects (plus Netlify native /about -> /about/), found ${redirect301s.length}`);
 }
-if (!spaFallback || spaFallback.force) {
-  errors.push('[redirects] Missing non-forced SPA fallback (/* -> /index.html status=200 force=false)');
+if (!notFoundFallback || notFoundFallback.force) {
+  errors.push('[redirects] Missing non-forced 404 fallback (/* -> /404.html status=404 force=false)');
 }
 for (const r of redirect301s) {
   const targetKey = r.to === '/' ? '/' : r.to.replace(/\/+$/, '');

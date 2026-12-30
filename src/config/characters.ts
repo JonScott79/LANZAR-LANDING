@@ -32,7 +32,6 @@ export interface CharacterProfile {
   assignedBuildingId: string | null;
   behavior: CharacterBehavior;
   portraitUrl: string;
-  referenceArtUrl: string;
   signatureTraits: string[];
   exteriorGreeting: string;
   roamingWaypoints?: RoamingWaypoint[];
@@ -51,7 +50,6 @@ export const LANZAR_CHARACTERS: Record<CharacterId, CharacterProfile> = {
     assignedBuildingId: 'pythos',
     behavior: 'stationed',
     portraitUrl: '/assets/characters/Pythos/pythos-headshot.webp',
-    referenceArtUrl: 'C:/Projects/lanzar/_images/characters/Pythos/pythos-headshot.jpg',
     signatureTraits: [
       'Cream classical toga with teal hem trim',
       'Coral-and-navy shoulder clasp medallion',
@@ -70,7 +68,6 @@ export const LANZAR_CHARACTERS: Record<CharacterId, CharacterProfile> = {
     assignedBuildingId: 'lanzar-id',
     behavior: 'stationed',
     portraitUrl: '/assets/characters/stella/stella-headshot.webp',
-    referenceArtUrl: 'C:/Projects/lanzar/_images/characters/stella/stella-blue-white-dots-bob.png',
     signatureTraits: [
       'Cobalt-blue white polka-dot 1950s dress',
       'Crisp white collar and gloves',
@@ -89,7 +86,6 @@ export const LANZAR_CHARACTERS: Record<CharacterId, CharacterProfile> = {
     assignedBuildingId: 'web-studio',
     behavior: 'stationed',
     portraitUrl: '/assets/characters/Penelope/penny-headshot.webp',
-    referenceArtUrl: 'C:/Projects/lanzar/_images/characters/Penelope/penelope-penny-prototype.png',
     signatureTraits: [
       'Cream bow blouse with LANZAR patch',
       'Sweeping navy circle skirt with starburst and rocket motif',
@@ -107,7 +103,6 @@ export const LANZAR_CHARACTERS: Record<CharacterId, CharacterProfile> = {
     assignedBuildingId: 'threadline',
     behavior: 'stationed',
     portraitUrl: '/assets/characters/Peter/pete-headshot.webp',
-    referenceArtUrl: 'C:/Projects/lanzar/_images/characters/Peter/peter-pete-prototype.png',
     signatureTraits: [
       'Shearling leather aviator bomber jacket',
       'LANZAR and Atom jacket patches',
@@ -126,7 +121,6 @@ export const LANZAR_CHARACTERS: Record<CharacterId, CharacterProfile> = {
     assignedBuildingId: 'hq',
     behavior: 'stationed',
     portraitUrl: '/assets/characters/Mina/mina-headshot.webp',
-    referenceArtUrl: 'C:/Projects/lanzar/_images/characters/Mina/mina-001.png',
     signatureTraits: [
       'Red polka-dot hair bow',
       'Red neckerchief',
@@ -145,7 +139,6 @@ export const LANZAR_CHARACTERS: Record<CharacterId, CharacterProfile> = {
     assignedBuildingId: 'labs',
     behavior: 'roaming',
     portraitUrl: '/assets/characters/Rusty/rusty-headshot.webp',
-    referenceArtUrl: 'C:/Projects/lanzar/_images/characters/Rusty/rusty-001.png',
     signatureTraits: [
       'Blue-and-cream LANZAR varsity jacket with Atom and rocket patches',
       'White hoodie',

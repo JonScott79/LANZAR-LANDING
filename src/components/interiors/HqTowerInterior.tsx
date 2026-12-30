@@ -612,7 +612,7 @@ export default function HqTowerInterior({
       />
       <GalleryLightboxFrame
         imageUrl="/assets/textures/hq/hq-mural-hq-building.webp"
-        caption="LANZAR Headquarters — Googie Tower"
+        caption="LANZAR Headquarters — Observation Deck"
         width={1.82}
         height={1.02}
         position={[-4.24, 2.1, -2.35]}

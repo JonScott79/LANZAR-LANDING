@@ -1,0 +1,16 @@
+/* TEAM */
+  Founder & Engineer: Jon Scott
+  Company: LANZAR
+  Site: https://lanzar.me
+  Contact: jon@lanzar.me
+  Location: Hudson, Massachusetts, USA
+
+/* THANKS */
+  Worcester Polytechnic Institute (ThermoPredict research collaboration)
+  Open-source contributors behind React, Three.js, React Three Fiber, Vite, GSAP, and Blender
+
+/* SITE */
+  Language: English
+  Doctype: HTML5
+  Standards: Semantic HTML, WCAG AA, OpenID Connect, Schema.org JSON-LD
+  Last update: 2026-12-30

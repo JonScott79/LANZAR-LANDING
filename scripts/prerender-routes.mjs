@@ -1357,7 +1357,7 @@ ${d.principles.map((p) => `<article><h2>${escapeHtml(p.title)}</h2><p>${escapeHt
 {
   const ops = phase1g.clients;
   const opsNav = [
-    '<a href="/clients/">Mission Control</a>',
+    '<a href="/clients/">Operations Center</a>',
     '<a href="/clients/portal/">Client Portal</a>',
     '<a href="/support/">Support Tickets</a>',
     '<a href="/clients/it-plans/">Local IT (HomeNet)</a>'

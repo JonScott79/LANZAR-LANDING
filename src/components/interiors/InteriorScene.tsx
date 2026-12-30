@@ -74,7 +74,7 @@ export function InteriorScene({
                 : 'ENTERING OBSERVATORY';
   const loadingSub =
     buildingId === 'hq'
-      ? 'ASCENDING TO GOOGIE TOWER OBSERVATION DECK...'
+      ? 'ASCENDING TO HEADQUARTERS OBSERVATION DECK...'
       : buildingId === 'web-studio'
         ? 'ILLUMINATING BUTTERFLY-ROOF DESIGN FLOOR...'
         : buildingId === 'lanzar-id'
@@ -82,7 +82,7 @@ export function InteriorScene({
           : buildingId === 'threadline'
             ? 'SYNCHRONIZING COMMUNICATIONS SIGNAL DECK...'
             : buildingId === 'clients'
-              ? 'CONNECTING TO MISSION CONTROL...'
+              ? 'CONNECTING TO OPERATIONS CENTER...'
               : buildingId === 'labs'
                 ? 'POWERING UP R&D WORKSHOP...'
                 : 'CALIBRATING LABORATORY INSTRUMENTS...';

@@ -35,7 +35,7 @@ export const HQ_BUILDING: BuildingConfig = {
   status: 'COMPANY // EST. MA',
   tagline: 'The Future They Imagined.',
   description:
-    'Veteran-owned technology company built around a simple belief: there is always a person on the other side of the screen. Step inside the Googie Space Tower to explore the story behind LANZAR, read Field Notes, meet the founder, or get in touch.',
+    'Veteran-owned technology company built around a simple belief: there is always a person on the other side of the screen. Step inside LANZAR Headquarters to explore the story behind LANZAR, read Field Notes, meet the founder, or get in touch.',
   highlights: [
     'The Future They Imagined — 10-chapter origin story & Meet Jon',
     'Field Notes — Philosophy, engineering, and product essays',
@@ -51,7 +51,7 @@ export const HQ_BUILDING: BuildingConfig = {
   },
   interior: {
     roomTitle: 'OBSERVATION DECK',
-    roomSubtitle: 'GOOGIE SPACE TOWER // HQ COMMAND LEVEL',
+    roomSubtitle: 'LANZAR HEADQUARTERS // HQ COMMAND LEVEL',
     objects: [
       {
         id: 'story-archive',
@@ -172,7 +172,7 @@ export const HQ_BUILDING: BuildingConfig = {
         position: [-3.45, 0, 2.35],
         cameraOffset: [2.35, 1.62, -2.05],
         accentColor: '#f46b45',
-        subtitle: 'RETURN TO GOOGIE TOWER EXTERIOR',
+        subtitle: 'RETURN TO HEADQUARTERS EXTERIOR',
         description:
           'Take the sky-lift back outside to orbit the planet or visit another LANZAR facility.',
         highlights: [

@@ -94,6 +94,14 @@ class CharacterErrorBoundary extends Component<BoundaryProps, BoundaryState> {
     return { hasError: true };
   }
 
+  componentDidCatch(error: Error): void {
+    // Log recoverable model-load failures without exposing stack traces to visitors.
+    console.warn(
+      `[LanzarCharacter] Failed to load 3D model for "${this.props.characterId}":`,
+      error.message
+    );
+  }
+
   render() {
     if (this.state.hasError) {
       if (this.props.characterId === 'pythos') {
