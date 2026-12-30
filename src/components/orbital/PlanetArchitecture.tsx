@@ -1413,9 +1413,10 @@ export function PlanetArchitecture({
                 text={config.signageText}
                 accentColor={config.accentColor}
                 active={active}
-                position={[0, 0.24, 0.34]}
-                width={0.42}
-                height={0.115}
+                position={[0, 0.27, 0.36]}
+                rotation={[-0.22, 0, 0]}
+                width={0.56}
+                height={0.17}
               />
             )}
           </>
@@ -1436,9 +1437,10 @@ export function PlanetArchitecture({
                 text={config.signageText}
                 accentColor={config.accentColor}
                 active={active}
-                position={[-0.22, 0.3, 0.29]}
-                width={0.4}
-                height={0.12}
+                position={[-0.22, 0.33, 0.31]}
+                rotation={[-0.22, 0, 0]}
+                width={0.54}
+                height={0.17}
               />
             )}
           </>
@@ -1457,9 +1459,10 @@ export function PlanetArchitecture({
                 text={config.signageText}
                 accentColor={config.accentColor}
                 active={active}
-                position={[0, 0.22, 0.3]}
-                width={0.44}
-                height={0.115}
+                position={[0, 0.26, 0.33]}
+                rotation={[-0.22, 0, 0]}
+                width={0.6}
+                height={0.17}
               />
             )}
           </>
@@ -1478,9 +1481,10 @@ export function PlanetArchitecture({
                 text={config.signageText}
                 accentColor={config.accentColor}
                 active={active}
-                position={[0.04, 0.22, 0.38]}
-                width={0.42}
-                height={0.115}
+                position={[0.04, 0.26, 0.4]}
+                rotation={[-0.22, 0, 0]}
+                width={0.58}
+                height={0.17}
               />
             )}
           </>
@@ -1499,9 +1503,10 @@ export function PlanetArchitecture({
                 text={config.signageText}
                 accentColor={config.accentColor}
                 active={active}
-                position={[0, 0.34, 0.26]}
-                width={0.44}
-                height={0.115}
+                position={[0, 0.37, 0.29]}
+                rotation={[-0.22, 0, 0]}
+                width={0.6}
+                height={0.17}
               />
             )}
           </>
@@ -1520,9 +1525,10 @@ export function PlanetArchitecture({
                 text={config.signageText}
                 accentColor={config.accentColor}
                 active={active}
-                position={[0, 0.3, 0.28]}
-                width={0.38}
-                height={0.11}
+                position={[0, 0.33, 0.31]}
+                rotation={[-0.22, 0, 0]}
+                width={0.54}
+                height={0.17}
               />
             )}
           </>
@@ -1536,9 +1542,10 @@ export function PlanetArchitecture({
                 text={config.signageText}
                 accentColor={config.accentColor}
                 active={active}
-                position={[0, 0.24, 0.3]}
-                width={0.38}
-                height={0.115}
+                position={[0, 0.27, 0.33]}
+                rotation={[-0.22, 0, 0]}
+                width={0.54}
+                height={0.17}
               />
             )}
           </>
@@ -1557,9 +1564,10 @@ export function PlanetArchitecture({
                 text={config.signageText}
                 accentColor={config.accentColor}
                 active={active}
-                position={[-0.04, 0.33, 0.28]}
-                width={0.38}
-                height={0.115}
+                position={[-0.04, 0.36, 0.31]}
+                rotation={[-0.22, 0, 0]}
+                width={0.54}
+                height={0.17}
               />
             )}
           </>

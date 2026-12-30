@@ -138,6 +138,41 @@
 }
 
 /* =====================================
+   Crisp Readable Station Callout Labels
+===================================== */
+
+.landmark-pin {
+  background: rgba(6, 16, 30, 0.92);
+  border-color: color-mix(in srgb, var(--pin-accent, #f5c444) 72%, rgba(255, 255, 255, 0.16));
+  color: #ffffff;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.55);
+}
+
+.landmark-pin::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  bottom: -5px;
+  transform: translateX(-50%);
+  width: 0;
+  height: 0;
+  border-left: 5px solid transparent;
+  border-right: 5px solid transparent;
+  border-top: 5px solid rgba(6, 16, 30, 0.92);
+}
+
+.landmark-pin-badge {
+  display: none;
+}
+
+.landmark-pin:hover .landmark-pin-badge,
+.landmark-pin.is-active .landmark-pin-badge {
+  display: inline-flex;
+}
+
+/* =====================================
    Compact Mobile Brief Card (Item 5 Fix)
 ===================================== */
 
@@ -232,6 +267,22 @@
 }
 
 @media (max-width: 899px) {
+  /* Show compact front-facing station labels on mobile so planet signage stays legible */
+  .landmark-pins-layer {
+    display: block;
+  }
+
+  .landmark-pin {
+    padding: 3px 7px 3px 6px;
+    font-size: 0.56rem;
+    gap: 4px;
+  }
+
+  .landmark-pin-dot {
+    width: 6px;
+    height: 6px;
+  }
+
   /* Full-screen interactive 3D planet on mobile portrait & landscape */
   .orbital-canvas-shell,
   .orbital-vignette {

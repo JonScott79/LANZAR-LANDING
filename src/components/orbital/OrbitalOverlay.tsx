@@ -54,7 +54,7 @@ export function OrbitalOverlay({
   projectedRef
 }: OrbitalOverlayProps) {
   const visibleBuildings = useMemo(() => getVisibleBuildings(), []);
-  const [showAllPins, setShowAllPins] = useState(false);
+  const [showAllPins, setShowAllPins] = useState(true);
   const pinRefs = useRef<Record<string, HTMLButtonElement | null>>({});
   const lineRef = useRef<SVGPolylineElement | null>(null);
   const dotRef = useRef<SVGCircleElement | null>(null);
@@ -69,13 +69,22 @@ export function OrbitalOverlay({
     const tick = () => {
       const map = projectedRef.current;
       const showPins = level === 'world';
+      const isCompact = window.innerWidth < 900;
+      const isShort = window.innerHeight <= 520;
+      const topSafe = isCompact ? (isShort ? 78 : 138) : 116;
+      const bottomSafe = window.innerHeight - (isCompact ? (isShort ? 64 : 118) : 98);
 
       visibleBuildings.forEach((b) => {
         const el = pinRefs.current[b.id];
         if (!el) return;
         const proj = map[b.id];
-        // Discovery-first: only reveal pins on hover unless the visitor toggles Labels on
-        const shouldReveal = showPins && (showAllPins || hoveredId === b.id);
+        const minVis = isCompact ? 0.38 : 0.18;
+        const inSafeBand = proj ? proj.y > topSafe && proj.y < bottomSafe : false;
+        const isHovered = hoveredId === b.id;
+        const shouldReveal =
+          showPins &&
+          Boolean(proj) &&
+          (isHovered || (showAllPins && proj.frontFacing && proj.visibility > minVis && inSafeBand));
         if (!proj || !shouldReveal || proj.visibility <= 0.02) {
           if (el.dataset.hidden !== '1') {
             el.style.opacity = '0';
@@ -98,7 +107,7 @@ export function OrbitalOverlay({
       const line = lineRef.current;
       const dot = dotRef.current;
       const panelEl = panelRef.current;
-      const showBeam = Boolean(hoveredId || showAllPins);
+      const showBeam = Boolean(hoveredId);
       if (line && dot && panelEl && activeId && map[activeId] && level === 'world' && showBeam) {
         const proj = map[activeId];
         if (proj.frontFacing && proj.visibility > 0.25 && window.innerWidth >= 900) {

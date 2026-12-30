@@ -46,37 +46,52 @@ export function BuildingSignage({
 }: BuildingSignageProps) {
   const texture = useMemo(() => {
     const canvas = document.createElement('canvas');
-    canvas.width = 512;
-    canvas.height = 160;
+    canvas.width = 1024;
+    const aspect = Math.min(Math.max(height / Math.max(width, 0.01), 0.16), 0.45);
+    canvas.height = Math.round(canvas.width * aspect);
     const ctx = canvas.getContext('2d')!;
 
-    // Deep space navy backing plate
-    ctx.fillStyle = '#091525';
+    // Deep space navy backing plate for crisp orbital contrast
+    ctx.fillStyle = '#06101e';
     ctx.fillRect(0, 0, canvas.width, canvas.height);
 
-    // Subtle Atomic Age horizontal accent bars
+    // Atomic Age top/bottom accent bars
+    const barH = Math.max(10, Math.round(canvas.height * 0.085));
     ctx.fillStyle = accentColor;
-    ctx.fillRect(0, 0, canvas.width, 14);
-    ctx.fillRect(0, canvas.height - 14, canvas.width, 14);
+    ctx.fillRect(0, 0, canvas.width, barH);
+    ctx.fillRect(0, canvas.height - barH, canvas.width, barH);
 
-    // Corner diamond ticks
-    ctx.strokeStyle = 'rgba(245, 196, 68, 0.72)';
+    // Crisp gold hairline inner frame
+    ctx.strokeStyle = 'rgba(245, 196, 68, 0.78)';
     ctx.lineWidth = 4;
-    ctx.strokeRect(10, 22, canvas.width - 20, canvas.height - 44);
+    ctx.strokeRect(12, barH + 8, canvas.width - 24, canvas.height - (barH + 8) * 2);
 
-    // Crisp bold display lettering
-    const fontSize = text.length > 10 ? 54 : text.length > 7 ? 64 : 74;
-    ctx.font = `700 ${fontSize}px "Bebas Neue", "Space Grotesk", Arial, sans-serif`;
-    ctx.fillStyle = '#fbf7ee';
+    // Heavy wide display sans lettering sized dynamically to fill the sign cleanly
+    const upper = text.toUpperCase();
+    let fontSize = Math.round(canvas.height * 0.56);
+    ctx.font = `900 ${fontSize}px "Space Grotesk", "Segoe UI", Arial, sans-serif`;
+    const maxTextWidth = canvas.width - 72;
+    const measured = ctx.measureText(upper).width;
+    if (measured > maxTextWidth && measured > 0) {
+      fontSize = Math.max(24, Math.floor((fontSize * maxTextWidth) / measured));
+      ctx.font = `900 ${fontSize}px "Space Grotesk", "Segoe UI", Arial, sans-serif`;
+    }
+
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
-    ctx.fillText(text.toUpperCase(), canvas.width / 2, canvas.height / 2 + 4);
+    ctx.shadowColor = 'rgba(0, 0, 0, 0.65)';
+    ctx.shadowBlur = 6;
+    ctx.fillStyle = '#ffffff';
+    ctx.fillText(upper, canvas.width / 2, canvas.height / 2 + 2);
+    ctx.shadowBlur = 0;
 
     const tex = new THREE.CanvasTexture(canvas);
     tex.colorSpace = THREE.SRGBColorSpace;
-    tex.anisotropy = 4;
+    tex.anisotropy = 8;
+    tex.generateMipmaps = true;
+    tex.minFilter = THREE.LinearMipmapLinearFilter;
     return tex;
-  }, [text, accentColor]);
+  }, [text, accentColor, width, height]);
 
   useEffect(() => {
     return () => {
