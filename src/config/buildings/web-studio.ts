@@ -189,11 +189,11 @@ export const WEB_STUDIO_BUILDING: BuildingConfig = {
         position: [-1.35, 0, 0.95],
         cameraOffset: [1.35, 1.48, 2.05],
         accentColor: '#f46b45',
-        subtitle: 'CREATIVE BUILDER & UX STRATEGIST',
+        subtitle: 'ENGINEERING // WEB STUDIO BUILDER',
         description:
-          'Penny is LANZAR Web Studio’s ambassador here on the Design Floor — guiding you from custom web capabilities and portfolio work to your project brief.',
+          'Penny leads Engineering here on the Design Floor — guiding you from custom web capabilities and active builds to your project brief.',
         highlights: [
-          'Role: Creative Builder & UX Strategist',
+          'Role: Engineering & Web Studio Builder',
           'Home: LANZAR Web Studio',
           'Signature: Build · Test · Improve! Clipboard'
         ],

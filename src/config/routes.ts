@@ -1093,24 +1093,128 @@ export function resolveWorldRoute(pathname: string, search: string = ''): WorldR
     };
   }
 
-  if (normalized === '/labs/stir-my-coffee') {
-    const d = PHASE1G_DATA.labs.stirMyCoffee;
+  if (normalized === '/coffee') {
+    const product = getProductByRoute('/coffee');
     return {
-      pathname: '/labs/stir-my-coffee',
+      pathname: '/coffee',
       level: 'interior',
-      buildingId: 'labs',
-      initialStationId: 'labs-stir-my-coffee',
+      buildingId: 'coffee',
+      initialStationId: null,
       hqReader: null,
       pythosReader: null,
       webStudioReader: null,
       lanzarIdReader: null,
-      facilityReader: { facility: 'labs', mode: 'stir-my-coffee' },
+      facilityReader: null,
+      product,
+      retiredProduct: null,
+      seo: {
+        title: product?.seo.title ?? 'Coffee Police Precinct | Stir My Coffee™ — LANZAR',
+        description:
+          product?.seo.description ??
+          'Enter the Stir My Coffee™ Coffee Police Precinct with Coffee Cop to explore the nationwide Patrol Map, Coffeenomics, and Patrol Rankings across 19,000+ shops.',
+        canonicalUrl: 'https://lanzar.me/coffee/',
+        indexable: true,
+        jsonLdType: 'SoftwareApplication',
+        productName: 'Stir My Coffee™'
+      }
+    };
+  }
+
+  if (normalized === '/coffee/patrol-map') {
+    const d = PHASE1G_DATA.coffee.patrolMap;
+    return {
+      pathname: '/coffee/patrol-map',
+      level: 'interior',
+      buildingId: 'coffee',
+      initialStationId: 'coffee-dispatch',
+      hqReader: null,
+      pythosReader: null,
+      webStudioReader: null,
+      lanzarIdReader: null,
+      facilityReader: { facility: 'coffee', mode: 'patrol-map' },
       product: null,
       retiredProduct: null,
       seo: {
         title: d.seoTitle,
         description: d.seoDescription,
         canonicalUrl: d.canonicalUrl,
+        indexable: true,
+        jsonLdType: 'SoftwareApplication',
+        productName: 'Stir My Coffee™ Patrol Map'
+      }
+    };
+  }
+
+  if (normalized === '/coffee/coffeenomics') {
+    const d = PHASE1G_DATA.coffee.coffeenomics;
+    return {
+      pathname: '/coffee/coffeenomics',
+      level: 'interior',
+      buildingId: 'coffee',
+      initialStationId: 'coffee-records',
+      hqReader: null,
+      pythosReader: null,
+      webStudioReader: null,
+      lanzarIdReader: null,
+      facilityReader: { facility: 'coffee', mode: 'coffeenomics' },
+      product: null,
+      retiredProduct: null,
+      seo: {
+        title: d.seoTitle,
+        description: d.seoDescription,
+        canonicalUrl: d.canonicalUrl,
+        indexable: true,
+        jsonLdType: 'WebPage',
+        productName: 'Stir My Coffee™ Coffeenomics'
+      }
+    };
+  }
+
+  if (normalized === '/coffee/rankings') {
+    const d = PHASE1G_DATA.coffee.rankings;
+    return {
+      pathname: '/coffee/rankings',
+      level: 'interior',
+      buildingId: 'coffee',
+      initialStationId: 'coffee-rankings',
+      hqReader: null,
+      pythosReader: null,
+      webStudioReader: null,
+      lanzarIdReader: null,
+      facilityReader: { facility: 'coffee', mode: 'rankings' },
+      product: null,
+      retiredProduct: null,
+      seo: {
+        title: d.seoTitle,
+        description: d.seoDescription,
+        canonicalUrl: d.canonicalUrl,
+        indexable: true,
+        jsonLdType: 'WebPage',
+        productName: 'Stir My Coffee™ Patrol Rankings'
+      }
+    };
+  }
+
+  if (normalized === '/labs/stir-my-coffee') {
+    const product = getProductByRoute('/coffee');
+    return {
+      pathname: '/coffee',
+      level: 'interior',
+      buildingId: 'coffee',
+      initialStationId: null,
+      hqReader: null,
+      pythosReader: null,
+      webStudioReader: null,
+      lanzarIdReader: null,
+      facilityReader: null,
+      product,
+      retiredProduct: null,
+      seo: {
+        title: product?.seo.title ?? 'Coffee Police Precinct | Stir My Coffee™ — LANZAR',
+        description:
+          product?.seo.description ??
+          'Enter the Stir My Coffee™ Coffee Police Precinct with Coffee Cop to explore the nationwide Patrol Map, Coffeenomics, and Patrol Rankings across 19,000+ shops.',
+        canonicalUrl: 'https://lanzar.me/coffee/',
         indexable: true,
         jsonLdType: 'SoftwareApplication',
         productName: 'Stir My Coffee™'
@@ -1154,7 +1258,8 @@ export function resolveWorldRoute(pathname: string, search: string = ''): WorldR
         product.buildingId === 'lanzar-id' ||
         product.buildingId === 'threadline' ||
         product.buildingId === 'clients' ||
-        product.buildingId === 'labs') &&
+        product.buildingId === 'labs' ||
+        product.buildingId === 'coffee') &&
       (product.interiorType === 'bespoke' || product.interiorType === 'reusable-facility')
         ? 'interior'
         : 'exterior';
@@ -1224,7 +1329,8 @@ export function getPathForWorldState(
     buildingId === 'lanzar-id' ||
     buildingId === 'threadline' ||
     buildingId === 'clients' ||
-    buildingId === 'labs'
+    buildingId === 'labs' ||
+    buildingId === 'coffee'
   ) {
     return `/?focus=${encodeURIComponent(buildingId)}`;
   }

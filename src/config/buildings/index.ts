@@ -19,6 +19,7 @@ import { THREADLINE_BUILDING } from './threadline';
 import { LANZAR_ID_BUILDING } from './lanzar-id';
 import { CLIENTS_BUILDING } from './clients';
 import { LABS_BUILDING } from './labs';
+import { COFFEE_BUILDING } from './coffee';
 import { ATOM_BUILDING } from './atom';
 import { getAllCharacters } from '../characters';
 import { PRODUCT_REGISTRY, validateProductRegistry } from '../products';
@@ -35,6 +36,7 @@ export const ALL_BUILDINGS: BuildingConfig[] = [
   LANZAR_ID_BUILDING,
   CLIENTS_BUILDING,
   LABS_BUILDING,
+  COFFEE_BUILDING,
   ...(import.meta.env.VITE_ENABLE_ATOM === 'true' ? [ATOM_BUILDING] : [])
 ];
 

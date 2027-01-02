@@ -380,7 +380,8 @@ export function HomePage() {
       id === 'penny-podium' ||
       id === 'stella-podium' ||
       id === 'pete-podium' ||
-      id === 'rusty-podium'
+      id === 'rusty-podium' ||
+      id === 'coffee-cop-podium'
     ) {
       setDialogueIndex((prev) => prev + 1);
     }
@@ -476,8 +477,14 @@ export function HomePage() {
         case 'open-labs-thermopredict':
           navigate('/labs/thermopredict');
           break;
-        case 'open-labs-stir-my-coffee':
-          navigate('/labs/stir-my-coffee');
+        case 'open-coffee-patrol-map':
+          navigate('/coffee/patrol-map');
+          break;
+        case 'open-coffee-coffeenomics':
+          navigate('/coffee/coffeenomics');
+          break;
+        case 'open-coffee-rankings':
+          navigate('/coffee/rankings');
           break;
         case 'exit-interior':
           handleExitInterior();
@@ -511,6 +518,7 @@ export function HomePage() {
     if (facility === 'threadline') navigate('/threadline');
     else if (facility === 'clients') navigate('/clients');
     else if (facility === 'labs') navigate('/labs');
+    else if (facility === 'coffee') navigate('/coffee');
     else navigate('/');
   }, [navigate, routeMatch.facilityReader?.facility]);
   const handleReaderNavigate = useCallback((path: string) => navigate(path), [navigate]);

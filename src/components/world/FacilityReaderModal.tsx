@@ -1,10 +1,11 @@
 /*
     FacilityReaderModal.tsx
 
-    Reusable in-world Atomic Age reader for the three Phase 1G facilities:
+    Reusable in-world Atomic Age reader for the Phase 1G facilities & Coffee Police Precinct:
     - Threadline Communications Facility (/threadline/engine, /threadline/cases, /threadline/launch)
     - Operations Center (/clients/portal, /support, /clients/it-plans)
-    - LANZAR Labs (/labs/ai, /labs/thermopredict, /labs/stir-my-coffee)
+    - LANZAR Labs (/labs/ai, /labs/thermopredict)
+    - Coffee Police Precinct (/coffee/patrol-map, /coffee/coffeenomics, /coffee/rankings)
 
     Uses a single InWorldReader mount across tab switches so focus restoration
     returns cleanly to the originating console control on close, with strict
@@ -21,7 +22,8 @@ import { PHASE1G_DATA } from '../../data/phase1gFacilitiesData';
 export type FacilityReaderState =
   | { facility: 'threadline'; mode: 'engine' | 'cases' | 'launch' }
   | { facility: 'clients'; mode: 'portal' | 'support' | 'it-plans' }
-  | { facility: 'labs'; mode: 'ai' | 'thermopredict' | 'stir-my-coffee' };
+  | { facility: 'labs'; mode: 'ai' | 'thermopredict' }
+  | { facility: 'coffee'; mode: 'patrol-map' | 'coffeenomics' | 'rankings' };
 
 interface FacilityReaderModalProps {
   reader: FacilityReaderState | null;
@@ -48,15 +50,20 @@ const TABS_BY_FACILITY: Record<FacilityReaderState['facility'], TabItem[]> = {
   ],
   labs: [
     { mode: 'ai', label: 'LANZAR AI', route: '/labs/ai' },
-    { mode: 'thermopredict', label: 'ThermoPredict', route: '/labs/thermopredict' },
-    { mode: 'stir-my-coffee', label: 'Stir My Coffee™', route: '/labs/stir-my-coffee' }
+    { mode: 'thermopredict', label: 'ThermoPredict', route: '/labs/thermopredict' }
+  ],
+  coffee: [
+    { mode: 'patrol-map', label: 'Patrol Map', route: '/coffee/patrol-map' },
+    { mode: 'coffeenomics', label: 'Coffeenomics', route: '/coffee/coffeenomics' },
+    { mode: 'rankings', label: 'Patrol Rankings', route: '/coffee/rankings' }
   ]
 };
 
 const FACILITY_TITLE: Record<FacilityReaderState['facility'], string> = {
   threadline: 'Threadline Communications Facility',
   clients: 'Operations Center',
-  labs: 'LANZAR Labs'
+  labs: 'LANZAR Labs',
+  coffee: 'Coffee Police Precinct'
 };
 
 function FacilityNavStrip({
@@ -141,24 +148,39 @@ export function FacilityReaderModal({
       };
     }
 
-    if (reader.mode === 'ai') {
-      return {
-        eyebrow: 'LANZAR LABS // DUAL-PERSONA AI WORKBENCH',
-        accentColor: '#f5c444',
-        dialogLabel: `${PHASE1G_DATA.labs.ai.heading} — LANZAR Labs`
-      };
-    }
-    if (reader.mode === 'thermopredict') {
+    if (reader.facility === 'labs') {
+      if (reader.mode === 'ai') {
+        return {
+          eyebrow: 'LANZAR LABS // DUAL-PERSONA AI WORKBENCH',
+          accentColor: '#f5c444',
+          dialogLabel: `${PHASE1G_DATA.labs.ai.heading} — LANZAR Labs`
+        };
+      }
       return {
         eyebrow: 'LANZAR LABS // WPI RESEARCH COLLABORATION',
         accentColor: '#38bdf8',
         dialogLabel: `${PHASE1G_DATA.labs.thermopredict.heading} — LANZAR Labs`
       };
     }
+
+    if (reader.mode === 'patrol-map') {
+      return {
+        eyebrow: 'COFFEE POLICE PRECINCT // PATROL MAP',
+        accentColor: '#f59e0b',
+        dialogLabel: `${PHASE1G_DATA.coffee.patrolMap.heading} — Stir My Coffee™`
+      };
+    }
+    if (reader.mode === 'coffeenomics') {
+      return {
+        eyebrow: 'COFFEE POLICE PRECINCT // COFFEENOMICS',
+        accentColor: '#38bdf8',
+        dialogLabel: `${PHASE1G_DATA.coffee.coffeenomics.heading} — Stir My Coffee™`
+      };
+    }
     return {
-      eyebrow: 'LANZAR LABS // COMMUNITY PLATFORM',
+      eyebrow: 'COFFEE POLICE PRECINCT // PATROL RANKINGS',
       accentColor: '#f46b45',
-      dialogLabel: `${PHASE1G_DATA.labs.stirMyCoffee.heading} — LANZAR Labs`
+      dialogLabel: `${PHASE1G_DATA.coffee.rankings.heading} — Stir My Coffee™`
     };
   };
 
@@ -493,6 +515,145 @@ export function FacilityReaderModal({
       );
     }
 
+    // ---- COFFEE POLICE PRECINCT (STIR MY COFFEE™) ----
+    if (reader.facility === 'coffee') {
+      const coffee = PHASE1G_DATA.coffee;
+
+      if (reader.mode === 'patrol-map') {
+        const d = coffee.patrolMap;
+        return (
+          <div className="hq-reader-stack">
+            <FacilityNavStrip facility="coffee" activeMode="patrol-map" onNavigate={onNavigate} />
+            <h1 className="hq-reader-h1">{d.heading}</h1>
+            <p className="in-world-reader-copy">
+              <strong>{coffee.tagline}</strong> — {d.lead}
+            </p>
+
+            <div className="ws-card-grid">
+              {d.highlights.map((h) => (
+                <article
+                  key={h.title}
+                  className="ws-card"
+                  style={{ '--ws-accent': '#f59e0b' } as React.CSSProperties}
+                >
+                  <h2 className="ws-card-title">{h.title}</h2>
+                  <p className="ws-card-copy">{h.detail}</p>
+                </article>
+              ))}
+            </div>
+
+            <div className="hq-reader-cta-row">
+              <a
+                className="telemetry-cta is-primary"
+                style={{ width: 'auto', paddingInline: '18px' }}
+                href={coffee.mapUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Open Live Patrol Map ↗
+              </a>
+              <button
+                type="button"
+                className="telemetry-cta is-secondary"
+                style={{ width: 'auto', paddingInline: '18px' }}
+                onClick={() => onNavigate('/coffee/coffeenomics')}
+              >
+                Inspect Coffeenomics →
+              </button>
+            </div>
+          </div>
+        );
+      }
+
+      if (reader.mode === 'coffeenomics') {
+        const d = coffee.coffeenomics;
+        return (
+          <div className="hq-reader-stack">
+            <FacilityNavStrip facility="coffee" activeMode="coffeenomics" onNavigate={onNavigate} />
+            <h1 className="hq-reader-h1">{d.heading}</h1>
+            <p className="in-world-reader-copy">{d.lead}</p>
+
+            <div className="ws-card-grid">
+              {d.pillars.map((p) => (
+                <article
+                  key={p.title}
+                  className="ws-card"
+                  style={{ '--ws-accent': '#38bdf8' } as React.CSSProperties}
+                >
+                  <h2 className="ws-card-title">{p.title}</h2>
+                  <p className="ws-card-copy">{p.detail}</p>
+                </article>
+              ))}
+            </div>
+
+            <div className="hq-reader-cta-row">
+              <a
+                className="telemetry-cta is-primary"
+                style={{ width: 'auto', paddingInline: '18px' }}
+                href={coffee.coffeenomicsUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Open Coffeenomics ↗
+              </a>
+              <a
+                className="telemetry-cta is-secondary"
+                style={{ width: 'auto', paddingInline: '18px' }}
+                href={coffee.myRecordUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Open My Record ↗
+              </a>
+            </div>
+          </div>
+        );
+      }
+
+      const d = coffee.rankings;
+      return (
+        <div className="hq-reader-stack">
+          <FacilityNavStrip facility="coffee" activeMode="rankings" onNavigate={onNavigate} />
+          <h1 className="hq-reader-h1">{d.heading}</h1>
+          <p className="in-world-reader-copy">{d.lead}</p>
+
+          <div className="ws-card-grid">
+            {d.highlights.map((h) => (
+              <article
+                key={h.title}
+                className="ws-card"
+                style={{ '--ws-accent': '#f46b45' } as React.CSSProperties}
+              >
+                <h2 className="ws-card-title">{h.title}</h2>
+                <p className="ws-card-copy">{h.detail}</p>
+              </article>
+            ))}
+          </div>
+
+          <div className="hq-reader-cta-row">
+            <a
+              className="telemetry-cta is-primary"
+              style={{ width: 'auto', paddingInline: '18px' }}
+              href={coffee.rankingsUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              View Patrol Rankings ↗
+            </a>
+            <a
+              className="telemetry-cta is-secondary"
+              style={{ width: 'auto', paddingInline: '18px' }}
+              href={coffee.recognitionUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              QCC Feature Article ↗
+            </a>
+          </div>
+        </div>
+      );
+    }
+
     // ---- LANZAR LABS ----
     const labs = PHASE1G_DATA.labs;
 
@@ -596,62 +757,16 @@ export function FacilityReaderModal({
       );
     }
 
-    if (reader.mode === 'thermopredict') {
-      const d = labs.thermopredict;
-      return (
-        <div className="hq-reader-stack">
-          <FacilityNavStrip facility="labs" activeMode="thermopredict" onNavigate={onNavigate} />
-          <h1 className="hq-reader-h1">{d.heading}</h1>
-          <p className="in-world-reader-copy">{d.lead}</p>
-
-          <div className="ws-note-box" role="note">
-            <strong>STATUS: {d.status} · WPI ACADEMIC COLLABORATION</strong>
-            <p>{d.attributionNotice}</p>
-          </div>
-
-          <div className="hq-reader-cta-row">
-            <a
-              className="telemetry-cta is-primary"
-              style={{ width: 'auto', paddingInline: '18px' }}
-              href={d.appUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Visit ThermoPredict (WPI) ↗
-            </a>
-            <button
-              type="button"
-              className="telemetry-cta is-secondary"
-              style={{ width: 'auto', paddingInline: '18px' }}
-              onClick={() => onNavigate('/labs/stir-my-coffee')}
-            >
-              Explore Stir My Coffee™ →
-            </button>
-          </div>
-        </div>
-      );
-    }
-
-    const d = labs.stirMyCoffee;
+    const d = labs.thermopredict;
     return (
       <div className="hq-reader-stack">
-        <FacilityNavStrip facility="labs" activeMode="stir-my-coffee" onNavigate={onNavigate} />
+        <FacilityNavStrip facility="labs" activeMode="thermopredict" onNavigate={onNavigate} />
         <h1 className="hq-reader-h1">{d.heading}</h1>
-        <p className="in-world-reader-copy">
-          <strong>{d.tagline}</strong> — {d.lead}
-        </p>
+        <p className="in-world-reader-copy">{d.lead}</p>
 
-        <div className="ws-card-grid">
-          {d.highlights.map((h) => (
-            <article
-              key={h.title}
-              className="ws-card"
-              style={{ '--ws-accent': '#f46b45' } as React.CSSProperties}
-            >
-              <h2 className="ws-card-title">{h.title}</h2>
-              <p className="ws-card-copy">{h.detail}</p>
-            </article>
-          ))}
+        <div className="ws-note-box" role="note">
+          <strong>STATUS: {d.status} · WPI ACADEMIC COLLABORATION</strong>
+          <p>{d.attributionNotice}</p>
         </div>
 
         <div className="hq-reader-cta-row">
@@ -662,17 +777,16 @@ export function FacilityReaderModal({
             target="_blank"
             rel="noopener noreferrer"
           >
-            Explore Stir My Coffee™ ↗
+            Visit ThermoPredict (WPI) ↗
           </a>
-          <a
+          <button
+            type="button"
             className="telemetry-cta is-secondary"
             style={{ width: 'auto', paddingInline: '18px' }}
-            href={d.recognitionUrl}
-            target="_blank"
-            rel="noopener noreferrer"
+            onClick={() => onNavigate('/coffee')}
           >
-            QCC Feature Article ↗
-          </a>
+            Visit Coffee Police Precinct →
+          </button>
         </div>
       </div>
     );

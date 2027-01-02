@@ -55,7 +55,7 @@ const CLOUDS: CloudSpec[] = [
   { lat: -8, lon: 22, alt: 0.52, scale: 0.82 },
   { lat: 18, lon: -62, alt: 0.58, scale: 0.96 },
   { lat: -28, lon: -42, alt: 0.54, scale: 0.84 },
-  { lat: 46, lon: 82, alt: 0.56, scale: 0.9 },
+  { lat: 52, lon: 102, alt: 0.56, scale: 0.9 },
   { lat: -22, lon: 98, alt: 0.58, scale: 0.82 },
   { lat: 12, lon: 118, alt: 0.58, scale: 0.92 },
   { lat: 38, lon: -120, alt: 0.56, scale: 0.86 },

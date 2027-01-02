@@ -37,11 +37,11 @@ export const LABS_BUILDING: BuildingConfig = {
   status: 'R&D & AI LABS',
   tagline: 'AI Workbench, Research & Prototypes.',
   description:
-    'Experimental workshop uniting the dual-persona LANZAR AI workbench (Penny & Pete), the ThermoPredict WPI chemical prediction collaboration, and Stir My Coffee™.',
+    'Experimental R&D and Games workshop uniting the dual-persona LANZAR AI workbench (Penny & Pete), the ThermoPredict WPI chemical prediction collaboration, and Rusty’s interactive game prototypes.',
   highlights: [
-    'LANZAR AI — Penny & Pete dual-persona workbench',
+    'LANZAR AI — Penny (Engineering) & Pete (Physicist)',
     'ThermoPredict — WPI chemical prediction research',
-    'Stir My Coffee™ — 19,000+ nationwide locations'
+    'Games Workbench — Rusty’s interactive experiments'
   ],
   hasInterior: true,
   enterLabel: 'Enter LANZAR Labs →',
@@ -104,47 +104,48 @@ export const LABS_BUILDING: BuildingConfig = {
         }
       },
       {
-        id: 'labs-stir-my-coffee',
-        name: 'Stir My Coffee™ Lab',
-        shortLabel: 'Coffee Lab',
+        id: 'labs-games-bay',
+        name: 'Games & Interactive Prototypes',
+        shortLabel: 'Games Lab',
         category: 'display',
         position: [2.85, 0, -1.85],
         cameraOffset: [-1.45, 1.56, 2.35],
         accentColor: '#f46b45',
-        subtitle: 'STIRMYCOFFEE.COM // LIVE COMMUNITY APP',
+        subtitle: 'RUSTY’S PLAYABLE EXPERIMENTS',
         description:
-          'Massachusetts-built community coffee accountability platform tracking 19,000+ nationwide coffee shop locations with Patrol Map, Coffeenomics, Patrol Rankings, and Android/Capacitor build.',
+          'Interactive browser game concepts, controller-friendly mechanics, and retro-futuristic world prototypes hosted by Rusty. (Looking for Stir My Coffee™? Visit Coffee Cop over at the Coffee Police Precinct!)',
         highlights: [
-          '19,000+ coffee shop locations nationwide',
-          'Patrol Map, Coffeenomics & Patrol Rankings',
-          'QCC Student of the Month feature (April 2026)'
+          'Interactive 3D & game-loop prototyping',
+          'Retro Atomic Age mini-games & mechanics',
+          'Stir My Coffee™ now lives at /coffee/ with Coffee Cop'
         ],
         cta: {
-          label: 'Explore Coffee Lab',
-          action: 'open-labs-stir-my-coffee'
+          label: 'Visit Coffee Police Precinct →',
+          href: '/coffee',
+          external: false
         }
       },
       {
         id: 'rusty-podium',
-        name: 'Rusty — Research & Development',
+        name: 'Rusty — Games & R&D',
         shortLabel: 'Rusty',
         category: 'character',
         position: [-2.55, 0, 0.85],
         cameraOffset: [1.2, 1.48, 2.05],
         accentColor: '#f5c444',
-        subtitle: 'LABS & ROAMING FIELD ENGINEER',
+        subtitle: 'GAMES & INTERACTIVE LAB ENGINEER',
         description:
-          'Rusty is LANZAR Labs’ roaming field engineer — tuning monorail relays, wiring prototypes, tinkering near the launchpad, and hosting LANZAR AI, ThermoPredict, and Stir My Coffee™.',
+          'Rusty leads Games at LANZAR — tuning monorail relays, prototyping interactive mechanics, roaming the launchpad, and hosting LANZAR AI and ThermoPredict here in Labs.',
         highlights: [
-          'Role: Labs & Roaming Field Engineer',
+          'Role: Games & Interactive Lab Engineer',
           'Home: LANZAR Labs, Monorail & Launchpad',
           'Signature: Varsity Jacket, Rocket Pack & Controller'
         ],
         characterConceptReady: true,
         dialogues: [
-          'Welcome to LANZAR Labs! Here is where prototypes earn their stripes before graduating into standalone apps.',
-          'Catch me roaming past the monorail bay and launchpad outside too — and take LANZAR AI for a spin with Penny and Pete while you’re here!',
-          'Inspect the ThermoPredict bay to see our active WPI collaboration, or stop by the Coffee Lab to check out Stir My Coffee™.'
+          'Welcome to LANZAR Labs! I lead Games and interactive prototypes — where ideas earn their stripes before launching!',
+          'Catch me roaming past the monorail bay and launchpad outside too — and take LANZAR AI for a spin with Penny (Engineering) and Pete (Physicist)!',
+          'Looking for Stir My Coffee™? Officer Coffee Cop just opened the brand-new Coffee Police Precinct across the globe at /coffee/!'
         ],
         cta: {
           label: 'Next Note',

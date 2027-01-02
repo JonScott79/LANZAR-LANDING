@@ -21,7 +21,8 @@ export type LandmarkKey =
   | 'launchFacility'
   | 'designStudio'
   | 'operationsCenter'
-  | 'labsFacility';
+  | 'labsFacility'
+  | 'coffeeStation';
 
 export interface ProjectedLandmark {
   id: string;

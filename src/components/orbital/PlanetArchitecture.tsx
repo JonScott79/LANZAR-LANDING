@@ -1378,6 +1378,111 @@ function RoamingRusty({ reducedMotion }: { reducedMotion: boolean }) {
 }
 
 // =====================================
+// Coffee Police Precinct — Stir My Coffee™ Landmark
+// =====================================
+
+function CoffeePoliceStationModel({
+  active,
+  isFocused = false,
+  reducedMotion,
+  onEnterInterior
+}: {
+  active: boolean;
+  isFocused?: boolean;
+  reducedMotion: boolean;
+  onEnterInterior?: () => void;
+}) {
+  const amberRef = useRef<THREE.MeshStandardMaterial>(null);
+  const blueRef = useRef<THREE.MeshStandardMaterial>(null);
+
+  useFrame((state) => {
+    if (reducedMotion) return;
+    const t = state.clock.elapsedTime;
+    if (amberRef.current) amberRef.current.emissiveIntensity = 0.8 + 1.4 * (0.5 + 0.5 * Math.sin(t * 5.0));
+    if (blueRef.current) blueRef.current.emissiveIntensity = 0.8 + 1.4 * (0.5 + 0.5 * Math.sin(t * 5.0 + Math.PI));
+  });
+
+  return (
+    <group>
+      {/* Precinct foundation plaza */}
+      <mesh position={[0, 0.035, 0]}>
+        <cylinderGeometry args={[0.32, 0.36, 0.07, 18]} />
+        <meshLambertMaterial color="#e6dcc8" />
+      </mesh>
+      {/* Cream-stone station house */}
+      <mesh position={[0, 0.16, -0.02]}>
+        <boxGeometry args={[0.42, 0.22, 0.28]} />
+        <meshLambertMaterial color="#fbf7ee" />
+      </mesh>
+      {/* Cobalt-navy precinct trim band */}
+      <mesh position={[0, 0.24, -0.02]}>
+        <boxGeometry args={[0.45, 0.045, 0.31]} />
+        <meshLambertMaterial color="#182b46" />
+      </mesh>
+      {/* Espresso roof cornice */}
+      <mesh position={[0, 0.28, -0.02]}>
+        <boxGeometry args={[0.48, 0.035, 0.34]} />
+        <meshLambertMaterial color="#4a2c1a" />
+      </mesh>
+      {/* Warm gold illuminated precinct windows */}
+      {[-0.12, 0.12].map((wx) => (
+        <mesh key={wx} position={[wx, 0.16, 0.122]}>
+          <boxGeometry args={[0.075, 0.065, 0.012]} />
+          <meshLambertMaterial color="#fef08a" emissive="#f59e0b" emissiveIntensity={active ? 2.2 : 1.1} />
+        </mesh>
+      ))}
+      {/* Rooftop Police Light Bar (Amber / Blue alternating) */}
+      <mesh position={[-0.08, 0.32, 0.08]}>
+        <boxGeometry args={[0.1, 0.042, 0.06]} />
+        <meshStandardMaterial ref={amberRef} color="#f59e0b" emissive="#f59e0b" emissiveIntensity={1.6} />
+      </mesh>
+      <mesh position={[0.08, 0.32, 0.08]}>
+        <boxGeometry args={[0.1, 0.042, 0.06]} />
+        <meshStandardMaterial ref={blueRef} color="#38bdf8" emissive="#38bdf8" emissiveIntensity={1.6} />
+      </mesh>
+      {/* Giant Rooftop Stylized Steaming Takeout Cup Monument */}
+      <group position={[0, 0.42, -0.04]}>
+        <mesh>
+          <cylinderGeometry args={[0.082, 0.062, 0.2, 16]} />
+          <meshLambertMaterial color="#fbf8f3" />
+        </mesh>
+        <mesh position={[0, -0.005, 0]}>
+          <cylinderGeometry args={[0.076, 0.068, 0.08, 16]} />
+          <meshLambertMaterial color="#b98752" />
+        </mesh>
+        <mesh position={[0, 0.11, 0]}>
+          <cylinderGeometry args={[0.088, 0.088, 0.025, 16]} />
+          <meshLambertMaterial color="#f5f0e6" />
+        </mesh>
+        <mesh position={[0, 0.13, 0]}>
+          <cylinderGeometry args={[0.072, 0.072, 0.018, 16]} />
+          <meshLambertMaterial color="#f5f0e6" />
+        </mesh>
+      </group>
+      {/* Clickable Precinct Entrance */}
+      <BuildingEntrance
+        position={[0, 0.07, 0.13]}
+        accentColor="#f59e0b"
+        active={active}
+        interactive={Boolean(onEnterInterior)}
+        reducedMotion={reducedMotion}
+        onEnter={() => onEnterInterior?.()}
+      />
+      {/* 3D Coffee Cop mascot liaison waving outside the precinct! */}
+      <group position={[-0.22, 0.06, 0.19]} rotation={[0, 0.35, 0]}>
+        <LanzarCharacter
+          characterId="coffee-cop"
+          tier="lod"
+          mode={isFocused || active ? 'greet' : 'idle'}
+          reducedMotion={reducedMotion}
+          scale={0.28}
+        />
+      </group>
+    </group>
+  );
+}
+
+// =====================================
 // Main Export
 // =====================================
 
@@ -1567,6 +1672,28 @@ export function PlanetArchitecture({
                 position={[-0.04, 0.36, 0.31]}
                 rotation={[-0.22, 0, 0]}
                 width={0.54}
+                height={0.17}
+              />
+            )}
+          </>
+        );
+      case 'coffeeStation':
+        return (
+          <>
+            <CoffeePoliceStationModel
+              active={active}
+              isFocused={isFocused}
+              reducedMotion={reducedMotion}
+              onEnterInterior={() => onEnterInterior(config.id)}
+            />
+            {enabled && (
+              <BuildingSignage
+                text={config.signageText}
+                accentColor={config.accentColor}
+                active={active}
+                position={[0.04, 0.25, 0.34]}
+                rotation={[-0.22, 0, 0]}
+                width={0.58}
                 height={0.17}
               />
             )}

@@ -140,6 +140,7 @@ export function AccessibleWorldDirectory({
         <Link to="/id/documentation/" onClick={onClose}>OIDC Docs</Link>
         <Link to="/support/" onClick={onClose}>Support Tickets</Link>
         <Link to="/labs/ai/" onClick={onClose}>LANZAR AI</Link>
+        <Link to="/coffee/" onClick={onClose}>Stir My Coffee™</Link>
         <Link to="/about/" onClick={onClose}>Our Story (10 Chapters)</Link>
         <Link to="/blog/" onClick={onClose}>Field Notes (001–007)</Link>
         <Link to="/contact/" onClick={onClose}>Contact</Link>

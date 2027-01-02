@@ -272,7 +272,7 @@
     "headline": "LANZAR Labs",
     "tagline": "AI Workbench, Research & Prototypes.",
     "status": "R&D & AI LABS",
-    "intro": "Experimental workshop uniting the dual-persona LANZAR AI workbench, the ThermoPredict WPI chemical prediction collaboration, and Stir My Coffee™.",
+    "intro": "Experimental R&D workshop uniting the dual-persona LANZAR AI workbench, the ThermoPredict WPI chemical prediction collaboration, and Rusty's Games & prototypes workbench (linking out to the Coffee Police Precinct).",
     "ai": {
       "route": "/labs/ai",
       "canonicalUrl": "https://lanzar.me/labs/ai/",
@@ -289,7 +289,7 @@
           "accent": "#f46b45",
           "style": "Whimsical, spunky, adventurous, experimental",
           "loop": "Act → Observe → Adapt",
-          "worldHome": "Web Studio · Creative Builder",
+          "worldHome": "Web Studio · Engineering",
           "worldRoute": "/web"
         },
         {
@@ -297,7 +297,7 @@
           "accent": "#38bdf8",
           "style": "Analytical, thoughtful, methodical, structured",
           "loop": "Understand → Discuss → Plan → Act",
-          "worldHome": "Threadline · Systems Analyst",
+          "worldHome": "Threadline · Physicist",
           "worldRoute": "/threadline"
         }
       ],
@@ -336,33 +336,95 @@
       "appUrl": "https://predict.wpi.edu",
       "lead": "AI-powered chemical prediction platform developed in collaboration with Worcester Polytechnic Institute (WPI).",
       "attributionNotice": "Academic Collaboration Attribution: ThermoPredict is built in active collaboration with Worcester Polytechnic Institute (WPI). Underlying chemical-engineering research models are authored and led by WPI researchers, not LANZAR; LANZAR contributes software engineering and web platform support as the project builds in public."
-    },
-    "stirMyCoffee": {
-      "route": "/labs/stir-my-coffee",
-      "canonicalUrl": "https://lanzar.me/labs/stir-my-coffee/",
-      "seoTitle": "Stir My Coffee™ | LANZAR Labs",
-      "seoDescription": "Community-powered coffee accountability platform built in Massachusetts tracking 19,000+ coffee shop locations nationwide.",
-      "heading": "Stir My Coffee™",
-      "tagline": "Don't enable bad coffee. Rate it.",
-      "appUrl": "https://stirmycoffee.com",
-      "recognitionUrl": "https://www.qcc.edu/news/2026/04/06/student-month-jonathan-scott",
-      "lead": "Community-powered platform that helps people find coffee shops that consistently get it right. Built in Massachusetts, it rewards quality, consistency, and accountability — one cup at a time.",
+    }
+  },
+  "coffee": {
+    "eyebrow": "COFFEE POLICE PRECINCT // STIR MY COFFEE™",
+    "headline": "Stir My Coffee™",
+    "tagline": "Don't enable bad coffee. Rate it.",
+    "status": "LIVE · 19,000+ SHOPS",
+    "intro": "Massachusetts-built community coffee accountability platform tracking 19,000+ nationwide coffee shop locations — stationed inside the Coffee Police Precinct with Coffee Cop.",
+    "appUrl": "https://stirmycoffee.com",
+    "mapUrl": "https://stirmycoffee.com/map.html",
+    "coffeenomicsUrl": "https://stirmycoffee.com/coffeenomics.html",
+    "rankingsUrl": "https://stirmycoffee.com/rankings.html",
+    "myRecordUrl": "https://stirmycoffee.com/my-record.html",
+    "recognitionUrl": "https://www.qcc.edu/news/2026/04/06/student-month-jonathan-scott",
+    "patrolMap": {
+      "route": "/coffee/patrol-map",
+      "canonicalUrl": "https://lanzar.me/coffee/patrol-map/",
+      "seoTitle": "Patrol Map (19,000+ Shops) | Stir My Coffee™ — LANZAR",
+      "seoDescription": "Explore the Stir My Coffee™ Patrol Map tracking 19,000+ nationwide coffee shop locations with zero location tracking stored and no account required.",
+      "heading": "Patrol Map",
+      "lead": "Find coffee shops that consistently get it right across more than 19,000 nationwide locations — powered by quick, community-driven ratings.",
       "highlights": [
         {
           "title": "19,000+ Nationwide Locations",
-          "detail": "Independently developed Massachusetts coffee shop index spanning more than 19,000 locations across the United States."
+          "detail": "Independently built Massachusetts coffee shop index spanning more than 19,000 locations across the United States."
         },
         {
-          "title": "Patrol Map & Coffeenomics",
-          "detail": "Includes Patrol Map, Patrol Records / Coffeenomics, Patrol Rankings, and personal My Record tracking."
+          "title": "No Account Required",
+          "detail": "Look up nearby shops and submit quick patrol votes straight from the browser or Android/Capacitor app without creating an account."
         },
         {
-          "title": "Web & Android/Capacitor App",
-          "detail": "Built for quick ratings in the browser and packaged for Android via Capacitor."
+          "title": "Your Location Is Never Stored",
+          "detail": "Your location is never stored or shared — lookup stays local to your session so privacy stays intact."
+        },
+        {
+          "title": "The Only Data Collected Is Your Vote",
+          "detail": "Clean, minimal data collection built around honest coffee accountability instead of invasive tracking."
+        }
+      ]
+    },
+    "coffeenomics": {
+      "route": "/coffee/coffeenomics",
+      "canonicalUrl": "https://lanzar.me/coffee/coffeenomics/",
+      "seoTitle": "Coffeenomics & Patrol Records | Stir My Coffee™ — LANZAR",
+      "seoDescription": "Inspect Stir My Coffee™ Coffeenomics and Patrol Records — community accountability data rewarding quality and consistency one cup at a time.",
+      "heading": "Coffeenomics",
+      "lead": "Patrol Records and community accountability data tracking where quality and consistency hold up — and where shops fall short.",
+      "pillars": [
+        {
+          "title": "Accountability One Cup at a Time",
+          "detail": "Community ratings reward coffee shops that consistently deliver great cups instead of normalizing rushed, watered-down drinks."
+        },
+        {
+          "title": "Patrol Records Archive",
+          "detail": "Explore live community-submitted records across chains and local shops directly on stirmycoffee.com/coffeenomics.html."
+        },
+        {
+          "title": "Personal My Record Tracking",
+          "detail": "Review your own patrol history and stops on stirmycoffee.com/my-record.html without heavy onboarding or bloat."
+        },
+        {
+          "title": "Built in Massachusetts",
+          "detail": "Independently engineered and maintained in Massachusetts as a live public community platform."
+        }
+      ]
+    },
+    "rankings": {
+      "route": "/coffee/rankings",
+      "canonicalUrl": "https://lanzar.me/coffee/rankings/",
+      "seoTitle": "Patrol Rankings & Press | Stir My Coffee™ — LANZAR",
+      "seoDescription": "Climb Penguin Patrol and Coffee Scout ranks on Stir My Coffee™, check Patrol Rankings, and read the QCC April 2026 Student of the Month spotlight.",
+      "heading": "Patrol Rankings",
+      "lead": "Join the Penguin Patrol, earn Coffee Scout ranks, and see how community accountability highlights top shops — plus the April 2026 QCC Student of the Month spotlight.",
+      "highlights": [
+        {
+          "title": "Penguin Patrol & Coffee Scout Ranks",
+          "detail": "Community contributors advance through Penguin Patrol and Coffee Scout ranks by reporting honest coffee experiences."
+        },
+        {
+          "title": "Patrol Rankings Leaderboard",
+          "detail": "Check current shop and patrol standings live at stirmycoffee.com/rankings.html."
+        },
+        {
+          "title": "Web & Android / Capacitor App",
+          "detail": "Designed for fast mobile check-ins in the browser and packaged for Android via Capacitor."
         },
         {
           "title": "QCC Student of the Month (April 2026)",
-          "detail": "Featured by Quinsigamond Community College in April 2026."
+          "detail": "Featured by Quinsigamond Community College in April 2026 recognizing founder Jonathan Scott."
         }
       ]
     }

@@ -124,11 +124,11 @@ export const THREADLINE_BUILDING: BuildingConfig = {
         position: [-1.35, 0, 0.95],
         cameraOffset: [1.35, 1.48, 2.05],
         accentColor: '#38bdf8',
-        subtitle: 'SYSTEMS ANALYST & TEST PILOT',
+        subtitle: 'PHYSICIST & SYSTEMS ANALYST',
         description:
-          'Pete is Threadline’s systems analyst and field guide here on the Signal Deck — walking you through the Timeline Engine, .tl Case Files, and Launch Briefing.',
+          'Peter "Pete" is LANZAR’s Physicist and Systems Analyst here on the Signal Deck — walking you through the Timeline Engine, .tl Case Files, and Launch Briefing.',
         highlights: [
-          'Role: Systems Analyst & Test-Pilot Guide',
+          'Role: Physicist & Systems Analyst',
           'Home: Threadline Communications Facility',
           'Signature: Aviator Bomber Jacket & Rocket Tie'
         ],

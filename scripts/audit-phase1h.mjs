@@ -67,8 +67,8 @@ const sitemapXml = fs.readFileSync(SITEMAP_PATH, 'utf8');
 const locs = [...sitemapXml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1].trim());
 const uniqueLocs = new Set(locs);
 
-if (locs.length !== 55 || uniqueLocs.size !== 55) {
-  errors.push(`[sitemap] Expected 55 unique <loc> entries, found ${locs.length} (${uniqueLocs.size} unique)`);
+if (locs.length !== 58 || uniqueLocs.size !== 58) {
+  errors.push(`[sitemap] Expected 58 unique <loc> entries, found ${locs.length} (${uniqueLocs.size} unique)`);
 }
 
 const validPathKeys = new Set();
@@ -89,8 +89,8 @@ const redirect301s = redirects.filter((r) => r.status === 301);
 const redirectFromSet = new Set(redirect301s.map((r) => r.from.replace(/\/+$/, '') || '/'));
 const notFoundFallback = redirects.find((r) => r.from === '/*' && r.to === '/404.html' && r.status === 404);
 
-if (redirect301s.length < 11) {
-  errors.push(`[redirects] Expected at least 11 canonical 301 redirects (plus Netlify native /about -> /about/), found ${redirect301s.length}`);
+if (redirect301s.length < 13) {
+  errors.push(`[redirects] Expected at least 13 canonical 301 redirects (plus Netlify native /about -> /about/), found ${redirect301s.length}`);
 }
 if (!notFoundFallback || notFoundFallback.force) {
   errors.push('[redirects] Missing non-forced 404 fallback (/* -> /404.html status=404 force=false)');

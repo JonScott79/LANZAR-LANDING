@@ -138,6 +138,20 @@ export const CHARACTER_ASSETS: Record<CharacterId, CharacterAssetConfig> = {
     conceptApproved: true,
     modelReady: true,
     polyBudget: { heroMaxTris: 22000, lodMaxTris: 4000 }
+  },
+  'coffee-cop': {
+    id: 'coffee-cop',
+    glbUrl: '/assets/models/characters/coffee-cop-hero.glb?v=1',
+    lodUrl: '/assets/models/characters/coffee-cop-lod.glb?v=1',
+    interiorScale: 1.48,
+    exteriorScale: 0.28,
+    yOffset: 0,
+    clips: STANDARD_CLIPS,
+    propSockets: STANDARD_SOCKETS,
+    morphTargets: STANDARD_MORPHS,
+    conceptApproved: true,
+    modelReady: true,
+    polyBudget: { heroMaxTris: 28000, lodMaxTris: 4500 }
   }
 };
 

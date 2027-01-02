@@ -145,11 +145,11 @@ export const HQ_BUILDING: BuildingConfig = {
         position: [-1.85, 0, 0.95],
         cameraOffset: [1.55, 1.62, 2.15],
         accentColor: '#f46b45',
-        subtitle: 'LANZAR AMBASSADOR & HOST',
+        subtitle: 'ART & CREATIVE DIRECTION // LANZAR AMBASSADOR',
         description:
-          'Mina is LANZAR’s company ambassador here on the Observation Deck — welcoming visitors to our story, Field Notes, and direct contact desk.',
+          'Mina leads Art & Creative Direction here on the Observation Deck — welcoming visitors to our visual world, story, Field Notes, and direct contact desk.',
         highlights: [
-          'Role: Company Ambassador & Host',
+          'Role: Art & Creative Direction · LANZAR Ambassador',
           'Home: LANZAR Headquarters',
           'Signature: Red Polka-Dot Bow & LANZAR Briefcase'
         ],

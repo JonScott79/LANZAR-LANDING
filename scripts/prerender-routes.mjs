@@ -1475,7 +1475,7 @@ ${d.plans.map((p) => `<article><h2>${escapeHtml(p.name)} — ${escapeHtml(p.pric
     '<a href="/labs/">R&amp;D Workshop</a>',
     '<a href="/labs/ai/">LANZAR AI</a>',
     '<a href="/labs/thermopredict/">ThermoPredict</a>',
-    '<a href="/labs/stir-my-coffee/">Stir My Coffee™</a>'
+    '<a href="/coffee/">Coffee Police Precinct</a>'
   ].join(' · ');
 
   // Enrich /labs/index.html
@@ -1486,7 +1486,7 @@ ${d.plans.map((p) => `<article><h2>${escapeHtml(p.name)} — ${escapeHtml(p.pric
       {
         title: 'LANZAR Labs | AI Workbench, Research & Prototypes — LANZAR',
         description:
-          'Explore LANZAR Labs: LANZAR AI dual-persona workbench, ThermoPredict (WPI collaboration), and Stir My Coffee.',
+          'Explore LANZAR Labs: LANZAR AI dual-persona workbench, ThermoPredict (WPI collaboration), and experimental prototypes.',
         canonicalUrl: 'https://lanzar.me/labs/',
         indexable: true,
         jsonLdType: 'SoftwareApplication',
@@ -1497,7 +1497,7 @@ ${d.plans.map((p) => `<article><h2>${escapeHtml(p.name)} — ${escapeHtml(p.pric
 <p>${escapeHtml(labs.intro)}</p>
 <nav aria-label="LANZAR Ecosystem">${navHtml}</nav>
 <nav aria-label="LANZAR Labs Sections">${labsNav}</nav>
-<p><a href="${escapeHtml(labs.ai.appUrl)}">Launch LANZAR AI</a> · <a href="${escapeHtml(labs.thermopredict.appUrl)}">Visit ThermoPredict</a> · <a href="${escapeHtml(labs.stirMyCoffee.appUrl)}">Explore Stir My Coffee™</a></p>
+<p><a href="${escapeHtml(labs.ai.appUrl)}">Launch LANZAR AI</a> · <a href="${escapeHtml(labs.thermopredict.appUrl)}">Visit ThermoPredict</a> · <a href="/coffee/">Visit Coffee Police Precinct</a></p>
 </main>`
     )
   );
@@ -1559,29 +1559,123 @@ ${d.personas.map((p) => `<article><h3>${escapeHtml(p.name)}</h3><p>${escapeHtml(
       )
     );
   }
+}
 
-  // /labs/stir-my-coffee
+// ---- COFFEE POLICE PRECINCT (STIR MY COFFEE™) ----
+{
+  const coffee = phase1g.coffee;
+  const coffeeNav = [
+    '<a href="/coffee/">Patrol Precinct</a>',
+    '<a href="/coffee/patrol-map/">Patrol Map</a>',
+    '<a href="/coffee/coffeenomics/">Coffeenomics</a>',
+    '<a href="/coffee/rankings/">Patrol Rankings</a>'
+  ].join(' · ');
+
+  // Enrich /coffee/index.html
+  writeOutHtml(
+    path.join('coffee', 'index.html'),
+    renderRouteHtml(
+      template,
+      {
+        title: 'Coffee Police Precinct | Stir My Coffee™ — LANZAR',
+        description:
+          'Enter the Stir My Coffee™ Coffee Police Precinct with Coffee Cop to explore the nationwide Patrol Map, Coffeenomics, and Patrol Rankings across 19,000+ shops.',
+        canonicalUrl: 'https://lanzar.me/coffee/',
+        indexable: true,
+        jsonLdType: 'SoftwareApplication',
+        productName: 'Stir My Coffee™'
+      },
+      `<main class="prerendered-shell" data-prerendered="true">
+<h1>Stir My Coffee™ — Coffee Police Precinct</h1>
+<p><strong>${escapeHtml(coffee.tagline)}</strong> — ${escapeHtml(coffee.intro)}</p>
+<nav aria-label="LANZAR Ecosystem">${navHtml}</nav>
+<nav aria-label="Coffee Police Precinct Sections">${coffeeNav}</nav>
+<ul>
+<li><strong>Patrol Map</strong> — 19,000+ nationwide coffee shop locations, no account required.</li>
+<li><strong>Coffeenomics</strong> — Community-powered Patrol Records &amp; accountability data.</li>
+<li><strong>Patrol Rankings</strong> — Penguin Patrol &amp; Coffee Scout ranks + April 2026 QCC feature.</li>
+</ul>
+<p><a href="${escapeHtml(coffee.appUrl)}">Explore Stir My Coffee™</a> · <a href="${escapeHtml(coffee.mapUrl)}">Open Live Patrol Map</a> · <a href="${escapeHtml(coffee.recognitionUrl)}">QCC Feature Article</a></p>
+</main>`
+    )
+  );
+
+  // /coffee/patrol-map
   {
-    const d = labs.stirMyCoffee;
+    const d = coffee.patrolMap;
     const seo = {
       title: d.seoTitle,
       description: d.seoDescription,
       canonicalUrl: d.canonicalUrl,
       indexable: true,
       jsonLdType: 'SoftwareApplication',
-      productName: 'Stir My Coffee™'
+      productName: 'Stir My Coffee™ Patrol Map'
     };
     const body = `<main class="prerendered-shell" data-prerendered="true">
 <h1>${escapeHtml(d.heading)}</h1>
-<p><strong>${escapeHtml(d.tagline)}</strong> — ${escapeHtml(d.lead)}</p>
+<p><strong>${escapeHtml(coffee.tagline)}</strong> — ${escapeHtml(d.lead)}</p>
 <nav aria-label="LANZAR Ecosystem">${navHtml}</nav>
-<nav aria-label="LANZAR Labs Sections">${labsNav}</nav>
+<nav aria-label="Coffee Police Precinct Sections">${coffeeNav}</nav>
 ${d.highlights.map((h) => `<article><h2>${escapeHtml(h.title)}</h2><p>${escapeHtml(h.detail)}</p></article>`).join('\n')}
-<p><a href="${escapeHtml(d.appUrl)}">Explore Stir My Coffee™</a> · <a href="${escapeHtml(d.recognitionUrl)}">QCC Feature Article</a></p>
+<p><a href="${escapeHtml(coffee.mapUrl)}">Open Live Patrol Map</a> · <a href="${escapeHtml(coffee.appUrl)}">Explore Stir My Coffee™</a></p>
 </main>`;
     emittedFiles.push(
       writeOutHtml(
-        path.join('labs', 'stir-my-coffee', 'index.html'),
+        path.join('coffee', 'patrol-map', 'index.html'),
+        renderRouteHtml(template, seo, body)
+      )
+    );
+  }
+
+  // /coffee/coffeenomics
+  {
+    const d = coffee.coffeenomics;
+    const seo = {
+      title: d.seoTitle,
+      description: d.seoDescription,
+      canonicalUrl: d.canonicalUrl,
+      indexable: true,
+      jsonLdType: 'WebPage',
+      productName: 'Stir My Coffee™ Coffeenomics'
+    };
+    const body = `<main class="prerendered-shell" data-prerendered="true">
+<h1>${escapeHtml(d.heading)}</h1>
+<p>${escapeHtml(d.lead)}</p>
+<nav aria-label="LANZAR Ecosystem">${navHtml}</nav>
+<nav aria-label="Coffee Police Precinct Sections">${coffeeNav}</nav>
+${d.pillars.map((p) => `<article><h2>${escapeHtml(p.title)}</h2><p>${escapeHtml(p.detail)}</p></article>`).join('\n')}
+<p><a href="${escapeHtml(coffee.coffeenomicsUrl)}">Open Coffeenomics</a> · <a href="${escapeHtml(coffee.myRecordUrl)}">Open My Record</a></p>
+</main>`;
+    emittedFiles.push(
+      writeOutHtml(
+        path.join('coffee', 'coffeenomics', 'index.html'),
+        renderRouteHtml(template, seo, body)
+      )
+    );
+  }
+
+  // /coffee/rankings
+  {
+    const d = coffee.rankings;
+    const seo = {
+      title: d.seoTitle,
+      description: d.seoDescription,
+      canonicalUrl: d.canonicalUrl,
+      indexable: true,
+      jsonLdType: 'WebPage',
+      productName: 'Stir My Coffee™ Patrol Rankings'
+    };
+    const body = `<main class="prerendered-shell" data-prerendered="true">
+<h1>${escapeHtml(d.heading)}</h1>
+<p>${escapeHtml(d.lead)}</p>
+<nav aria-label="LANZAR Ecosystem">${navHtml}</nav>
+<nav aria-label="Coffee Police Precinct Sections">${coffeeNav}</nav>
+${d.highlights.map((h) => `<article><h2>${escapeHtml(h.title)}</h2><p>${escapeHtml(h.detail)}</p></article>`).join('\n')}
+<p><a href="${escapeHtml(coffee.rankingsUrl)}">View Patrol Rankings</a> · <a href="${escapeHtml(coffee.recognitionUrl)}">QCC Feature Article</a></p>
+</main>`;
+    emittedFiles.push(
+      writeOutHtml(
+        path.join('coffee', 'rankings', 'index.html'),
         renderRouteHtml(template, seo, body)
       )
     );

@@ -71,7 +71,10 @@ const CONTINENTS: ContinentPatch[] = [
   { lat: 48, lon: 172, rx: 38, ry: 18, angle: -0.15, color: '#f2e0be', plateauColor: '#eab658' },
 
   // Southern Polar Cap
-  { lat: -60, lon: -65, rx: 46, ry: 16, angle: 0.05, color: '#f5ecda', plateauColor: '#e1d1b5' }
+  { lat: -60, lon: -65, rx: 46, ry: 16, angle: 0.05, color: '#f5ecda', plateauColor: '#e1d1b5' },
+
+  // Northern Espresso Roast Island (Stir My Coffee™ — Coffee Police Precinct)
+  { lat: 46, lon: 74, rx: 28, ry: 17, angle: 0.14, color: '#e9c89b', plateauColor: '#c48148' }
 ];
 
 /**
@@ -85,6 +88,7 @@ export const LANDMARK_SITES = {
   designStudio: { lat: -10, lon: -56 },
   operationsCenter: { lat: -42, lon: 22 },
   labsFacility: { lat: -14, lon: -132 },
+  coffeeStation: { lat: 48, lon: 74 },
   marketingComplex: { lat: -28, lon: 168 },
   backObservatory: { lat: 46, lon: 176 },
   monorailStart: { lat: 18, lon: 8 },

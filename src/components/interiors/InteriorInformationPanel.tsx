@@ -256,14 +256,34 @@ export function InteriorInformationPanel({
             Visit ThermoPredict ↗
           </a>
         )}
-        {action === 'open-labs-stir-my-coffee' && (
+        {action === 'open-coffee-patrol-map' && (
           <a
             className="telemetry-cta is-secondary"
-            href="https://stirmycoffee.com"
+            href="https://stirmycoffee.com/map.html"
             target="_blank"
             rel="noopener noreferrer"
           >
-            Explore Stir My Coffee ↗
+            Open Live Patrol Map ↗
+          </a>
+        )}
+        {action === 'open-coffee-coffeenomics' && (
+          <a
+            className="telemetry-cta is-secondary"
+            href="https://stirmycoffee.com/coffeenomics.html"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Open Coffeenomics ↗
+          </a>
+        )}
+        {action === 'open-coffee-rankings' && (
+          <a
+            className="telemetry-cta is-secondary"
+            href="https://stirmycoffee.com/rankings.html"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            View Patrol Rankings ↗
           </a>
         )}
       </>

@@ -72,7 +72,19 @@
   status = 301
   force = true
 
-# Real HTTP 404 for unknown routes (all 55 canonical routes are statically prerendered in dist/)
+[[redirects]]
+  from = "/labs/stir-my-coffee"
+  to = "/coffee/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/labs/stir-my-coffee/"
+  to = "/coffee/"
+  status = 301
+  force = true
+
+# Real HTTP 404 for unknown routes (all 58 canonical routes are statically prerendered in dist/)
 [[redirects]]
   from = "/*"
   to = "/404.html"

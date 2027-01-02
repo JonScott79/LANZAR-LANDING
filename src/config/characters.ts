@@ -5,7 +5,10 @@
 
     Responsibilities
 
-    - Define approved character-to-building assignments and personalities
+    - Define approved character-to-building assignments, official disciplines, and personalities
+    - Enforce the Product Liaison Rule: products with their own mascot use that mascot
+      (Pythos -> PYTHOS, Coffee Cop -> Stir My Coffee); products without a mascot are
+      assigned the best-suited core cast member by discipline
     - Preserve original signature visual traits for unified 3D figurines
     - Supply portrait URLs, roles, greetings, and roaming waypoints
 */
@@ -14,9 +17,18 @@
 // Types
 // =====================================
 
-export type CharacterId = 'pythos' | 'stella' | 'penny' | 'pete' | 'mina' | 'rusty';
+export type CharacterId =
+  | 'pythos'
+  | 'stella'
+  | 'penny'
+  | 'pete'
+  | 'mina'
+  | 'rusty'
+  | 'coffee-cop';
 
 export type CharacterBehavior = 'stationed' | 'roaming';
+
+export type CastGroup = 'core' | 'mascot';
 
 export interface RoamingWaypoint {
   label: string;
@@ -28,6 +40,8 @@ export interface CharacterProfile {
   id: CharacterId;
   name: string;
   displayName: string;
+  castGroup: CastGroup;
+  discipline: string;
   role: string;
   assignedBuildingId: string | null;
   behavior: CharacterBehavior;
@@ -38,7 +52,7 @@ export interface CharacterProfile {
 }
 
 // =====================================
-// Approved Cast Registry
+// Approved Cast Registry & Product Mascots
 // =====================================
 
 export const LANZAR_CHARACTERS: Record<CharacterId, CharacterProfile> = {
@@ -46,7 +60,9 @@ export const LANZAR_CHARACTERS: Record<CharacterId, CharacterProfile> = {
     id: 'pythos',
     name: 'Pythos',
     displayName: 'Pythos',
-    role: 'Mathematics & Physics Oracle',
+    castGroup: 'mascot',
+    discipline: 'PYTHOS Mascot',
+    role: 'Mathematics & Physics Oracle (Product Mascot)',
     assignedBuildingId: 'pythos',
     behavior: 'stationed',
     portraitUrl: '/assets/characters/Pythos/pythos-headshot.webp',
@@ -60,11 +76,32 @@ export const LANZAR_CHARACTERS: Record<CharacterId, CharacterProfile> = {
     exteriorGreeting:
       'Greetings, traveler! Step inside the observatory — I have equations and simulations waiting.'
   },
+  'coffee-cop': {
+    id: 'coffee-cop',
+    name: 'Coffee Cop',
+    displayName: 'Coffee Cop',
+    castGroup: 'mascot',
+    discipline: 'Stir My Coffee™ Mascot',
+    role: 'Coffee Police Liaison (Product Mascot)',
+    assignedBuildingId: 'coffee',
+    behavior: 'stationed',
+    portraitUrl: '/assets/characters/coffee-cop/coffee-cop-headshot.webp',
+    signatureTraits: [
+      'Peaked coffee-brown police cap with glossy dark visor',
+      'Metallic gold police shield badge with roasted coffee bean emblem',
+      'Heart-shaped cream penguin face mask with rosy cheeks',
+      'Steaming white takeout coffee cup with kraft bean sleeve'
+    ],
+    exteriorGreeting:
+      "Freeze! Don't enable bad coffee — step inside the Coffee Police Precinct to check the Patrol Map and Coffeenomics!"
+  },
   stella: {
     id: 'stella',
     name: 'Stella',
     displayName: 'Stella',
-    role: 'Primary Ambassador & Client Concierge',
+    castGroup: 'core',
+    discipline: 'Customer Relations',
+    role: 'Customer Relations & Primary Ambassador',
     assignedBuildingId: 'lanzar-id',
     behavior: 'stationed',
     portraitUrl: '/assets/characters/stella/stella-headshot.webp',
@@ -76,13 +113,15 @@ export const LANZAR_CHARACTERS: Record<CharacterId, CharacterProfile> = {
       'STELLA rocket nametag'
     ],
     exteriorGreeting:
-      'Welcome to LANZAR ID! Ready to wire secure multi-tenant authentication into your app?'
+      'Welcome! I lead Customer Relations across LANZAR — step right in and I’ll help you get started.'
   },
   penny: {
     id: 'penny',
     name: 'Penny',
     displayName: 'Penelope "Penny"',
-    role: 'Creative Builder & UX Strategist',
+    castGroup: 'core',
+    discipline: 'Engineering',
+    role: 'Engineering & Web Studio Builder',
     assignedBuildingId: 'web-studio',
     behavior: 'stationed',
     portraitUrl: '/assets/characters/Penelope/penny-headshot.webp',
@@ -93,13 +132,15 @@ export const LANZAR_CHARACTERS: Record<CharacterId, CharacterProfile> = {
       '"Build · Test · Improve!" clipboard'
     ],
     exteriorGreeting:
-      'Hi there! Ready to design a website people actually remember? Let’s sketch your flight plan.'
+      'Hi there! Ready to engineer a website or application people actually remember? Let’s sketch your flight plan.'
   },
   pete: {
     id: 'pete',
     name: 'Pete',
     displayName: 'Peter "Pete"',
-    role: 'Systems Analyst & Test Pilot',
+    castGroup: 'core',
+    discipline: 'Physicist',
+    role: 'Physicist & Systems Analyst',
     assignedBuildingId: 'threadline',
     behavior: 'stationed',
     portraitUrl: '/assets/characters/Peter/pete-headshot.webp',
@@ -117,7 +158,9 @@ export const LANZAR_CHARACTERS: Record<CharacterId, CharacterProfile> = {
     id: 'mina',
     name: 'Mina',
     displayName: 'Mina',
-    role: 'LANZAR Ambassador & Marketing Representative',
+    castGroup: 'core',
+    discipline: 'Art',
+    role: 'Art & Creative Direction · LANZAR Ambassador',
     assignedBuildingId: 'hq',
     behavior: 'stationed',
     portraitUrl: '/assets/characters/Mina/mina-headshot.webp',
@@ -129,13 +172,15 @@ export const LANZAR_CHARACTERS: Record<CharacterId, CharacterProfile> = {
       'Vintage LANZAR rocket travel briefcase'
     ],
     exteriorGreeting:
-      'Welcome to LANZAR Headquarters! Let me show you the story behind everything we’re building.'
+      'Welcome to LANZAR Headquarters! I lead Art & Creative Direction — let me show you the story behind our world.'
   },
   rusty: {
     id: 'rusty',
     name: 'Rusty',
     displayName: 'Rusty',
-    role: 'Labs & Roaming Field Engineer',
+    castGroup: 'core',
+    discipline: 'Games',
+    role: 'Games & Interactive Lab Engineer',
     assignedBuildingId: 'labs',
     behavior: 'roaming',
     portraitUrl: '/assets/characters/Rusty/rusty-headshot.webp',
@@ -147,7 +192,7 @@ export const LANZAR_CHARACTERS: Record<CharacterId, CharacterProfile> = {
       'Backpack and controller'
     ],
     exteriorGreeting:
-      'Hey! Just tuning the monorail relays and testing a new prototype — come check out what’s running in Labs!',
+      'Hey! Just tuning game mechanics, monorail relays, and new prototypes — come check out what’s running in Labs!',
     roamingWaypoints: [
       { label: 'Web Studio Coast', lat: -16, lon: -44 },
       { label: 'Monorail Bay', lat: 12, lon: 18 },

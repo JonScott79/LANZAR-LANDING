@@ -126,11 +126,11 @@ export const CLIENTS_BUILDING: BuildingConfig = {
         position: [1.05, 0, 0.78],
         cameraOffset: [-1.15, 1.48, 2.05],
         accentColor: '#ef4444',
-        subtitle: 'PRIMARY AMBASSADOR // CLIENT RELATIONS',
+        subtitle: 'CUSTOMER RELATIONS & PRIMARY AMBASSADOR',
         description:
-          'Stella is LANZAR’s primary ambassador and client-relations concierge — welcoming you to the Operations Center and guiding you across the Client Portal, 5-stage Support Tickets, and standalone HomeNet Hudson local IT support.',
+          'Stella leads Customer Relations across LANZAR — welcoming you to the Operations Center and guiding you across the Client Portal, 5-stage Support Tickets, and standalone HomeNet Hudson local IT support.',
         highlights: [
-          'Role: Primary Ambassador & Client Concierge',
+          'Role: Customer Relations & Primary Ambassador',
           'Locations: Operations Center & LANZAR ID',
           'Signature: Polka-Dot Dress & STELLA Rocket Badge'
         ],

@@ -3,8 +3,9 @@
 
     Typed wrapper around src/data/phase1gFacilitiesData.json — authoritative content
     for Phase 1G reusable facility interiors: Threadline Communications Facility,
-    Operations Center (Client Portal, Support Tickets, Managed IT), and LANZAR Labs
-    (LANZAR AI, ThermoPredict WPI collaboration, and Stir My Coffee).
+    Operations Center (Client Portal, Support Tickets, Managed IT), LANZAR Labs
+    (LANZAR AI, ThermoPredict WPI collaboration), and the Stir My Coffee™
+    Coffee Police Precinct (Patrol Map, Coffeenomics, Patrol Rankings).
 */
 
 import rawData from './phase1gFacilitiesData.json';
@@ -131,15 +132,43 @@ export interface Phase1GFacilitiesData {
       lead: string;
       attributionNotice: string;
     };
-    stirMyCoffee: {
+  };
+  coffee: {
+    eyebrow: string;
+    headline: string;
+    tagline: string;
+    status: string;
+    intro: string;
+    appUrl: string;
+    mapUrl: string;
+    coffeenomicsUrl: string;
+    rankingsUrl: string;
+    myRecordUrl: string;
+    recognitionUrl: string;
+    patrolMap: {
       route: string;
       canonicalUrl: string;
       seoTitle: string;
       seoDescription: string;
       heading: string;
-      tagline: string;
-      appUrl: string;
-      recognitionUrl: string;
+      lead: string;
+      highlights: Array<{ title: string; detail: string }>;
+    };
+    coffeenomics: {
+      route: string;
+      canonicalUrl: string;
+      seoTitle: string;
+      seoDescription: string;
+      heading: string;
+      lead: string;
+      pillars: Array<{ title: string; detail: string }>;
+    };
+    rankings: {
+      route: string;
+      canonicalUrl: string;
+      seoTitle: string;
+      seoDescription: string;
+      heading: string;
       lead: string;
       highlights: Array<{ title: string; detail: string }>;
     };

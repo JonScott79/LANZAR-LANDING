@@ -187,12 +187,12 @@ export const LANZAR_ID_BUILDING: BuildingConfig = {
         position: [-1.35, 0, 0.95],
         cameraOffset: [1.35, 1.48, 2.05],
         accentColor: '#ef4444',
-        subtitle: 'IDENTITY & DEVELOPER CONCIERGE',
+        subtitle: 'CUSTOMER RELATIONS & PRIMARY AMBASSADOR',
         description:
-          'Stella is LANZAR ID’s identity and developer concierge here in the Identity Atrium — guiding you through Auth Server, OIDC documentation, My LANZAR, and Security.',
+          'Stella leads Customer Relations across LANZAR here in the Identity Atrium — guiding you through Auth Server, OIDC documentation, My LANZAR, and Security.',
         highlights: [
-          'Role: Identity & Developer Concierge',
-          'Home: LANZAR ID Complex',
+          'Role: Customer Relations & Primary Ambassador',
+          'Home: LANZAR ID Complex & Operations Center',
           'Signature: Polka-Dot Dress & STELLA Rocket Badge'
         ],
         characterConceptReady: true,

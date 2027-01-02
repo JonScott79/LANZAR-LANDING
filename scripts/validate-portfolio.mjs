@@ -472,9 +472,24 @@ const phase1gChecks = [
     mustInclude: ['Worcester Polytechnic Institute', 'BUILDING', 'https://predict.wpi.edu']
   },
   {
-    file: 'labs/stir-my-coffee/index.html',
-    canonical: 'https://lanzar.me/labs/stir-my-coffee/',
-    mustInclude: ['19,000+', 'https://stirmycoffee.com', 'Patrol Map', 'April 2026']
+    file: 'coffee/index.html',
+    canonical: 'https://lanzar.me/coffee/',
+    mustInclude: ['19,000+', 'https://stirmycoffee.com', 'Patrol Map', 'Coffee Police Precinct']
+  },
+  {
+    file: 'coffee/patrol-map/index.html',
+    canonical: 'https://lanzar.me/coffee/patrol-map/',
+    mustInclude: ['19,000+', 'https://stirmycoffee.com/map.html', 'No Account Required']
+  },
+  {
+    file: 'coffee/coffeenomics/index.html',
+    canonical: 'https://lanzar.me/coffee/coffeenomics/',
+    mustInclude: ['Coffeenomics', 'https://stirmycoffee.com/coffeenomics.html', 'Massachusetts']
+  },
+  {
+    file: 'coffee/rankings/index.html',
+    canonical: 'https://lanzar.me/coffee/rankings/',
+    mustInclude: ['Penguin Patrol', 'https://stirmycoffee.com/rankings.html', 'April 2026']
   }
 ];
 
@@ -502,8 +517,8 @@ const sitemapPath = path.join(ROOT_DIR, 'public', 'sitemap.xml');
 if (fs.existsSync(sitemapPath)) {
   const sm = fs.readFileSync(sitemapPath, 'utf8');
   const locCount = (sm.match(/<loc>/g) ?? []).length;
-  if (locCount !== 55) {
-    errors.push(`[sitemap-count] Expected 55 canonical URLs in public/sitemap.xml, found ${locCount}`);
+  if (locCount !== 58) {
+    errors.push(`[sitemap-count] Expected 58 canonical URLs in public/sitemap.xml, found ${locCount}`);
   }
   for (const pat of FORBIDDEN_LEAK_PATTERNS) {
     if (pat.regex.test(sm)) {

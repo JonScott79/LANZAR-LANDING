@@ -164,7 +164,7 @@
     "status": "available",
     "visibility": "public",
     "buildingId": "web-studio",
-    "characterId": "penny",
+    "characterId": "mina",
     "interiorType": "terminal-exhibit",
     "branding": {
       "accentColor": "#f46b45",
@@ -300,7 +300,7 @@
     "status": "available",
     "visibility": "public",
     "buildingId": "hq",
-    "characterId": null,
+    "characterId": "mina",
     "interiorType": "terminal-exhibit",
     "branding": {
       "accentColor": "#f5c444",
@@ -645,11 +645,6 @@
         "external": false
       },
       {
-        "label": "Stir My Coffee™",
-        "href": "/labs/stir-my-coffee",
-        "external": false
-      },
-      {
         "label": "Launch LANZAR AI",
         "href": "https://ai.lanzar.me",
         "external": true
@@ -662,7 +657,7 @@
     ],
     "seo": {
       "title": "LANZAR Labs | AI Workbench, Research & Prototypes — LANZAR",
-      "description": "Explore LANZAR Labs: LANZAR AI dual-persona workbench, ThermoPredict (WPI collaboration), and Stir My Coffee.",
+      "description": "Explore LANZAR Labs: LANZAR AI dual-persona workbench, ThermoPredict (WPI collaboration), and experimental prototypes.",
       "indexable": true,
       "jsonLdType": "SoftwareApplication"
     },
@@ -682,7 +677,7 @@
     "status": "beta",
     "visibility": "public",
     "buildingId": "labs",
-    "characterId": null,
+    "characterId": "pete",
     "interiorType": "terminal-exhibit",
     "branding": {
       "accentColor": "#38bdf8",
@@ -728,44 +723,64 @@
     "category": "software",
     "status": "available",
     "visibility": "public",
-    "buildingId": "labs",
-    "characterId": null,
-    "interiorType": "terminal-exhibit",
+    "buildingId": "coffee",
+    "characterId": "coffee-cop",
+    "interiorType": "bespoke",
     "branding": {
-      "accentColor": "#f46b45",
-      "signageText": "COFFEE",
-      "badgeLabel": "COMMUNITY APP",
+      "accentColor": "#f59e0b",
+      "signageText": "COFFEE PD",
+      "badgeLabel": "COFFEE POLICE",
       "statusLabel": "LIVE"
     },
     "routing": {
-      "internalRoute": "/labs/stir-my-coffee",
+      "internalRoute": "/coffee",
       "externalAppUrl": "https://stirmycoffee.com",
-      "canonicalUrl": null,
-      "docsUrl": null
+      "canonicalUrl": "https://lanzar.me/coffee/",
+      "docsUrl": "https://stirmycoffee.com/about.html"
     },
     "links": [
       {
-        "label": "Explore Stir My Coffee",
+        "label": "Patrol Map",
+        "href": "/coffee/patrol-map",
+        "external": false
+      },
+      {
+        "label": "Coffeenomics",
+        "href": "/coffee/coffeenomics",
+        "external": false
+      },
+      {
+        "label": "Patrol Rankings",
+        "href": "/coffee/rankings",
+        "external": false
+      },
+      {
+        "label": "Explore Stir My Coffee™",
         "href": "https://stirmycoffee.com",
+        "external": true
+      },
+      {
+        "label": "Open Live Patrol Map",
+        "href": "https://stirmycoffee.com/map.html",
         "external": true
       }
     ],
     "highlights": [
       "19,000+ coffee shop locations nationwide",
-      "Patrol Map, Coffeenomics & Android/Capacitor app",
+      "Patrol Map, Coffeenomics, Rankings & Android/Capacitor app",
       "QCC Student of the Month feature (April 2026)"
     ],
     "seo": {
-      "title": "Stir My Coffee™ — LANZAR Labs",
-      "description": "Community-powered coffee accountability platform tracking 19,000+ coffee shops nationwide.",
-      "indexable": false,
+      "title": "Coffee Police Precinct | Stir My Coffee™ — LANZAR",
+      "description": "Enter the Stir My Coffee™ Coffee Police Precinct with Coffee Cop to explore the nationwide Patrol Map, Coffeenomics, and Patrol Rankings across 19,000+ shops.",
+      "indexable": true,
       "jsonLdType": "SoftwareApplication"
     },
     "launchControls": {
       "featureFlag": null,
-      "allowPublicNav": false,
+      "allowPublicNav": true,
       "allowDirectory": true,
-      "allowSitemap": false
+      "allowSitemap": true
     }
   },
   {
@@ -777,7 +792,7 @@
     "status": "available",
     "visibility": "public",
     "buildingId": "clients",
-    "characterId": null,
+    "characterId": "stella",
     "interiorType": "terminal-exhibit",
     "branding": {
       "accentColor": "#94a3b8",

@@ -162,10 +162,10 @@ function createResearchBoardTexture(): THREE.CanvasTexture {
       color: '#38bdf8'
     },
     {
-      title: 'STIR MY COFFEE™',
-      badge: '19,000+ LOCATIONS // LIVE',
-      detail: 'Patrol Map, Coffeenomics & Android/Capacitor build',
-      host: 'stirmycoffee.com',
+      title: 'GAMES WORKBENCH',
+      badge: 'RUSTY // INTERACTIVE LAB',
+      detail: '3D worlds, game loops & retro Atomic Age prototypes',
+      host: 'lanzar.me/coffee',
       color: '#f46b45'
     }
   ];
@@ -398,13 +398,13 @@ export default function LabsHangarInterior({
         '#38bdf8'
       ),
       coffee: createLabsScreenTexture(
-        'STIR MY COFFEE',
-        'LIVE COMMUNITY PLATFORM',
+        'GAMES WORKBENCH',
+        'RUSTY // INTERACTIVE LAB',
         [
-          '19,000+ Nationwide Locations',
-          'Patrol Map & Coffeenomics',
-          'Web + Android/Capacitor Build',
-          'QCC Student of the Month (2026)'
+          'Playable 3D Prototypes',
+          'Atomic Age Mini-Games',
+          'Controller & WebGL Loops',
+          'Stir My Coffee -> /coffee/'
         ],
         '#f46b45'
       )
@@ -858,9 +858,9 @@ export default function LabsHangarInterior({
         );
       })()}
 
-      {/* 3. Stir My Coffee™ Retro-Futuristic Espresso Prototype Kiosk */}
+      {/* 3. Rusty's Games & Interactive Prototypes Workbench */}
       {(() => {
-        const obj = getObj('labs-stir-my-coffee');
+        const obj = getObj('labs-games-bay');
         if (!obj) return null;
         return (
           <InteractiveObject

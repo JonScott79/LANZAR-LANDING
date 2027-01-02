@@ -90,7 +90,11 @@ export function App() {
         <Route path="/labs" element={<HomePage />} />
         <Route path="/labs/ai" element={<HomePage />} />
         <Route path="/labs/thermopredict" element={<HomePage />} />
-        <Route path="/labs/stir-my-coffee" element={<HomePage />} />
+        <Route path="/labs/stir-my-coffee" element={<Navigate to="/coffee" replace />} />
+        <Route path="/coffee" element={<HomePage />} />
+        <Route path="/coffee/patrol-map" element={<HomePage />} />
+        <Route path="/coffee/coffeenomics" element={<HomePage />} />
+        <Route path="/coffee/rankings" element={<HomePage />} />
         <Route path="*" element={<HomePage />} />
       </Routes>
     </BrowserRouter>

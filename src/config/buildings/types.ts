@@ -56,7 +56,9 @@ export type InteriorActionKey =
   | 'open-clients-it-plans'
   | 'open-labs-ai'
   | 'open-labs-thermopredict'
-  | 'open-labs-stir-my-coffee';
+  | 'open-coffee-patrol-map'
+  | 'open-coffee-coffeenomics'
+  | 'open-coffee-rankings';
 
 export type InteriorObjectCTA =
   | {

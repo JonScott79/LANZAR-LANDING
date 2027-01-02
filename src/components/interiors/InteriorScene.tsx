@@ -27,6 +27,7 @@ const LanzarIdInterior = lazy(() => import('./LanzarIdInterior'));
 const ThreadlineInterior = lazy(() => import('./ThreadlineInterior'));
 const OperationsCenterInterior = lazy(() => import('./OperationsCenterInterior'));
 const LabsHangarInterior = lazy(() => import('./LabsHangarInterior'));
+const CoffeePrecinctInterior = lazy(() => import('./CoffeePrecinctInterior'));
 
 // =====================================
 // Props
@@ -71,7 +72,9 @@ export function InteriorScene({
               ? 'ENTERING OPERATIONS CENTER'
               : buildingId === 'labs'
                 ? 'ENTERING LANZAR LABS'
-                : 'ENTERING OBSERVATORY';
+                : buildingId === 'coffee'
+                  ? 'ENTERING COFFEE POLICE PRECINCT'
+                  : 'ENTERING OBSERVATORY';
   const loadingSub =
     buildingId === 'hq'
       ? 'ASCENDING TO HEADQUARTERS OBSERVATION DECK...'
@@ -85,7 +88,9 @@ export function InteriorScene({
               ? 'CONNECTING TO OPERATIONS CENTER...'
               : buildingId === 'labs'
                 ? 'POWERING UP R&D WORKSHOP...'
-                : 'CALIBRATING LABORATORY INSTRUMENTS...';
+                : buildingId === 'coffee'
+                  ? 'DISPATCHING COFFEE COP & PATROL MAP...'
+                  : 'CALIBRATING LABORATORY INSTRUMENTS...';
 
   if (!webglReady || contextLost) {
     return (
@@ -196,6 +201,16 @@ export function InteriorScene({
             )}
             {buildingId === 'labs' && (
               <LabsHangarInterior
+                activeObjectId={activeObjectId}
+                hoveredObjectId={hoveredObjectId}
+                reducedMotion={reducedMotion}
+                onSelectObject={onSelectObject}
+                onHoverObject={onHoverObject}
+                onExitInterior={onExitInterior}
+              />
+            )}
+            {buildingId === 'coffee' && (
+              <CoffeePrecinctInterior
                 activeObjectId={activeObjectId}
                 hoveredObjectId={hoveredObjectId}
                 reducedMotion={reducedMotion}

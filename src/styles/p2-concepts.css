@@ -30,10 +30,12 @@
 
 .p2-it-beacon {
   display: inline-flex;
+  flex-direction: column;
   align-items: center;
-  gap: 7px;
-  padding: 6px 12px;
-  border-radius: 999px;
+  justify-content: center;
+  gap: 1px;
+  padding: 5px 13px;
+  border-radius: 14px;
   background: linear-gradient(135deg, #f5c444 0%, #f46b45 100%);
   color: #0b1420;
   text-decoration: none;
@@ -41,9 +43,17 @@
   font-size: 0.74rem;
   font-weight: 700;
   letter-spacing: 0.01em;
+  line-height: 1.15;
   white-space: nowrap;
   box-shadow: 0 0 18px rgba(245, 196, 68, 0.34);
   transition: transform 0.16s ease, filter 0.16s ease;
+}
+
+.p2-it-beacon-top {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
 }
 
 .p2-it-beacon:hover {
@@ -71,11 +81,12 @@
 
 .p2-it-beacon-scope {
   font-family: var(--font-mono);
-  font-size: 0.56rem;
+  font-size: 0.54rem;
   font-weight: 600;
-  opacity: 0.88;
-  padding-left: 7px;
-  border-left: 1px solid rgba(11, 20, 32, 0.3);
+  opacity: 0.86;
+  padding-left: 0;
+  border-left: none;
+  letter-spacing: 0.02em;
   white-space: nowrap;
 }
 
@@ -353,8 +364,7 @@
   .p2-it-beacon {
     font-size: 0.68rem;
     padding: 5px 11px;
-    gap: 6px;
-    flex-wrap: wrap;
+    gap: 2px;
     justify-content: center;
     text-align: center;
     line-height: 1.15;
@@ -366,10 +376,8 @@
 
   .p2-it-beacon-scope-short {
     display: block;
-    flex-basis: 100%;
-    order: 4;
     padding-left: 0;
-    margin-top: 1px;
+    margin-top: 0;
     font-size: 0.52rem;
     letter-spacing: 0.03em;
   }
@@ -458,7 +466,8 @@
   .p2-it-beacon {
     font-size: 0.64rem;
     padding: 4px 10px;
-    flex-wrap: nowrap;
+    flex-direction: row;
+    border-radius: 999px;
   }
 
   .p2-it-beacon-scope,
