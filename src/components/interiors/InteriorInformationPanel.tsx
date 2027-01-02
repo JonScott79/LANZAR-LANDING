@@ -273,7 +273,7 @@ export function InteriorInformationPanel({
             target="_blank"
             rel="noopener noreferrer"
           >
-            Open Coffeenomics ↗
+            Open Live Coffeenomics ↗
           </a>
         )}
         {action === 'open-coffee-rankings' && (

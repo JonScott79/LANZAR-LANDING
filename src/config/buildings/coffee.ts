@@ -82,7 +82,7 @@ export const COFFEE_BUILDING: BuildingConfig = {
         shortLabel: 'Coffeenomics',
         category: 'archive',
         position: [0, 0, -2.35],
-        cameraOffset: [0.0, 1.62, 2.75],
+        cameraOffset: [0.0, 0.55, 4.25],
         accentColor: '#38bdf8',
         subtitle: 'PATROL RECORDS & ACCOUNTABILITY DATA',
         description:
@@ -93,7 +93,7 @@ export const COFFEE_BUILDING: BuildingConfig = {
           'Built independently in Massachusetts'
         ],
         cta: {
-          label: 'Open Coffeenomics',
+          label: 'Inspect Coffeenomics',
           action: 'open-coffee-coffeenomics'
         }
       },
@@ -124,7 +124,7 @@ export const COFFEE_BUILDING: BuildingConfig = {
         shortLabel: 'Coffee Cop',
         category: 'character',
         position: [-1.5, 0, 0.92],
-        cameraOffset: [1.15, 1.38, 1.95],
+        cameraOffset: [1.02, 1.08, 2.05],
         accentColor: '#f59e0b',
         subtitle: 'STIR MY COFFEE™ MASCOT & LIAISON',
         description:

@@ -1469,7 +1469,7 @@ function CoffeePoliceStationModel({
         onEnter={() => onEnterInterior?.()}
       />
       {/* 3D Coffee Cop mascot liaison waving outside the precinct! */}
-      <group position={[-0.22, 0.06, 0.19]} rotation={[0, 0.35, 0]}>
+      <group position={[-0.29, 0.06, 0.31]} rotation={[0, 0.28, 0]}>
         <LanzarCharacter
           characterId="coffee-cop"
           tier="lod"
@@ -1691,7 +1691,7 @@ export function PlanetArchitecture({
                 text={config.signageText}
                 accentColor={config.accentColor}
                 active={active}
-                position={[0.04, 0.25, 0.34]}
+                position={[0.14, 0.25, 0.30]}
                 rotation={[-0.22, 0, 0]}
                 width={0.58}
                 height={0.17}

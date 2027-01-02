@@ -262,8 +262,12 @@ export default function CoffeePrecinctInterior({
     flyTweenRef.current?.kill();
 
     const targetObj = objects.find((o) => o.id === activeObjectId);
+    const targetY =
+      targetObj?.id === 'coffee-records'
+        ? 1.32
+        : Math.max(0.95, (targetObj?.position[1] ?? 0) + 0.92);
     const endTarget = targetObj
-      ? new THREE.Vector3(targetObj.position[0], Math.max(0.95, targetObj.position[1] + 0.92), targetObj.position[2])
+      ? new THREE.Vector3(targetObj.position[0], targetY, targetObj.position[2])
       : ESTABLISHING_TARGET.clone();
     const endPos = targetObj
       ? endTarget.clone().add(new THREE.Vector3(...targetObj.cameraOffset))
@@ -361,8 +365,8 @@ export default function CoffeePrecinctInterior({
       </mesh>
 
       {/* Coffee Police Shield Crest & Overhead Marquee */}
-      <mesh position={[0, 2.52, -3.39]}>
-        <circleGeometry args={[0.72, 48]} />
+      <mesh position={[0, 2.68, -3.39]}>
+        <circleGeometry args={[0.44, 48]} />
         <meshBasicMaterial map={textures.crest} toneMapped={false} />
       </mesh>
       <BuildingSignage

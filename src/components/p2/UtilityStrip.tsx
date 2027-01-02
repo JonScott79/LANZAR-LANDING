@@ -33,13 +33,15 @@ export function UtilityStrip({ onOpenProjects }: UtilityStripProps) {
         target="_blank"
         rel="noopener noreferrer"
       >
-        <span className="p2-it-beacon-top">
+        <span className="p2-it-beacon-left">
           <span className="p2-it-beacon-dot" aria-hidden="true" />
           <span className="p2-it-beacon-main">Need IT Help Now?</span>
+        </span>
+        <span className="p2-it-beacon-right">
+          <span className="p2-it-beacon-scope">Boston–Worcester In-Person · Remote</span>
+          <span className="p2-it-beacon-scope-short">Boston–Worcester · Remote</span>
           <span className="p2-it-beacon-arrow" aria-hidden="true">↗</span>
         </span>
-        <span className="p2-it-beacon-scope">Boston–Worcester In-Person · Remote</span>
-        <span className="p2-it-beacon-scope-short">Boston–Worcester · Remote</span>
       </a>
 
       <div className="p2-utility-links">

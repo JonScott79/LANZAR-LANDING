@@ -12,31 +12,34 @@
 .p2-utility-strip {
   position: fixed;
   top: 66px;
-  left: 50%;
-  transform: translateX(-50%);
+  left: 20px;
+  transform: none;
   z-index: 33;
   display: flex;
-  align-items: center;
-  gap: 8px;
-  padding: 5px 8px;
-  border-radius: 999px;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 6px;
+  padding: 7px 8px;
+  border-radius: 16px;
   background: rgba(9, 20, 34, 0.86);
   border: 1px solid rgba(56, 189, 248, 0.34);
   backdrop-filter: blur(14px);
-  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.44);
-  max-width: calc(100vw - 24px);
+  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.46), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  width: fit-content;
+  max-width: calc(100vw - 386px);
   pointer-events: auto;
 }
 
 .p2-it-beacon {
-  display: inline-flex;
-  flex-direction: column;
+  display: flex;
+  flex-direction: row;
   align-items: center;
   justify-content: center;
-  gap: 1px;
-  padding: 5px 13px;
-  border-radius: 14px;
-  background: linear-gradient(135deg, #f5c444 0%, #f46b45 100%);
+  gap: 10px;
+  width: 100%;
+  padding: 6px 13px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #f6c94c 0%, #f47245 100%);
   color: #0b1420;
   text-decoration: none;
   font-family: var(--font-sans);
@@ -45,14 +48,23 @@
   letter-spacing: 0.01em;
   line-height: 1.15;
   white-space: nowrap;
-  box-shadow: 0 0 18px rgba(245, 196, 68, 0.34);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.38), 0 4px 16px rgba(245, 196, 68, 0.28);
   transition: transform 0.16s ease, filter 0.16s ease;
 }
 
-.p2-it-beacon-top {
+.p2-it-beacon-left {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: 7px;
+  white-space: nowrap;
+}
+
+.p2-it-beacon-right {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding-left: 10px;
+  border-left: 1px solid rgba(11, 20, 32, 0.28);
   white-space: nowrap;
 }
 
@@ -81,9 +93,9 @@
 
 .p2-it-beacon-scope {
   font-family: var(--font-mono);
-  font-size: 0.54rem;
+  font-size: 0.57rem;
   font-weight: 600;
-  opacity: 0.86;
+  opacity: 0.88;
   padding-left: 0;
   border-left: none;
   letter-spacing: 0.02em;
@@ -101,13 +113,18 @@
 }
 
 .p2-it-beacon-arrow {
+  font-size: 0.78rem;
+  font-weight: 800;
+  line-height: 1;
   flex-shrink: 0;
 }
 
 .p2-utility-links {
   display: flex;
   align-items: center;
+  justify-content: space-between;
   gap: 5px;
+  width: 100%;
 }
 
 .p2-utility-chip {
@@ -272,26 +289,25 @@
    Responsive Breakpoints — Portrait & Landscape
 ===================================== */
 
-/* Desktop & Tablet — keep Utility Strip mathematically clear of right-side telemetry panel */
+/* Desktop & Tablet — sleek top-left stacked 2-row command capsule clear of telemetry panel */
 @media (min-width: 1200px) and (max-width: 1599px) {
   .p2-utility-strip {
-    top: 68px;
+    top: 66px;
     left: 20px;
     transform: none;
     max-width: calc(100vw - 386px);
-    flex-wrap: wrap;
-    border-radius: 16px;
+    padding: 7px 8px;
     gap: 6px;
-    padding: 5px 8px;
+    border-radius: 16px;
   }
 
   .p2-it-beacon {
     font-size: 0.72rem;
-    padding: 5px 11px;
+    padding: 6px 12px;
   }
 
   .p2-it-beacon-scope {
-    font-size: 0.54rem;
+    font-size: 0.55rem;
   }
 
   .p2-utility-chip {
@@ -302,23 +318,27 @@
 
 @media (min-width: 900px) and (max-width: 1199px) {
   .p2-utility-strip {
-    top: 68px;
+    top: 66px;
     left: 16px;
     transform: none;
     max-width: calc(100vw - 304px);
-    flex-wrap: wrap;
-    border-radius: 16px;
-    gap: 6px;
-    padding: 4px 7px;
+    padding: 6px 7px;
+    gap: 5px;
+    border-radius: 14px;
   }
 
   .p2-it-beacon {
     font-size: 0.7rem;
-    padding: 5px 10px;
+    padding: 5px 11px;
+    gap: 8px;
+  }
+
+  .p2-it-beacon-right {
+    padding-left: 8px;
   }
 
   .p2-it-beacon-scope {
-    font-size: 0.52rem;
+    font-size: 0.53rem;
   }
 
   .p2-utility-chip {
@@ -353,21 +373,35 @@
 
   .p2-utility-strip {
     top: 48px;
-    padding: 4px 6px;
-    gap: 4px;
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 5px 6px;
+    gap: 5px;
     border-radius: 14px;
-    flex-wrap: wrap;
-    justify-content: center;
     width: min(370px, calc(100vw - 16px));
+    max-width: calc(100vw - 16px);
   }
 
   .p2-it-beacon {
+    width: 100%;
+    flex-direction: column;
     font-size: 0.68rem;
-    padding: 5px 11px;
+    padding: 6px 11px;
+    border-radius: 11px;
     gap: 2px;
     justify-content: center;
     text-align: center;
     line-height: 1.15;
+  }
+
+  .p2-it-beacon-left,
+  .p2-it-beacon-right {
+    justify-content: center;
+  }
+
+  .p2-it-beacon-right {
+    padding-left: 0;
+    border-left: none;
   }
 
   .p2-it-beacon-scope {
@@ -444,11 +478,15 @@
 
   .p2-utility-strip {
     top: 42px;
+    left: 50%;
+    transform: translateX(-50%);
     padding: 3px 6px;
     gap: 5px;
     border-radius: 999px;
     width: auto;
     max-width: calc(100vw - 16px);
+    flex-direction: row;
+    align-items: center;
     flex-wrap: nowrap;
     overflow-x: auto;
     scrollbar-width: none;
@@ -458,16 +496,29 @@
     display: none;
   }
 
+  .p2-utility-links {
+    width: auto;
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+  }
+
   .p2-utility-chip {
     font-size: 0.54rem;
     padding: 3px 7px;
   }
 
   .p2-it-beacon {
+    width: auto;
     font-size: 0.64rem;
     padding: 4px 10px;
     flex-direction: row;
+    gap: 5px;
     border-radius: 999px;
+  }
+
+  .p2-it-beacon-right {
+    padding-left: 0;
+    border-left: none;
   }
 
   .p2-it-beacon-scope,
